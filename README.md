@@ -2,6 +2,7 @@
 
 QADAM is a free website where Pakistani students prepare for the **HAT** and **USAT** entry tests. When a student signs up, a short **onboarding** asks for their test (HAT or USAT), their category and a daily question goal. That choice is their **test track**: the dashboard, practice, quizzes and mocks then show only that test. They can switch track any time in **My Account**. The student:
 
+- solves **past papers** (highlighted as *Must do* in the sidebar and on the dashboard): real papers for their own category only, timed like the test, with answers shown only after submitting. The page shows how many papers they have solved and their best score on each,
 - takes a **full mock test** with the real timer and the official number of questions from each subject,
 - practises **one section** at a time, or **one subject** inside a section that has several subjects, such as Physics in "Category Subjects" (there is no topic-wise practice, because each topic has only a few questions),
 - writes the two **USAT essays**, either by typing them or by writing on paper and giving themselves a score (75%, 85% or a random 70–90%),
@@ -14,9 +15,21 @@ QADAM is a free website where Pakistani students prepare for the **HAT** and **U
 - follows a **study plan** (30-day, 14-day, or custom up to an exam date): every day has its tasks, such as subject practice, a mixed quiz, flashcards, an essay (USAT) and a full mock every 7th day followed by a mistake-revision day. The plan follows the category's official weightage and gives weak subjects extra days. The last third of the plan practises whole sections, like the real exam. A task is ticked when the student finishes the session started from it, or ticks it by hand,
 - revises with **Memorize**: flashcard decks of vocabulary, formulas and important facts with **spaced repetition**. The student rates each card *Again*, *Hard*, *Good* or *Easy*, and the card comes back after 10 minutes, then 1 day, 3 days and longer gaps. A card with a gap of 3 weeks counts as mastered. Students only see decks for their test and for the subjects in their category.
 
+- reads **Learn** lessons: short lessons per subject made of explanations, **tips**, **shortcut tricks**, **definitions**, **formulas**, **common mistakes** and **worked examples** (with a *Show solution* button). Each lesson shows its reading time, an outline, previous/next, *Mark as learned* and *Practise 10 MCQs* on the same subject. Students only see lessons for their test and the subjects in their category.
+
 Admins write flashcard decks in **Admin → Flashcards** (paste many cards at once as `front | back | example` lines). A starter set of 8 decks (about 130 cards: vocabulary, algebra, geometry, physics, chemistry, analytical reasoning, computer science) comes with `python -m scripts.seed_starter`.
 
-**Built in phases.** Phases 1 and 2 are live. Phase 3 is shown in the sidebar and on the More page as **Soon**: **Learn** (lessons), the **Discussion Forum** (moderated by admins) and the More pages (past papers, syllabus, test dates, guides, FAQs, feedback). My Account shows the **Free plan**; a paid plan comes later.
+**Built in phases.** Phases 1 and 2 are live, plus **Past papers** and **Learn** from phase 3. Still marked **Soon**: the **Discussion Forum** (moderated by admins) and the More pages (syllabus, test dates, guides, FAQs, feedback). My Account shows the **Free plan**; a paid plan comes later.
+
+**Admin → Import** first asks *what* is being uploaded:
+
+1. **Practice, quizzes & mocks**: MCQs for the question bank (PDF, Word, TXT, CSV or Excel).
+2. **Past paper**: the same MCQ formats, saved as one solvable paper with a title, year and time limit. Its questions stay out of the practice bank unless the admin also adds them.
+3. **Learning lesson**: a DOCX or TXT file. Lines starting with `Tip:`, `Trick:`, `Definition:`, `Formula:`, `Note:`, `Remember:`, `Common mistake:`, `Example:` and `Solution:` become coloured cards; Word headings (or `#`, `##`) become the lesson title and sections; `Lesson:` lines split one file into several lessons.
+
+Then it asks **1 · Test** and **2 · Category**. **3 · Subject** is optional: when it is empty, section headings in the file (for example *Quantitative Reasoning* or *Section 2: Physics*) and keywords decide each question's subject, choosing only among the category's subjects. Everything is saved as a draft with a preview, so the admin checks it before publishing.
+
+The admin panel was redesigned from a Google Stitch design: overview with key numbers, a *Needs your attention* list, the question bank by subject and quick actions. Every admin page shows a loading skeleton at once while it loads.
 
 Admins add questions (one by one, or by importing CSV, Excel, PDF, Word or text files), and can **edit, publish/unpublish or delete** any question from the question list. Deleting a question that students have already used archives it instead, so old results stay correct. Admins also build fixed mock papers, grade typed essays and manage students.
 
@@ -146,7 +159,8 @@ The tables in simple words:
 - **questions**: the MCQ bank (4 options, correct answer, solution).
 - **attempts, attempt_questions, results**: every test a student takes, each answer they gave and the final score.
 - **essay_topics, essay_submissions**: USAT essay prompts and what students wrote (or self-scored).
-- **mock_tests, mock_test_questions**: fixed mock papers made by an admin.
+- **mock_tests, mock_test_questions**: fixed papers made by an admin, in order. `kind` is `mock` (built from the question bank) or `past_paper` (an imported real paper, with its `year`).
+- **lessons, lesson_progress**: Learn lessons (for one test or both, and optionally one subject; the body is a list of typed blocks such as paragraph, tip, trick or example) and which lessons each student has marked as learned.
 - **files, papers**: uploaded papers, answer sheets and solutions.
 - **bookmarks, audit_logs, rate_limits**: saved questions, a log of admin actions, and login/request limits.
 - **decks, cards, card_reviews**: flashcard decks (for one test or both, and optionally one subject), their cards, and each student's spaced-repetition state per card (ease, gap in days, next due time).
@@ -194,6 +208,10 @@ erDiagram
     categories ||--o{ study_plans : for
     study_plans ||--o{ study_plan_tasks : has
     attempts |o--o{ study_plan_tasks : "started from"
+    exams |o--o{ lessons : "for test"
+    subjects |o--o{ lessons : "for subject"
+    users ||--o{ lesson_progress : learns
+    lessons ||--o{ lesson_progress : "learned by"
     questions ||--o{ bookmarks : saved
     users |o--o{ audit_logs : "admin actions"
 
@@ -260,7 +278,7 @@ erDiagram
         uuid user_id FK
         int category_id FK
         int mock_test_id FK
-        string mode "subject, section, quiz, mistakes, full_mock, essay"
+        string mode "subject, section, quiz, mistakes, full_mock, past_paper, essay"
         string status "in_progress, submitted"
         timestamp deadline_at
         string essay_status
@@ -302,9 +320,26 @@ erDiagram
     mock_tests {
         int id PK
         int category_id FK
+        string kind "mock, past_paper"
         string title
+        int year
         int duration_min
         string status
+    }
+    lessons {
+        int id PK
+        int exam_id FK "null = both tests"
+        int subject_id FK "null = general tips"
+        string title
+        text summary
+        jsonb body "typed blocks"
+        int minutes
+        string status "draft, published"
+    }
+    lesson_progress {
+        uuid user_id PK
+        int lesson_id PK
+        timestamp completed_at
     }
     mock_test_questions {
         int mock_test_id PK

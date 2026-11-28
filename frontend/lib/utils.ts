@@ -42,4 +42,5 @@ export const MODE_LABEL: Record<string, string> = {
   essay: "Essay practice",
   quiz: "Quiz",
   mistakes: "Mistake revision",
+  past_paper: "Past paper",
 };

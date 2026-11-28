@@ -93,7 +93,7 @@ function init(attempt: Attempt): State {
 
 export function ExamEngine({ attempt }: { attempt: Attempt }) {
   const router = useRouter();
-  const isPractice = attempt.mode !== "full_mock";
+  const isPractice = attempt.mode !== "full_mock" && attempt.mode !== "past_paper";
   const questions = attempt.questions;
   const total = questions.length;
   const [state, dispatch] = useReducer(reducer, attempt, init);

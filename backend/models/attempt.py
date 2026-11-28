@@ -27,11 +27,14 @@ from sqlalchemy.orm import Mapped, mapped_column
 from db.base import Base, TimestampMixin
 from utils.ids import uuid7
 
-ATTEMPT_MODES = ("topic", "subject", "section", "full_mock", "essay", "quiz", "mistakes")
+ATTEMPT_MODES = (
+    "topic", "subject", "section", "full_mock", "essay", "quiz", "mistakes", "past_paper",
+)
+MOCK_KINDS = ("mock", "past_paper")
 
 
 class MockTest(Base, TimestampMixin):
-    """Admin-curated fixed paper (frozen question list)."""
+    """Admin-curated fixed paper (frozen question list): a mock test or a solvable past paper."""
 
     __tablename__ = "mock_tests"
 
@@ -40,6 +43,8 @@ class MockTest(Base, TimestampMixin):
     title: Mapped[str] = mapped_column(String(160))
     description: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(12), default="draft", server_default="draft")
+    kind: Mapped[str] = mapped_column(String(12), default="mock", server_default="mock")
+    year: Mapped[int | None] = mapped_column(SmallInteger)
     duration_min: Mapped[int] = mapped_column(SmallInteger)
     question_count: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
     created_by: Mapped[uuid.UUID | None] = mapped_column(
@@ -49,6 +54,7 @@ class MockTest(Base, TimestampMixin):
 
     __table_args__ = (
         CheckConstraint("status IN ('draft','published','archived')", name="status_valid"),
+        CheckConstraint("kind IN ('mock','past_paper')", name="kind_valid"),
         Index("ix_mock_tests_category_status", "category_id", "status"),
     )
 
@@ -116,7 +122,8 @@ class Attempt(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "mode IN ('topic','subject','section','full_mock','essay','quiz','mistakes')",
+            "mode IN ('topic','subject','section','full_mock','essay','quiz','mistakes',"
+            "'past_paper')",
             name="mode_valid",
         ),
         CheckConstraint("status IN ('in_progress','submitted')", name="status_valid"),

@@ -17,7 +17,7 @@ export function StartButton({
   essays = false,
   confirmText,
 }: {
-  endpoint: "/practice" | "/attempts" | "/essay-practice";
+  endpoint: "/practice" | "/attempts" | "/essay-practice" | `/past-papers/${number}/start`;
   body: Record<string, unknown>;
   children: ReactNode;
   variant?: ButtonVariant;

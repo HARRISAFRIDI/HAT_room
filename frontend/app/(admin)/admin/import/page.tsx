@@ -1,18 +1,21 @@
 import { PageHeader } from "@/components/shared/page-header";
-import { ImportForm } from "@/features/admin/import-form";
+import { ImportForm, type Purpose } from "@/features/admin/import-form";
 import type { Taxonomy } from "@/features/admin/types";
 import { pageApi } from "@/lib/api/server";
 
-export default async function ImportPage() {
-  const taxonomy = await pageApi<Taxonomy>("/admin/taxonomy", {}, "/admin/import");
+export const metadata = { title: "Import" };
+
+export default async function ImportPage({ searchParams }: { searchParams: Promise<{ purpose?: string }> }) {
+  const [{ purpose }, taxonomy] = await Promise.all([searchParams, pageApi<Taxonomy>("/admin/taxonomy", {}, "/admin/import")]);
+  const initial: Purpose = purpose === "past_paper" || purpose === "lesson" ? purpose : "bank";
   return (
     <>
       <PageHeader
-        eyebrow="Question bank"
-        title="Import MCQs"
-        description="Upload a question paper (PDF, Word, TXT) or a spreadsheet. Check it first. Questions are imported as drafts, and you publish them after review."
+        eyebrow="Content"
+        title="Import content"
+        description="Choose what you are uploading, then the test and category. Subject is optional: QADAM detects it from headings and keywords, and everything is saved as a draft for you to review."
       />
-      <ImportForm taxonomy={taxonomy} />
+      <ImportForm taxonomy={taxonomy} initialPurpose={initial} />
     </>
   );
 }

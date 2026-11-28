@@ -35,6 +35,18 @@ async def start_full_mock(data: FullMockIn, user: CurrentUser, db: DB):
     return {"id": attempt.id, "resumed": resumed}
 
 
+@router.get("/past-papers")
+async def past_papers(user: CurrentUser, db: DB, response: Response) -> dict:
+    response.headers["Cache-Control"] = NO_STORE
+    return await attempt_service.past_papers(db, user)
+
+
+@router.post("/past-papers/{paper_id}/start", response_model=AttemptCreated, status_code=201)
+async def start_past_paper(paper_id: int, user: CurrentUser, db: DB):
+    attempt, resumed = await attempt_service.create_past_paper(db, user, paper_id)
+    return {"id": attempt.id, "resumed": resumed}
+
+
 @router.post("/essay-practice", response_model=AttemptCreated, status_code=201)
 async def start_essay_practice(data: EssayPracticeIn, user: CurrentUser, db: DB):
     attempt = await attempt_service.create_essay_practice(db, user, data.category)

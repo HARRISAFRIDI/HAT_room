@@ -1,4 +1,9 @@
-"""Bulk MCQ import from CSV / XLSX. Rows are validated, then bulk-inserted as drafts."""
+"""Bulk MCQ import from CSV / XLSX / PDF / DOCX / TXT. Rows are validated, then bulk-inserted
+as drafts. Purpose "bank" feeds practice, quizzes and mocks; purpose "past_paper" also creates a
+solvable past paper (a mock_tests row with kind='past_paper') for one category.
+
+Subject is optional: section headings and keywords decide it, among the subjects of the chosen
+category (or test)."""
 
 import csv
 import io
@@ -11,8 +16,8 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.errors import bad_request
-from models import Question, Topic, User
-from services import document_parser
+from models import MockTest, MockTestQuestion, Question, Topic, User
+from services import document_parser, subject_detect
 from services import taxonomy as taxonomy_cache
 from services.audit import audit
 from services.taxonomy import Taxonomy, get_taxonomy
@@ -112,7 +117,7 @@ def _rows_from_matrix(matrix: list[list[str]]) -> list[dict]:
     if not matrix:
         raise bad_request("The file is empty.")
     headers = [HEADER_ALIASES.get(_key(h), "") for h in matrix[0]]
-    missing = {"subject", "stem", "option_a", "option_b", "option_c", "option_d", "correct"} - set(
+    missing = {"stem", "option_a", "option_b", "option_c", "option_d", "correct"} - set(
         headers
     )
     if missing:
@@ -139,11 +144,37 @@ def _parse_correct(v: str) -> str | None:
 
 def _resolve_subject(t: Taxonomy, raw: str) -> int | None:
     k = _key(raw)
+    if not k:
+        return None
     slug = SUBJECT_ALIASES.get(k)
     for s in t.subjects.values():
         if s["slug"] == slug or _key(s["slug"]) == k or _key(s["name"]) == k:
             return s["id"]
     return None
+
+
+def _allowed_subjects(t: Taxonomy, exam_id: int | None, cat: dict | None) -> dict[str, int]:
+    """slug -> id of the subjects a question may belong to (category first, else whole test)."""
+    if cat is not None:
+        ids = [r["subject_id"] for r in t.blueprint(cat["id"])]
+    elif exam_id is not None:
+        ids = [
+            r["subject_id"]
+            for c in t.categories.values()
+            if c["exam_id"] == exam_id
+            for r in t.blueprint(c["id"])
+        ]
+    else:
+        ids = list(t.subjects)
+    return {t.subjects[i]["slug"]: i for i in dict.fromkeys(ids)}
+
+
+def _section_for(t: Taxonomy, cat: dict, subject_id: int) -> int:
+    sid = t.section_of_subject(cat["id"], subject_id)
+    if sid is not None:
+        return sid
+    mcq = [s for s in t.sections.values() if s["exam_id"] == cat["exam_id"] and s["kind"] == "mcq"]
+    return min(mcq, key=lambda s: (s["sort_order"], s["id"]))["id"]
 
 
 async def run_import(
@@ -160,16 +191,39 @@ async def run_import(
     default_topic: str | None = None,
     answer_filename: str | None = None,
     answer_data: bytes | None = None,
+    category: str | None = None,
+    purpose: str = "bank",
+    paper_title: str | None = None,
+    paper_year: int | None = None,
+    paper_duration: int | None = None,
 ) -> dict:
     name = filename.lower()
     warnings: list[str] = []
     is_document = name.endswith(document_parser.DOC_EXTENSIONS)
+    t = await get_taxonomy(db)
+    cat = None
+    if category:
+        cat = t.category(category)
+        default_exam = t.exams[cat["exam_id"]]["code"]
+    if purpose == "past_paper":
+        if cat is None:
+            raise bad_request("Choose the category this past paper belongs to.")
+        if not (paper_title or "").strip():
+            raise bad_request("Give the past paper a title, for example 'HAT-I Past Paper 2024'.")
+    exam_for_scope = t.exam_by_code.get((default_exam or "").upper())
+    allowed = _allowed_subjects(t, exam_for_scope["id"] if exam_for_scope else None, cat)
+    if default_subject and _resolve_subject(t, default_subject) is None:
+        raise bad_request(f"Unknown subject '{default_subject}'.")
+
     if name.endswith(".csv"):
         rows = _rows_from_csv(data)
     elif name.endswith(".xlsx"):
         rows = _rows_from_xlsx(data)
     elif is_document:
-        questions, warnings = document_parser.parse_mcqs(document_parser.extract_text(filename, data))
+        text = document_parser.extract_text(filename, data)
+        if not default_subject:
+            text = subject_detect.headings_to_directives(text, lambda n: _resolve_subject(t, n))
+        questions, warnings = document_parser.parse_mcqs(text)
         if answer_data and answer_filename:
             key = document_parser.answer_key_from_text(
                 document_parser.extract_text(answer_filename, answer_data)
@@ -191,23 +245,45 @@ async def run_import(
     else:
         raise bad_request("Upload a .csv, .xlsx, .pdf, .docx, .doc or .txt file.")
 
-    t = await get_taxonomy(db)
     topic_index = {(tp["subject_id"], _key(tp["name"])): tp["id"] for tp in t.topics.values()}
     new_topics: dict[tuple[int, str], str] = {}
     errors: list[dict] = []
     valid: list[dict] = []
+    guessed = 0
+    fallback = 0
+    fallback_id = None
+    if cat is not None and t.blueprint(cat["id"]):
+        fallback_id = max(t.blueprint(cat["id"]), key=lambda b: b["mcq_count"])["subject_id"]
+    elif allowed:
+        fallback_id = next(iter(allowed.values()))
 
     for n, r in enumerate(rows, start=2):  # row 1 is the header
         if is_document:
             n = r.get("_number", n)
         problems = []
-        exam_code = (r.get("exam") or default_exam or "").upper()
+        exam_code = (default_exam if cat else (r.get("exam") or default_exam) or "").upper()
         exam = t.exam_by_code.get(exam_code)
         if exam is None:
             problems.append("exam must be HAT or USAT")
-        subject_id = _resolve_subject(t, r.get("subject", ""))
-        if subject_id is None:
-            problems.append(f"unknown subject '{r.get('subject', '')}'")
+        raw_subject = (r.get("subject") or default_subject or "").strip()
+        subject_id = _resolve_subject(t, raw_subject)
+        auto = False
+        if subject_id is None and raw_subject:
+            problems.append(f"unknown subject '{raw_subject}'")
+        elif subject_id is not None and cat is not None and subject_id not in allowed.values():
+            problems.append(f"{t.subjects[subject_id]['name']} is not part of {cat['code']}")
+        elif subject_id is None:
+            blob = " ".join(r.get(f, "") for f in ("stem", "option_a", "option_b", "option_c", "option_d"))
+            subject_id = subject_detect.classify(blob, allowed)
+            auto = True
+            if subject_id is None:
+                subject_id = fallback_id
+                if subject_id is None:
+                    problems.append("no subject: choose one or add a 'Subject:' line")
+                else:
+                    fallback += 1
+            else:
+                guessed += 1
         for f in ("stem", "option_a", "option_b", "option_c", "option_d"):
             if not r.get(f):
                 problems.append(f"{f.replace('_', ' ')} is empty")
@@ -259,10 +335,22 @@ async def run_import(
                 "solution": r.get("solution") or None,
                 "difficulty": difficulty,
                 "marks": marks,
-                "source": r.get("source") or None,
+                "source": r.get("source") or (paper_title.strip() if purpose == "past_paper" and paper_title else None),
                 "image_url": r.get("image_url") or None,
+                "_auto": auto,
             }
         )
+
+    if guessed:
+        warnings.append(f"Subject was detected automatically for {guessed} question(s). Check them in the preview.")
+    if fallback:
+        warnings.append(
+            f"{fallback} question(s) had no clear subject and were put under "
+            f"{t.subjects[fallback_id]['name']}. You can change them after import."
+        )
+    by_subject: dict[int, int] = {}
+    for v in valid:
+        by_subject[v["subject_id"]] = by_subject.get(v["subject_id"], 0) + 1
 
     summary = {
         "total_rows": len(rows),
@@ -272,9 +360,16 @@ async def run_import(
         "new_topics": sorted({v for v in new_topics.values()}),
         "warnings": warnings,
         "kind": "document" if is_document else "sheet",
+        "purpose": purpose,
+        "subjects": [
+            {"name": t.subjects[sid]["name"], "count": c}
+            for sid, c in sorted(by_subject.items(), key=lambda x: -x[1])
+        ],
         "preview": [
             {
                 "stem": v["stem"][:300],
+                "subject": t.subjects[v["subject_id"]]["name"],
+                "auto": v["_auto"],
                 "options": {k: v[f"option_{k.lower()}"][:160] for k in "ABCD"},
                 "correct": v["correct_option"],
                 "explanation": (v["explanation"] or "")[:200] or None,
@@ -283,6 +378,7 @@ async def run_import(
         ],
         "batch": None,
         "inserted": 0,
+        "paper_id": None,
     }
     if dry_run or not valid:
         return summary
@@ -312,14 +408,48 @@ async def run_import(
     batch = f"imp-{datetime.now(UTC):%Y%m%d%H%M%S}-{secrets.token_hex(2)}"
     payload = []
     for v in valid:
+        v.pop("_auto")
         tk = v.pop("_topic_key")
         if v["topic_id"] is None and tk is not None:
             v["topic_id"] = topic_index.get(tk)
         payload.append({**v, "status": "draft", "import_batch": batch, "created_by": admin.id})
-    await db.execute(insert(Question), payload)
+    paper_id = None
+    if purpose == "past_paper":
+        ids = (
+            await db.execute(
+                insert(Question).returning(Question.id, sort_by_parameter_order=True), payload
+            )
+        ).scalars().all()
+        paper = MockTest(
+            category_id=cat["id"],  # type: ignore[index]
+            kind="past_paper",
+            title=paper_title.strip(),  # type: ignore[union-attr]
+            year=paper_year,
+            duration_min=paper_duration or cat["mcq_duration_min"],  # type: ignore[index]
+            question_count=len(ids),
+            created_by=admin.id,
+        )
+        db.add(paper)
+        await db.flush()
+        await db.execute(
+            insert(MockTestQuestion),
+            [
+                {
+                    "mock_test_id": paper.id,
+                    "position": i,
+                    "question_id": qid,
+                    "section_id": _section_for(t, cat, v["subject_id"]),  # type: ignore[arg-type]
+                }
+                for i, (qid, v) in enumerate(zip(ids, payload, strict=True), start=1)
+            ],
+        )
+        paper_id = paper.id
+        audit(db, admin, "past_paper.import", "mock_test", paper.id, {"questions": len(ids)})
+    else:
+        await db.execute(insert(Question), payload)
     audit(db, admin, "question.import", "question", batch, {"inserted": len(payload)})
     await db.commit()
     if new_topics:
         taxonomy_cache.invalidate()
-    summary.update(batch=batch, inserted=len(payload))
+    summary.update(batch=batch, inserted=len(payload), paper_id=paper_id)
     return summary

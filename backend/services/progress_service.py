@@ -496,7 +496,8 @@ def _achievements(
     best_pct: float | None,
     subjects: list[dict],
 ) -> list[dict]:
-    explored = bool(subjects) and all(s["seen"] > 0 for s in subjects if s["bank"] > 0)
+    stocked = [s for s in subjects if s["bank"] > 0]
+    explored = bool(stocked) and all(s["seen"] > 0 for s in stocked)
     items = [
         ("first_step", "First step", "Finish your first session", completed >= 1),
         ("hundred", "Hundred club", "Answer 100 questions", answered >= 100),

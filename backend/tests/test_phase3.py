@@ -1,0 +1,173 @@
+"""Import by test/category with optional subject, past papers, Learn lessons."""
+
+from services import lesson_parser, subject_detect
+
+PAPER = """5. If all roses are flowers and some flowers fade, which statement must be true?
+A) All roses fade B) Some roses fade C) No conclusion about roses D) No flowers fade
+Answer: C
+
+SECTION 1: ENGLISH
+1. Choose the word closest in meaning to CANDID.
+A) frank B) shy C) angry D) late
+Answer: A
+
+2. Fill in the blank: She ___ to school every day.
+A) go B) goes C) going D) gone
+Answer: B
+
+Quantitative Reasoning
+3. What is 20% of 150?
+A) 20 B) 25 C) 30 D) 35
+Answer: C
+
+4. A train covers 120 km in 2 hours. Its average speed is
+A) 40 km/h B) 50 km/h C) 60 km/h D) 70 km/h
+Answer: C
+
+"""
+
+LESSON = """Subject: Quantitative Reasoning
+Lesson: Percentages made easy
+Summary: Fast ways to solve percentage MCQs.
+
+Percent means per hundred.
+
+## Key ideas
+Definition: Percent means "out of 100".
+Tip: 10% of a number = move the decimal one place left.
+Trick: x% of y = y% of x.
+Formula: Percentage change = (new - old) / old x 100
+
+- Increase by 20% = multiply by 1.2
+- Decrease by 20% = multiply by 0.8
+
+Example: What is 15% of 80?
+Solution: 10% = 8 and 5% = 4.
+1. Add them
+2. 8 + 4 = 12
+
+Common mistake: A 20% rise then a 20% fall is not 0%.
+
+Lesson: Ratio basics
+Tip: Write a ratio as parts of a whole.
+"""
+
+
+def test_classify_and_headings():
+    allowed = {"english-verbal": 1, "quantitative": 3, "analytical": 2}
+    assert subject_detect.classify("Choose the synonym of the word", allowed) == 1
+    assert subject_detect.classify("What is 20% of the price in rupees?", allowed) == 3
+    assert subject_detect.classify("zzz", allowed) is None
+    out = subject_detect.headings_to_directives("PART B - Physics\n1. x", lambda n: 9 if n.lower() == "physics" else None)
+    assert out.splitlines()[0] == "Subject: Physics"
+
+
+def test_lesson_parser_blocks():
+    lessons = lesson_parser.parse(LESSON.split("\n"), "x")
+    assert [les["title"] for les in lessons] == ["Percentages made easy", "Ratio basics"]
+    first = lessons[0]
+    assert first["subject"] == "Quantitative Reasoning" and lessons[1]["subject"] == "Quantitative Reasoning"
+    kinds = [b.get("kind", b["t"]) for b in first["body"]]
+    assert kinds == ["p", "h", "definition", "tip", "trick", "formula", "ul", "example", "mistake"]
+    ex = first["body"][7]
+    assert ex["text"] == "What is 15% of 80?" and ex["solution"].endswith("2. 8 + 4 = 12")
+
+
+async def test_import_without_subject_and_past_paper(admin, other_student):
+    files = {"file": ("paper.txt", PAPER.encode(), "text/plain")}
+    # Category picked, no subject: headings + keywords decide.
+    r = await admin.post(
+        "/admin/questions/import",
+        files=files,
+        data={"category": "HAT-I", "purpose": "past_paper", "paper_title": "HAT-I Past Paper 2024", "paper_year": "2024", "dry_run": "true"},
+    )
+    assert r.status_code == 200, r.text
+    s = r.json()
+    assert s["valid"] == 5 and s["invalid"] == 0
+    subjects = [p["subject"] for p in s["preview"]]
+    assert subjects[0] == "Analytical Reasoning"  # before any heading: keywords
+    assert subjects[1:3] == ["English / Verbal", "English / Verbal"]
+    assert subjects[3:5] == ["Quantitative Reasoning", "Quantitative Reasoning"]
+
+    # Past paper needs a title.
+    bad = await admin.post("/admin/questions/import", files=files, data={"category": "HAT-I", "purpose": "past_paper", "dry_run": "true"})
+    assert bad.status_code == 400
+
+    r = await admin.post(
+        "/admin/questions/import",
+        files={"file": ("paper.txt", PAPER.encode(), "text/plain")},
+        data={"category": "HAT-I", "purpose": "past_paper", "paper_title": "HAT-I Past Paper 2024", "paper_year": "2024", "dry_run": "false"},
+    )
+    s = r.json()
+    assert s["inserted"] == 5 and s["paper_id"]
+    pid = s["paper_id"]
+    papers = (await admin.get("/admin/mock-tests?kind=past_paper")).json()
+    assert any(p["id"] == pid and p["year"] == 2024 and p["status"] == "draft" for p in papers)
+    assert all(p["id"] != pid for p in (await admin.get("/admin/mock-tests")).json())
+    detail = (await admin.get(f"/admin/mock-tests/{pid}")).json()
+    assert detail["kind"] == "past_paper" and detail["drafts"] == 5
+
+    # Students of the category see it only once published; others never.
+    await other_student.patch("/me", json={"preferred_category": "HAT-I"})
+    assert (await other_student.get("/past-papers")).json()["papers"] == []
+    await admin.patch(f"/admin/mock-tests/{pid}", json={"status": "published"})
+    pp = (await other_student.get("/past-papers")).json()
+    assert [p["id"] for p in pp["papers"]] == [pid] and pp["papers"][0]["attempts"] == 0
+
+    start = await other_student.post(f"/past-papers/{pid}/start")
+    assert start.status_code == 201, start.text
+    aid = start.json()["id"]
+    again = (await other_student.post(f"/past-papers/{pid}/start")).json()
+    assert again["id"] == aid and again["resumed"] is True
+    att = (await other_student.get(f"/attempts/{aid}")).json()
+    assert att["mode"] == "past_paper" and len(att["questions"]) == 5
+    # No peeking at answers during a past paper.
+    q1 = att["questions"][0]
+    chk = await other_student.post(f"/attempts/{aid}/check/{q1['position']}", json={"selected": "A", "seq": 1})
+    assert chk.status_code == 403
+    await other_student.post(f"/attempts/{aid}/submit")
+    pp = (await other_student.get("/past-papers")).json()
+    assert pp["papers"][0]["attempts"] == 1 and pp["totals"]["solved"] == 1
+
+    # Not visible to another category; mocks list unaffected.
+    await other_student.patch("/me", json={"preferred_category": "HAT-II"})
+    assert (await other_student.get("/past-papers")).json()["papers"] == []
+    assert (await other_student.post(f"/past-papers/{pid}/start")).status_code == 404
+
+
+async def test_lessons_import_and_learn(admin, other_student):
+    files = {"file": ("percent.txt", LESSON.encode(), "text/plain")}
+    r = await admin.post("/admin/lessons/import", files=files, data={"exam": "HAT", "dry_run": "true"})
+    assert r.status_code == 200, r.text
+    assert r.json()["lessons"] == 2 and r.json()["inserted"] == 0
+    r = await admin.post(
+        "/admin/lessons/import",
+        files={"file": ("percent.txt", LESSON.encode(), "text/plain")},
+        data={"exam": "HAT", "dry_run": "false"},
+    )
+    ids = r.json()["created"]
+    assert len(ids) == 2
+
+    await other_student.patch("/me", json={"preferred_category": "HAT-I"})
+    assert (await other_student.get("/learn")).json()["totals"]["lessons"] == 0  # drafts hidden
+    assert (await admin.post("/admin/lessons/publish", json={"ids": ids})).json()["updated"] == 2
+
+    home = (await other_student.get("/learn")).json()
+    quant = next(s for s in home["subjects"] if s["name"] == "Quantitative Reasoning")
+    assert [x["title"] for x in quant["lessons"]] == ["Percentages made easy", "Ratio basics"]
+    assert home["next"]["id"] == ids[0]
+
+    les = (await other_student.get(f"/learn/lessons/{ids[0]}")).json()
+    assert les["next"]["id"] == ids[1] and les["prev"] is None and les["position"] == 1
+    assert les["body"][0]["t"] == "p" and les["done"] is False
+    await other_student.put(f"/learn/lessons/{ids[0]}/done", json={"done": True})
+    home = (await other_student.get("/learn")).json()
+    assert home["totals"]["done"] == 1 and home["next"]["id"] == ids[1]
+
+    # USAT students don't see HAT lessons.
+    await other_student.patch("/me", json={"preferred_category": "USAT-E"})
+    assert (await other_student.get(f"/learn/lessons/{ids[0]}")).status_code == 404
+
+    await admin.patch(f"/admin/lessons/{ids[1]}", json={"title": "Ratios", "exam": None})
+    assert (await admin.get(f"/admin/lessons/{ids[1]}")).json()["title"] == "Ratios"
+    assert (await admin.delete(f"/admin/lessons/{ids[1]}")).status_code == 200

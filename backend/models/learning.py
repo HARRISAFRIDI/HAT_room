@@ -1,4 +1,4 @@
-"""Memorize (flashcard decks + spaced repetition) and personal study plans."""
+"""Learn lessons, Memorize (flashcard decks + spaced repetition) and personal study plans."""
 
 import uuid
 from datetime import date, datetime
@@ -20,6 +20,7 @@ from sqlalchemy import (
     func,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from db.base import Base, TimestampMixin
@@ -147,4 +148,46 @@ class StudyPlanTask(Base):
             name="kind_valid",
         ),
         Index("ix_study_plan_tasks_plan_day", "plan_id", "day", "position"),
+    )
+
+
+class Lesson(Base, TimestampMixin):
+    """A Learn lesson imported from DOCX/TXT. Body is a list of typed blocks
+    (heading, paragraph, list, tip, trick, definition, example, solution, formula, note...).
+    exam_id / subject_id NULL = shown to every test / category."""
+
+    __tablename__ = "lessons"
+
+    id: Mapped[int] = mapped_column(Integer, Identity(), primary_key=True)
+    exam_id: Mapped[int | None] = mapped_column(ForeignKey("exams.id", ondelete="SET NULL"))
+    subject_id: Mapped[int | None] = mapped_column(ForeignKey("subjects.id", ondelete="SET NULL"))
+    title: Mapped[str] = mapped_column(String(200))
+    summary: Mapped[str | None] = mapped_column(Text)
+    body: Mapped[list] = mapped_column(JSONB, default=list, server_default=text("'[]'::jsonb"))
+    minutes: Mapped[int] = mapped_column(SmallInteger, default=3, server_default="3")
+    status: Mapped[str] = mapped_column(String(12), default="draft", server_default="draft")
+    sort_order: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    source_name: Mapped[str | None] = mapped_column(String(255))
+    created_by: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL")
+    )
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    __table_args__ = (
+        CheckConstraint("status IN ('draft','published')", name="status_valid"),
+        Index("ix_lessons_status", "status", "exam_id", "subject_id"),
+    )
+
+
+class LessonProgress(Base):
+    __tablename__ = "lesson_progress"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    lesson_id: Mapped[int] = mapped_column(
+        ForeignKey("lessons.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    completed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
     )

@@ -100,7 +100,11 @@ async def category_overview(db: AsyncSession, code: str) -> dict:
                 MockTest.duration_min,
                 MockTest.question_count,
             )
-            .where(MockTest.category_id == cat["id"], MockTest.status == "published")
+            .where(
+                MockTest.category_id == cat["id"],
+                MockTest.status == "published",
+                MockTest.kind == "mock",
+            )
             .order_by(MockTest.published_at.desc())
             .limit(50)
         )

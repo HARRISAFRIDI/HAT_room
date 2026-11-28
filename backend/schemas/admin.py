@@ -139,6 +139,7 @@ class MockTestPatch(BaseModel):
     title: str | None = Field(default=None, min_length=2, max_length=160)
     description: str | None = None
     duration_min: int | None = Field(default=None, ge=1, le=600)
+    year: int | None = Field(default=None, ge=1990, le=2100)
     status: QuestionStatus | None = None
 
 

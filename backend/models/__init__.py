@@ -7,7 +7,15 @@ from models.attempt import (
     MockTestQuestion,
     Result,
 )
-from models.learning import Card, CardReview, Deck, StudyPlan, StudyPlanTask
+from models.learning import (
+    Card,
+    CardReview,
+    Deck,
+    Lesson,
+    LessonProgress,
+    StudyPlan,
+    StudyPlanTask,
+)
 from models.misc import AuditLog, Bookmark, FileObject, Paper, RateLimit
 from models.question import Question
 from models.taxonomy import Blueprint, Category, Exam, Section, Subject, Topic
@@ -17,6 +25,8 @@ __all__ = [
     "Card",
     "CardReview",
     "Deck",
+    "Lesson",
+    "LessonProgress",
     "StudyPlan",
     "StudyPlanTask",
     "Attempt",

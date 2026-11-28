@@ -2,16 +2,31 @@
 
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
-import { AlertTriangle, CheckCircle2, Download, FileSpreadsheet, FileText, UploadCloud } from "lucide-react";
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  Download,
+  FileSpreadsheet,
+  FileText,
+  ListChecks,
+  ScrollText,
+  Sparkles,
+  UploadCloud,
+} from "lucide-react";
 
 import { Button, LinkButton } from "@/components/ui/button";
-import { Alert, Card, CardHeader } from "@/components/ui/card";
+import { Alert } from "@/components/ui/card";
 import { Field, Input, Select } from "@/components/ui/form";
+import { LessonBody, type LessonBlock } from "@/features/learn/lesson-body";
 import { ApiError, api, errorMessage } from "@/lib/api/client";
+import { cn } from "@/lib/utils";
 
-import { subjectsForExam, type Taxonomy } from "./types";
+import { type Taxonomy } from "./types";
 
-interface Summary {
+export type Purpose = "bank" | "past_paper" | "lesson";
+
+interface McqSummary {
   total_rows: number;
   valid: number;
   invalid: number;
@@ -19,74 +34,146 @@ interface Summary {
   new_topics: string[];
   warnings: string[];
   kind: "sheet" | "document";
-  preview: { stem: string; options: Record<string, string>; correct: string; explanation: string | null }[];
+  subjects: { name: string; count: number }[];
+  preview: { stem: string; subject: string; auto: boolean; options: Record<string, string>; correct: string; explanation: string | null }[];
   batch: string | null;
+  inserted: number;
+  paper_id: number | null;
+}
+
+interface LessonSummary {
+  lessons: number;
+  warnings: string[];
+  preview: { title: string; subject: string; auto: boolean; summary: string | null; minutes: number; blocks: number; kinds: string[]; body: LessonBlock[] }[];
+  created: number[];
   inserted: number;
 }
 
-const SHEET = [".csv", ".xlsx"];
+const PURPOSES: { key: Purpose; title: string; body: string; icon: typeof ListChecks; tone: string }[] = [
+  { key: "bank", title: "Practice, quizzes & mocks", body: "MCQs for the question bank", icon: ListChecks, tone: "from-blue-500 to-indigo-600" },
+  { key: "past_paper", title: "Past paper", body: "A real paper, solved timed", icon: ScrollText, tone: "from-amber-500 to-orange-600" },
+  { key: "lesson", title: "Learning lesson", body: "Tips, tricks & explanations", icon: BookOpen, tone: "from-emerald-500 to-teal-600" },
+];
+
+const MCQ_ACCEPT = ".pdf,.docx,.doc,.txt,.csv,.xlsx";
+const LESSON_ACCEPT = ".docx,.txt";
 const DOCS = [".pdf", ".docx", ".doc", ".txt"];
-const ACCEPT = [...SHEET, ...DOCS].join(",");
 const isDoc = (f: File | null) => !!f && DOCS.some((ext) => f.name.toLowerCase().endsWith(ext));
 
-export function ImportForm({ taxonomy }: { taxonomy: Taxonomy }) {
-  const [file, setFile] = useState<File | null>(null);
-  const [answerFile, setAnswerFile] = useState<File | null>(null);
-  const [exam, setExam] = useState("");
+function Step({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
+        <span className="tabular grid h-6 w-6 place-items-center rounded-full bg-blue-600 text-xs font-bold text-white">{n}</span>
+        {title}
+        {hint && <span className="font-normal text-slate-500">· {hint}</span>}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Taxonomy; initialPurpose?: Purpose }) {
+  const [purpose, setPurpose] = useState<Purpose>(initialPurpose);
+  const [examId, setExamId] = useState<number | null>(null);
+  const [category, setCategory] = useState("");
   const [subject, setSubject] = useState("");
   const [topic, setTopic] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [answerFile, setAnswerFile] = useState<File | null>(null);
+  const [title, setTitle] = useState("");
+  const [year, setYear] = useState("");
+  const [duration, setDuration] = useState("");
   const [createTopics, setCreateTopics] = useState(true);
   const [skipInvalid, setSkipInvalid] = useState(false);
-  const [summary, setSummary] = useState<Summary | null>(null);
+  const [mcq, setMcq] = useState<McqSummary | null>(null);
+  const [lesson, setLesson] = useState<LessonSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState<"check" | "import" | "publish" | null>(null);
-  const [published, setPublished] = useState<number | null>(null);
+  const [busy, setBusy] = useState<"check" | "import" | "publish" | "bank" | null>(null);
+  const [done, setDone] = useState<string | null>(null);
 
-  const doc = isDoc(file);
-  const examObj = taxonomy.exams.find((e) => e.code === exam);
-  const subjects = useMemo(() => (examObj ? subjectsForExam(taxonomy, examObj.id) : taxonomy.subjects), [taxonomy, examObj]);
+  const exam = taxonomy.exams.find((e) => e.id === examId) ?? null;
+  const categories = taxonomy.categories.filter((c) => c.exam_id === examId && c.is_active);
+  const cat = taxonomy.categories.find((c) => c.code === category) ?? null;
+  const subjects = useMemo(() => {
+    const catIds = cat ? [cat.id] : categories.map((c) => c.id);
+    const ids = new Set(taxonomy.blueprints.filter((b) => catIds.includes(b.category_id)).map((b) => b.subject_id));
+    return taxonomy.subjects.filter((s) => ids.has(s.id));
+  }, [taxonomy, cat, categories]);
   const subjectObj = taxonomy.subjects.find((s) => s.slug === subject);
   const topics = taxonomy.topics.filter((t) => t.subject_id === subjectObj?.id && t.is_active);
+  const doc = isDoc(file);
+  const isLesson = purpose === "lesson";
 
   function reset() {
-    setSummary(null);
+    setMcq(null);
+    setLesson(null);
     setError(null);
-    setPublished(null);
+    setDone(null);
   }
 
+  function choosePurpose(p: Purpose) {
+    setPurpose(p);
+    setFile(null);
+    reset();
+  }
+
+  const missing =
+    !exam ? "Choose the test first." :
+    purpose === "past_paper" && !cat ? "Choose the category of this past paper." :
+    purpose === "past_paper" && title.trim().length < 2 ? "Give the past paper a title." :
+    !file ? "Choose a file." : null;
+
   async function run(dryRun: boolean) {
-    if (!file) return;
+    if (missing || !file || !exam) return;
     setBusy(dryRun ? "check" : "import");
     setError(null);
-    setPublished(null);
+    setDone(null);
     const fd = new FormData();
     fd.set("file", file);
-    if (doc && answerFile) fd.set("answer_file", answerFile);
-    if (exam) fd.set("exam", exam);
-    if (doc && subject) fd.set("subject", subject);
-    if (doc && topic) fd.set("topic", topic);
     fd.set("dry_run", String(dryRun));
-    fd.set("create_topics", String(createTopics));
-    fd.set("skip_invalid", String(skipInvalid));
+    fd.set("exam", exam.code);
+    if (category) fd.set("category", category);
+    if (subject) fd.set("subject", subject);
     try {
-      setSummary(await api<Summary>("/admin/questions/import", { method: "POST", body: fd }));
+      if (isLesson) {
+        if (title.trim()) fd.set("title", title.trim());
+        setLesson(await api<LessonSummary>("/admin/lessons/import", { method: "POST", body: fd }));
+      } else {
+        fd.set("purpose", purpose);
+        if (doc && answerFile) fd.set("answer_file", answerFile);
+        if (topic) fd.set("topic", topic);
+        if (purpose === "past_paper") {
+          fd.set("paper_title", title.trim());
+          if (year) fd.set("paper_year", year);
+          if (duration) fd.set("paper_duration", duration);
+        }
+        fd.set("create_topics", String(createTopics));
+        fd.set("skip_invalid", String(skipInvalid));
+        setMcq(await api<McqSummary>("/admin/questions/import", { method: "POST", body: fd }));
+      }
     } catch (e) {
-      if (e instanceof ApiError && e.code === "import_has_errors" && e.details) setSummary(e.details as Summary);
+      if (e instanceof ApiError && e.code === "import_has_errors" && e.details) setMcq(e.details as McqSummary);
       setError(errorMessage(e));
     } finally {
       setBusy(null);
     }
   }
 
-  async function publishBatch() {
-    if (!summary?.batch) return;
-    setBusy("publish");
+  async function publish(kind: "bank" | "paper" | "lessons" | "paper_bank") {
+    setBusy(kind === "paper_bank" ? "bank" : "publish");
+    setError(null);
     try {
-      const r = await api<{ updated: number }>("/admin/questions/bulk-status", {
-        method: "POST",
-        body: { batch: summary.batch, status: "published" },
-      });
-      setPublished(r.updated);
+      if (kind === "lessons" && lesson) {
+        const r = await api<{ updated: number }>("/admin/lessons/publish", { method: "POST", body: { ids: lesson.created } });
+        setDone(`${r.updated} lesson${r.updated === 1 ? "" : "s"} published. Students see them in Learn now.`);
+      } else if (kind === "paper" && mcq?.paper_id) {
+        await api(`/admin/mock-tests/${mcq.paper_id}`, { method: "PATCH", body: { status: "published" } });
+        setDone(`Past paper published. ${cat?.code ?? ""} students can solve it now.`);
+      } else if (mcq?.batch) {
+        const r = await api<{ updated: number }>("/admin/questions/bulk-status", { method: "POST", body: { batch: mcq.batch, status: "published" } });
+        setDone(kind === "paper_bank" ? `${r.updated} questions also added to the practice bank.` : `${r.updated} published. Students can practise them now.`);
+      }
     } catch (e) {
       setError(errorMessage(e));
     } finally {
@@ -99,234 +186,471 @@ export function ImportForm({ taxonomy }: { taxonomy: Taxonomy }) {
     void run(true);
   }
 
-  const FileIcon = doc ? FileText : file ? FileSpreadsheet : UploadCloud;
+  const FileIcon = file ? (doc ? FileText : FileSpreadsheet) : UploadCloud;
+  const imported = (mcq?.batch ?? null) !== null || (lesson?.inserted ?? 0) > 0;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-      <Card>
-        <CardHeader
-          title="1 · Upload your file"
-          description="PDF, Word (DOCX/DOC), TXT, CSV or Excel. Up to 5,000 questions / 4 MB per file."
-          action={
-            <a href="/templates/qadam-mcq-template.csv" download className="inline-flex items-center gap-1 text-sm font-semibold text-forest-700 hover:underline">
-              <Download className="h-4 w-4" aria-hidden /> CSV template
-            </a>
-          }
-        />
-        <form onSubmit={onSubmit} className="space-y-4 p-5">
-          <label
-            htmlFor="file"
-            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-line-strong bg-paper px-4 py-8 text-center hover:border-forest-700"
-          >
-            <FileIcon className={file ? "h-8 w-8 text-forest-700" : "h-8 w-8 text-muted"} />
-            <span className="font-semibold text-forest-950">{file ? file.name : "Choose a question file"}</span>
-            <span className="text-xs text-muted">
-              {file ? `${(file.size / 1024).toFixed(0)} KB · ${doc ? "document (questions are detected automatically)" : "spreadsheet"}` : "PDF · DOCX · DOC · TXT · CSV · XLSX"}
-            </span>
-            <input
-              id="file"
-              type="file"
-              accept={ACCEPT}
-              className="sr-only"
-              onChange={(e) => {
-                setFile(e.target.files?.[0] ?? null);
-                reset();
-              }}
-            />
-          </label>
+    <div className="space-y-6">
+      {/* What are you uploading? */}
+      <div role="radiogroup" aria-label="What are you uploading?" className="grid gap-3 sm:grid-cols-3">
+        {PURPOSES.map(({ key, title: t, body, icon: Icon, tone }) => {
+          const on = purpose === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => choosePurpose(key)}
+              className={cn(
+                "flex items-center gap-3 rounded-2xl border bg-white p-4 text-left transition-colors",
+                on ? "border-blue-500 ring-2 ring-blue-500/20" : "border-slate-200 hover:border-slate-300",
+              )}
+            >
+              <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-linear-to-br text-white", tone)}>
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold text-slate-900">{t}</span>
+                <span className="block text-sm text-slate-500">{body}</span>
+              </span>
+              <span className={cn("ml-auto h-4 w-4 shrink-0 rounded-full border-2", on ? "border-blue-600 bg-blue-600 shadow-[inset_0_0_0_2px_white]" : "border-slate-300")} aria-hidden />
+            </button>
+          );
+        })}
+      </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label={doc ? "Exam" : "Exam (if the file has no 'exam' column)"} htmlFor="exam">
-              <Select id="exam" value={exam} onChange={(e) => { setExam(e.target.value); setSubject(""); setTopic(""); reset(); }}>
-                <option value="">{doc ? "Choose exam…" : "Use the exam column"}</option>
-                <option value="HAT">HAT</option>
-                <option value="USAT">USAT</option>
-              </Select>
-            </Field>
-            {doc && (
-              <Field label="Subject" htmlFor="subject" hint="Not needed if the file has 'Subject: …' lines.">
-                <Select id="subject" value={subject} onChange={(e) => { setSubject(e.target.value); setTopic(""); reset(); }}>
-                  <option value="">Choose subject…</option>
-                  {subjects.map((s) => (
-                    <option key={s.id} value={s.slug}>{s.name}</option>
-                  ))}
-                </Select>
-              </Field>
-            )}
-            {doc && (
-              <Field label="Topic (optional)" htmlFor="topic">
-                <Select id="topic" value={topic} onChange={(e) => { setTopic(e.target.value); reset(); }} disabled={!subjectObj}>
-                  <option value="">No topic</option>
-                  {topics.map((t) => (
-                    <option key={t.id} value={t.name}>{t.name}</option>
-                  ))}
-                </Select>
-              </Field>
-            )}
-            {doc && (
-              <Field label="Answer sheet (optional)" htmlFor="answer_file" hint="Only if answers are in a separate file.">
-                <Input
-                  id="answer_file"
-                  type="file"
-                  accept=".pdf,.docx,.doc,.txt"
-                  className="py-2"
-                  onChange={(e) => {
-                    setAnswerFile(e.target.files?.[0] ?? null);
+      <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
+        <form onSubmit={onSubmit} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.05)] sm:p-6">
+          <Step n={1} title="Test">
+            <div className="grid grid-cols-2 gap-2">
+              {taxonomy.exams.map((e) => (
+                <button
+                  key={e.id}
+                  type="button"
+                  aria-pressed={examId === e.id}
+                  onClick={() => {
+                    setExamId(e.id);
+                    setCategory("");
+                    setSubject("");
+                    setTopic("");
                     reset();
                   }}
-                />
-              </Field>
-            )}
-          </div>
+                  className={cn(
+                    "rounded-xl border px-4 py-3 text-left transition-colors",
+                    examId === e.id ? "border-blue-500 bg-blue-50 text-blue-800" : "border-slate-200 hover:border-slate-300",
+                  )}
+                >
+                  <span className="block font-bold">{e.code}</span>
+                  <span className="block truncate text-xs text-slate-500">{e.name}</span>
+                </button>
+              ))}
+            </div>
+          </Step>
 
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={createTopics} onChange={(e) => setCreateTopics(e.target.checked)} className="h-4 w-4 accent-[#2563eb]" />
-            Create topics that don&apos;t exist yet
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={skipInvalid} onChange={(e) => setSkipInvalid(e.target.checked)} className="h-4 w-4 accent-[#2563eb]" />
-            Skip invalid questions (import only the valid ones)
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <Button type="submit" variant="secondary" disabled={!file || (doc && !exam)} loading={busy === "check"}>
+          <Step n={2} title="Category" hint={purpose === "past_paper" ? "required" : "optional"}>
+            <Select
+              aria-label="Category"
+              value={category}
+              disabled={!exam}
+              onChange={(e) => {
+                setCategory(e.target.value);
+                setSubject("");
+                setTopic("");
+                reset();
+              }}
+            >
+              <option value="">{purpose === "past_paper" ? "Choose category…" : `All ${exam?.code ?? ""} categories`}</option>
+              {categories.map((c) => (
+                <option key={c.id} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </Select>
+          </Step>
+
+          <Step n={3} title="Subject" hint="optional">
+            <Select
+              aria-label="Subject"
+              value={subject}
+              disabled={!exam}
+              onChange={(e) => {
+                setSubject(e.target.value);
+                setTopic("");
+                reset();
+              }}
+            >
+              <option value="">{isLesson ? "Detect automatically (or general tips)" : "Detect automatically"}</option>
+              {subjects.map((s) => (
+                <option key={s.id} value={s.slug}>
+                  {s.name}
+                </option>
+              ))}
+            </Select>
+            <p className="mt-1.5 text-xs text-slate-500">
+              Leave empty for a mixed paper: headings like <i>Quantitative Reasoning</i> or <i>Section 2: Physics</i> and keywords decide each{" "}
+              {isLesson ? "lesson's" : "question's"} subject.
+            </p>
+          </Step>
+
+          {purpose === "past_paper" && (
+            <div className="grid gap-3 rounded-xl bg-amber-50/60 p-4 ring-1 ring-amber-200 sm:grid-cols-[1fr_7rem_7rem]">
+              <Field label="Paper title" htmlFor="ptitle">
+                <Input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={`e.g. ${cat?.code ?? "HAT-I"} Past Paper 2024`} maxLength={160} />
+              </Field>
+              <Field label="Year" htmlFor="pyear">
+                <Input id="pyear" type="number" min={1990} max={2100} value={year} onChange={(e) => setYear(e.target.value)} />
+              </Field>
+              <Field label="Minutes" htmlFor="pdur">
+                <Input id="pdur" type="number" min={1} max={600} value={duration} onChange={(e) => setDuration(e.target.value)} placeholder={cat ? String(cat.mcq_duration_min) : "120"} />
+              </Field>
+            </div>
+          )}
+          {isLesson && (
+            <Field label="Lesson title (optional)" htmlFor="ltitle" hint="Used when the file has one lesson. Files with 'Lesson:' lines or Heading 1 titles become several lessons.">
+              <Input id="ltitle" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Percentages made easy" maxLength={200} />
+            </Field>
+          )}
+
+          <Step n={4} title="File">
+            <label
+              htmlFor="file"
+              className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 py-7 text-center transition-colors hover:border-blue-500 hover:bg-blue-50/40"
+            >
+              <FileIcon className={file ? "h-8 w-8 text-blue-600" : "h-8 w-8 text-slate-400"} aria-hidden />
+              <span className="font-semibold text-slate-900">{file ? file.name : isLesson ? "Choose a DOCX or TXT lesson" : "Choose a question file"}</span>
+              <span className="text-xs text-slate-500">
+                {file ? `${(file.size / 1024).toFixed(0)} KB` : isLesson ? "DOCX · TXT · up to 4 MB" : "PDF · DOCX · DOC · TXT · CSV · XLSX · up to 4 MB"}
+              </span>
+              <input
+                key={purpose}
+                id="file"
+                type="file"
+                accept={isLesson ? LESSON_ACCEPT : MCQ_ACCEPT}
+                className="sr-only"
+                onChange={(e) => {
+                  setFile(e.target.files?.[0] ?? null);
+                  reset();
+                }}
+              />
+            </label>
+          </Step>
+
+          {!isLesson && doc && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field label="Answer sheet (optional)" htmlFor="answer_file" hint="Only if answers are in a separate file.">
+                <Input id="answer_file" type="file" accept=".pdf,.docx,.doc,.txt" className="py-2" onChange={(e) => { setAnswerFile(e.target.files?.[0] ?? null); reset(); }} />
+              </Field>
+              {subjectObj && (
+                <Field label="Topic (optional)" htmlFor="topic">
+                  <Select id="topic" value={topic} onChange={(e) => { setTopic(e.target.value); reset(); }}>
+                    <option value="">No topic</option>
+                    {topics.map((t) => (
+                      <option key={t.id} value={t.name}>{t.name}</option>
+                    ))}
+                  </Select>
+                </Field>
+              )}
+            </div>
+          )}
+          {!isLesson && (
+            <div className="space-y-2 text-sm text-slate-700">
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={createTopics} onChange={(e) => setCreateTopics(e.target.checked)} className="h-4 w-4 accent-[#2563eb]" />
+                Create topics that don&apos;t exist yet
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={skipInvalid} onChange={(e) => setSkipInvalid(e.target.checked)} className="h-4 w-4 accent-[#2563eb]" />
+                Skip invalid questions (import only the valid ones)
+              </label>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+            <Button type="submit" variant="secondary" disabled={!!missing} loading={busy === "check"}>
               Check file
             </Button>
             <Button
               type="button"
-              disabled={!file || !summary || summary.valid === 0 || (summary.invalid > 0 && !skipInvalid) || !!summary.batch}
+              disabled={
+                !!missing || imported ||
+                (isLesson ? !lesson : !mcq || mcq.valid === 0 || (mcq.invalid > 0 && !skipInvalid))
+              }
               loading={busy === "import"}
               onClick={() => run(false)}
             >
-              Import {summary?.valid ? `${summary.valid} questions` : ""} as drafts
+              {isLesson
+                ? `Save ${lesson?.lessons ?? ""} lesson${lesson?.lessons === 1 ? "" : "s"} as drafts`
+                : purpose === "past_paper"
+                  ? `Create past paper${mcq?.valid ? ` (${mcq.valid} MCQs)` : ""}`
+                  : `Import ${mcq?.valid ? `${mcq.valid} questions` : ""} as drafts`}
             </Button>
+            {missing && <span className="text-xs text-slate-500">{missing}</span>}
           </div>
-          {doc && !exam && <p className="text-xs text-muted">Choose the exam for this document first.</p>}
         </form>
-      </Card>
 
-      <Card>
-        <CardHeader title="2 · Review & publish" description="Imported questions stay as drafts until you publish them." />
-        <div className="space-y-4 p-5">
-          {error && <Alert>{error}</Alert>}
-          {!summary && !error && <p className="text-sm text-muted">Check a file to see what was found here.</p>}
-          {summary && (
-            <>
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <Mini label={summary.kind === "document" ? "Questions found" : "Rows"} value={summary.total_rows} />
-                <Mini label="Valid" value={summary.valid} tone="text-success" />
-                <Mini label="Need fixing" value={summary.invalid} tone={summary.invalid ? "text-danger" : undefined} />
-              </div>
-              {summary.warnings?.map((w) => (
-                <p key={w} className="flex items-start gap-2 text-sm text-gold-700">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {w}
-                </p>
-              ))}
-              {summary.new_topics.length > 0 && (
-                <p className="text-sm text-ink-soft">
-                  <span className="font-semibold">New topics:</span> {summary.new_topics.join(", ")}
-                </p>
-              )}
-              {summary.errors.length > 0 && (
-                <div className="max-h-56 overflow-y-auto rounded-md border border-line">
-                  <table className="w-full text-sm">
-                    <tbody className="divide-y divide-line">
-                      {summary.errors.map((e) => (
-                        <tr key={String(e.row)}>
-                          <td className="tabular w-20 px-3 py-2 font-semibold text-danger">
-                            {typeof e.row === "number" ? `Row ${e.row}` : e.row}
-                          </td>
-                          <td className="px-3 py-2 text-ink-soft">{e.message}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-              {summary.kind === "document" && summary.preview?.length > 0 && !summary.batch && (
-                <div>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Preview · first {summary.preview.length} detected</p>
-                  <ol className="space-y-2">
-                    {summary.preview.map((p, i) => (
-                      <li key={i} className="rounded-md border border-line p-3 text-sm">
-                        <p className="font-semibold">{p.stem}</p>
-                        <ul className="mt-1.5 grid gap-1 sm:grid-cols-2">
-                          {Object.entries(p.options).map(([k, v]) => (
-                            <li key={k} className={k === p.correct ? "font-semibold text-success" : "text-ink-soft"}>
-                              {k}. {v}
-                            </li>
-                          ))}
-                        </ul>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-              {summary.batch && (
-                <div className="rounded-lg border border-[#cfe6d8] bg-success-soft p-4">
-                  <p className="flex items-center gap-2 font-bold text-success">
-                    <CheckCircle2 className="h-5 w-5" aria-hidden /> Imported {summary.inserted} questions as drafts
-                  </p>
-                  <p className="mt-1 text-sm text-ink-soft">
-                    Batch <code className="font-semibold">{summary.batch}</code>
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <LinkButton href={`/admin/questions?batch=${summary.batch}`} variant="secondary" size="sm">
-                      Review questions
-                    </LinkButton>
-                    {published === null ? (
-                      <Button size="sm" onClick={publishBatch} loading={busy === "publish"}>
-                        Publish all {summary.inserted}
-                      </Button>
-                    ) : (
-                      <span className="self-center text-sm font-semibold text-success">
-                        {published} published. Students can practise them now.
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-          <details className="rounded-md bg-paper p-3 text-xs leading-relaxed text-muted" open={doc}>
-            <summary className="cursor-pointer font-semibold text-ink-soft">How should a PDF / Word / TXT paper look?</summary>
-            <pre className="mt-2 whitespace-pre-wrap font-sans text-ink-soft">{`Subject: Physics          (optional)
-Topic: Kinematics         (optional)
-
-1. What is the SI unit of force?
-A) Joule
-B) Newton
-C) Watt
-D) Pascal
-Answer: B
-Explanation: F = m x a    (optional)
-
-2. 20% of 150 is
-(a) 20  (b) 25  (c) 30  (d) 35
-Ans: c`}</pre>
-            <p className="mt-2">
-              Answers can also be in an <b>Answer Key</b> at the end (e.g. <code>1-B 2-C</code>) or in a separate answer-sheet
-              file. Scanned (image) PDFs can&apos;t be read, so use a text PDF, DOCX or TXT. DOCX gives the best results.
-            </p>
-          </details>
-          <div className="rounded-md bg-paper p-3 text-xs leading-relaxed text-muted">
-            <p className="font-semibold text-ink-soft">CSV / Excel columns</p>
-            <p>
-              <b>exam</b>, <b>subject</b>, topic, <b>question</b>, <b>option_a</b>…<b>option_d</b>, <b>correct</b>, explanation,
-              solution, difficulty, marks, source.{" "}
-              <Link href="/admin/taxonomy" className="font-semibold text-forest-700 hover:underline">View subjects</Link>
-            </p>
+        <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.05)] sm:p-6" aria-live="polite">
+          <div>
+            <h2 className="text-base font-semibold text-slate-900">Review &amp; publish</h2>
+            <p className="text-sm text-slate-500">Nothing reaches students until you publish it.</p>
           </div>
-        </div>
-      </Card>
+          {error && <Alert>{error}</Alert>}
+          {done && <Alert tone="success">{done}</Alert>}
+          {!mcq && !lesson && !error && <Guide purpose={purpose} />}
+
+          {mcq && !isLesson && <McqResult s={mcq} purpose={purpose} busy={busy} onPublish={publish} published={!!done} />}
+          {lesson && isLesson && <LessonResult s={lesson} busy={busy} onPublish={() => publish("lessons")} published={!!done} />}
+        </section>
+      </div>
     </div>
   );
 }
 
 function Mini({ label, value, tone }: { label: string; value: number; tone?: string }) {
   return (
-    <div className="rounded-md bg-paper py-2">
-      <p className={`tabular text-xl font-extrabold ${tone ?? "text-forest-950"}`}>{value}</p>
-      <p className="text-xs font-semibold text-muted">{label}</p>
+    <div className="rounded-xl bg-slate-50 py-2.5 text-center">
+      <p className={cn("tabular text-xl font-bold", tone ?? "text-slate-900")}>{value}</p>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
+    </div>
+  );
+}
+
+function Warnings({ items }: { items: string[] }) {
+  return (
+    <>
+      {items.map((w) => (
+        <p key={w} className="flex items-start gap-2 text-sm text-amber-700">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {w}
+        </p>
+      ))}
+    </>
+  );
+}
+
+function McqResult({
+  s,
+  purpose,
+  busy,
+  onPublish,
+  published,
+}: {
+  s: McqSummary;
+  purpose: Purpose;
+  busy: string | null;
+  onPublish: (k: "bank" | "paper" | "paper_bank") => void;
+  published: boolean;
+}) {
+  return (
+    <>
+      <div className="grid grid-cols-3 gap-2">
+        <Mini label={s.kind === "document" ? "Found" : "Rows"} value={s.total_rows} />
+        <Mini label="Valid" value={s.valid} tone="text-emerald-600" />
+        <Mini label="Need fixing" value={s.invalid} tone={s.invalid ? "text-rose-600" : undefined} />
+      </div>
+      {s.subjects?.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {s.subjects.map((x) => (
+            <span key={x.name} className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+              {x.name} · {x.count}
+            </span>
+          ))}
+        </div>
+      )}
+      <Warnings items={s.warnings ?? []} />
+      {s.new_topics.length > 0 && (
+        <p className="text-sm text-slate-600">
+          <span className="font-semibold">New topics:</span> {s.new_topics.join(", ")}
+        </p>
+      )}
+      {s.errors.length > 0 && (
+        <div className="max-h-56 overflow-y-auto rounded-xl border border-slate-200">
+          <table className="w-full text-sm">
+            <tbody className="divide-y divide-slate-100">
+              {s.errors.map((e) => (
+                <tr key={String(e.row)}>
+                  <td className="tabular w-20 px-3 py-2 font-semibold text-rose-600">{typeof e.row === "number" ? `Row ${e.row}` : e.row}</td>
+                  <td className="px-3 py-2 text-slate-600">{e.message}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {!s.batch && s.preview?.length > 0 && (
+        <div>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Preview · first {s.preview.length}</p>
+          <ol className="space-y-2">
+            {s.preview.map((p, i) => (
+              <li key={i} className="rounded-xl border border-slate-200 p-3 text-sm">
+                <p className="mb-1 flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">{p.subject}</span>
+                  {p.auto && (
+                    <span className="inline-flex items-center gap-1 rounded-md bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">
+                      <Sparkles className="h-3 w-3" aria-hidden /> detected
+                    </span>
+                  )}
+                </p>
+                <p className="font-semibold text-slate-900">{p.stem}</p>
+                <ul className="mt-1.5 grid gap-1 sm:grid-cols-2">
+                  {Object.entries(p.options).map(([k, v]) => (
+                    <li key={k} className={k === p.correct ? "font-semibold text-emerald-700" : "text-slate-600"}>
+                      {k}. {v}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {s.batch && (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <p className="flex items-center gap-2 font-semibold text-emerald-800">
+            <CheckCircle2 className="h-5 w-5" aria-hidden />
+            {purpose === "past_paper" ? `Past paper created with ${s.inserted} questions (draft)` : `Imported ${s.inserted} questions as drafts`}
+          </p>
+          {purpose === "past_paper" && (
+            <p className="mt-1 text-sm text-slate-600">
+              Its questions stay out of the practice bank unless you add them, so students meet them fresh in the paper.
+            </p>
+          )}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {purpose === "past_paper" && s.paper_id ? (
+              <>
+                {!published && (
+                  <Button size="sm" onClick={() => onPublish("paper")} loading={busy === "publish"}>
+                    Publish past paper
+                  </Button>
+                )}
+                <LinkButton href={`/admin/mocks/${s.paper_id}`} variant="secondary" size="sm">
+                  Review paper
+                </LinkButton>
+                <Button size="sm" variant="secondary" onClick={() => onPublish("paper_bank")} loading={busy === "bank"}>
+                  Also add to practice bank
+                </Button>
+              </>
+            ) : (
+              <>
+                <LinkButton href={`/admin/questions?batch=${s.batch}`} variant="secondary" size="sm">
+                  Review questions
+                </LinkButton>
+                {!published && (
+                  <Button size="sm" onClick={() => onPublish("bank")} loading={busy === "publish"}>
+                    Publish all {s.inserted}
+                  </Button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function LessonResult({ s, busy, onPublish, published }: { s: LessonSummary; busy: string | null; onPublish: () => void; published: boolean }) {
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-2">
+        <Mini label="Lessons found" value={s.lessons} tone="text-emerald-600" />
+        <Mini label="Total minutes" value={s.preview.reduce((a, p) => a + p.minutes, 0)} />
+      </div>
+      <Warnings items={s.warnings} />
+      {s.inserted > 0 && (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <p className="flex items-center gap-2 font-semibold text-emerald-800">
+            <CheckCircle2 className="h-5 w-5" aria-hidden /> Saved {s.inserted} lesson{s.inserted === 1 ? "" : "s"} as drafts
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {!published && (
+              <Button size="sm" onClick={onPublish} loading={busy === "publish"}>
+                Publish {s.inserted === 1 ? "lesson" : `all ${s.inserted}`}
+              </Button>
+            )}
+            <LinkButton href="/admin/lessons" variant="secondary" size="sm">
+              Open lessons
+            </LinkButton>
+          </div>
+        </div>
+      )}
+      <ol className="space-y-3">
+        {s.preview.map((p, i) => (
+          <li key={i} className="rounded-xl border border-slate-200">
+            <div className="border-b border-slate-100 px-4 py-3">
+              <p className="font-semibold text-slate-900">{p.title}</p>
+              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">{p.subject}</span>
+                {p.auto && <span className="rounded-md bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">detected</span>}
+                {p.minutes} min · {p.blocks} blocks · {p.kinds.join(", ")}
+              </p>
+            </div>
+            <details className="px-4 py-3">
+              <summary className="cursor-pointer text-sm font-semibold text-blue-700">Preview how students see it</summary>
+              <div className="mt-3">
+                <LessonBody blocks={p.body} compact />
+              </div>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+function Guide({ purpose }: { purpose: Purpose }) {
+  if (purpose === "lesson") {
+    return (
+      <div className="space-y-3 text-sm text-slate-600">
+        <p>
+          Write lessons in Word or a text file. Start each line with a label and QADAM turns it into a coloured card for students:
+        </p>
+        <pre className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 font-sans text-[13px] leading-6 text-slate-700 ring-1 ring-slate-200">{`Lesson: Percentages made easy      (or a Word "Heading 1")
+Subject: Quantitative Reasoning    (optional)
+
+## Key idea                         (or "Heading 2")
+Percent means per hundred...
+
+Definition: ...     Tip: ...      Trick: ...
+Formula: ...        Remember: ... Note: ...
+Common mistake: ...
+- bullet points become a neat list
+
+Example: What is 15% of 80?
+Solution: 10% = 8, 5% = 4, so 12.   (shown under "Show solution")`}</pre>
+        <p className="text-xs text-slate-500">One file can hold many lessons: each <b>Lesson:</b> line (or Heading 1) starts a new one.</p>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-3 text-sm text-slate-600">
+      {purpose === "past_paper" && (
+        <p className="rounded-xl bg-amber-50 p-3 text-amber-900 ring-1 ring-amber-200">
+          A past paper is solved by students of the chosen category, timed like the real test, with answers shown only after they submit.
+        </p>
+      )}
+      <pre className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 font-sans text-[13px] leading-6 text-slate-700 ring-1 ring-slate-200">{`Section 1: English           (headings set the subject)
+
+1. Choose the synonym of CANDID.
+A) frank  B) shy  C) angry  D) late
+Answer: A
+Explanation: Candid = honest.   (optional)
+
+Quantitative Reasoning
+2. 20% of 150 is
+(a) 20  (b) 25  (c) 30  (d) 35
+Ans: c`}</pre>
+      <p className="text-xs text-slate-500">
+        Answers may also be in an <b>Answer Key</b> at the end (<code>1-B 2-C</code>) or a separate answer-sheet file. Scanned PDFs can&apos;t be read; DOCX works best.
+      </p>
+      <div className="flex flex-wrap items-center gap-3 text-xs">
+        <a href="/templates/qadam-mcq-template.csv" download className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline">
+          <Download className="h-3.5 w-3.5" aria-hidden /> CSV template
+        </a>
+        <span className="text-slate-500">
+          CSV columns: question, option_a…option_d, correct, explanation, difficulty (subject optional).{" "}
+          <Link href="/admin/taxonomy" className="font-semibold text-blue-700 hover:underline">View subjects</Link>
+        </span>
+      </div>
     </div>
   );
 }

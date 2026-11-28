@@ -21,6 +21,8 @@ import {
   Timer,
   TrendingDown,
   Zap,
+  ScrollText,
+  Star,
 } from "lucide-react";
 
 import { Card, CardHeader, EmptyState } from "@/components/ui/card";
@@ -43,6 +45,7 @@ const MODE_ICON: Record<string, { icon: typeof Timer; hue: Hue }> = {
   quiz: { icon: Zap, hue: HUES.sky },
   mistakes: { icon: NotebookPen, hue: HUES.rose },
   essay: { icon: PenLine, hue: HUES.orange },
+  past_paper: { icon: ScrollText, hue: HUES.orange },
 };
 
 const REC_STYLE: Record<string, { icon: typeof Timer; hue: Hue }> = {
@@ -54,6 +57,7 @@ const REC_STYLE: Record<string, { icon: typeof Timer; hue: Hue }> = {
   goal: { icon: Zap, hue: HUES.sky },
   plan: { icon: CalendarCheck, hue: HUES.blue },
   memorize: { icon: Brain, hue: HUES.violet },
+  past_paper: { icon: ScrollText, hue: HUES.orange },
 };
 
 function pct(h: HistoryItem): number | null {
@@ -142,6 +146,34 @@ export default async function DashboardPage() {
           </LinkButton>
         </div>
       )}
+
+      {/* Past papers: highlighted on purpose */}
+      <Link
+        href="/past-papers"
+        className="group relative mb-6 flex flex-col gap-4 overflow-hidden rounded-3xl bg-linear-to-r from-amber-500 via-orange-500 to-rose-500 p-5 text-white transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-7"
+      >
+        <span className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/15" aria-hidden />
+        <div className="relative flex items-center gap-4">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/20 ring-1 ring-white/30">
+            <ScrollText className="h-6 w-6" aria-hidden />
+          </span>
+          <div>
+            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-50">
+              <Star className="h-3.5 w-3.5 fill-current" aria-hidden /> Most important practice
+            </p>
+            <p className="text-lg font-extrabold">Practice past papers for {cat.code}</p>
+            <p className="text-sm text-orange-50">
+              {ov.past_papers.available
+                ? `${ov.past_papers.solved} of ${ov.past_papers.available} solved · real papers, real timing`
+                : "Real papers, timed like the test. New papers are being added."}
+            </p>
+          </div>
+        </div>
+        <span className="relative inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl bg-white px-4 text-sm font-bold text-orange-700 sm:self-auto">
+          {ov.past_papers.available > ov.past_papers.solved ? "Solve a paper" : "Open past papers"}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </span>
+      </Link>
 
       {/* KPI row */}
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -491,13 +523,27 @@ export default async function DashboardPage() {
             </ul>
           </Card>
 
+          <Link href="/learn" className="block rounded-3xl border border-emerald-200 bg-emerald-50/60 p-5 transition-colors hover:border-emerald-300">
+            <p className="flex items-center gap-2 text-sm font-bold text-emerald-900">
+              <BookOpen className="h-4 w-4 text-emerald-600" aria-hidden /> Learn
+            </p>
+            <p className="mt-1 text-sm text-slate-600">
+              {ov.lessons_done
+                ? `${ov.lessons_done} lesson${ov.lessons_done === 1 ? "" : "s"} learned. Keep going with tips, tricks and worked examples.`
+                : "Short lessons with tips, shortcut tricks and worked examples for your subjects."}
+            </p>
+            <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700">
+              Open lessons <ArrowRight className="h-4 w-4" aria-hidden />
+            </span>
+          </Link>
+
           <Card className="rounded-3xl border-dashed p-5">
             <p className="flex items-center gap-2 text-sm font-bold text-forest-950">
               <Brain className="h-4 w-4 text-violet-600" aria-hidden /> Coming next
             </p>
-            <p className="mt-1 text-sm text-muted">Lessons for every {cat.exam} subject and a student forum are on the way.</p>
+            <p className="mt-1 text-sm text-muted">A student discussion forum is on the way.</p>
             <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
-              {["Learn", "Discussion Forum", "Past papers"].map((x) => (
+              {["Discussion Forum"].map((x) => (
                 <span key={x} className="inline-flex items-center gap-1 rounded-full bg-sage-100 px-2.5 py-1 font-semibold text-ink-soft">
                   <Clock3 className="h-3 w-3" aria-hidden /> {x}
                 </span>

@@ -85,6 +85,11 @@ async def student(app):
 async def other_student(app):
     import uuid
 
+    # Many tests register a fresh student from one IP; reset the sign-up limit (10/hour).
+    engine = build_engine(TEST_DB, pool_size=0)
+    async with engine.begin() as conn:
+        await conn.execute(text("DELETE FROM rate_limits WHERE key LIKE 'register:%'"))
+    await engine.dispose()
     c = await _client(app, f"s-{uuid.uuid4().hex[:8]}@test.pk", "student-pass-123", register=True)
     yield c
     await c.aclose()

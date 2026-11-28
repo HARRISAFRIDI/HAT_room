@@ -1,6 +1,7 @@
 """Admin API. Every route requires an authenticated admin (checked against the DB)."""
 
 import uuid
+from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 
@@ -145,6 +146,11 @@ async def import_questions(
     exam: str | None = Form(None),
     subject: str | None = Form(None, max_length=120),
     topic: str | None = Form(None, max_length=120),
+    category: str | None = Form(None, max_length=24),
+    purpose: Literal["bank", "past_paper"] = Form("bank"),
+    paper_title: str | None = Form(None, max_length=160),
+    paper_year: int | None = Form(None, ge=1990, le=2100),
+    paper_duration: int | None = Form(None, ge=1, le=600),
     dry_run: bool = Form(True),
     create_topics: bool = Form(True),
     skip_invalid: bool = Form(False),
@@ -166,6 +172,11 @@ async def import_questions(
         dry_run=dry_run,
         create_topics=create_topics,
         skip_invalid=skip_invalid,
+        category=category or None,
+        purpose=purpose,
+        paper_title=paper_title,
+        paper_year=paper_year,
+        paper_duration=paper_duration,
     )
 
 
@@ -173,8 +184,10 @@ async def import_questions(
 
 
 @router.get("/mock-tests")
-async def list_mocks(db: DB, category: str | None = None) -> list[dict]:
-    return await admin_service.list_mocks(db, category)
+async def list_mocks(
+    db: DB, category: str | None = None, kind: Literal["mock", "past_paper"] = "mock"
+) -> list[dict]:
+    return await admin_service.list_mocks(db, category, kind)
 
 
 @router.post("/mock-tests", status_code=201)

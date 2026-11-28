@@ -103,7 +103,7 @@ export interface AttemptQuestion {
 export interface Attempt {
   id: string;
   title: string;
-  mode: "topic" | "subject" | "section" | "full_mock" | "essay";
+  mode: "topic" | "subject" | "section" | "full_mock" | "essay" | "quiz" | "mistakes" | "past_paper";
   status: "in_progress" | "submitted";
   essay_status: string;
   category: { code: string; name: string; exam: string };
@@ -269,6 +269,8 @@ export interface Overview {
   achievements: { key: string; title: string; description: string; earned: boolean }[];
   memorize: { due: number; new: number; reviewed_today: number };
   plan_today: { day: number; days: number; percent: number; behind: number; finished: boolean; tasks: PlanTask[] } | null;
+  past_papers: { available: number; solved: number };
+  lessons_done: number;
 }
 
 export interface MistakeItem {
@@ -369,4 +371,54 @@ export interface StudyPlan {
   finished: boolean;
   progress: { done: number; total: number; percent: number; behind: number };
   schedule: { day: number; date: string; tasks: PlanTask[]; done: boolean }[];
+}
+
+// ------------------------------------------------------------ past papers + learn
+
+export interface PastPaper {
+  id: number;
+  title: string;
+  description: string | null;
+  year: number | null;
+  duration_min: number;
+  question_count: number;
+  attempts: number;
+  best: number | null;
+  in_progress: string | null;
+  last_attempt: string | null;
+}
+
+export interface PastPapers {
+  category: { code: string; name: string };
+  exam: "HAT" | "USAT";
+  papers: PastPaper[];
+  totals: { papers: number; solved: number };
+}
+
+export interface LessonCard {
+  id: number;
+  title: string;
+  summary: string | null;
+  minutes: number;
+  done: boolean;
+}
+
+export interface LearnHome {
+  subjects: { id: number | null; name: string; slug: string; lessons: LessonCard[]; total: number; done: number }[];
+  totals: { lessons: number; done: number };
+  next: LessonCard | null;
+}
+
+export interface LessonDetail {
+  id: number;
+  title: string;
+  summary: string | null;
+  minutes: number;
+  done: boolean;
+  body: import("@/features/learn/lesson-body").LessonBlock[];
+  subject: { id: number | null; name: string; slug: string | null };
+  position: number;
+  count: number;
+  prev: { id: number; title: string } | null;
+  next: { id: number; title: string } | null;
 }

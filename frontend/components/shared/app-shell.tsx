@@ -21,6 +21,7 @@ import {
   PanelLeftOpen,
   PenLine,
   Repeat,
+  ScrollText,
   Target,
   Timer,
   Upload,
@@ -36,7 +37,7 @@ import { cn } from "@/lib/utils";
 
 export const SIDEBAR_COOKIE = "qadam_sidebar";
 
-type Item = { href: string; label: string; icon: typeof Target; soon?: boolean; exact?: boolean };
+type Item = { href: string; label: string; icon: typeof Target; soon?: boolean; exact?: boolean; hot?: boolean };
 type Group = { title?: string; items: Item[] };
 
 const STUDENT: Group[] = [
@@ -45,7 +46,8 @@ const STUDENT: Group[] = [
     title: "Prepare",
     items: [
       { href: "/study-plans", label: "Study Plans", icon: CalendarCheck },
-      { href: "/learn", label: "Learn", icon: BookOpen, soon: true },
+      { href: "/past-papers", label: "Past Papers", icon: ScrollText, hot: true },
+      { href: "/learn", label: "Learn", icon: BookOpen },
       { href: "/practice", label: "Practice", icon: Target },
       { href: "/quizzes", label: "Quizzes", icon: Zap },
       { href: "/mocks", label: "Mock Tests", icon: Timer },
@@ -67,12 +69,19 @@ const ADMIN: Group[] = [
   {
     title: "Content",
     items: [
-      { href: "/admin/questions", label: "Questions", icon: FileQuestion },
       { href: "/admin/import", label: "Import", icon: Upload },
+      { href: "/admin/questions", label: "Question bank", icon: FileQuestion },
+      { href: "/admin/past-papers", label: "Past papers", icon: ScrollText },
+      { href: "/admin/lessons", label: "Learning lessons", icon: BookOpen },
       { href: "/admin/mocks", label: "Mock tests", icon: ClipboardList },
-      { href: "/admin/essays", label: "Essays", icon: PenLine },
-      { href: "/admin/papers", label: "Papers", icon: FileText },
       { href: "/admin/decks", label: "Flashcards", icon: Brain },
+      { href: "/admin/essays", label: "Essays", icon: PenLine },
+    ],
+  },
+  {
+    title: "Setup",
+    items: [
+      { href: "/admin/papers", label: "Paper files", icon: FileText },
       { href: "/admin/taxonomy", label: "Structure", icon: Network },
     ],
   },
@@ -275,16 +284,26 @@ function NavItem({ item, active, collapsed }: { item: Item; active: boolean; col
       aria-current={active ? "page" : undefined}
       className={cn(
         "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
-        active ? "bg-blue-50 text-blue-700" : "text-ink-soft hover:bg-sage-100 hover:text-forest-950",
+        active
+          ? "bg-blue-50 text-blue-700"
+          : item.hot
+            ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200 hover:bg-amber-100"
+            : "text-ink-soft hover:bg-sage-100 hover:text-forest-950",
         collapsed && "md:justify-center md:px-0",
       )}
     >
       {active && <span className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-linear-to-b from-blue-500 to-indigo-600" aria-hidden />}
       <Icon
-        className={cn("h-5 w-5 shrink-0", active ? "text-blue-600" : "text-sage-500 group-hover:text-ink-soft")}
+        className={cn("h-5 w-5 shrink-0", active ? "text-blue-600" : item.hot ? "text-amber-600" : "text-sage-500 group-hover:text-ink-soft")}
         aria-hidden
       />
       <span className={cn("flex-1 truncate", collapsed && "md:sr-only")}>{item.label}</span>
+      {item.hot && !active && (
+        <span className={cn("rounded-full bg-linear-to-r from-amber-500 to-orange-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white", collapsed && "md:hidden")}>
+          Must do
+        </span>
+      )}
+      {item.hot && collapsed && <span className="absolute right-1.5 top-1.5 hidden h-2 w-2 rounded-full bg-orange-500 md:block" aria-hidden />}
       {item.soon && (
         <span className={cn("rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-700", collapsed && "md:hidden")}>
           Soon

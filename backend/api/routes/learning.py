@@ -1,12 +1,35 @@
-from fastapi import APIRouter, Depends, Query, Response
+from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile
 
 from api.dependencies import DB, AdminUser, CurrentUser, require_admin
+from core.errors import bad_request
 from schemas.common import OkResponse
+from schemas.learn import LessonDoneIn, LessonIdsIn, LessonPatch
 from schemas.memorize import CardIn, CardPatch, DeckIn, DeckPatch, PlanIn, ReviewIn, TaskDoneIn
-from services import deck_admin_service, memorize_service, plan_service
+from services import deck_admin_service, lesson_service, memorize_service, plan_service
 
 router = APIRouter(tags=["learning"])
 NO_STORE = "private, no-store"
+
+
+# ---------------------------------------------------------------- learn
+
+
+@router.get("/learn")
+async def learn_home(user: CurrentUser, db: DB, response: Response) -> dict:
+    response.headers["Cache-Control"] = NO_STORE
+    return await lesson_service.home(db, user)
+
+
+@router.get("/learn/lessons/{lesson_id}")
+async def learn_lesson(lesson_id: int, user: CurrentUser, db: DB, response: Response) -> dict:
+    response.headers["Cache-Control"] = NO_STORE
+    return await lesson_service.lesson(db, user, lesson_id)
+
+
+@router.put("/learn/lessons/{lesson_id}/done", response_model=OkResponse)
+async def learn_done(lesson_id: int, data: LessonDoneIn, user: CurrentUser, db: DB):
+    await lesson_service.set_done(db, user, lesson_id, data.done)
+    return OkResponse()
 
 
 # ---------------------------------------------------------------- memorize
@@ -115,4 +138,63 @@ async def admin_card_patch(card_id: int, data: CardPatch, user: AdminUser, db: D
 @admin.delete("/cards/{card_id}", response_model=OkResponse)
 async def admin_card_delete(card_id: int, user: AdminUser, db: DB):
     await deck_admin_service.delete_card(db, user, card_id)
+    return OkResponse()
+
+
+# ---------------------------------------------------------------- admin: lessons
+
+MAX_LESSON_BYTES = 4 * 1024 * 1024
+
+
+@admin.post("/lessons/import")
+async def import_lessons(
+    admin_user: AdminUser,
+    db: DB,
+    file: UploadFile = File(...),
+    exam: str | None = Form(None),
+    category: str | None = Form(None),
+    subject: str | None = Form(None, max_length=120),
+    title: str | None = Form(None, max_length=200),
+    dry_run: bool = Form(True),
+) -> dict:
+    data = await file.read(MAX_LESSON_BYTES + 1)
+    if len(data) > MAX_LESSON_BYTES:
+        raise bad_request("The file is larger than 4 MB. Split it into smaller files.")
+    return await lesson_service.import_file(
+        db,
+        admin_user,
+        filename=file.filename or "lesson.txt",
+        data=data,
+        exam=exam or None,
+        category=category or None,
+        subject=subject or None,
+        title=title or None,
+        dry_run=dry_run,
+    )
+
+
+@admin.get("/lessons")
+async def admin_lessons(db: DB) -> list[dict]:
+    return await lesson_service.admin_list(db)
+
+
+@admin.post("/lessons/publish")
+async def admin_publish_lessons(data: LessonIdsIn, admin_user: AdminUser, db: DB) -> dict:
+    return {"updated": await lesson_service.admin_bulk_publish(db, admin_user, data.ids)}
+
+
+@admin.get("/lessons/{lesson_id}")
+async def admin_lesson(lesson_id: int, db: DB) -> dict:
+    return await lesson_service.admin_get(db, lesson_id)
+
+
+@admin.patch("/lessons/{lesson_id}", response_model=OkResponse)
+async def admin_patch_lesson(lesson_id: int, data: LessonPatch, admin_user: AdminUser, db: DB):
+    await lesson_service.admin_patch(db, admin_user, lesson_id, data)
+    return OkResponse()
+
+
+@admin.delete("/lessons/{lesson_id}", response_model=OkResponse)
+async def admin_delete_lesson(lesson_id: int, admin_user: AdminUser, db: DB):
+    await lesson_service.admin_delete(db, admin_user, lesson_id)
     return OkResponse()

@@ -13,9 +13,11 @@ from models import (
     Attempt,
     Blueprint,
     Category,
+    Deck,
     EssaySubmission,
     EssayTopic,
     FileObject,
+    Lesson,
     MockTest,
     MockTestQuestion,
     Paper,
@@ -64,7 +66,12 @@ async def stats(db: AsyncSession) -> dict:
         .where(Attempt.essay_status == "submitted")
         .scalar_subquery()
         .label("essays_pending"),
-        select(func.count()).select_from(MockTest).where(MockTest.status == "published").scalar_subquery().label("mocks"),
+        select(func.count()).select_from(MockTest).where(MockTest.status == "published", MockTest.kind == "mock").scalar_subquery().label("mocks"),
+        select(func.count()).select_from(MockTest).where(MockTest.status == "published", MockTest.kind == "past_paper").scalar_subquery().label("past_papers"),
+        select(func.count()).select_from(Lesson).where(Lesson.status == "published").scalar_subquery().label("lessons"),
+        select(func.count()).select_from(Lesson).where(Lesson.status == "draft").scalar_subquery().label("lesson_drafts"),
+        select(func.count()).select_from(Deck).where(Deck.status == "published").scalar_subquery().label("decks"),
+        select(func.count()).select_from(User).where(User.role == "student", User.created_at > func.now() - func.make_interval(0, 0, 0, 7)).scalar_subquery().label("new_students_7d"),
     )
     row = (await db.execute(q)).one()
     t = await get_taxonomy(db)
@@ -193,15 +200,22 @@ async def patch_topic(db: AsyncSession, admin: User, tid: int, data: TopicPatch)
 # ------------------------------------------------------------------ mock tests
 
 
-async def list_mocks(db: AsyncSession, category: str | None) -> list[dict]:
+async def list_mocks(db: AsyncSession, category: str | None, kind: str = "mock") -> list[dict]:
     t = await get_taxonomy(db)
-    stmt = select(MockTest).where(MockTest.status != "archived").order_by(MockTest.id.desc())
+    stmt = (
+        select(MockTest)
+        .where(MockTest.status != "archived", MockTest.kind == kind)
+        .order_by(MockTest.id.desc())
+    )
     if category:
         stmt = stmt.where(MockTest.category_id == t.category(category)["id"])
     return [
         {
             "id": m.id,
             "category_code": t.categories[m.category_id]["code"],
+            "exam": t.exams[t.categories[m.category_id]["exam_id"]]["code"],
+            "kind": m.kind,
+            "year": m.year,
             "title": m.title,
             "description": m.description,
             "status": m.status,
@@ -270,11 +284,14 @@ async def mock_detail(db: AsyncSession, mock_id: int) -> dict:
     return {
         "id": m.id,
         "category_code": t.categories[m.category_id]["code"],
+        "kind": m.kind,
+        "year": m.year,
         "title": m.title,
         "description": m.description,
         "status": m.status,
         "duration_min": m.duration_min,
         "question_count": m.question_count,
+        "drafts": sum(1 for r in rows if r.status == "draft"),
         "questions": [
             {
                 "position": r.position,

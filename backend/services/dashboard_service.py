@@ -1,5 +1,6 @@
-"""Dashboard overview = progress stats + flashcards + today's study plan."""
+"""Dashboard overview = progress stats + flashcards + today's study plan + past papers + lessons."""
 
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models import User
@@ -12,6 +13,23 @@ async def overview(db: AsyncSession, user: User) -> dict:
     plan = await plan_service.today_summary(db, user)
     ov["memorize"] = mem
     ov["plan_today"] = plan
+    counts = (
+        await db.execute(
+            text(
+                """
+                SELECT
+                  (SELECT count(*) FROM mock_tests m WHERE m.kind = 'past_paper'
+                     AND m.status = 'published' AND m.category_id = :cid) AS papers,
+                  (SELECT count(DISTINCT a.mock_test_id) FROM attempts a WHERE a.user_id = :uid
+                     AND a.mode = 'past_paper' AND a.status = 'submitted') AS solved,
+                  (SELECT count(*) FROM lesson_progress p WHERE p.user_id = :uid) AS lessons_done
+                """
+            ),
+            {"uid": user.id, "cid": user.preferred_category_id},
+        )
+    ).one()
+    ov["past_papers"] = {"available": counts.papers, "solved": counts.solved}
+    ov["lessons_done"] = counts.lessons_done
 
     extra: list[dict] = []
     if plan and not plan["finished"]:
@@ -32,6 +50,16 @@ async def overview(db: AsyncSession, user: User) -> dict:
                 "title": "Make a study plan",
                 "body": "A 14-day or 30-day plan tells you exactly what to study each day.",
                 "action": {"type": "link", "href": "/study-plans"},
+            }
+        )
+    if counts.papers > counts.solved:
+        extra.append(
+            {
+                "kind": "past_paper",
+                "title": "Solve a real past paper",
+                "body": f"{counts.papers - counts.solved} past paper{'s' if counts.papers - counts.solved != 1 else ''} "
+                "for your category, timed like the real test.",
+                "action": {"type": "link", "href": "/past-papers"},
             }
         )
     if mem["due"]:

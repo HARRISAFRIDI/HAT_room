@@ -143,13 +143,22 @@ async def test_document_import_api(admin):
     assert "Kinematics" not in body["new_topics"]  # already seeded
     assert "Answer sheet" in body["warnings"][0]
 
-    # Missing subject in the document and no default -> clear per-question errors.
+    # No subject anywhere -> detected automatically (a HAT subject) and flagged in warnings.
     r = await admin.post(
         "/admin/questions/import",
         files={"file": ("p.txt", "\n".join(LINES).encode(), "text/plain")},
         data={"dry_run": "true", "exam": "HAT"},
     )
-    assert r.json()["errors"][0]["row"] == "Q1"
+    body = r.json()
+    assert body["invalid"] == 0 and body["preview"][0]["auto"] is True
+    assert body["preview"][0]["subject"] in ("English / Verbal", "Analytical Reasoning", "Quantitative Reasoning")
+    # An unknown subject name is still an error.
+    bad = await admin.post(
+        "/admin/questions/import",
+        files={"file": ("p.txt", "\n".join(LINES).encode(), "text/plain")},
+        data={"dry_run": "true", "exam": "HAT", "subject": "Astrology"},
+    )
+    assert bad.status_code == 400
     r = await admin.post(
         "/admin/questions/import",
         files={"file": ("p.txt", "\n".join(LINES).encode(), "text/plain")},

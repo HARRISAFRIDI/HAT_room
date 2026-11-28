@@ -246,6 +246,7 @@ async def create_full_mock(db: AsyncSession, user: User, data: FullMockIn) -> tu
                 select(MockTest).where(
                     MockTest.id == data.mock_test_id,
                     MockTest.category_id == cat["id"],
+                    MockTest.kind == "mock",
                     MockTest.status == "published",
                 )
             )
@@ -311,6 +312,119 @@ async def create_full_mock(db: AsyncSession, user: User, data: FullMockIn) -> tu
     await _insert_questions(db, attempt.id, paper)
     await db.commit()
     return attempt, False
+
+
+async def create_past_paper(db: AsyncSession, user: User, paper_id: int) -> tuple[Attempt, bool]:
+    """Start (or resume) a timed past paper. Only papers of the student's own category."""
+    t = await get_taxonomy(db)
+    cat = t.categories.get(user.preferred_category_id) if user.preferred_category_id else None
+    if cat is None:
+        raise AppError(409, "no_track", "Choose your test first.")
+    paper = (
+        await db.execute(
+            select(MockTest).where(
+                MockTest.id == paper_id,
+                MockTest.kind == "past_paper",
+                MockTest.category_id == cat["id"],
+                MockTest.status == "published",
+            )
+        )
+    ).scalar_one_or_none()
+    if paper is None:
+        raise not_found("Past paper")
+    existing = (
+        await db.execute(
+            select(Attempt)
+            .where(
+                Attempt.user_id == user.id,
+                Attempt.mock_test_id == paper.id,
+                Attempt.mode == "past_paper",
+                Attempt.status == "in_progress",
+            )
+            .order_by(Attempt.created_at.desc())
+            .limit(1)
+        )
+    ).scalar_one_or_none()
+    if existing is not None:
+        if not is_expired(existing):
+            return existing, True
+        await submit(db, user.id, existing.id)
+
+    rows = (
+        await db.execute(
+            select(MockTestQuestion.question_id, MockTestQuestion.section_id, Question.subject_id)
+            .join(Question, Question.id == MockTestQuestion.question_id)
+            .where(MockTestQuestion.mock_test_id == paper.id, Question.status != "archived")
+            .order_by(MockTestQuestion.position)
+        )
+    ).mappings()
+    questions = [dict(r) for r in rows]
+    if not questions:
+        raise bad_request("This past paper has no questions yet.", "no_questions")
+    now = utcnow()
+    year = f" ({paper.year})" if paper.year and str(paper.year) not in paper.title else ""
+    attempt = Attempt(
+        user_id=user.id,
+        category_id=cat["id"],
+        mock_test_id=paper.id,
+        mode="past_paper",
+        title=f"Past paper: {paper.title}{year}"[:200],
+        question_count=len(questions),
+        started_at=now,
+        deadline_at=now + timedelta(minutes=paper.duration_min),
+    )
+    db.add(attempt)
+    await db.flush()
+    await _insert_questions(db, attempt.id, questions)
+    await db.commit()
+    return attempt, False
+
+
+async def past_papers(db: AsyncSession, user: User) -> dict:
+    t = await get_taxonomy(db)
+    cat = t.categories.get(user.preferred_category_id) if user.preferred_category_id else None
+    if cat is None:
+        raise AppError(409, "no_track", "Choose your test first.")
+    rows = (
+        await db.execute(
+            text(
+                """
+                SELECT m.id, m.title, m.description, m.year, m.duration_min, m.question_count,
+                       count(r.attempt_id) AS attempts,
+                       max(round(r.score * 100.0 / NULLIF(r.total_marks, 0))) AS best,
+                       (SELECT a2.id FROM attempts a2
+                         WHERE a2.user_id = :uid AND a2.mock_test_id = m.id
+                           AND a2.mode = 'past_paper' AND a2.status = 'in_progress'
+                           AND (a2.deadline_at IS NULL OR a2.deadline_at > now())
+                         ORDER BY a2.created_at DESC LIMIT 1) AS in_progress,
+                       (SELECT a3.id FROM attempts a3
+                         WHERE a3.user_id = :uid AND a3.mock_test_id = m.id
+                           AND a3.mode = 'past_paper' AND a3.status = 'submitted'
+                         ORDER BY a3.submitted_at DESC LIMIT 1) AS last_attempt
+                FROM mock_tests m
+                LEFT JOIN attempts a ON a.mock_test_id = m.id AND a.user_id = :uid
+                     AND a.mode = 'past_paper' AND a.status = 'submitted'
+                LEFT JOIN results r ON r.attempt_id = a.id
+                WHERE m.kind = 'past_paper' AND m.status = 'published' AND m.category_id = :cid
+                GROUP BY m.id
+                ORDER BY m.year DESC NULLS LAST, m.published_at DESC NULLS LAST, m.id DESC
+                """
+            ),
+            {"uid": user.id, "cid": cat["id"]},
+        )
+    ).mappings().all()
+    papers = [
+        {**dict(r), "best": int(r["best"]) if r["best"] is not None else None} for r in rows
+    ]
+    return {
+        "category": {"code": cat["code"], "name": cat["name"]},
+        "exam": t.exams[cat["exam_id"]]["code"],
+        "papers": papers,
+        "totals": {
+            "papers": len(papers),
+            "solved": sum(1 for p in papers if p["attempts"]),
+        },
+    }
 
 
 async def create_essay_practice(db: AsyncSession, user: User, category: str) -> Attempt:
@@ -508,7 +622,7 @@ async def check_answer(
 ) -> dict:
     attempt = await _own_attempt(db, user_id, attempt_id)
     # Every practice-style mode (subject, section, quiz, mistakes) gets instant feedback.
-    if attempt.mode in ("full_mock", "essay"):
+    if attempt.mode in ("full_mock", "essay", "past_paper"):
         raise AppError(403, "forbidden", "Answers are revealed only after submitting a mock test.")
     if attempt.status != "in_progress":
         raise conflict("This attempt has already been submitted.", "attempt_submitted")
