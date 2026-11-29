@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime, time
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -140,6 +140,8 @@ class MockTestPatch(BaseModel):
     description: str | None = None
     duration_min: int | None = Field(default=None, ge=1, le=600)
     year: int | None = Field(default=None, ge=1990, le=2100)
+    held_on: date | None = None
+    held_time: time | None = None
     status: QuestionStatus | None = None
 
 

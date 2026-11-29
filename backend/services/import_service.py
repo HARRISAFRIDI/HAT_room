@@ -9,7 +9,7 @@ import csv
 import io
 import re
 import secrets
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, time
 
 from sqlalchemy import insert
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -196,6 +196,9 @@ async def run_import(
     paper_title: str | None = None,
     paper_year: int | None = None,
     paper_duration: int | None = None,
+    paper_date: date | None = None,
+    paper_time: time | None = None,
+    publish: bool = False,
 ) -> dict:
     name = filename.lower()
     warnings: list[str] = []
@@ -424,10 +427,14 @@ async def run_import(
             category_id=cat["id"],  # type: ignore[index]
             kind="past_paper",
             title=paper_title.strip(),  # type: ignore[union-attr]
-            year=paper_year,
+            year=paper_year or (paper_date.year if paper_date else None),
+            held_on=paper_date,
+            held_time=paper_time,
             duration_min=paper_duration or cat["mcq_duration_min"],  # type: ignore[index]
             question_count=len(ids),
             created_by=admin.id,
+            status="published" if publish else "draft",
+            published_at=datetime.now(UTC) if publish else None,
         )
         db.add(paper)
         await db.flush()
@@ -451,5 +458,10 @@ async def run_import(
     await db.commit()
     if new_topics:
         taxonomy_cache.invalidate()
-    summary.update(batch=batch, inserted=len(payload), paper_id=paper_id)
+    summary.update(
+        batch=batch,
+        inserted=len(payload),
+        paper_id=paper_id,
+        published=bool(publish and paper_id),
+    )
     return summary

@@ -156,6 +156,7 @@ async def import_lessons(
     subject: str | None = Form(None, max_length=120),
     title: str | None = Form(None, max_length=200),
     dry_run: bool = Form(True),
+    publish: bool = Form(False),
 ) -> dict:
     data = await file.read(MAX_LESSON_BYTES + 1)
     if len(data) > MAX_LESSON_BYTES:
@@ -170,6 +171,7 @@ async def import_lessons(
         subject=subject or None,
         title=title or None,
         dry_run=dry_run,
+        publish=publish,
     )
 
 

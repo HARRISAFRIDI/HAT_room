@@ -1,6 +1,7 @@
 """Admin API. Every route requires an authenticated admin (checked against the DB)."""
 
 import uuid
+from datetime import date, time
 from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
@@ -151,6 +152,9 @@ async def import_questions(
     paper_title: str | None = Form(None, max_length=160),
     paper_year: int | None = Form(None, ge=1990, le=2100),
     paper_duration: int | None = Form(None, ge=1, le=600),
+    paper_date: date | None = Form(None),
+    paper_time: time | None = Form(None),
+    publish: bool = Form(False),
     dry_run: bool = Form(True),
     create_topics: bool = Form(True),
     skip_invalid: bool = Form(False),
@@ -177,6 +181,9 @@ async def import_questions(
         paper_title=paper_title,
         paper_year=paper_year,
         paper_duration=paper_duration,
+        paper_date=paper_date,
+        paper_time=paper_time,
+        publish=publish,
     )
 
 

@@ -39,6 +39,7 @@ interface McqSummary {
   batch: string | null;
   inserted: number;
   paper_id: number | null;
+  published?: boolean;
 }
 
 interface LessonSummary {
@@ -47,6 +48,7 @@ interface LessonSummary {
   preview: { title: string; subject: string; auto: boolean; summary: string | null; minutes: number; blocks: number; kinds: string[]; body: LessonBlock[] }[];
   created: number[];
   inserted: number;
+  published?: boolean;
 }
 
 const PURPOSES: { key: Purpose; title: string; body: string; icon: typeof ListChecks; tone: string }[] = [
@@ -84,6 +86,9 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
   const [title, setTitle] = useState("");
   const [year, setYear] = useState("");
   const [duration, setDuration] = useState("");
+  const [heldOn, setHeldOn] = useState("");
+  const [heldTime, setHeldTime] = useState("");
+  const [publishNow, setPublishNow] = useState(true);
   const [createTopics, setCreateTopics] = useState(true);
   const [skipInvalid, setSkipInvalid] = useState(false);
   const [mcq, setMcq] = useState<McqSummary | null>(null);
@@ -138,6 +143,7 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
     try {
       if (isLesson) {
         if (title.trim()) fd.set("title", title.trim());
+        fd.set("publish", String(publishNow));
         setLesson(await api<LessonSummary>("/admin/lessons/import", { method: "POST", body: fd }));
       } else {
         fd.set("purpose", purpose);
@@ -147,6 +153,9 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
           fd.set("paper_title", title.trim());
           if (year) fd.set("paper_year", year);
           if (duration) fd.set("paper_duration", duration);
+          if (heldOn) fd.set("paper_date", heldOn);
+          if (heldTime) fd.set("paper_time", heldTime);
+          fd.set("publish", String(publishNow));
         }
         fd.set("create_topics", String(createTopics));
         fd.set("skip_invalid", String(skipInvalid));
@@ -294,16 +303,33 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
           </Step>
 
           {purpose === "past_paper" && (
-            <div className="grid gap-3 rounded-xl bg-amber-50/60 p-4 ring-1 ring-amber-200 sm:grid-cols-[1fr_7rem_7rem]">
+            <div className="space-y-3 rounded-xl bg-amber-50/60 p-4 ring-1 ring-amber-200">
               <Field label="Paper title" htmlFor="ptitle">
                 <Input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={`e.g. ${cat?.code ?? "HAT-I"} Past Paper 2024`} maxLength={160} />
               </Field>
-              <Field label="Year" htmlFor="pyear">
-                <Input id="pyear" type="number" min={1990} max={2100} value={year} onChange={(e) => setYear(e.target.value)} />
-              </Field>
-              <Field label="Minutes" htmlFor="pdur">
-                <Input id="pdur" type="number" min={1} max={600} value={duration} onChange={(e) => setDuration(e.target.value)} placeholder={cat ? String(cat.mcq_duration_min) : "120"} />
-              </Field>
+              <p className="text-xs font-semibold text-amber-900">Optional details students will see on the paper</p>
+              <div className="grid gap-3 sm:grid-cols-4">
+                <Field label="Year" htmlFor="pyear">
+                  <Input id="pyear" type="number" min={1990} max={2100} value={year} onChange={(e) => setYear(e.target.value)} placeholder="2024" />
+                </Field>
+                <Field label="Test date" htmlFor="pdate">
+                  <Input
+                    id="pdate"
+                    type="date"
+                    value={heldOn}
+                    onChange={(e) => {
+                      setHeldOn(e.target.value);
+                      if (e.target.value && !year) setYear(e.target.value.slice(0, 4));
+                    }}
+                  />
+                </Field>
+                <Field label="Test time" htmlFor="ptime">
+                  <Input id="ptime" type="time" value={heldTime} onChange={(e) => setHeldTime(e.target.value)} />
+                </Field>
+                <Field label="Time limit (min)" htmlFor="pdur">
+                  <Input id="pdur" type="number" min={1} max={600} value={duration} onChange={(e) => setDuration(e.target.value)} placeholder={cat ? String(cat.mcq_duration_min) : "120"} />
+                </Field>
+              </div>
             </div>
           )}
           {isLesson && (
@@ -366,6 +392,16 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
             </div>
           )}
 
+          {(purpose === "past_paper" || isLesson) && (
+            <label className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-200">
+              <input type="checkbox" checked={publishNow} onChange={(e) => setPublishNow(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#059669]" />
+              <span>
+                <b>Publish now</b>: students see {isLesson ? "the lessons in Learn" : "the paper in Past Papers"} straight after import.
+                Untick to save as a draft and publish later.
+              </span>
+            </label>
+          )}
+
           <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
             <Button type="submit" variant="secondary" disabled={!!missing} loading={busy === "check"}>
               Check file
@@ -380,9 +416,9 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
               onClick={() => run(false)}
             >
               {isLesson
-                ? `Save ${lesson?.lessons ?? ""} lesson${lesson?.lessons === 1 ? "" : "s"} as drafts`
+                ? `${publishNow ? "Publish" : "Save"} ${lesson?.lessons ?? ""} lesson${lesson?.lessons === 1 ? "" : "s"}${publishNow ? "" : " as drafts"}`
                 : purpose === "past_paper"
-                  ? `Create past paper${mcq?.valid ? ` (${mcq.valid} MCQs)` : ""}`
+                  ? `${publishNow ? "Publish" : "Create"} past paper${mcq?.valid ? ` (${mcq.valid} MCQs)` : ""}`
                   : `Import ${mcq?.valid ? `${mcq.valid} questions` : ""} as drafts`}
             </Button>
             {missing && <span className="text-xs text-slate-500">{missing}</span>}
@@ -398,8 +434,8 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
           {done && <Alert tone="success">{done}</Alert>}
           {!mcq && !lesson && !error && <Guide purpose={purpose} />}
 
-          {mcq && !isLesson && <McqResult s={mcq} purpose={purpose} busy={busy} onPublish={publish} published={!!done} />}
-          {lesson && isLesson && <LessonResult s={lesson} busy={busy} onPublish={() => publish("lessons")} published={!!done} />}
+          {mcq && !isLesson && <McqResult s={mcq} purpose={purpose} busy={busy} onPublish={publish} published={!!done || !!mcq.published} />}
+          {lesson && isLesson && <LessonResult s={lesson} busy={busy} onPublish={() => publish("lessons")} published={!!done || !!lesson.published} />}
         </section>
       </div>
     </div>
@@ -507,8 +543,13 @@ function McqResult({
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
           <p className="flex items-center gap-2 font-semibold text-emerald-800">
             <CheckCircle2 className="h-5 w-5" aria-hidden />
-            {purpose === "past_paper" ? `Past paper created with ${s.inserted} questions (draft)` : `Imported ${s.inserted} questions as drafts`}
+            {purpose === "past_paper"
+              ? `Past paper ${s.published ? "published" : "created as a draft"} with ${s.inserted} questions`
+              : `Imported ${s.inserted} questions as drafts`}
           </p>
+          {purpose === "past_paper" && s.published && (
+            <p className="mt-1 text-sm font-semibold text-emerald-800">Students of this category can solve it now in Past Papers.</p>
+          )}
           {purpose === "past_paper" && (
             <p className="mt-1 text-sm text-slate-600">
               Its questions stay out of the practice bank unless you add them, so students meet them fresh in the paper.
@@ -559,8 +600,10 @@ function LessonResult({ s, busy, onPublish, published }: { s: LessonSummary; bus
       {s.inserted > 0 && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
           <p className="flex items-center gap-2 font-semibold text-emerald-800">
-            <CheckCircle2 className="h-5 w-5" aria-hidden /> Saved {s.inserted} lesson{s.inserted === 1 ? "" : "s"} as drafts
+            <CheckCircle2 className="h-5 w-5" aria-hidden /> {s.published ? "Published" : "Saved"} {s.inserted} lesson{s.inserted === 1 ? "" : "s"}
+            {s.published ? "" : " as drafts"}
           </p>
+          {s.published && <p className="mt-1 text-sm font-semibold text-emerald-800">Students see them in Learn now.</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {!published && (
               <Button size="sm" onClick={onPublish} loading={busy === "publish"}>

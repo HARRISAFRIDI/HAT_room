@@ -1,12 +1,13 @@
 """Attempts (practice + mock), per-question answers, results and essays."""
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime, time
 
 from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -16,6 +17,7 @@ from sqlalchemy import (
     SmallInteger,
     String,
     Text,
+    Time,
     UniqueConstraint,
     Uuid,
     func,
@@ -45,6 +47,8 @@ class MockTest(Base, TimestampMixin):
     status: Mapped[str] = mapped_column(String(12), default="draft", server_default="draft")
     kind: Mapped[str] = mapped_column(String(12), default="mock", server_default="mock")
     year: Mapped[int | None] = mapped_column(SmallInteger)
+    held_on: Mapped[date | None] = mapped_column(Date)  # past papers: when the real test was held
+    held_time: Mapped[time | None] = mapped_column(Time)
     duration_min: Mapped[int] = mapped_column(SmallInteger)
     question_count: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
     created_by: Mapped[uuid.UUID | None] = mapped_column(

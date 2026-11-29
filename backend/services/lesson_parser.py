@@ -159,7 +159,7 @@ def parse(lines: list[str], default_title: str) -> list[dict]:
         cur["subject"] = subject
 
     for raw in lines:
-        line = raw.strip().replace(" ", " ")
+        line = raw.strip().replace(" ", " ").replace("�", "-")
         if not line:
             flush_para()
             if open_callout is not None and open_callout["kind"] not in MULTI:

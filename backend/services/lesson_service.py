@@ -36,6 +36,7 @@ async def import_file(
     subject: str | None,
     title: str | None,
     dry_run: bool,
+    publish: bool = False,
 ) -> dict:
     t = await get_taxonomy(db)
     cat = t.category(category) if category else None
@@ -88,6 +89,7 @@ async def import_file(
     if dry_run:
         return out
 
+    now = datetime.now(UTC)
     base = (await db.scalar(select(func.coalesce(func.max(Lesson.sort_order), 0)))) or 0
     rows = [
         Lesson(
@@ -100,6 +102,8 @@ async def import_file(
             sort_order=min(base + i, 32000),
             source_name=filename[:255],
             created_by=admin.id,
+            status="published" if publish else "draft",
+            published_at=now if publish else None,
         )
         for i, les in enumerate(lessons, start=1)
     ]
@@ -107,7 +111,7 @@ async def import_file(
     await db.flush()
     audit(db, admin, "lesson.import", "lesson", rows[0].id, {"lessons": len(rows), "file": filename})
     await db.commit()
-    out.update(created=[r.id for r in rows], inserted=len(rows))
+    out.update(created=[r.id for r in rows], inserted=len(rows), published=publish)
     return out
 
 

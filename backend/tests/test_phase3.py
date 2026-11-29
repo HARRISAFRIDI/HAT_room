@@ -171,3 +171,29 @@ async def test_lessons_import_and_learn(admin, other_student):
     await admin.patch(f"/admin/lessons/{ids[1]}", json={"title": "Ratios", "exam": None})
     assert (await admin.get(f"/admin/lessons/{ids[1]}")).json()["title"] == "Ratios"
     assert (await admin.delete(f"/admin/lessons/{ids[1]}")).status_code == 200
+
+
+async def test_publish_now_with_date_and_time(admin, other_student):
+    r = await admin.post(
+        "/admin/questions/import",
+        files={"file": ("paper.txt", PAPER.encode(), "text/plain")},
+        data={
+            "category": "USAT-E", "purpose": "past_paper", "paper_title": "USAT-E Paper Aug",
+            "paper_date": "2024-08-11", "paper_time": "09:30", "publish": "true", "dry_run": "false",
+        },
+    )
+    s = r.json()
+    assert r.status_code == 200, r.text
+    assert s["published"] is True
+    await other_student.patch("/me", json={"preferred_category": "USAT-E"})
+    paper = next(p for p in (await other_student.get("/past-papers")).json()["papers"] if p["id"] == s["paper_id"])
+    assert paper["year"] == 2024 and paper["held_on"] == "2024-08-11" and paper["held_time"].startswith("09:30")
+
+    r = await admin.post(
+        "/admin/lessons/import",
+        files={"file": ("l.txt", "Lesson: Kinematics basics\nTip: v = u + at".encode(), "text/plain")},
+        data={"exam": "USAT", "subject": "physics", "publish": "true", "dry_run": "false"},
+    )
+    assert r.json()["published"] is True
+    home = (await other_student.get("/learn")).json()
+    assert any(les["title"] == "Kinematics basics" for sub in home["subjects"] for les in sub["lessons"])

@@ -389,7 +389,8 @@ async def past_papers(db: AsyncSession, user: User) -> dict:
         await db.execute(
             text(
                 """
-                SELECT m.id, m.title, m.description, m.year, m.duration_min, m.question_count,
+                SELECT m.id, m.title, m.description, m.year, m.held_on, m.held_time,
+                       m.duration_min, m.question_count,
                        count(r.attempt_id) AS attempts,
                        max(round(r.score * 100.0 / NULLIF(r.total_marks, 0))) AS best,
                        (SELECT a2.id FROM attempts a2

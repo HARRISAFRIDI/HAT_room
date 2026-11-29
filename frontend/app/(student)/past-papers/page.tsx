@@ -9,7 +9,7 @@ import { StartButton } from "@/features/prepare/start-button";
 import { pageApi, requireUser } from "@/lib/api/server";
 import type { PastPapers } from "@/lib/api/types";
 import { scoreTone } from "@/lib/palette";
-import { cn } from "@/lib/utils";
+import { cn, formatClock, formatDay } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Past Papers" };
 
@@ -129,9 +129,11 @@ export default async function PastPapersPage() {
                       <span className="flex items-center gap-1.5">
                         <Clock3 className="h-4 w-4 text-slate-400" aria-hidden /> {p.duration_min} min
                       </span>
-                      {p.year && (
+                      {(p.held_on || p.year) && (
                         <span className="flex items-center gap-1.5">
-                          <CalendarDays className="h-4 w-4 text-slate-400" aria-hidden /> {p.year}
+                          <CalendarDays className="h-4 w-4 text-slate-400" aria-hidden />
+                          {p.held_on ? formatDay(p.held_on) : p.year}
+                          {p.held_time ? ` · ${formatClock(p.held_time)}` : ""}
                         </span>
                       )}
                     </div>

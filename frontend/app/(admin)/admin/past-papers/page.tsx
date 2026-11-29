@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { LinkButton } from "@/components/ui/button";
 import { ActionButton } from "@/features/admin/action-button";
 import { pageApi } from "@/lib/api/server";
-import { cn, formatDate } from "@/lib/utils";
+import { cn, formatClock, formatDate, formatDay } from "@/lib/utils";
 
 export const metadata = { title: "Past papers" };
 
@@ -15,6 +15,8 @@ interface PaperRow {
   category_code: string;
   title: string;
   year: number | null;
+  held_on: string | null;
+  held_time: string | null;
   status: string;
   duration_min: number;
   question_count: number;
@@ -75,7 +77,8 @@ export default async function AdminPastPapers() {
                         {p.title}
                       </Link>
                       <p className="text-xs text-slate-500">
-                        {p.year ? `${p.year} · ` : ""}added {formatDate(p.created_at)}
+                        {p.held_on ? `Held ${formatDay(p.held_on)}${p.held_time ? `, ${formatClock(p.held_time)}` : ""} · ` : p.year ? `${p.year} · ` : ""}
+                        added {formatDate(p.created_at)}
                       </p>
                     </td>
                     <td className="px-3 py-2.5">

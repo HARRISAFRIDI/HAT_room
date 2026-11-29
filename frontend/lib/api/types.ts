@@ -380,6 +380,8 @@ export interface PastPaper {
   title: string;
   description: string | null;
   year: number | null;
+  held_on: string | null;
+  held_time: string | null;
   duration_min: number;
   question_count: number;
   attempts: number;

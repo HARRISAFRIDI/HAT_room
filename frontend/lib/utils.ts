@@ -34,6 +34,17 @@ export function formatDate(iso: string | null | undefined): string {
   return dateFmt.format(new Date(iso));
 }
 
+/** "2024-08-11" -> "11 Aug 2024"; "09:30:00" -> "9:30 AM" (no timezone shift). */
+export function formatDay(d: string) {
+  const [y, m, day] = d.split("-").map(Number);
+  return `${day} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${y}`;
+}
+
+export function formatClock(t: string) {
+  const [h, m] = t.split(":").map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+
 export const MODE_LABEL: Record<string, string> = {
   topic: "Topic practice",
   subject: "Subject practice",
