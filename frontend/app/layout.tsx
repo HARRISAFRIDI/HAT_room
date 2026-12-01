@@ -22,10 +22,10 @@ const nastaliq = Noto_Nastaliq_Urdu({
 });
 
 export const metadata: Metadata = {
-  title: { default: "QADAM - HAT & USAT Preparation", template: "%s | QADAM" },
+  title: { default: "HATroom - HAT & USAT Preparation", template: "%s | HATroom" },
   description:
-    "QADAM (قدم) - Your Next Step Starts Here. Subject and section practice, full-length mock tests, USAT essays, results and detailed solutions for HAT and USAT.",
-  applicationName: "QADAM",
+    "HATroom - Your Next Step Starts Here. Subject and section practice, full-length mock tests, USAT essays, results and detailed solutions for HAT and USAT.",
+  applicationName: "HATroom",
 };
 
 export const viewport: Viewport = {

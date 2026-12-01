@@ -40,7 +40,7 @@ async def dummy_verify(password: str) -> None:
     """Spend the same time as a real check when the email does not exist (no user enumeration)."""
     global _dummy_hash
     if _dummy_hash is None:
-        _dummy_hash = await hash_password("qadam-dummy-password")
+        _dummy_hash = await hash_password("hatroom-dummy-password")
     await verify_password(password, _dummy_hash)
 
 

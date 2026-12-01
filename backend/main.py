@@ -1,4 +1,4 @@
-"""QADAM API entrypoint. Vercel detects the FastAPI `app` object in main.py."""
+"""HATroom API entrypoint. Vercel detects the FastAPI `app` object in main.py."""
 
 import logging
 from contextlib import asynccontextmanager
@@ -25,7 +25,7 @@ async def lifespan(_: FastAPI):
 settings = get_settings()
 
 app = FastAPI(
-    title="QADAM API",
+    title="HATroom API",
     version="1.0.0",
     lifespan=lifespan,
     docs_url=None if settings.is_production else "/api/docs",
@@ -63,4 +63,4 @@ app.include_router(v1)
 
 @app.get("/", include_in_schema=False)
 async def root() -> dict:
-    return {"service": "qadam-api", "health": "/api/v1/health"}
+    return {"service": "hatroom-api", "health": "/api/v1/health"}

@@ -39,7 +39,7 @@ async def main(email: str, name: str, password: str) -> None:
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--email", required=True)
-    p.add_argument("--name", default="QADAM Admin")
+    p.add_argument("--name", default="HATroom Admin")
     p.add_argument("--password")
     a = p.parse_args()
     pw = a.password or getpass.getpass("Admin password (min 8 chars): ")

@@ -51,7 +51,7 @@ export function LoginForm() {
         Log in
       </Button>
       <p className="text-center text-sm text-muted">
-        New to QADAM?{" "}
+        New to HATroom?{" "}
         <Link href="/register" className="font-semibold text-forest-700 hover:underline">
           Create an account
         </Link>

@@ -35,7 +35,7 @@ import { Logo, LogoMark } from "@/components/shared/logo";
 import type { Me } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
-export const SIDEBAR_COOKIE = "qadam_sidebar";
+export const SIDEBAR_COOKIE = "hatroom_sidebar";
 
 type Item = { href: string; label: string; icon: typeof Target; soon?: boolean; exact?: boolean; hot?: boolean };
 type Group = { title?: string; items: Item[] };
@@ -154,7 +154,7 @@ export function AppShell({
             <Logo href={home} />
           </span>
           {collapsed && (
-            <Link href={home} className="hidden md:block" aria-label="QADAM home">
+            <Link href={home} className="hidden md:block" aria-label="HATroom home">
               <LogoMark />
             </Link>
           )}

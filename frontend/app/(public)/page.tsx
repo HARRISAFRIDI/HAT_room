@@ -34,7 +34,7 @@ export default function LandingPage() {
               Prepare for HAT and USAT with real, timed mock tests.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
-              QADAM gives Pakistani students full-length mocks with the official weightage, subject practice and a
+              HATroom gives Pakistani students full-length mocks with the official weightage, subject practice and a
               worked solution for every question. It is free.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

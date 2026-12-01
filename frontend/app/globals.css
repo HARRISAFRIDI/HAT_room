@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ---------- QADAM design tokens ---------- */
+/* ---------- HATroom design tokens ---------- */
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   /* Device fonts only (used by the logo on every page: no download). */
@@ -8,7 +8,7 @@
   /* Web font for the few Urdu phrases (landing page, dashboard). */
   --font-urdu-web: var(--font-nastaliq), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", serif;
 
-  /* Light blue theme from the Google Stitch design system ("QADAM light blue theme").
+  /* Light blue theme from the Google Stitch design system ("HATroom light blue theme").
      Token names (forest/gold/sage) are kept so no component classes change:
      forest = brand blue, gold = amber accent, sage = slate neutrals. */
   --color-forest-950: #0f172a; /* deep navy: headings */
@@ -95,7 +95,7 @@
   }
 }
 
-/* Brand motif: ascending steps (Qadam = step) used as a quiet background accent. */
+/* Brand motif: ascending steps (progress, step by step) used as a quiet background accent. */
 @utility steps-motif {
   background-image:
     linear-gradient(var(--color-line) 1px, transparent 1px),

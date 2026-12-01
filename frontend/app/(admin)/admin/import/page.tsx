@@ -13,7 +13,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
       <PageHeader
         eyebrow="Content"
         title="Import content"
-        description="Choose what you are uploading, then the test and category. Subject is optional: QADAM detects it from headings and keywords, and everything is saved as a draft for you to review."
+        description="Choose what you are uploading, then the test and category. Subject is optional: HATroom detects it from headings and keywords, and everything is saved as a draft for you to review."
       />
       <ImportForm taxonomy={taxonomy} initialPurpose={initial} />
     </>

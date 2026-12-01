@@ -191,7 +191,7 @@ async def test_publish_now_with_date_and_time(admin, other_student):
 
     r = await admin.post(
         "/admin/lessons/import",
-        files={"file": ("l.txt", "Lesson: Kinematics basics\nTip: v = u + at".encode(), "text/plain")},
+        files={"file": ("l.txt", b"Lesson: Kinematics basics\nTip: v = u + at", "text/plain")},
         data={"exam": "USAT", "subject": "physics", "publish": "true", "dry_run": "false"},
     )
     assert r.json()["published"] is True

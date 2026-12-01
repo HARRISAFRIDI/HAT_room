@@ -68,7 +68,7 @@ export function OnboardingWizard({
       <p className="text-sm font-semibold text-blue-700">Welcome, {firstName}</p>
       <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Let&apos;s set up your preparation</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        Everything on QADAM, from your dashboard to practice, quizzes and mocks, will follow the test you choose. You
+        Everything on HATroom, from your dashboard to practice, quizzes and mocks, will follow the test you choose. You
         can switch any time from My Account.
       </p>
 

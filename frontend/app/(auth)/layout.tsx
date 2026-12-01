@@ -6,8 +6,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <aside className="hidden border-r border-forest-100 bg-forest-50 p-10 text-forest-950 lg:flex lg:flex-col lg:justify-between">
         <Logo />
         <div>
-          <p lang="ur" dir="rtl" className="font-urdu text-6xl leading-[1.6] text-forest-700">
-            قدم
+          <p className="text-6xl font-extrabold tracking-tight text-forest-950">
+            HAT<span className="text-blue-600">room</span>
           </p>
           <h2 className="mt-4 text-4xl font-extrabold leading-tight text-forest-950">Your next step starts here.</h2>
           <p className="mt-4 max-w-md text-ink-soft">

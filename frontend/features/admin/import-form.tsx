@@ -645,7 +645,7 @@ function Guide({ purpose }: { purpose: Purpose }) {
     return (
       <div className="space-y-3 text-sm text-slate-600">
         <p>
-          Write lessons in Word or a text file. Start each line with a label and QADAM turns it into a coloured card for students:
+          Write lessons in Word or a text file. Start each line with a label and HATroom turns it into a coloured card for students:
         </p>
         <pre className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 font-sans text-[13px] leading-6 text-slate-700 ring-1 ring-slate-200">{`Lesson: Percentages made easy      (or a Word "Heading 1")
 Subject: Quantitative Reasoning    (optional)
@@ -686,7 +686,7 @@ Ans: c`}</pre>
         Answers may also be in an <b>Answer Key</b> at the end (<code>1-B 2-C</code>) or a separate answer-sheet file. Scanned PDFs can&apos;t be read; DOCX works best.
       </p>
       <div className="flex flex-wrap items-center gap-3 text-xs">
-        <a href="/templates/qadam-mcq-template.csv" download className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline">
+        <a href="/templates/hatroom-mcq-template.csv" download className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline">
           <Download className="h-3.5 w-3.5" aria-hidden /> CSV template
         </a>
         <span className="text-slate-500">

@@ -9,6 +9,7 @@ import type { Me } from "./types";
 // Server Components call the backend directly (server-to-server, same region),
 // forwarding the student's session cookie.
 const API = (process.env.API_PROXY_TARGET ?? "http://127.0.0.1:8000").replace(/\/$/, "") + "/api/v1";
+// Internal cookie name kept from the old brand: renaming it would sign every student out.
 export const SESSION_COOKIE = "qadam_session";
 
 export class ServerApiError extends Error {

@@ -29,7 +29,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <p className="mt-2 text-sm text-ink-soft">Your Next Step Starts Here.</p>
           </div>
           <div className="flex flex-col gap-2 md:items-end">
-            <p className="text-xs text-muted">© {new Date().getFullYear()} QADAM. Preparation platform for HAT &amp; USAT.</p>
+            <p className="text-xs text-muted">© {new Date().getFullYear()} HATroom. Preparation platform for HAT &amp; USAT.</p>
           </div>
         </div>
       </footer>

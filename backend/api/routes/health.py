@@ -8,7 +8,7 @@ router = APIRouter(tags=["health"])
 
 @router.get("/health")
 async def health() -> dict:
-    return {"status": "ok", "service": "qadam-api"}
+    return {"status": "ok", "service": "hatroom-api"}
 
 
 @router.get("/health/db")

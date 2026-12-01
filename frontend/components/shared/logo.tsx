@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-/** Mark: three ascending steps - "Qadam" means step. Pure SVG, no image request. */
+/** Mark: three ascending steps (progress, step by step). Pure SVG, no image request. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden className={cn("h-8 w-8", className)}>
@@ -16,15 +16,10 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ href = "/", inverted = false, className }: { href?: string; inverted?: boolean; className?: string }) {
   return (
-    <Link href={href} className={cn("group inline-flex items-center gap-2.5", className)} aria-label="QADAM home">
+    <Link href={href} className={cn("group inline-flex items-center gap-2.5", className)} aria-label="HATroom home">
       <LogoMark />
-      <span className="flex items-baseline gap-2">
-        <span className={cn("text-lg font-extrabold tracking-[0.08em]", inverted ? "text-white" : "text-forest-950")}>
-          QADAM
-        </span>
-        <span lang="ur" dir="rtl" className={cn("font-urdu text-base leading-none", inverted ? "text-forest-100" : "text-forest-700")}>
-          قدم
-        </span>
+      <span className={cn("text-lg font-extrabold tracking-tight", inverted ? "text-white" : "text-forest-950")}>
+        HAT<span className={cn("font-semibold", inverted ? "text-forest-100" : "text-blue-600")}>room</span>
       </span>
     </Link>
   );

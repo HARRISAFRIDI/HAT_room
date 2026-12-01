@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     # --- auth ---
     secret_key: str = Field(min_length=32)
     access_token_ttl_minutes: int = 60 * 24 * 7
+    # Internal names kept from the old brand: renaming them would sign everyone out
+    # or lose the files already stored in Supabase.
     cookie_name: str = "qadam_session"
     cookie_secure: bool | None = None  # default: True outside development/test
     # Comma-separated emails. Only these admins can make or remove other admins.

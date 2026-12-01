@@ -19,7 +19,7 @@ _sessionmaker: async_sessionmaker[AsyncSession] | None = None
 
 def build_engine(raw_url: str, pool_size: int, max_overflow: int = 5) -> AsyncEngine:
     url, connect_args, uses_pooler = normalize_pg_url(raw_url)
-    connect_args = {**connect_args, "server_settings": {"application_name": "qadam-api"}}
+    connect_args = {**connect_args, "server_settings": {"application_name": "hatroom-api"}}
     if uses_pooler:
         # Supavisor/PgBouncer transaction mode does not support prepared statements.
         connect_args["statement_cache_size"] = 0

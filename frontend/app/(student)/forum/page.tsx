@@ -12,11 +12,11 @@ export default function Page() {
       icon={<MessagesSquare className="h-7 w-7" aria-hidden />}
       hue={HUES.orange}
       title="Discussion Forum"
-      description="Ask questions, share tips and get announcements from the QADAM team."
+      description="Ask questions, share tips and get announcements from the HATroom team."
       features={[
         "Discussions by subject and by test",
         "Ask about any question and get help from other students",
-        "Pinned announcements from the QADAM team",
+        "Pinned announcements from the HATroom team",
         "Moderated by admins to keep it helpful and safe",
       ]}
       meanwhile={[
