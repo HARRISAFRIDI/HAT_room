@@ -1,5 +1,6 @@
 import { BarChart3, BookOpenCheck, CheckCircle2, Clock3, PenLine, Target } from "lucide-react";
 
+import { LogoBadge } from "@/components/shared/logo";
 import { LinkButton } from "@/components/ui/button";
 import { HAT, USAT } from "@/lib/exam-data";
 
@@ -27,6 +28,7 @@ export default function LandingPage() {
       <section className="container-page pt-4 sm:pt-6">
         <div className="grid gap-12 rounded-2xl border border-forest-100 bg-forest-50 px-5 py-12 sm:px-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-16">
           <div>
+            <LogoBadge className="mb-6 h-24 w-24 rounded-2xl sm:h-28 sm:w-28" />
             <p lang="ur" dir="rtl" className="urdu text-left text-2xl text-forest-700 sm:text-3xl">
               آپ کا اگلا قدم یہیں سے شروع ہوتا ہے
             </p>

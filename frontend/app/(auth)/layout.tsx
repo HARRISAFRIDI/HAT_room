@@ -1,4 +1,4 @@
-import { Logo } from "@/components/shared/logo";
+import { Logo, LogoBadge } from "@/components/shared/logo";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -6,19 +6,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <aside className="hidden border-r border-forest-100 bg-forest-50 p-10 text-forest-950 lg:flex lg:flex-col lg:justify-between">
         <Logo />
         <div>
-          <p className="text-6xl font-extrabold tracking-tight text-forest-950">
-            HAT<span className="text-blue-600">room</span>
-          </p>
+          <LogoBadge className="h-48 w-48" />
           <h2 className="mt-4 text-4xl font-extrabold leading-tight text-forest-950">Your next step starts here.</h2>
           <p className="mt-4 max-w-md text-ink-soft">
             Official HAT and USAT weightage, timed mocks, essays and detailed solutions in one calm, focused place.
           </p>
         </div>
-        <div className="flex items-end gap-2" aria-hidden>
-          <span className="h-10 w-10 rounded-md bg-forest-100" />
-          <span className="h-20 w-10 rounded-md bg-sage-300" />
-          <span className="h-32 w-10 rounded-md bg-forest-700" />
-        </div>
+        <p className="text-sm text-muted">Free HAT &amp; USAT preparation for every student in Pakistan.</p>
       </aside>
       <main className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-md">

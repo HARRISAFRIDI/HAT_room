@@ -1,23 +1,40 @@
+import Image from "next/image";
 import Link from "next/link";
 
+import logo from "@/assets/hatroom-logo.png";
 import { cn } from "@/lib/utils";
 
-/** Mark: three ascending steps (progress, step by step). Pure SVG, no image request. */
-export function LogoMark({ className }: { className?: string }) {
+/** The HATroom logo image (book + graduation cap). Next.js serves a small, compressed copy. */
+export function LogoMark({ className, priority = false }: { className?: string; priority?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden className={cn("h-8 w-8", className)}>
-      <rect width="32" height="32" rx="8" fill="#2563eb" />
-      <rect x="6" y="19" width="6" height="7" rx="1.5" fill="#93c5fd" />
-      <rect x="13" y="13" width="6" height="13" rx="1.5" fill="#dbeafe" />
-      <rect x="20" y="6" width="6" height="20" rx="1.5" fill="#ffffff" />
-    </svg>
+    <Image
+      src={logo}
+      alt=""
+      aria-hidden
+      sizes="(max-width: 640px) 64px, 96px"
+      priority={priority}
+      className={cn("h-9 w-9 shrink-0 rounded-lg", className)}
+    />
+  );
+}
+
+/** Big logo for hero areas (landing page, sign-in). */
+export function LogoBadge({ className }: { className?: string }) {
+  return (
+    <Image
+      src={logo}
+      alt="HATroom logo"
+      sizes="(max-width: 640px) 160px, 240px"
+      priority
+      className={cn("h-40 w-40 rounded-3xl shadow-[0_20px_40px_-20px_rgb(37_99_235/0.6)]", className)}
+    />
   );
 }
 
 export function Logo({ href = "/", inverted = false, className }: { href?: string; inverted?: boolean; className?: string }) {
   return (
     <Link href={href} className={cn("group inline-flex items-center gap-2.5", className)} aria-label="HATroom home">
-      <LogoMark />
+      <LogoMark priority />
       <span className={cn("text-lg font-extrabold tracking-tight", inverted ? "text-white" : "text-forest-950")}>
         HAT<span className={cn("font-semibold", inverted ? "text-forest-100" : "text-blue-600")}>room</span>
       </span>

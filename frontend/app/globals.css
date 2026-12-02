@@ -95,15 +95,6 @@
   }
 }
 
-/* Brand motif: ascending steps (progress, step by step) used as a quiet background accent. */
-@utility steps-motif {
-  background-image:
-    linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 70% 30%, black 0%, transparent 70%);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
