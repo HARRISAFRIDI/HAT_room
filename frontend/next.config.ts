@@ -4,7 +4,8 @@ import type { NextConfig } from "next";
 // /api/v1/* is proxied same-origin (no CORS preflight, first-party cookies).
 const API_TARGET = (process.env.API_PROXY_TARGET ?? "http://127.0.0.1:8000").replace(/\/$/, "");
 
-const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_HOST;
+// Trimmed: a stray tab/space in the Vercel setting would break the CSP and image host.
+const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_HOST?.trim() || undefined;
 const isDev = process.env.NODE_ENV !== "production";
 
 // Content-Security-Policy. Next.js needs inline scripts for hydration ('unsafe-inline'),
