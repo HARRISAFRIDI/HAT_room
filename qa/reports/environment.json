@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "commit": "3a1af2a",
+  "browser": "Google Chrome 158.0.8127.88 via Playwright 1.65.2",
+  "os": "Windows 10 Pro 10.0.19045",
+  "web": "Next.js 16.4.6 production build (next start) at http://127.0.0.1:3006",
+  "api": "FastAPI (uvicorn, ENVIRONMENT=development) at http://127.0.0.1:8000, Python 3.13.14",
+  "db": "PostgreSQL 18.3, isolated database hatroom_qa (seeded HAT/USAT structure + QA question bank)",
+  "short": "Local QA stack, commit 3a1af2a; Chrome 158.0.8127.88; Windows 10; Next.js 16.4.6 prod build; FastAPI dev mode; PostgreSQL 18.3 (hatroom_qa)"
+}

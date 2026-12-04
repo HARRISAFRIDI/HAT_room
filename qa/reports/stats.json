@@ -1,0 +1,156 @@
+{
+  "stats": {
+    "total": 127,
+    "pass": 119,
+    "fail": 0,
+    "blocked": 0,
+    "na": 8,
+    "executed": 119,
+    "rate": "100.0"
+  },
+  "bugs": {
+    "total": 8,
+    "Critical": 0,
+    "High": 0,
+    "Medium": 3,
+    "Low": 5
+  },
+  "modules": [
+    {
+      "m": "Admin panel",
+      "total": 9,
+      "pass": 9,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Signup / Registration",
+      "total": 14,
+      "pass": 13,
+      "fail": 0,
+      "blocked": 0,
+      "na": 1
+    },
+    {
+      "m": "Login / Authentication",
+      "total": 14,
+      "pass": 11,
+      "fail": 0,
+      "blocked": 0,
+      "na": 3
+    },
+    {
+      "m": "Logout / Session",
+      "total": 5,
+      "pass": 5,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Password",
+      "total": 6,
+      "pass": 3,
+      "fail": 0,
+      "blocked": 0,
+      "na": 3
+    },
+    {
+      "m": "Onboarding & dashboard",
+      "total": 5,
+      "pass": 5,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Practice & mock tests",
+      "total": 10,
+      "pass": 10,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Quizzes & mistakes",
+      "total": 4,
+      "pass": 4,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Results & history",
+      "total": 4,
+      "pass": 4,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Learn, memorize & plans",
+      "total": 5,
+      "pass": 4,
+      "fail": 0,
+      "blocked": 0,
+      "na": 1
+    },
+    {
+      "m": "Navigation",
+      "total": 4,
+      "pass": 4,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Security: SQL injection",
+      "total": 7,
+      "pass": 7,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Security: XSS",
+      "total": 7,
+      "pass": 7,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Security: Authorization",
+      "total": 11,
+      "pass": 11,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "Security: Session & platform",
+      "total": 11,
+      "pass": 11,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "UI: Responsive layout",
+      "total": 5,
+      "pass": 5,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    },
+    {
+      "m": "UI: Forms & accessibility",
+      "total": 6,
+      "pass": 6,
+      "fail": 0,
+      "blocked": 0,
+      "na": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+node_modules/
+reports/artifacts/
+reports/.state.json
+reports/.admin.json
+reports/.student*.json
+reports/results.json
+reports/html/
+reports/traces/
+reports/run.log

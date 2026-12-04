@@ -1,0 +1,13 @@
+{
+  "name": "hatroom-qa",
+  "private": true,
+  "description": "End-to-end, security and UI tests for HATroom (Playwright). Runs against a local test stack.",
+  "scripts": {
+    "test": "playwright test",
+    "report": "node scripts/build-reports.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1"
+  }
+}

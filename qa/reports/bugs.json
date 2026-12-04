@@ -1,0 +1,139 @@
+[
+  {
+    "id": "BUG-001",
+    "tests": [
+      "AUTH-030"
+    ],
+    "title": "Open redirect after login through ?next=/\\host",
+    "module": "Login / Authentication",
+    "description": "The login form redirects to the ?next= value when it starts with '/' and not '//'. A value starting with '/\\' passes this check, and browsers treat '/\\evil.example' like '//evil.example', so the user is sent to another site right after signing in. Attackers can use HATroom links to send students to a fake login or payment page.",
+    "steps": "1. Open /login?next=%2F%5Cevil.example%2Fx  2. Sign in with a valid student account  3. Watch the address bar",
+    "expected": "The student lands on a HATroom page (/dashboard).",
+    "actual": "The browser goes to http://evil.example/x (reproduced in 2 runs; '//evil.example' and 'https://evil.example' are correctly blocked).",
+    "severity": "Medium",
+    "priority": "P1",
+    "status": "Fixed",
+    "evidence": "reports/html (AUTH-030 trace and screenshot); reports/run.log. Retest AUTH-030: all three payloads (//, /, https://) land on /dashboard.",
+    "recommendation": "FIXED: Shared safeNext() (frontend/lib/safe-next.ts) rejects backslashes and control characters and requires the resolved URL to stay on the site origin; used by the login form and /logout. (Original recommendation: In safeNext (frontend/features/auth/auth-forms.tsx) and the /logout route, accept only paths matching ^/(?![/\\\\]) and reject any backslash; better, resolve with new URL(next, location.origin) and require the same origin.)"
+  },
+  {
+    "id": "BUG-002",
+    "tests": [
+      "AUTH-043"
+    ],
+    "title": "Session token stays valid after logout",
+    "module": "Logout / Session",
+    "description": "Logging out only deletes the cookie in the browser. The JWT itself keeps working until it expires 7 days later. Anyone who copied the cookie (shared computer, malware, proxy logs) can keep using the account after the student logs out.",
+    "steps": "1. Log in and copy the qadam_session cookie  2. Log out (UI /logout and POST /api/v1/auth/logout)  3. Call GET /api/v1/me with the copied cookie",
+    "expected": "401 Unauthorized.",
+    "actual": "200 OK with the user's profile.",
+    "severity": "Medium",
+    "priority": "P1",
+    "status": "Fixed",
+    "evidence": "reports/html (AUTH-043); reports/run.log. Retest AUTH-043: replayed token after logout → 401. Backend test test_logout_revokes_token.",
+    "recommendation": "FIXED: POST /auth/logout now increments token_version (services/auth_service.revoke_token); the /logout page calls it before clearing the cookie. (Original recommendation: On POST /auth/logout increment users.token_version (already checked on every request, as the password change does) and have the /logout page call that endpoint before clearing the cookie. Consider a shorter token lifetime with silent refresh.)"
+  },
+  {
+    "id": "BUG-003",
+    "tests": [
+      "SEC-046"
+    ],
+    "title": "Rate limits trust the client-supplied X-Forwarded-For header",
+    "module": "Security: Session & platform",
+    "description": "client_ip() uses the first X-Forwarded-For value. A client that sends a different value on each request gets a fresh per-IP bucket, so the per-IP login limit (40 per 15 min) and the signup limit (10 per hour) can be bypassed. The per-email login limit still works (AUTH-028).",
+    "steps": "1. Send 42 failed logins (different emails) with the same X-Forwarded-For  2. Send 42 more with a different X-Forwarded-For each time",
+    "expected": "The second batch is also blocked after 40 attempts.",
+    "actual": "Same header: 2 of 42 blocked. Rotating header: 0 of 42 blocked. Confirmed on the local stack; on Vercel the effect depends on how the platform rewrites the header, so verify in production.",
+    "severity": "Medium",
+    "priority": "P1",
+    "status": "Fixed",
+    "evidence": "reports/html (SEC-046); reports/run.log. Retest SEC-046: rotating a forged X-Forwarded-For is blocked after 40 like a fixed client (2 of 42 each). Backend test test_client_ip_ignores_forged_forwarded_for.",
+    "recommendation": "FIXED: client_ip() uses Vercel x-vercel-forwarded-for when running on Vercel (TRUST_PLATFORM_IP_HEADER / VERCEL=1), otherwise the right-most X-Forwarded-For entry appended by the nearest proxy; client-sent entries are ignored. (Original recommendation: Read the client IP from a header your platform sets and clients cannot forge (on Vercel: x-vercel-forwarded-for, or the last proxy-appended entry), and only trust forwarded headers from known proxies.)"
+  },
+  {
+    "id": "BUG-004",
+    "tests": [
+      "AUTH-007"
+    ],
+    "title": "Very common passwords are accepted",
+    "module": "Signup / Registration",
+    "description": "The only password rule is 8 to 72 characters. 'password' and '12345678' create accounts.",
+    "steps": "POST /api/v1/auth/register with password 'password', then with '12345678'",
+    "expected": "Both refused with a message asking for a less common password (OWASP ASVS 2.1.7).",
+    "actual": "Both return 201 Created.",
+    "severity": "Low",
+    "priority": "P2",
+    "status": "Fixed",
+    "evidence": "reports/html (AUTH-007). Retest AUTH-007: password → 422, 12345678 → 422. Backend test test_common_passwords.",
+    "recommendation": "FIXED: core/passwords.py rejects common passwords, single/double-character repeats, keyboard and number sequences and repeated short patterns, at signup and password change. (Original recommendation: Reject passwords found in a top-10k common-password list (server side, in RegisterIn and ChangePasswordIn), and show the reason in the form.)"
+  },
+  {
+    "id": "BUG-005",
+    "tests": [
+      "SEC-043"
+    ],
+    "title": "No Content-Security-Policy header",
+    "module": "Security: Session & platform",
+    "description": "Pages send X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy, but no Content-Security-Policy, locally and on hatroom.vercel.app. A CSP is the main backstop if an XSS bug is ever introduced. (HTTPS redirect and HSTS are correct in production: SEC-050.)",
+    "steps": "GET /login and inspect response headers (local and https://hatroom.vercel.app/login)",
+    "expected": "A Content-Security-Policy header.",
+    "actual": "Header missing in both environments.",
+    "severity": "Low",
+    "priority": "P2",
+    "status": "Fixed",
+    "evidence": "reports/html (SEC-043, SEC-050). Retest SEC-043: header present; NAV-001/NAV-002 crawl of all 29 pages shows no console errors under the policy. Production will show it after deploy.",
+    "recommendation": "FIXED: Content-Security-Policy added in next.config.ts (self-only scripts, styles, fonts and connections; Supabase for images and uploads; object-src none; frame-ancestors none; form-action self). (Original recommendation: Add a CSP in next.config.ts headers(), starting with default-src 'self'; img-src 'self' data: https://<supabase-host>; style-src 'self' 'unsafe-inline'; script-src 'self' (with nonces if needed); frame-ancestors 'none'. Roll out as Report-Only first.)"
+  },
+  {
+    "id": "BUG-006",
+    "tests": [
+      "SEC-016"
+    ],
+    "title": "Question image URL accepts javascript: and data: values",
+    "module": "Security: XSS",
+    "description": "image_url on questions has no format check. The browser does not run javascript: in an <img src>, so no script executed in testing, but the field should only hold image links.",
+    "steps": "As admin, POST /api/v1/admin/questions with image_url 'javascript:alert(1)' and with a data:text/html URL",
+    "expected": "422: only https image URLs allowed.",
+    "actual": "201 Created for both.",
+    "severity": "Low",
+    "priority": "P3",
+    "status": "Fixed",
+    "evidence": "reports/html (SEC-016). Retest SEC-016: javascript: → 422, data: → 422. Backend test test_question_image_url_must_be_https.",
+    "recommendation": "FIXED: QuestionIn/QuestionPatch validate image_url: https links only, empty means none. (Original recommendation: Validate image_url in QuestionIn/QuestionPatch: https scheme only (optionally restricted to the Supabase storage host).)"
+  },
+  {
+    "id": "BUG-007",
+    "tests": [
+      "SEC-026"
+    ],
+    "title": "Opening another student's result page shows a misleading error",
+    "module": "Security: Authorization",
+    "description": "When student B opens /results/<A's attempt id>, no data from A is shown (the API returns 404, SEC-025 passes), but the page shows 'Something went wrong. Check your internet connection' with HTTP 200 instead of a not-found page.",
+    "steps": "1. Student A submits a practice and copies the /results/<id> link  2. Student B opens that link",
+    "expected": "404 'not found' page.",
+    "actual": "HTTP 200 error page telling the student to check their internet connection.",
+    "severity": "Low",
+    "priority": "P3",
+    "status": "Fixed",
+    "evidence": "reports/screenshots/SEC-026-other-students-result.png. Retest SEC-026: B sees \"404 – This page does not exist\"; no data from A. HTTP status stays 200 because the student area streams a loading screen first (page is noindex).",
+    "recommendation": "FIXED: Results page maps API 404/422 to notFound(); pageApi treats a malformed id (422) as not found too. (Original recommendation: In the results page, load every request through pageApi (which maps 404 to notFound()) or catch ServerApiError 404 and call notFound().)"
+  },
+  {
+    "id": "BUG-008",
+    "tests": [
+      "UI-004",
+      "UI-005"
+    ],
+    "title": "Admin question bank scrolls sideways on phones",
+    "module": "UI: Responsive layout",
+    "description": "On 390px and 360px screens the whole /admin/questions page becomes about 1,063px wide. The table has min-width 1080px, and its overflow-x-auto wrapper is not width-constrained inside the layout, so the page scrolls instead of the table.",
+    "steps": "Open /admin/questions as admin at 390×844",
+    "expected": "Page fits the screen; only the table scrolls horizontally.",
+    "actual": "document width 1,063px > 390px viewport.",
+    "severity": "Low",
+    "priority": "P3",
+    "status": "Fixed",
+    "evidence": "reports/screenshots/admin-questions-390.png; reports/html (UI-004, UI-005). Retest UI-004/UI-005: all 8 pages fit 390px and 360px.",
+    "recommendation": "FIXED: Horizontal table scrollers are now position:relative, so screen-reader-only labels inside them are clipped instead of widening the page (5 tables + results filter bar). (Original recommendation: Add min-w-0 to the flex/grid parent of the table card (and/or w-full max-w-full overflow-x-auto on the wrapper) so the scroll container is limited to the viewport.)"
+  }
+]
