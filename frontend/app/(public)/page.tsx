@@ -1,6 +1,8 @@
-import { BarChart3, BookOpenCheck, CheckCircle2, Clock3, PenLine, Target } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { BarChart3, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, PenLine, Target } from "lucide-react";
 
-import { LogoBadge } from "@/components/shared/logo";
+import heroImage from "@/assets/scholarship-hero.jpg";
 import { LinkButton } from "@/components/ui/button";
 import { HAT, USAT } from "@/lib/exam-data";
 
@@ -24,87 +26,73 @@ const features = [
 export default function LandingPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="container-page pt-4 sm:pt-6">
-        <div className="grid gap-12 rounded-2xl border border-forest-100 bg-forest-50 px-5 py-12 sm:px-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-16">
+      {/* Hero: scholarship poster as the background, with the full poster beside the text */}
+      <section className="relative isolate overflow-hidden bg-[#0b1a3a] text-white">
+        <Image
+          src={heroImage}
+          alt=""
+          aria-hidden
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className="-z-20 scale-105 object-cover object-[70%_center] opacity-90 blur-[3px]"
+        />
+        {/* Shade: dark on the left for the text, open on the right to show the Parliament */}
+        <span
+          className="absolute inset-0 -z-10 bg-linear-to-r from-[#0b1a3a] via-[#0b1a3a]/90 to-[#0b1a3a]/30"
+          aria-hidden
+        />
+        <span className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-t from-[#0b1a3a] to-transparent" aria-hidden />
+
+        <div className="container-page grid gap-10 py-14 sm:py-20 md:grid-cols-[1.15fr_0.85fr] md:items-center lg:py-24">
           <div>
-            <LogoBadge className="mb-6 h-24 w-24 rounded-2xl sm:h-28 sm:w-28" />
-            <p lang="ur" dir="rtl" className="urdu text-left text-2xl text-forest-700 sm:text-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200 ring-1 ring-inset ring-amber-300/40">
+              <GraduationCap className="h-4 w-4" aria-hidden /> Hungary &amp; Pakistan scholarships
+            </p>
+            <p lang="ur" dir="rtl" className="urdu mt-4 text-left text-2xl text-blue-100 sm:text-3xl">
               آپ کا اگلا قدم یہیں سے شروع ہوتا ہے
             </p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] sm:text-5xl">
-              Prepare for HAT and USAT with real, timed mock tests.
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
+              Pass HAT &amp; USAT.{" "}
+              <span className="bg-linear-to-r from-amber-200 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+                Win your scholarship.
+              </span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
-              HATroom gives Pakistani students full-length mocks with the official weightage, subject practice and a
-              worked solution for every question. It is free.
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-blue-50/90">
+              HATroom gives Pakistani students full-length mocks with the official weightage, past papers, subject
+              practice and a worked solution for every question. It is free.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <LinkButton href="/register" size="lg">Create free account</LinkButton>
-              <LinkButton href="/login" size="lg" variant="secondary">Log in</LinkButton>
+              <LinkButton href="/register" size="lg" variant="gold">
+                Start preparing free
+              </LinkButton>
+              <Link
+                href="/login"
+                className="inline-flex h-12 items-center rounded-lg border border-white/30 bg-white/10 px-6 font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+              >
+                Log in
+              </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
-              {["11 test categories", "Works on any phone", "Answers saved as you go"].map((t) => (
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-blue-50/90">
+              {["11 test categories", "Real past papers", "Works on any phone"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-success" aria-hidden /> {t}
+                  <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden /> {t}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Product preview (markup only, no image download) */}
-          <div className="hidden md:block" aria-hidden>
-            <div className="rounded-xl border border-line bg-surface p-5 shadow-raised">
-              <div className="flex items-center justify-between border-b border-line pb-3">
-                <div>
-                  <p className="text-xs font-semibold text-muted">USAT-E full mock</p>
-                  <p className="text-sm font-bold text-forest-950">Question 18 of 75</p>
-                </div>
-                <span className="tabular rounded-md bg-forest-900 px-2.5 py-1 text-sm font-bold text-white">72:14</span>
-              </div>
-              <p className="mt-4 text-[15px] font-medium leading-relaxed text-ink">
-                If 3x + 7 = 25, what is the value of 2x − 1?
-              </p>
-              <div className="mt-4 space-y-2">
-                {["9", "11", "13", "15"].map((o, i) => (
-                  <div
-                    key={o}
-                    className={
-                      i === 1
-                        ? "flex items-center gap-3 rounded-md border-2 border-forest-700 bg-forest-50 px-3 py-2.5"
-                        : "flex items-center gap-3 rounded-md border border-line px-3 py-2.5"
-                    }
-                  >
-                    <span
-                      className={
-                        i === 1
-                          ? "grid h-6 w-6 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white"
-                          : "grid h-6 w-6 place-items-center rounded-full border border-line-strong text-xs font-bold text-muted"
-                      }
-                    >
-                      {"ABCD"[i]}
-                    </span>
-                    <span className="text-sm">{o}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-5 grid grid-cols-10 gap-1.5">
-                {Array.from({ length: 30 }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={
-                      i < 17
-                        ? "h-5 rounded-sm bg-forest-700"
-                        : i === 17
-                          ? "h-5 rounded-sm ring-2 ring-forest-900"
-                          : i === 21
-                            ? "h-5 rounded-sm bg-gold-500"
-                            : "h-5 rounded-sm bg-sage-100"
-                    }
-                  />
-                ))}
-              </div>
-            </div>
+          {/* The full poster, so its message reads clearly */}
+          <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+            <span className="absolute -inset-4 -z-10 rounded-[2rem] bg-amber-400/20 blur-2xl" aria-hidden />
+            <Image
+              src={heroImage}
+              alt="Hungary and Pakistan scholarships: pass HAT and USAT. Prepare with HATroom."
+              placeholder="blur"
+              sizes="(max-width: 768px) 90vw, 420px"
+              className="w-full rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/20 md:rotate-2 md:transition-transform md:duration-300 md:hover:rotate-0"
+            />
           </div>
         </div>
       </section>
