@@ -3,34 +3,110 @@ import Link from "next/link";
 import { Logo } from "@/components/shared/logo";
 import { LinkButton } from "@/components/ui/button";
 
+const NAV = [
+  { href: "/#how", label: "How it works" },
+  { href: "/#features", label: "Features" },
+];
+
+const FOOTER_LINKS = [
+  {
+    title: "Prepare",
+    links: [
+      { href: "/register", label: "Past papers" },
+      { href: "/register", label: "Full mock tests" },
+      { href: "/register", label: "Practice by subject" },
+      { href: "/register", label: "Lessons and flashcards" },
+    ],
+  },
+  {
+    title: "Your account",
+    links: [
+      { href: "/register", label: "Create free account" },
+      { href: "/login", label: "Log in" },
+    ],
+  },
+];
+
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-surface">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0b1a3a]/95 text-white backdrop-blur-md supports-[backdrop-filter]:bg-[#0b1a3a]/90">
         <div className="container-page flex h-16 items-center justify-between gap-4">
-          <Logo />
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-ink-soft md:flex">
-            <Link href="/#how" className="hover:text-forest-900">How it works</Link>
-            <Link href="/#hat" className="hover:text-forest-900">HAT</Link>
-            <Link href="/#usat" className="hover:text-forest-900">USAT</Link>
-            <Link href="/#features" className="hover:text-forest-900">Features</Link>
+          <Logo inverted />
+          <nav className="hidden items-center gap-1 rounded-full bg-white/5 p-1 text-sm font-semibold ring-1 ring-inset ring-white/10 md:flex" aria-label="Page sections">
+            {NAV.map((n) => (
+              <Link key={n.href} href={n.href} className="rounded-full px-4 py-1.5 text-blue-50/85 transition-colors hover:bg-white/10 hover:text-white">
+                {n.label}
+              </Link>
+            ))}
           </nav>
           <div className="flex items-center gap-2">
-            <LinkButton href="/login" variant="ghost" size="sm">Log in</LinkButton>
-            <LinkButton href="/register" size="sm">Start free</LinkButton>
+            <Link href="/login" className="rounded-lg px-3 py-2 text-sm font-semibold text-blue-50/90 transition-colors hover:bg-white/10 hover:text-white">
+              Log in
+            </Link>
+            <LinkButton href="/register" size="sm" variant="gold">
+              Start free
+            </LinkButton>
           </div>
         </div>
       </header>
+
       <main className="flex-1">{children}</main>
-      <footer className="border-t border-line bg-surface text-ink-soft">
-        <div className="container-page flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+
+      <footer className="relative overflow-hidden bg-[#0b1a3a] text-blue-50/80">
+        <span
+          className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_20%_0%,rgb(30_95_214/0.35),transparent_60%)]"
+          aria-hidden
+        />
+        {/* Closing call to action */}
+        <div className="container-page relative pt-14">
+          <div className="flex flex-col gap-6 rounded-3xl bg-linear-to-br from-amber-300 to-amber-500 px-6 py-8 text-[#0b1a3a] sm:px-10 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p lang="ur" dir="rtl" className="urdu text-left text-2xl sm:text-3xl">
+                محنت کا پھل میٹھا ہوتا ہے
+              </p>
+              <p className="mt-3 font-semibold">Hard work pays off. Sit your first mock today, free.</p>
+            </div>
+            <Link
+              href="/register"
+              className="inline-flex h-12 shrink-0 items-center justify-center rounded-lg bg-[#0b1a3a] px-6 font-semibold text-white transition-colors hover:bg-forest-900"
+            >
+              Create free account
+            </Link>
+          </div>
+        </div>
+
+        <div className="container-page relative grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Logo />
-            <p className="mt-2 text-sm text-ink-soft">Your Next Step Starts Here.</p>
+            <Logo inverted />
+            <p className="mt-4 max-w-sm leading-relaxed">
+              Free preparation for HAT and USAT: past papers, full mocks with the official weightage and a worked solution for
+              every question.
+            </p>
+            <p lang="ur" dir="rtl" className="urdu mt-3 text-left text-lg text-amber-200">
+              آپ کا اگلا قدم یہیں سے شروع ہوتا ہے
+            </p>
           </div>
-          <div className="flex flex-col gap-2 md:items-end">
-            <p className="text-xs text-muted">© {new Date().getFullYear()} HATroom. Preparation platform for HAT &amp; USAT.</p>
-          </div>
+          {FOOTER_LINKS.map((col) => (
+            <div key={col.title}>
+              <h2 className="text-sm font-bold text-white">{col.title}</h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="transition-colors hover:text-amber-200">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="relative border-t border-white/10">
+          <p className="container-page py-5 text-xs text-blue-50/60">
+            © {new Date().getFullYear()} HATroom. Preparation platform for HAT and USAT in Pakistan.
+          </p>
         </div>
       </footer>
     </div>
