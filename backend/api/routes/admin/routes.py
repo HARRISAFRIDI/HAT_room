@@ -16,6 +16,7 @@ from schemas.admin import (
     EssayTopicIn,
     EssayTopicPatch,
     GradeIn,
+    ImportUploadIn,
     MockTestIn,
     MockTestPatch,
     PaperIn,
@@ -32,11 +33,16 @@ from schemas.admin import (
     UploadUrlOut,
 )
 from schemas.common import OkResponse, Page
-from services import admin_service, essay_service, import_service, question_service
+from services import (
+    admin_service,
+    essay_service,
+    import_files,
+    import_service,
+    question_service,
+    storage_service,
+)
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
-
-MAX_IMPORT_BYTES = 4 * 1024 * 1024  # Vercel request body limit is ~4.5 MB
 
 
 @router.get("/stats")
@@ -142,8 +148,10 @@ async def bulk_status(data: BulkStatusIn, admin: AdminUser, db: DB) -> dict:
 async def import_questions(
     admin: AdminUser,
     db: DB,
-    file: UploadFile = File(...),
+    file: UploadFile | None = File(None),
     answer_file: UploadFile | None = File(None),
+    file_path: str | None = Form(None, max_length=200),
+    answer_file_path: str | None = Form(None, max_length=200),
     exam: str | None = Form(None),
     subject: str | None = Form(None, max_length=120),
     topic: str | None = Form(None, max_length=120),
@@ -159,20 +167,18 @@ async def import_questions(
     create_topics: bool = Form(True),
     skip_invalid: bool = Form(False),
 ) -> dict:
-    data = await file.read(MAX_IMPORT_BYTES + 1)
-    answer_data = await answer_file.read(MAX_IMPORT_BYTES + 1) if answer_file else None
-    if len(data) + len(answer_data or b"") > MAX_IMPORT_BYTES:
-        raise bad_request("Files are larger than 4 MB in total. Split them into smaller files.")
-    return await import_service.run_import(
+    filename, data = await import_files.require_one(file, file_path, "upload.csv")
+    answer = await import_files.read_one(answer_file, answer_file_path, "answers.pdf")
+    result = await import_service.run_import(
         db,
         admin,
-        filename=file.filename or "upload.csv",
+        filename=filename,
         data=data,
         default_exam=exam,
         default_subject=subject or None,
         default_topic=topic or None,
-        answer_filename=answer_file.filename if answer_file else None,
-        answer_data=answer_data,
+        answer_filename=answer[0] if answer else None,
+        answer_data=answer[1] if answer else None,
         dry_run=dry_run,
         create_topics=create_topics,
         skip_invalid=skip_invalid,
@@ -185,6 +191,21 @@ async def import_questions(
         paper_time=paper_time,
         publish=publish,
     )
+    if not dry_run:
+        for p in (file_path, answer_file_path):
+            if p:
+                await storage_service.delete_import(p)
+    return result
+
+
+@router.post("/imports/upload-url")
+async def import_upload_url(data: ImportUploadIn) -> dict:
+    """Signed URL for an import file too big for the request body (4-5 MB)."""
+    if data.size_bytes >= import_files.MAX_FILE_BYTES:
+        raise bad_request(f"{data.filename} is over {import_files.MAX_FILE_MB} MB. Each file must be under {import_files.MAX_FILE_MB} MB.")
+    path = storage_service.import_path(data.filename)
+    url = await storage_service.create_signed_upload(get_settings().storage_private_bucket, path)
+    return {"upload_url": url, "path": path}
 
 
 # ---------------------------------------------------------------- mock tests

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import {
   AlertTriangle,
   BookOpen,
@@ -60,7 +60,45 @@ const PURPOSES: { key: Purpose; title: string; body: string; icon: typeof ListCh
 const MCQ_ACCEPT = ".pdf,.docx,.doc,.txt,.csv,.xlsx";
 const LESSON_ACCEPT = ".docx,.txt";
 const DOCS = [".pdf", ".docx", ".doc", ".txt"];
-const isDoc = (f: File | null) => !!f && DOCS.some((ext) => f.name.toLowerCase().endsWith(ext));
+const isDoc = (f: File | null | undefined) => !!f && DOCS.some((ext) => f.name.toLowerCase().endsWith(ext));
+
+/** Each file must be under 5 MB; any number of files can be imported at once. */
+const MAX_FILE_MB = 5;
+const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
+/** Bigger files skip the API body (Vercel caps it near 4.5 MB) and go via storage. */
+const DIRECT_MAX_BYTES = 4 * 1024 * 1024;
+
+const fmtSize = (b: number) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+
+/** Puts a 4-5 MB import file in temporary storage and returns its path. */
+async function uploadForImport(file: File): Promise<string> {
+  const { upload_url, path } = await api<{ upload_url: string; path: string }>("/admin/imports/upload-url", {
+    method: "POST",
+    body: { filename: file.name, size_bytes: file.size },
+  });
+  const fd = new FormData();
+  fd.append("cacheControl", "3600");
+  fd.append("", file);
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(upload_url, { method: "PUT", body: fd, headers: { "x-upsert": "false" } });
+      if (!res.ok) throw new Error(`Upload of ${file.name} failed (${res.status})`);
+      return path;
+    } catch (e) {
+      lastErr = e;
+      await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(`Upload of ${file.name} failed`);
+}
+
+interface Item {
+  file: File;
+  mcq?: McqSummary;
+  lesson?: LessonSummary;
+  error?: string;
+}
 
 function Step({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -81,7 +119,12 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
   const [category, setCategory] = useState("");
   const [subject, setSubject] = useState("");
   const [topic, setTopic] = useState("");
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  const [rejected, setRejected] = useState<string[]>([]);
+  const [items, setItems] = useState<Item[]>([]);
+  const [progress, setProgress] = useState<string | null>(null);
+  const [publishedBatches, setPublishedBatches] = useState<string[]>([]);
+  const storagePaths = useRef(new Map<File, string>());
   const [answerFile, setAnswerFile] = useState<File | null>(null);
   const [title, setTitle] = useState("");
   const [year, setYear] = useState("");
@@ -91,8 +134,6 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
   const [publishNow, setPublishNow] = useState(true);
   const [createTopics, setCreateTopics] = useState(true);
   const [skipInvalid, setSkipInvalid] = useState(false);
-  const [mcq, setMcq] = useState<McqSummary | null>(null);
-  const [lesson, setLesson] = useState<LessonSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<"check" | "import" | "publish" | "bank" | null>(null);
   const [done, setDone] = useState<string | null>(null);
@@ -107,47 +148,103 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
   }, [taxonomy, cat, categories]);
   const subjectObj = taxonomy.subjects.find((s) => s.slug === subject);
   const topics = taxonomy.topics.filter((t) => t.subject_id === subjectObj?.id && t.is_active);
-  const doc = isDoc(file);
+  const file = files[0] ?? null;
+  const single = files.length === 1;
+  const doc = single && isDoc(file);
   const isLesson = purpose === "lesson";
+  const multiple = purpose !== "past_paper";
+  const mcq = single ? (items[0]?.mcq ?? null) : null;
+  const lesson = single ? (items[0]?.lesson ?? null) : null;
 
   function reset() {
-    setMcq(null);
-    setLesson(null);
+    setItems([]);
+    setPublishedBatches([]);
     setError(null);
     setDone(null);
   }
 
   function choosePurpose(p: Purpose) {
     setPurpose(p);
-    setFile(null);
+    setFiles([]);
+    setRejected([]);
     reset();
+  }
+
+  function pickFiles(list: FileList | null) {
+    const all = Array.from(list ?? []);
+    const ok = all.filter((f) => f.size < MAX_FILE_BYTES);
+    setRejected(all.filter((f) => f.size >= MAX_FILE_BYTES).map((f) => `${f.name} (${fmtSize(f.size)})`));
+    setFiles(multiple ? ok : ok.slice(0, 1));
+    reset();
+  }
+
+  /** Adds a file to the form directly, or via storage when it is too big for the request body. */
+  async function attach(fd: FormData, field: "file" | "answer_file", f: File) {
+    if (f.size <= DIRECT_MAX_BYTES) {
+      fd.set(field, f);
+      return;
+    }
+    let path = storagePaths.current.get(f);
+    if (!path) {
+      path = await uploadForImport(f);
+      storagePaths.current.set(f, path);
+    }
+    fd.set(`${field}_path`, path);
   }
 
   const missing =
     !exam ? "Choose the test first." :
     purpose === "past_paper" && !cat ? "Choose the category of this past paper." :
     purpose === "past_paper" && title.trim().length < 2 ? "Give the past paper a title." :
-    !file ? "Choose a file." : null;
+    files.length === 0 ? "Choose a file." : null;
+
+  /** Files whose check found something to import (invalid rows only block a file unless skipped). */
+  const importable = items.filter((it) =>
+    isLesson ? (it.lesson?.lessons ?? 0) > 0 : !!it.mcq && it.mcq.valid > 0 && (it.mcq.invalid === 0 || skipInvalid),
+  );
+  const checked = items.length === files.length && files.length > 0;
+  const imported = items.some((it) => (it.mcq?.batch ?? null) !== null || (it.lesson?.inserted ?? 0) > 0);
+  const totalValid = importable.reduce((a, it) => a + (isLesson ? (it.lesson?.lessons ?? 0) : (it.mcq?.valid ?? 0)), 0);
 
   async function run(dryRun: boolean) {
-    if (missing || !file || !exam) return;
+    if (missing || !exam) return;
     setBusy(dryRun ? "check" : "import");
     setError(null);
     setDone(null);
+    // Check every chosen file; import only the files whose check passed.
+    const targets = dryRun ? files.map((f) => ({ file: f }) as Item) : importable;
+    const out: Item[] = dryRun ? [] : items.map((it) => ({ ...it }));
+    for (let i = 0; i < targets.length; i++) {
+      const f = targets[i].file;
+      if (targets.length > 1) setProgress(`${dryRun ? "Checking" : "Importing"} ${i + 1} of ${targets.length}: ${f.name}`);
+      const res = await runOne(f, dryRun, exam.code);
+      if (!dryRun) storagePaths.current.delete(f); // the server removes the temporary upload
+      if (dryRun) out.push(res);
+      else out[out.findIndex((it) => it.file === f)] = res;
+      setItems([...out]);
+    }
+    setProgress(null);
+    setBusy(null);
+    const failed = out.filter((it) => it.error);
+    if (failed.length === 1 && out.length === 1) setError(failed[0].error!);
+    else if (failed.length) setError(`${failed.length} of ${out.length} files have problems. See each file below.`);
+  }
+
+  async function runOne(f: File, dryRun: boolean, examCode: string): Promise<Item> {
     const fd = new FormData();
-    fd.set("file", file);
     fd.set("dry_run", String(dryRun));
-    fd.set("exam", exam.code);
+    fd.set("exam", examCode);
     if (category) fd.set("category", category);
     if (subject) fd.set("subject", subject);
     try {
+      await attach(fd, "file", f);
       if (isLesson) {
         if (title.trim()) fd.set("title", title.trim());
         fd.set("publish", String(publishNow));
-        setLesson(await api<LessonSummary>("/admin/lessons/import", { method: "POST", body: fd }));
+        return { file: f, lesson: await api<LessonSummary>("/admin/lessons/import", { method: "POST", body: fd }) };
       } else {
         fd.set("purpose", purpose);
-        if (doc && answerFile) fd.set("answer_file", answerFile);
+        if (doc && answerFile) await attach(fd, "answer_file", answerFile);
         if (topic) fd.set("topic", topic);
         if (purpose === "past_paper") {
           fd.set("paper_title", title.trim());
@@ -159,29 +256,36 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
         }
         fd.set("create_topics", String(createTopics));
         fd.set("skip_invalid", String(skipInvalid));
-        setMcq(await api<McqSummary>("/admin/questions/import", { method: "POST", body: fd }));
+        return { file: f, mcq: await api<McqSummary>("/admin/questions/import", { method: "POST", body: fd }) };
       }
     } catch (e) {
-      if (e instanceof ApiError && e.code === "import_has_errors" && e.details) setMcq(e.details as McqSummary);
-      setError(errorMessage(e));
-    } finally {
-      setBusy(null);
+      const details = e instanceof ApiError && e.code === "import_has_errors" && e.details ? (e.details as McqSummary) : undefined;
+      return { file: f, mcq: details, error: errorMessage(e) };
     }
   }
 
-  async function publish(kind: "bank" | "paper" | "lessons" | "paper_bank") {
+  async function publish(kind: "bank" | "paper" | "lessons" | "paper_bank", batch?: string) {
     setBusy(kind === "paper_bank" ? "bank" : "publish");
     setError(null);
     try {
-      if (kind === "lessons" && lesson) {
-        const r = await api<{ updated: number }>("/admin/lessons/publish", { method: "POST", body: { ids: lesson.created } });
+      if (kind === "lessons") {
+        const ids = items.flatMap((it) => it.lesson?.created ?? []);
+        const r = await api<{ updated: number }>("/admin/lessons/publish", { method: "POST", body: { ids } });
         setDone(`${r.updated} lesson${r.updated === 1 ? "" : "s"} published. Students see them in Learn now.`);
       } else if (kind === "paper" && mcq?.paper_id) {
         await api(`/admin/mock-tests/${mcq.paper_id}`, { method: "PATCH", body: { status: "published" } });
         setDone(`Past paper published. ${cat?.code ?? ""} students can solve it now.`);
-      } else if (mcq?.batch) {
-        const r = await api<{ updated: number }>("/admin/questions/bulk-status", { method: "POST", body: { batch: mcq.batch, status: "published" } });
-        setDone(kind === "paper_bank" ? `${r.updated} questions also added to the practice bank.` : `${r.updated} published. Students can practise them now.`);
+      } else {
+        // One batch, or every imported batch that is not published yet.
+        const batches = batch
+          ? [batch]
+          : items.map((it) => it.mcq?.batch).filter((b): b is string => !!b && !publishedBatches.includes(b));
+        let updated = 0;
+        for (const b of batches) {
+          updated += (await api<{ updated: number }>("/admin/questions/bulk-status", { method: "POST", body: { batch: b, status: "published" } })).updated;
+        }
+        setPublishedBatches((prev) => [...prev, ...batches]);
+        setDone(kind === "paper_bank" ? `${updated} questions also added to the practice bank.` : `${updated} published. Students can practise them now.`);
       }
     } catch (e) {
       setError(errorMessage(e));
@@ -195,8 +299,8 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
     void run(true);
   }
 
-  const FileIcon = file ? (doc ? FileText : FileSpreadsheet) : UploadCloud;
-  const imported = (mcq?.batch ?? null) !== null || (lesson?.inserted ?? 0) > 0;
+  const FileIcon = file ? (isDoc(file) ? FileText : FileSpreadsheet) : UploadCloud;
+  const accepts = isLesson ? "DOCX · TXT" : "PDF · DOCX · DOC · TXT · CSV · XLSX";
 
   return (
     <div className="space-y-6">
@@ -338,34 +442,77 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
             </Field>
           )}
 
-          <Step n={4} title="File">
+          <Step n={4} title={multiple ? "Files" : "File"} hint={multiple ? "select one or many" : undefined}>
             <label
               htmlFor="file"
               className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 py-7 text-center transition-colors hover:border-blue-500 hover:bg-blue-50/40"
             >
               <FileIcon className={file ? "h-8 w-8 text-blue-600" : "h-8 w-8 text-slate-400"} aria-hidden />
-              <span className="font-semibold text-slate-900">{file ? file.name : isLesson ? "Choose a DOCX or TXT lesson" : "Choose a question file"}</span>
+              <span className="font-semibold text-slate-900">
+                {files.length > 1
+                  ? `${files.length} files selected`
+                  : file
+                    ? file.name
+                    : isLesson
+                      ? "Choose DOCX or TXT lessons"
+                      : multiple
+                        ? "Choose question files"
+                        : "Choose a question file"}
+              </span>
               <span className="text-xs text-slate-500">
-                {file ? `${(file.size / 1024).toFixed(0)} KB` : isLesson ? "DOCX · TXT · up to 4 MB" : "PDF · DOCX · DOC · TXT · CSV · XLSX · up to 4 MB"}
+                {files.length > 1
+                  ? `${fmtSize(files.reduce((a, f) => a + f.size, 0))} in total · click to choose again`
+                  : file
+                    ? fmtSize(file.size)
+                    : `${accepts} · each file under ${MAX_FILE_MB} MB${multiple ? " · as many files as you like" : ""}`}
               </span>
               <input
                 key={purpose}
                 id="file"
                 type="file"
+                multiple={multiple}
                 accept={isLesson ? LESSON_ACCEPT : MCQ_ACCEPT}
                 className="sr-only"
-                onChange={(e) => {
-                  setFile(e.target.files?.[0] ?? null);
-                  reset();
-                }}
+                onChange={(e) => pickFiles(e.target.files)}
               />
             </label>
+            {files.length > 1 && (
+              <ul className="mt-2 max-h-40 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200 text-sm">
+                {files.map((f, i) => (
+                  <li key={`${f.name}-${i}`} className="flex items-center justify-between gap-3 px-3 py-1.5">
+                    <span className="truncate text-slate-700">{f.name}</span>
+                    <span className="tabular shrink-0 text-xs text-slate-500">{fmtSize(f.size)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {rejected.length > 0 && (
+              <Alert className="mt-2">
+                Skipped {rejected.length === 1 ? "this file" : `${rejected.length} files`}: each file must be under {MAX_FILE_MB} MB. {rejected.join(", ")}
+              </Alert>
+            )}
           </Step>
 
           {!isLesson && doc && (
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Answer sheet (optional)" htmlFor="answer_file" hint="Only if answers are in a separate file.">
-                <Input id="answer_file" type="file" accept=".pdf,.docx,.doc,.txt" className="py-2" onChange={(e) => { setAnswerFile(e.target.files?.[0] ?? null); reset(); }} />
+                <Input
+                  id="answer_file"
+                  type="file"
+                  accept=".pdf,.docx,.doc,.txt"
+                  className="py-2"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0] ?? null;
+                    if (f && f.size >= MAX_FILE_BYTES) {
+                      setAnswerFile(null);
+                      setError(`${f.name} is ${fmtSize(f.size)}. Each file must be under ${MAX_FILE_MB} MB.`);
+                      e.target.value = "";
+                      return;
+                    }
+                    setAnswerFile(f);
+                    reset();
+                  }}
+                />
               </Field>
               {subjectObj && (
                 <Field label="Topic (optional)" htmlFor="topic">
@@ -403,25 +550,24 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
           )}
 
           <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-            <Button type="submit" variant="secondary" disabled={!!missing} loading={busy === "check"}>
-              Check file
+            <Button type="submit" variant="secondary" disabled={!!missing || busy !== null} loading={busy === "check"}>
+              {files.length > 1 ? `Check ${files.length} files` : "Check file"}
             </Button>
             <Button
               type="button"
-              disabled={
-                !!missing || imported ||
-                (isLesson ? !lesson : !mcq || mcq.valid === 0 || (mcq.invalid > 0 && !skipInvalid))
-              }
+              disabled={!!missing || imported || !checked || importable.length === 0 || busy !== null}
               loading={busy === "import"}
               onClick={() => run(false)}
             >
               {isLesson
-                ? `${publishNow ? "Publish" : "Save"} ${lesson?.lessons ?? ""} lesson${lesson?.lessons === 1 ? "" : "s"}${publishNow ? "" : " as drafts"}`
+                ? `${publishNow ? "Publish" : "Save"} ${totalValid || ""} lesson${totalValid === 1 ? "" : "s"}${publishNow ? "" : " as drafts"}`
                 : purpose === "past_paper"
-                  ? `${publishNow ? "Publish" : "Create"} past paper${mcq?.valid ? ` (${mcq.valid} MCQs)` : ""}`
-                  : `Import ${mcq?.valid ? `${mcq.valid} questions` : ""} as drafts`}
+                  ? `${publishNow ? "Publish" : "Create"} past paper${totalValid ? ` (${totalValid} MCQs)` : ""}`
+                  : `Import ${totalValid ? `${totalValid} questions` : ""} as drafts`}
+              {importable.length > 1 && ` from ${importable.length} files`}
             </Button>
             {missing && <span className="text-xs text-slate-500">{missing}</span>}
+            {progress && <span className="text-xs font-semibold text-forest-900" role="status">{progress}</span>}
           </div>
         </form>
 
@@ -432,13 +578,163 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
           </div>
           {error && <Alert>{error}</Alert>}
           {done && <Alert tone="success">{done}</Alert>}
-          {!mcq && !lesson && !error && <Guide purpose={purpose} />}
+          {items.length === 0 && !error && <Guide purpose={purpose} />}
 
-          {mcq && !isLesson && <McqResult s={mcq} purpose={purpose} busy={busy} onPublish={publish} published={!!done || !!mcq.published} />}
-          {lesson && isLesson && <LessonResult s={lesson} busy={busy} onPublish={() => publish("lessons")} published={!!done || !!lesson.published} />}
+          {single && mcq && !isLesson && (
+            <McqResult
+              s={mcq}
+              purpose={purpose}
+              busy={busy}
+              onPublish={(k) => publish(k, k === "bank" ? (mcq.batch ?? undefined) : undefined)}
+              published={!!done || !!mcq.published}
+            />
+          )}
+          {single && lesson && isLesson && <LessonResult s={lesson} busy={busy} onPublish={() => publish("lessons")} published={!!done || !!lesson.published} />}
+
+          {!single && items.length > 0 && (
+            <MultiResult
+              items={items}
+              isLesson={isLesson}
+              skipInvalid={skipInvalid}
+              busy={busy}
+              publishedBatches={publishedBatches}
+              lessonsPublished={!!done || items.every((it) => !it.lesson || it.lesson.published)}
+              onPublishAll={() => publish(isLesson ? "lessons" : "bank")}
+              onPublishBatch={(b) => publish("bank", b)}
+            />
+          )}
         </section>
       </div>
     </div>
+  );
+}
+
+function MultiResult({
+  items,
+  isLesson,
+  skipInvalid,
+  busy,
+  publishedBatches,
+  lessonsPublished,
+  onPublishAll,
+  onPublishBatch,
+}: {
+  items: Item[];
+  isLesson: boolean;
+  skipInvalid: boolean;
+  busy: string | null;
+  publishedBatches: string[];
+  lessonsPublished: boolean;
+  onPublishAll: () => void;
+  onPublishBatch: (batch: string) => void;
+}) {
+  const found = items.reduce((a, it) => a + (isLesson ? (it.lesson?.lessons ?? 0) : (it.mcq?.total_rows ?? 0)), 0);
+  const valid = items.reduce((a, it) => a + (isLesson ? (it.lesson?.lessons ?? 0) : (it.mcq?.valid ?? 0)), 0);
+  const invalid = items.reduce((a, it) => a + (it.mcq?.invalid ?? 0), 0);
+  const inserted = items.reduce((a, it) => a + (isLesson ? (it.lesson?.inserted ?? 0) : (it.mcq?.inserted ?? 0)), 0);
+  const pending = isLesson
+    ? !lessonsPublished && inserted > 0
+    : items.some((it) => it.mcq?.batch && !publishedBatches.includes(it.mcq.batch));
+  return (
+    <>
+      <div className="grid grid-cols-3 gap-2">
+        <Mini label="Files" value={items.length} />
+        <Mini label={isLesson ? "Lessons" : "Valid"} value={valid} tone="text-emerald-600" />
+        {isLesson ? <Mini label="Saved" value={inserted} /> : <Mini label="Need fixing" value={invalid} tone={invalid ? "text-rose-600" : undefined} />}
+      </div>
+      {!isLesson && found > 0 && <p className="text-sm text-slate-500">{found} questions found across all files.</p>}
+      {inserted > 0 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <p className="flex flex-1 items-center gap-2 font-semibold text-emerald-800">
+            <CheckCircle2 className="h-5 w-5" aria-hidden /> {isLesson ? "Saved" : "Imported"} {inserted} {isLesson ? "lessons" : "questions"}
+          </p>
+          {pending && (
+            <Button size="sm" onClick={onPublishAll} loading={busy === "publish"}>
+              Publish all
+            </Button>
+          )}
+          <LinkButton href={isLesson ? "/admin/lessons" : "/admin/questions"} variant="secondary" size="sm">
+            {isLesson ? "Open lessons" : "Review questions"}
+          </LinkButton>
+        </div>
+      )}
+      <ul className="space-y-2">
+        {items.map((it, i) => {
+          const s = it.mcq;
+          const l = it.lesson;
+          const blocked = !isLesson && s && s.invalid > 0 && !skipInvalid && !s.batch;
+          return (
+            <li key={`${it.file.name}-${i}`} className="rounded-xl border border-slate-200">
+              <details>
+                <summary className="flex cursor-pointer items-center gap-3 px-3 py-2.5">
+                  {it.error || blocked ? (
+                    <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" aria-hidden />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+                  )}
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{it.file.name}</span>
+                  <span className="tabular shrink-0 text-xs text-slate-500">
+                    {isLesson
+                      ? `${l?.lessons ?? 0} lesson${l?.lessons === 1 ? "" : "s"}`
+                      : s
+                        ? `${s.valid} valid${s.invalid ? ` · ${s.invalid} to fix` : ""}`
+                        : "failed"}
+                  </span>
+                  {s?.batch && !publishedBatches.includes(s.batch) && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onPublishBatch(s.batch!);
+                      }}
+                      disabled={busy !== null}
+                    >
+                      Publish
+                    </Button>
+                  )}
+                </summary>
+                <div className="space-y-3 border-t border-slate-100 p-3">
+                  {it.error && <Alert>{it.error}</Alert>}
+                  {blocked && !it.error && <Alert>Fix the rows below, or tick &ldquo;Skip invalid questions&rdquo; to import only the valid ones.</Alert>}
+                  {s && (
+                    <>
+                      <Warnings items={s.warnings ?? []} />
+                      {s.errors.length > 0 && (
+                        <ul className="max-h-40 space-y-1 overflow-y-auto text-sm">
+                          {s.errors.map((e) => (
+                            <li key={String(e.row)} className="text-slate-600">
+                              <span className="font-semibold text-rose-600">{typeof e.row === "number" ? `Row ${e.row}` : e.row}:</span> {e.message}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {s.batch && (
+                        <Link href={`/admin/questions?batch=${s.batch}`} className="text-sm font-semibold text-forest-900 hover:underline">
+                          Review these {s.inserted} questions
+                        </Link>
+                      )}
+                    </>
+                  )}
+                  {l && (
+                    <>
+                      <Warnings items={l.warnings} />
+                      <ul className="space-y-1 text-sm text-slate-700">
+                        {l.preview.map((p, j) => (
+                          <li key={j}>
+                            {p.title} <span className="text-xs text-slate-500">· {p.subject} · {p.minutes} min</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              </details>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

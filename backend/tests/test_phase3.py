@@ -197,3 +197,47 @@ async def test_publish_now_with_date_and_time(admin, other_student):
     assert r.json()["published"] is True
     home = (await other_student.get("/learn")).json()
     assert any(les["title"] == "Kinematics basics" for sub in home["subjects"] for les in sub["lessons"])
+
+
+async def test_import_file_size_limits(admin, monkeypatch):
+    from services import import_files, storage_service
+
+    # Each file must be under 5 MB.
+    big = b"x" * import_files.MAX_FILE_BYTES
+    r = await admin.post(
+        "/admin/questions/import",
+        files={"file": ("big.txt", big, "text/plain")},
+        data={"exam": "HAT", "dry_run": "true"},
+    )
+    assert r.status_code == 400 and "under 5 MB" in r.text
+    r = await admin.post("/admin/imports/upload-url", json={"filename": "big.pdf", "size_bytes": len(big)})
+    assert r.status_code == 400
+    # No file at all.
+    r = await admin.post("/admin/questions/import", data={"exam": "HAT", "dry_run": "true"})
+    assert r.status_code == 400
+
+    # A file uploaded to storage first is read back by its path and removed after import.
+    path = "import/" + "a" * 32 + "/paper.txt"
+    deleted = []
+
+    async def fake_download(p, limit):
+        assert p == path
+        return PAPER.encode()
+
+    async def fake_delete(p):
+        deleted.append(p)
+
+    monkeypatch.setattr(storage_service, "download_import", fake_download)
+    monkeypatch.setattr(storage_service, "delete_import", fake_delete)
+    r = await admin.post("/admin/questions/import", data={"exam": "HAT", "file_path": path, "dry_run": "true"})
+    assert r.status_code == 200, r.text
+    assert r.json()["valid"] == 5 and deleted == []
+    r = await admin.post("/admin/questions/import", data={"exam": "HAT", "file_path": path, "dry_run": "false"})
+    assert r.status_code == 200, r.text
+    assert deleted == [path]
+
+    # Foreign storage paths are refused.
+    monkeypatch.undo()
+    monkeypatch.setattr(type(storage_service.get_settings()), "storage_enabled", property(lambda s: True))
+    r = await admin.post("/admin/lessons/import", data={"exam": "HAT", "file_path": "paper/abc/x.pdf", "dry_run": "true"})
+    assert r.status_code == 400

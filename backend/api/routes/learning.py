@@ -1,11 +1,17 @@
 from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile
 
 from api.dependencies import DB, AdminUser, CurrentUser, require_admin
-from core.errors import bad_request
 from schemas.common import OkResponse
 from schemas.learn import LessonDoneIn, LessonIdsIn, LessonPatch
 from schemas.memorize import CardIn, CardPatch, DeckIn, DeckPatch, PlanIn, ReviewIn, TaskDoneIn
-from services import deck_admin_service, lesson_service, memorize_service, plan_service
+from services import (
+    deck_admin_service,
+    import_files,
+    lesson_service,
+    memorize_service,
+    plan_service,
+    storage_service,
+)
 
 router = APIRouter(tags=["learning"])
 NO_STORE = "private, no-store"
@@ -143,14 +149,14 @@ async def admin_card_delete(card_id: int, user: AdminUser, db: DB):
 
 # ---------------------------------------------------------------- admin: lessons
 
-MAX_LESSON_BYTES = 4 * 1024 * 1024
 
 
 @admin.post("/lessons/import")
 async def import_lessons(
     admin_user: AdminUser,
     db: DB,
-    file: UploadFile = File(...),
+    file: UploadFile | None = File(None),
+    file_path: str | None = Form(None, max_length=200),
     exam: str | None = Form(None),
     category: str | None = Form(None),
     subject: str | None = Form(None, max_length=120),
@@ -158,13 +164,11 @@ async def import_lessons(
     dry_run: bool = Form(True),
     publish: bool = Form(False),
 ) -> dict:
-    data = await file.read(MAX_LESSON_BYTES + 1)
-    if len(data) > MAX_LESSON_BYTES:
-        raise bad_request("The file is larger than 4 MB. Split it into smaller files.")
-    return await lesson_service.import_file(
+    filename, data = await import_files.require_one(file, file_path, "lesson.txt")
+    result = await lesson_service.import_file(
         db,
         admin_user,
-        filename=file.filename or "lesson.txt",
+        filename=filename,
         data=data,
         exam=exam or None,
         category=category or None,
@@ -173,6 +177,9 @@ async def import_lessons(
         dry_run=dry_run,
         publish=publish,
     )
+    if not dry_run and file_path:
+        await storage_service.delete_import(file_path)
+    return result
 
 
 @admin.get("/lessons")

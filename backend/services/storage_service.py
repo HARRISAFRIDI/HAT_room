@@ -99,3 +99,49 @@ async def object_exists(bucket: str, path: str) -> bool:
 
 def public_url(bucket: str, path: str) -> str:
     return f"{_base()}/object/public/{bucket}/{path}"
+
+
+# ------------------------------------------------------------------ import uploads
+# Import files of 4-5 MB cannot pass through the Vercel function (4.5 MB body
+# limit), so the browser puts them in the private bucket first and the import
+# endpoint reads them back. No `files` row: they are temporary.
+
+IMPORT_EXT = (".pdf", ".doc", ".docx", ".txt", ".csv", ".xlsx")
+IMPORT_PATH_RE = re.compile(r"^import/[0-9a-f]{32}/[A-Za-z0-9._-]{1,80}$")
+
+
+def import_path(filename: str) -> str:
+    if not filename.lower().endswith(IMPORT_EXT):
+        raise bad_request("Unsupported file type. Allowed: " + ", ".join(IMPORT_EXT))
+    return build_path("import", filename)
+
+
+async def download_import(path: str, limit: int) -> bytes:
+    """Bytes of a temporary import upload; refuses foreign paths and files over `limit`."""
+    _require_enabled()
+    if not IMPORT_PATH_RE.match(path):
+        raise bad_request("Invalid upload reference.")
+    bucket = get_settings().storage_private_bucket
+    async with httpx.AsyncClient(timeout=60) as client:
+        r = await client.get(f"{_base()}/object/authenticated/{bucket}/{path}", headers=_headers())
+    if r.status_code == 404 or r.status_code == 400:
+        raise bad_request("The uploaded file was not found. Please upload it again.", "upload_missing")
+    if r.status_code >= 400:
+        raise AppError(502, "storage_error", "Could not read the uploaded file. Please retry.")
+    if len(r.content) > limit:
+        raise bad_request(f"{path.rsplit('/', 1)[-1]} is larger than the allowed size.")
+    return r.content
+
+
+async def delete_import(path: str) -> None:
+    """Best-effort removal of a temporary import upload."""
+    if not IMPORT_PATH_RE.match(path) or not get_settings().storage_enabled:
+        return
+    bucket = get_settings().storage_private_bucket
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            await client.request(
+                "DELETE", f"{_base()}/object/{bucket}", headers=_headers(), json={"prefixes": [path]}
+            )
+    except httpx.HTTPError:
+        pass

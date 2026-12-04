@@ -167,6 +167,11 @@ class StudentPatch(BaseModel):
     role: Literal["student", "admin"] | None = None
 
 
+class ImportUploadIn(BaseModel):
+    filename: str = Field(min_length=1, max_length=255)
+    size_bytes: int = Field(gt=0)
+
+
 class UploadUrlIn(BaseModel):
     kind: Literal["paper", "answer_sheet", "solution", "question_image"]
     filename: str = Field(min_length=1, max_length=255)
