@@ -241,3 +241,44 @@ async def test_import_file_size_limits(admin, monkeypatch):
     monkeypatch.setattr(type(storage_service.get_settings()), "storage_enabled", property(lambda s: True))
     r = await admin.post("/admin/lessons/import", data={"exam": "HAT", "file_path": "paper/abc/x.pdf", "dry_run": "true"})
     assert r.status_code == 400
+
+
+async def test_publish_drafts_all_random_and_percent(admin):
+    lines = []
+    for i in range(1, 11):
+        lines.append(f"{i}. Publish-drafts sample question {i}?\nA) one B) two C) three D) four\nAnswer: B\n")
+    body = "\n".join(lines).encode()
+    r = await admin.post(
+        "/admin/questions/import",
+        files={"file": ("drafts.txt", body, "text/plain")},
+        data={"exam": "HAT", "subject": "quantitative-reasoning", "dry_run": "false"},
+    )
+    assert r.status_code == 200, r.text
+    batch = r.json()["batch"]
+
+    async def pub(**kw):
+        res = await admin.post("/admin/questions/publish-drafts", json={"batch": batch, **kw})
+        assert res.status_code == 200, res.text
+        return res.json()
+
+    preview = await pub(mode="count", value=3, dry_run=True)
+    assert preview == {"matched": 10, "updated": 0, "would_publish": 3}
+    assert (await pub(mode="count", value=3))["updated"] == 3  # 7 drafts left
+    assert (await pub(mode="percent", value=50))["updated"] == 4  # ceil(7 * 0.5)
+    assert (await pub(mode="count", value=99))["updated"] == 3  # capped at what is left
+    assert (await pub(mode="all"))["matched"] == 0
+
+    bad = await admin.post("/admin/questions/publish-drafts", json={"mode": "count"})
+    assert bad.status_code == 400
+    bad = await admin.post("/admin/questions/publish-drafts", json={"mode": "percent", "value": 150})
+    assert bad.status_code == 400
+
+    # Past-paper drafts are never published by these bulk options.
+    r = await admin.post(
+        "/admin/questions/import",
+        files={"file": ("pp.txt", PAPER.encode(), "text/plain")},
+        data={"category": "HAT-I", "purpose": "past_paper", "paper_title": "Kept fresh", "dry_run": "false"},
+    )
+    pp_batch = r.json()["batch"]
+    res = await admin.post("/admin/questions/publish-drafts", json={"mode": "all", "batch": pp_batch})
+    assert res.json()["matched"] == 0

@@ -4,8 +4,8 @@ from sqlalchemy import delete, exists, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.errors import bad_request, not_found
-from models import AttemptQuestion, Bookmark, MockTestQuestion, Question, User
-from schemas.admin import BulkStatusIn, QuestionIn, QuestionPatch
+from models import AttemptQuestion, Bookmark, MockTest, MockTestQuestion, Question, User
+from schemas.admin import BulkStatusIn, PublishDraftsIn, QuestionIn, QuestionPatch
 from services.audit import audit
 from services.taxonomy import get_taxonomy
 
@@ -182,3 +182,68 @@ async def bulk_status(db: AsyncSession, admin: User, data: BulkStatusIn) -> int:
     )
     await db.commit()
     return result.rowcount or 0
+
+
+def _in_past_paper():
+    """Drafts that belong to a past paper stay out of the bank until added on purpose."""
+    return exists().where(
+        MockTestQuestion.question_id == Question.id,
+        MockTestQuestion.mock_test_id == MockTest.id,
+        MockTest.kind == "past_paper",
+    )
+
+
+async def publish_drafts(db: AsyncSession, admin: User, data: PublishDraftsIn) -> dict:
+    """Publish all, N random, or N% random of the draft questions matching the filters."""
+    if data.mode != "all" and not data.value:
+        raise bad_request("Say how many questions to publish.")
+    if data.mode == "percent" and data.value > 100:
+        raise bad_request("A percentage must be between 1 and 100.")
+
+    where = [Question.status == "draft", ~_in_past_paper()]
+    if data.exam_id:
+        where.append(Question.exam_id == data.exam_id)
+    if data.subject_id:
+        where.append(Question.subject_id == data.subject_id)
+    if data.topic_id:
+        where.append(Question.topic_id == data.topic_id)
+    if data.batch:
+        where.append(Question.import_batch == data.batch)
+    if data.q and data.q.strip():
+        term = data.q.strip()
+        like = Question.stem.ilike(f"%{term}%")
+        where.append(or_(Question.id == int(term), like) if term.isdigit() else like)
+
+    matched = (await db.execute(select(func.count()).select_from(Question).where(*where))).scalar_one()
+    if data.mode == "all":
+        take = matched
+    elif data.mode == "count":
+        take = min(data.value, matched)
+    else:
+        take = min(matched, -(-matched * data.value // 100))  # ceiling, so 50% of 1 is 1
+    if data.dry_run or take == 0:
+        return {"matched": matched, "updated": 0, "would_publish": take}
+
+    ids_q = select(Question.id).where(*where)
+    if data.mode != "all":
+        ids_q = ids_q.order_by(func.random()).limit(take)
+    ids = list((await db.execute(ids_q)).scalars())
+    result = await db.execute(
+        update(Question)
+        .where(Question.id.in_(ids), Question.status == "draft")
+        .values(
+            status="published",
+            published_at=func.coalesce(Question.published_at, func.now()),
+            verified_by=admin.id,
+        )
+    )
+    audit(
+        db,
+        admin,
+        "question.publish_drafts",
+        "question",
+        None,
+        {"mode": data.mode, "value": data.value, "matched": matched, "count": result.rowcount},
+    )
+    await db.commit()
+    return {"matched": matched, "updated": result.rowcount or 0, "would_publish": take}

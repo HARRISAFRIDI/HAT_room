@@ -24,6 +24,7 @@ export function QuestionFilters({ taxonomy, total }: { taxonomy: Taxonomy; total
   const examId = sp.get("exam_id") ?? "";
   const subjectId = sp.get("subject_id") ?? "";
   const status = sp.get("status") ?? "";
+  const per = sp.get("per") ?? "25";
 
   const subjects = useMemo(() => {
     if (!examId) return taxonomy.subjects;
@@ -63,7 +64,7 @@ export function QuestionFilters({ taxonomy, total }: { taxonomy: Taxonomy; total
   return (
     <form
       onSubmit={onSearch}
-      className="mb-4 grid gap-2 rounded-2xl border border-line/80 bg-surface p-3 shadow-card sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1fr_2fr_auto]"
+      className="mb-4 grid gap-2 rounded-2xl border border-line/80 bg-surface p-3 shadow-card sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1.25fr_2fr_auto]"
       aria-busy={pending}
     >
       <Select value={examId} onChange={(e) => onExam(e.target.value)} aria-label="Test">
@@ -120,10 +121,24 @@ export function QuestionFilters({ taxonomy, total }: { taxonomy: Taxonomy; total
           </button>
         )}
       </div>
-      <p className="tabular text-xs text-muted sm:col-span-2 lg:col-span-5" role="status">
-        {pending ? "Loading…" : `${total} question${total === 1 ? "" : "s"} match${total === 1 ? "es" : ""}`}
-        {status === "archived" && " · showing archived questions only"}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-2 lg:col-span-5">
+        <p className="tabular text-xs text-muted" role="status">
+          {pending ? "Loading…" : `${total} question${total === 1 ? "" : "s"} match${total === 1 ? "es" : ""}`}
+          {status === "archived" && " · showing archived questions only"}
+        </p>
+        <label className="flex items-center gap-2 text-xs font-semibold text-muted">
+          Per page
+          <select
+            value={per}
+            onChange={(e) => apply({ per: e.target.value === "25" ? "" : e.target.value })}
+            className="h-8 cursor-pointer rounded-md border border-line-strong bg-surface px-2 text-xs text-ink"
+          >
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+      </div>
     </form>
   );
 }

@@ -21,6 +21,7 @@ from schemas.admin import (
     MockTestPatch,
     PaperIn,
     PaperPatch,
+    PublishDraftsIn,
     QuestionAdminOut,
     QuestionIn,
     QuestionListItem,
@@ -137,6 +138,11 @@ async def update_question(qid: int, data: QuestionPatch, admin: AdminUser, db: D
 @router.delete("/questions/{qid}")
 async def delete_question(qid: int, admin: AdminUser, db: DB) -> dict:
     return await question_service.delete_question(db, admin, qid)
+
+
+@router.post("/questions/publish-drafts")
+async def publish_drafts(data: PublishDraftsIn, admin: AdminUser, db: DB) -> dict:
+    return await question_service.publish_drafts(db, admin, data)
 
 
 @router.post("/questions/bulk-status")

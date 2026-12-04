@@ -7,27 +7,33 @@ import { Badge, Card, EmptyState } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
 import { ActionButton } from "@/features/admin/action-button";
 import { QuestionActions } from "@/features/admin/question-actions";
+import { PublishDrafts } from "@/features/admin/publish-drafts";
 import { QuestionFilters } from "@/features/admin/question-filters";
+import { QuestionSelection, RowBox, SelectAllBox } from "@/features/admin/question-selection";
 import type { QuestionRow, Taxonomy } from "@/features/admin/types";
 import { pageApi } from "@/lib/api/server";
 import type { Page } from "@/lib/api/types";
 import { formatDate } from "@/lib/utils";
 
-type SP = { exam_id?: string; subject_id?: string; status?: string; q?: string; batch?: string; page?: string };
+type SP = { exam_id?: string; subject_id?: string; status?: string; q?: string; batch?: string; page?: string; per?: string };
+
+const PAGE_SIZES = ["25", "50", "100"];
 
 export default async function QuestionsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const params = new URLSearchParams();
   (["exam_id", "subject_id", "status", "q", "batch"] as const).forEach((k) => sp[k] && params.set(k, sp[k]!));
   params.set("page", sp.page ?? "1");
-  params.set("page_size", "25");
+  const per = PAGE_SIZES.includes(sp.per ?? "") ? sp.per! : "25";
+  params.set("page_size", per);
 
   const [data, tax] = await Promise.all([
     pageApi<Page<QuestionRow>>(`/admin/questions?${params}`, {}, "/admin/questions"),
     pageApi<Taxonomy>("/admin/taxonomy", {}, "/admin/questions"),
   ]);
   const statusTone = { draft: "gold", published: "success", archived: "neutral" } as const;
-  const canBulkPublish = (sp.batch || sp.status === "draft") && data.total > 0;
+  const canBulkPublish = Boolean(sp.batch) && data.total > 0;
+  const showPublishDrafts = !sp.status || sp.status === "draft";
 
   return (
     <>
@@ -64,20 +70,12 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
               Publish this batch
             </ActionButton>
           )}
-          {canBulkPublish && !sp.batch && (
-            <ActionButton
-              path="/admin/questions/bulk-status"
-              body={{ ids: data.items.filter((i) => i.status === "draft").map((i) => i.id), status: "published" }}
-              variant="primary"
-              confirmText="Publish the draft questions on this page?"
-              onDoneMessage="Published {updated} questions."
-            >
-              Publish drafts on this page
-            </ActionButton>
-          )}
         </div>
       )}
 
+      {showPublishDrafts && <PublishDrafts />}
+
+      <QuestionSelection ids={data.items.map((i) => i.id)}>
       <Card>
         {data.items.length === 0 ? (
           <EmptyState
@@ -91,6 +89,9 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
             <table className="w-full min-w-[1080px] text-sm">
               <thead className="border-b border-line bg-paper text-left text-xs text-muted">
                 <tr>
+                  <th className="w-10 py-3 pl-4">
+                    <SelectAllBox />
+                  </th>
                   <th className="px-4 py-3 font-semibold">ID</th>
                   <th className="px-4 py-3 font-semibold">Question</th>
                   <th className="px-4 py-3 font-semibold">Subject / Topic</th>
@@ -103,6 +104,9 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
               <tbody className="divide-y divide-line">
                 {data.items.map((q) => (
                   <tr key={q.id} className="hover:bg-paper">
+                    <td className="py-3 pl-4">
+                      <RowBox id={q.id} />
+                    </td>
                     <td className="tabular px-4 py-3 text-muted">{q.id}</td>
                     <td className="max-w-md px-4 py-3">
                       <Link href={`/admin/questions/${q.id}`} className="line-clamp-2 font-medium text-forest-950 hover:underline">
@@ -128,12 +132,13 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
           </div>
         )}
       </Card>
+      </QuestionSelection>
       <Pagination
         page={data.page}
         pageSize={data.page_size}
         total={data.total}
         basePath="/admin/questions"
-        params={{ exam_id: sp.exam_id, subject_id: sp.subject_id, status: sp.status, q: sp.q, batch: sp.batch }}
+        params={{ exam_id: sp.exam_id, subject_id: sp.subject_id, status: sp.status, q: sp.q, batch: sp.batch, per: sp.per }}
       />
     </>
   );

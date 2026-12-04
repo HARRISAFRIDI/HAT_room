@@ -99,6 +99,22 @@ class BulkStatusIn(BaseModel):
     status: QuestionStatus
 
 
+class PublishDraftsIn(BaseModel):
+    """Publish drafts in bulk: all of them, a random number, or a random percentage.
+
+    The filters match the question-bank page, so "publish all" means all drafts shown there.
+    """
+
+    mode: Literal["all", "count", "percent"]
+    value: int | None = Field(default=None, ge=1, le=100000)
+    exam_id: int | None = None
+    subject_id: int | None = None
+    topic_id: int | None = None
+    q: str | None = Field(default=None, max_length=200)
+    batch: str | None = Field(default=None, max_length=40)
+    dry_run: bool = False
+
+
 class CategoryPatch(BaseModel):
     name: str | None = Field(default=None, max_length=120)
     description: str | None = None
