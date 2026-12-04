@@ -1,6 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpenCheck, Brain, CalendarCheck, CheckCircle2, GraduationCap, NotebookPen, ScrollText, Target, Timer } from "lucide-react";
+import {
+  BookOpenCheck,
+  Brain,
+  CalendarCheck,
+  CheckCircle2,
+  CircleSlash,
+  Flag,
+  GraduationCap,
+  NotebookPen,
+  ScrollText,
+  Star,
+  Target,
+  Timer,
+  XCircle,
+} from "lucide-react";
 
 import heroImage from "@/assets/scholarship-hero.jpg";
 import { LinkButton } from "@/components/ui/button";
@@ -119,9 +133,9 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-6 md:grid-rows-[auto_auto_auto]">
+          <div className="mt-12 grid gap-5 md:grid-cols-6">
             {/* The one bold card: full mocks */}
-            <article className="relative overflow-hidden rounded-3xl hero-navy p-6 text-white sm:p-8 md:col-span-4 md:row-span-2">
+            <article className="relative overflow-hidden rounded-3xl hero-navy p-6 text-white sm:p-8 md:col-span-4">
               <div className="grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-center">
                 <div>
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20">
@@ -145,81 +159,148 @@ export default function LandingPage() {
             </article>
 
             {/* Past papers */}
-            <article className="relative overflow-hidden rounded-3xl border border-amber-200 bg-linear-to-br from-amber-50 to-white p-6 md:col-span-2">
-              <span className="absolute right-5 top-5 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-[#0b1a3a]">Most important</span>
-              <FeatureIcon icon={ScrollText} className="bg-amber-400/20 text-amber-700" />
-              <h3 className="mt-4 text-lg font-bold text-[#0b1a3a]">Real past papers</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Solve papers from earlier tests under the same timing. Questions stay fresh until you sit them.</p>
-              <ul className="mt-4 space-y-1.5 text-sm" aria-hidden>
-                {[["HAT-I · August 2024", "Solved"], ["HAT-I · March 2024", "New"]].map(([t, s]) => (
-                  <li key={t} className="flex items-center justify-between rounded-xl bg-white px-3 py-2 ring-1 ring-amber-100">
-                    <span className="font-semibold text-[#0b1a3a]">{t}</span>
-                    <span className={s === "Solved" ? "text-xs font-bold text-emerald-700" : "text-xs font-bold text-amber-700"}>{s}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+            <FeatureCard
+              className="md:col-span-2"
+              tone="amber"
+              icon={ScrollText}
+              title="Real past papers"
+              body="Solve papers from earlier tests with the same timing. Their questions stay fresh until you sit them."
+              badge="Most important"
+              preview={
+                <ul className="space-y-2 text-sm">
+                  {[
+                    ["HAT-I, August 2024", "Solved", "bg-emerald-100 text-emerald-800"],
+                    ["HAT-I, March 2024", "New", "bg-amber-100 text-amber-800"],
+                    ["USAT-E, 2024", "New", "bg-amber-100 text-amber-800"],
+                  ].map(([t, st, c]) => (
+                    <li key={t} className="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-amber-100">
+                      <span className="flex items-center gap-2 font-semibold text-[#0b1a3a]">
+                        <ScrollText className="h-4 w-4 text-amber-600" aria-hidden /> {t}
+                      </span>
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${c}`}>{st}</span>
+                    </li>
+                  ))}
+                </ul>
+              }
+            />
 
             {/* Learn */}
-            <article className="rounded-3xl border border-line bg-paper p-6 md:col-span-2">
-              <FeatureIcon icon={BookOpenCheck} className="bg-teal-500/15 text-teal-700" />
-              <h3 className="mt-4 text-lg font-bold text-[#0b1a3a]">Short lessons with tricks</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Quick reads on each topic: the rule, a worked example and the shortcut examiners expect.</p>
-              <p className="mt-4 rounded-xl border-l-4 border-teal-500 bg-white px-3 py-2 text-sm text-ink-soft" aria-hidden>
-                <b className="text-teal-700">Tip:</b> 20% of 150 is 150 ÷ 5 = 30.
-              </p>
-            </article>
+            <FeatureCard
+              className="md:col-span-2"
+              tone="teal"
+              icon={BookOpenCheck}
+              title="Short lessons with tricks"
+              body="Quick reads on each topic: the rule, a worked example and the shortcut that saves time in the test."
+              preview={
+                <div className="rounded-xl bg-white p-3 text-sm shadow-sm ring-1 ring-teal-100">
+                  <p className="font-bold text-[#0b1a3a]">Percentages made easy</p>
+                  <p className="mt-2 rounded-lg border-l-4 border-teal-500 bg-teal-50 px-2.5 py-1.5 text-ink-soft">
+                    <b className="text-teal-800">Trick:</b> 20% of 150 is 150 ÷ 5 = 30
+                  </p>
+                </div>
+              }
+            />
 
             {/* Practice */}
-            <article className="rounded-3xl border border-line bg-paper p-6 md:col-span-2">
-              <FeatureIcon icon={Target} className="bg-forest-900/10 text-forest-900" />
-              <h3 className="mt-4 text-lg font-bold text-[#0b1a3a]">Practice by section or subject</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Drill just Quantitative, or just Physics. Check each answer as you go, or time yourself.</p>
-              <div className="mt-4 flex gap-1.5" aria-hidden>
-                {[92, 74, 58].map((w, i) => (
-                  <span key={i} className="h-2 flex-1 overflow-hidden rounded-full bg-sage-200">
-                    <span className="block h-full rounded-full bg-forest-900" style={{ width: `${w}%` }} />
-                  </span>
-                ))}
-              </div>
-            </article>
+            <FeatureCard
+              className="md:col-span-2"
+              tone="blue"
+              icon={Target}
+              title="Practice by section or subject"
+              body="Drill only Quantitative, or only Physics. Check each answer as you go, or switch on the timer."
+              preview={
+                <ul className="space-y-2.5 rounded-xl bg-white p-3 text-xs shadow-sm ring-1 ring-forest-100">
+                  {[
+                    ["English", 92],
+                    ["Quantitative", 74],
+                    ["Physics", 58],
+                  ].map(([name, v]) => (
+                    <li key={name}>
+                      <span className="flex justify-between font-semibold text-[#0b1a3a]">
+                        {name} <span className="tabular text-ink-soft">{v}% correct</span>
+                      </span>
+                      <span className="mt-1 block h-2 overflow-hidden rounded-full bg-forest-50">
+                        <span className="block h-full rounded-full bg-forest-900" style={{ width: `${v}%` }} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              }
+            />
 
             {/* Memorize */}
-            <article className="rounded-3xl border border-line bg-paper p-6 md:col-span-2">
-              <FeatureIcon icon={Brain} className="bg-indigo-500/15 text-indigo-700" />
-              <h3 className="mt-4 text-lg font-bold text-[#0b1a3a]">Flashcards that come back on time</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Vocabulary and formulas return just before you would forget them.</p>
-              <div className="relative mt-4 h-14" aria-hidden>
-                <span className="absolute inset-x-3 top-2 h-12 rounded-xl bg-indigo-100" />
-                <span className="absolute inset-x-0 top-0 flex h-12 items-center justify-between rounded-xl bg-white px-3 text-sm font-semibold text-[#0b1a3a] ring-1 ring-indigo-200">
-                  CANDID <span className="text-xs font-medium text-indigo-700">frank, honest</span>
-                </span>
-              </div>
-            </article>
+            <FeatureCard
+              className="md:col-span-2"
+              tone="indigo"
+              icon={Brain}
+              title="Flashcards that come back on time"
+              body="Vocabulary and formulas return just before you would forget them, so they stick by test day."
+              preview={
+                <div className="relative mx-auto h-[5.5rem] max-w-[17rem]">
+                  <span className="absolute inset-x-6 top-4 h-[4.5rem] rounded-xl bg-indigo-200/70" aria-hidden />
+                  <span className="absolute inset-x-3 top-2 h-[4.5rem] rounded-xl bg-indigo-100" aria-hidden />
+                  <div className="absolute inset-x-0 top-0 rounded-xl bg-white p-3 text-center shadow-md ring-1 ring-indigo-100">
+                    <p className="text-base font-extrabold tracking-wide text-[#0b1a3a]">CANDID</p>
+                    <p className="text-sm text-indigo-800">frank and honest</p>
+                  </div>
+                </div>
+              }
+            />
 
             {/* Mistakes */}
-            <article className="rounded-3xl border border-line bg-paper p-6 md:col-span-2">
-              <FeatureIcon icon={NotebookPen} className="bg-rose-500/12 text-rose-700" />
-              <h3 className="mt-4 text-lg font-bold text-[#0b1a3a]">A notebook of your mistakes</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                Every question you got wrong, skipped or flagged is saved with its solution, so revision starts where you are weakest.
-              </p>
-              <div className="mt-4 flex gap-1.5 text-xs font-bold" aria-hidden>
-                <span className="rounded-full bg-rose-100 px-2.5 py-1 text-rose-700">12 wrong</span>
-                <span className="rounded-full bg-slate-200 px-2.5 py-1 text-slate-700">4 skipped</span>
-                <span className="rounded-full bg-amber-100 px-2.5 py-1 text-amber-800">3 flagged</span>
-              </div>
-            </article>
+            <FeatureCard
+              className="md:col-span-2"
+              tone="rose"
+              icon={NotebookPen}
+              title="A notebook of your mistakes"
+              body="Every question you got wrong, skipped or flagged is saved with its solution, so revision starts where you are weakest."
+              preview={
+                <div className="rounded-xl bg-white p-3 text-sm shadow-sm ring-1 ring-rose-100">
+                  <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-rose-800">
+                      <XCircle className="h-3.5 w-3.5" aria-hidden /> 12 wrong
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">
+                      <CircleSlash className="h-3.5 w-3.5" aria-hidden /> 4 skipped
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">
+                      <Flag className="h-3.5 w-3.5" aria-hidden /> 3 flagged
+                    </span>
+                  </div>
+                  <p className="mt-2 truncate text-ink-soft">A train covers 120 km in 2 hours…</p>
+                </div>
+              }
+            />
 
-            {/* Plans + essays */}
-            <article className="rounded-3xl border border-sky-200 bg-linear-to-r from-sky-50 to-white p-6 md:col-span-6">
-              <div className="flex items-start gap-4">
-                <FeatureIcon icon={CalendarCheck} className="bg-sky-500/15 text-sky-700" />
-                <div>
-                  <h3 className="text-lg font-bold text-[#0b1a3a]">A study plan up to your test date</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                    Tell us your test date and daily time. You get a day-by-day plan, plus USAT essay practice you can type or write on paper.
+            {/* Study plan: wide, preview beside the text on large screens */}
+            <article className="overflow-hidden rounded-3xl border border-sky-200 bg-white shadow-card md:col-span-4">
+              <div className="grid h-full lg:grid-cols-[1fr_1.1fr]">
+                <div className="p-6 sm:p-8">
+                  <FeatureIcon icon={CalendarCheck} className="bg-sky-100 text-sky-800" />
+                  <h3 className="mt-4 text-xl font-bold text-[#0b1a3a]">A study plan up to your test date</h3>
+                  <p className="mt-2 max-w-md leading-relaxed text-ink-soft">
+                    Tell us your test date and how long you can study each day. You get a day-by-day plan, plus USAT essay
+                    practice you can type or write on paper.
                   </p>
+                </div>
+                <div className="flex items-center bg-linear-to-br from-sky-50 to-sky-100/60 p-6 sm:p-8" aria-hidden>
+                  <ol className="grid w-full grid-cols-7 gap-1.5 text-center text-xs sm:gap-2">
+                    {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => (
+                      <li
+                        key={d}
+                        className={
+                          i < 3
+                            ? "rounded-xl bg-sky-700 px-0.5 py-3 font-bold text-white"
+                            : i === 3
+                              ? "rounded-xl bg-white px-0.5 py-3 font-bold text-sky-900 ring-2 ring-sky-600"
+                              : "rounded-xl bg-white/70 px-0.5 py-3 font-semibold text-ink-soft"
+                        }
+                      >
+                        {d}
+                        <span className="mt-1.5 block">{i < 3 ? <CheckCircle2 className="mx-auto h-4 w-4" /> : i === 3 ? "Now" : "30m"}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </div>
             </article>
@@ -227,6 +308,54 @@ export default function LandingPage() {
         </div>
       </section>
     </>
+  );
+}
+
+const TONES = {
+  amber: { panel: "from-amber-100 via-amber-50 to-white", icon: "bg-amber-100 text-amber-800", border: "border-amber-200" },
+  teal: { panel: "from-teal-100 via-teal-50 to-white", icon: "bg-teal-100 text-teal-800", border: "border-teal-100" },
+  blue: { panel: "from-forest-100 via-forest-50 to-white", icon: "bg-forest-100 text-forest-900", border: "border-forest-100" },
+  indigo: { panel: "from-indigo-100 via-indigo-50 to-white", icon: "bg-indigo-100 text-indigo-800", border: "border-indigo-100" },
+  rose: { panel: "from-rose-100 via-rose-50 to-white", icon: "bg-rose-100 text-rose-800", border: "border-rose-100" },
+} as const;
+
+/** Feature card: a glimpse of the real screen on top, then what it does. Not clickable, so no hover lift. */
+function FeatureCard({
+  tone,
+  icon,
+  title,
+  body,
+  preview,
+  badge,
+  className = "",
+}: {
+  tone: keyof typeof TONES;
+  icon: typeof Target;
+  title: string;
+  body: string;
+  preview: React.ReactNode;
+  badge?: string;
+  className?: string;
+}) {
+  const t = TONES[tone];
+  return (
+    <article className={`flex flex-col overflow-hidden rounded-3xl border bg-white shadow-card ${t.border} ${className}`}>
+      <div className={`relative flex min-h-40 items-center bg-linear-to-b px-5 py-6 ${t.panel}`} aria-hidden>
+        <div className="w-full">{preview}</div>
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center gap-3">
+          <FeatureIcon icon={icon} className={t.icon} />
+          <h3 className="text-lg font-bold leading-snug text-[#0b1a3a]">{title}</h3>
+        </div>
+        <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{body}</p>
+        {badge && (
+          <p className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-[#0b1a3a]">
+            <Star className="h-3.5 w-3.5 fill-current" aria-hidden /> {badge}
+          </p>
+        )}
+      </div>
+    </article>
   );
 }
 
