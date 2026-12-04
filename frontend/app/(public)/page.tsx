@@ -46,14 +46,14 @@ export default function LandingPage() {
         />
         {/* Shade: dark on the left for the text, open on the right to show the Parliament */}
         <span
-          className="absolute inset-0 -z-10 bg-linear-to-r from-[#0b1a3a] via-[#0b1a3a]/90 to-[#0b1a3a]/30"
+          className="absolute inset-0 -z-10 bg-[#0b1a3a]/88 md:bg-transparent md:bg-linear-to-r md:from-[#0b1a3a] md:via-[#0b1a3a]/90 md:to-[#0b1a3a]/30"
           aria-hidden
         />
         <span className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-t from-[#0b1a3a] to-transparent" aria-hidden />
 
         <div className="container-page grid gap-10 py-14 sm:py-20 md:grid-cols-[1.15fr_0.85fr] md:items-center lg:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200 ring-1 ring-inset ring-amber-300/40">
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#0b1a3a]/80 px-3 py-1.5 text-sm font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/50">
               <GraduationCap className="h-4 w-4" aria-hidden /> Hungary &amp; Pakistan scholarships
             </p>
             <p lang="ur" dir="rtl" className="urdu mt-4 text-left text-2xl text-blue-100 sm:text-3xl">

@@ -35,16 +35,16 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <Logo inverted />
           <nav className="hidden items-center gap-1 rounded-full bg-white/5 p-1 text-sm font-semibold ring-1 ring-inset ring-white/10 md:flex" aria-label="Page sections">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="rounded-full px-4 py-1.5 text-blue-50/85 transition-colors hover:bg-white/10 hover:text-white">
+              <Link key={n.href} href={n.href} className="inline-flex h-9 items-center rounded-full px-4 text-blue-50/85 transition-colors hover:bg-white/10 hover:text-white">
                 {n.label}
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/login" className="rounded-lg px-3 py-2 text-sm font-semibold text-blue-50/90 transition-colors hover:bg-white/10 hover:text-white">
+            <Link href="/login" className="inline-flex h-11 items-center rounded-lg px-3 text-sm font-semibold text-blue-50/90 transition-colors hover:bg-white/10 hover:text-white md:h-9">
               Log in
             </Link>
-            <LinkButton href="/register" size="sm" variant="gold">
+            <LinkButton href="/register" size="sm" variant="gold" className="h-11 px-4 md:h-9">
               Start free
             </LinkButton>
           </div>
@@ -90,10 +90,10 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           {FOOTER_LINKS.map((col) => (
             <div key={col.title}>
               <h2 className="text-sm font-bold text-white">{col.title}</h2>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-3 space-y-0.5 text-sm">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="transition-colors hover:text-amber-200">
+                    <Link href={l.href} className="inline-flex min-h-11 items-center transition-colors hover:text-amber-200 md:min-h-8">
                       {l.label}
                     </Link>
                   </li>
