@@ -91,7 +91,7 @@ export default function LandingPage() {
               alt="Hungary and Pakistan scholarships: pass HAT and USAT. Prepare with HATroom."
               placeholder="blur"
               sizes="(max-width: 768px) 90vw, 420px"
-              className="w-full rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/20 md:rotate-2 md:transition-transform md:duration-300 md:hover:rotate-0"
+              className="w-full rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/20"
             />
           </div>
         </div>
