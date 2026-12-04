@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-xl border border-line bg-surface shadow-card", className)} {...props} />;
+  return <div className={cn("rounded-2xl border border-line/80 bg-surface shadow-card", className)} {...props} />;
 }
 
 export function CardHeader({
@@ -118,8 +118,9 @@ export function StatTile({
     gold: "bg-amber-500",
   }[tone];
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line bg-surface px-4 py-3.5 shadow-card">
+    <div className="relative overflow-hidden rounded-2xl border border-line/80 bg-surface px-4 py-3.5 shadow-card">
       <span className={cn("absolute inset-x-0 top-0 h-1", accent)} aria-hidden />
+      <span className={cn("pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full opacity-10", accent)} aria-hidden />
       <p className="text-xs font-semibold text-muted">{label}</p>
       <p className={cn("tabular mt-1 text-2xl font-bold", color)}>{value}</p>
       {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}

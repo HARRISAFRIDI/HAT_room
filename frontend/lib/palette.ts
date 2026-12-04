@@ -6,7 +6,7 @@
  */
 export const HUES = {
   blue: {
-    grad: "bg-forest-900",
+    grad: "hero-surface",
     tile: "bg-forest-50 text-forest-900 ring-1 ring-inset ring-forest-100",
     soft: "bg-forest-50",
     softBorder: "border-forest-100",
@@ -17,7 +17,7 @@ export const HUES = {
     hover: "hover:border-blue-300 hover:shadow-hover",
   },
   violet: {
-    grad: "bg-indigo-700",
+    grad: "bg-linear-to-br from-indigo-500 to-indigo-800",
     tile: "bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-100",
     soft: "bg-indigo-50",
     softBorder: "border-indigo-100",
@@ -28,7 +28,7 @@ export const HUES = {
     hover: "hover:border-indigo-300 hover:shadow-hover",
   },
   emerald: {
-    grad: "bg-teal-700",
+    grad: "bg-linear-to-br from-teal-600 to-teal-800",
     tile: "bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-100",
     soft: "bg-teal-50",
     softBorder: "border-teal-100",
@@ -39,7 +39,7 @@ export const HUES = {
     hover: "hover:border-teal-300 hover:shadow-hover",
   },
   orange: {
-    grad: "bg-amber-700",
+    grad: "bg-linear-to-br from-amber-600 to-amber-800",
     tile: "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-100",
     soft: "bg-amber-50",
     softBorder: "border-amber-100",
@@ -50,7 +50,7 @@ export const HUES = {
     hover: "hover:border-amber-300 hover:shadow-hover",
   },
   sky: {
-    grad: "bg-sky-700",
+    grad: "bg-linear-to-br from-sky-600 to-sky-800",
     tile: "bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-100",
     soft: "bg-sky-50",
     softBorder: "border-sky-100",
@@ -61,7 +61,7 @@ export const HUES = {
     hover: "hover:border-sky-300 hover:shadow-hover",
   },
   rose: {
-    grad: "bg-slate-800",
+    grad: "hero-navy",
     tile: "bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200",
     soft: "bg-slate-100",
     softBorder: "border-slate-200",

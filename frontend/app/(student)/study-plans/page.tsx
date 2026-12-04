@@ -67,7 +67,7 @@ export default async function StudyPlansPage() {
         </div>
       )}
 
-      <section className="relative mb-6 overflow-hidden rounded-2xl bg-forest-900 text-white shadow-sm">
+      <section className="relative mb-6 overflow-hidden rounded-2xl hero-surface text-white">
         <span
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_0%,rgb(255_255_255/0.16),transparent_40%)]"
           aria-hidden

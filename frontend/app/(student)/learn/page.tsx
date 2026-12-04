@@ -20,7 +20,7 @@ export default async function LearnPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-2xl bg-forest-900 px-6 py-8 text-white sm:px-10">
+      <section className="relative overflow-hidden rounded-2xl hero-surface px-6 py-8 text-white sm:px-10">
         <span className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-white/10" aria-hidden />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">

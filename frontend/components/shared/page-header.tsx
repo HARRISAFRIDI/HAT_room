@@ -35,8 +35,12 @@ export function PageHeader({
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {eyebrow && <p className="text-sm font-semibold text-forest-700">{eyebrow}</p>}
-        <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">{title}</h1>
+        {eyebrow && (
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-forest-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-forest-900 ring-1 ring-inset ring-forest-100">
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="mt-2 text-2xl font-extrabold text-[#0b1a3a] sm:text-[2rem] sm:leading-tight">{title}</h1>
         {description && <p className="mt-1.5 max-w-2xl text-ink-soft">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

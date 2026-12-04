@@ -32,7 +32,7 @@ export default async function MemorizePage() {
         description="Flashcards with spaced repetition: each card comes back just before you would forget it."
       />
 
-      <section className="relative mb-8 overflow-hidden rounded-2xl bg-forest-900 text-white shadow-sm">
+      <section className="relative mb-8 overflow-hidden rounded-2xl hero-surface text-white">
         <span
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_0%,rgb(255_255_255/0.18),transparent_40%)]"
           aria-hidden

@@ -142,16 +142,20 @@ export function AppShell({
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-line bg-surface transition-[width,transform] duration-200 md:z-30",
+          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-linear-to-b from-[#0b1a3a] via-[#0d2150] to-[#0b1a3a] text-slate-300 shadow-[4px_0_24px_-12px_rgb(11_26_58/0.5)] transition-[width,transform] duration-200 md:z-30",
           mobileOpen ? "translate-x-0 shadow-raised" : "-translate-x-full md:translate-x-0",
           collapsed ? "md:w-[76px]" : "md:w-64",
         )}
         aria-label="Main navigation"
       >
         {/* Brand + collapse */}
-        <div className={cn("flex h-16 shrink-0 items-center gap-2 px-4", collapsed && "md:justify-center md:px-0")}>
+        <span
+          className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(circle_at_30%_0%,rgb(30_95_214/0.45),transparent_70%)]"
+          aria-hidden
+        />
+        <div className={cn("relative flex h-16 shrink-0 items-center gap-2 border-b border-white/10 px-4", collapsed && "md:justify-center md:px-0")}>
           <span className={cn(collapsed && "md:hidden")}>
-            <Logo href={home} />
+            <Logo href={home} inverted />
           </span>
           {collapsed && (
             <Link href={home} className="hidden md:block" aria-label="HATroom home">
@@ -161,7 +165,7 @@ export function AppShell({
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="ml-auto grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-sage-100 md:hidden"
+            className="ml-auto grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white md:hidden"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" aria-hidden />
@@ -170,37 +174,37 @@ export function AppShell({
 
         {/* Test track */}
         {!admin && me.preferred_category && (
-          <div className={cn("px-3 pb-2", collapsed && "md:hidden")}>
+          <div className={cn("relative px-3 pb-2 pt-4", collapsed && "md:hidden")}>
             <Link
               href="/account#track"
-              className="flex items-center gap-3 rounded-xl border border-blue-100 bg-forest-50 px-3 py-2.5 transition-colors hover:border-blue-200"
+              className="flex items-center gap-3 rounded-xl bg-white/[0.06] px-3 py-2.5 ring-1 ring-inset ring-white/10 transition-colors hover:bg-white/10"
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-forest-900 text-[11px] font-extrabold text-white">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-linear-to-br from-[#3a78e0] to-forest-900 text-[11px] font-extrabold text-white shadow-[0_4px_12px_-4px_rgb(30_95_214/0.8)]">
                 {me.target_exam}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted">Your track</span>
-                <span className="block truncate text-sm font-bold text-forest-950">{me.preferred_category}</span>
+                <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-400">Your track</span>
+                <span className="block truncate text-sm font-bold text-white">{me.preferred_category}</span>
               </span>
-              <Repeat className="h-4 w-4 shrink-0 text-blue-600" aria-label="Switch test" />
+              <Repeat className="h-4 w-4 shrink-0 text-blue-300" aria-label="Switch test" />
             </Link>
           </div>
         )}
         {admin && (
-          <p className={cn("px-5 pb-2 text-xs font-bold uppercase tracking-wide text-indigo-600", collapsed && "md:hidden")}>
+          <p className={cn("relative px-5 pb-2 pt-4 text-xs font-bold uppercase tracking-wide text-blue-300", collapsed && "md:hidden")}>
             Admin panel
           </p>
         )}
 
-        <nav className="flex-1 overflow-y-auto px-3 pb-4 [scrollbar-width:thin]">
+        <nav className="relative flex-1 overflow-y-auto px-3 pb-4 pt-2 [scrollbar-color:rgb(255_255_255/0.15)_transparent] [scrollbar-width:thin]">
           {groups.map((g, gi) => (
             <div key={gi} className={cn(gi > 0 && "mt-5")}>
               {g.title && (
-                <p className={cn("mb-1.5 px-3 text-[11px] font-bold uppercase tracking-wider text-sage-500", collapsed && "md:hidden")}>
+                <p className={cn("mb-1.5 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-500", collapsed && "md:hidden")}>
                   {g.title}
                 </p>
               )}
-              {g.title && collapsed && <hr className="mx-3 mb-2 hidden border-line md:block" />}
+              {g.title && collapsed && <hr className="mx-3 mb-2 hidden border-white/10 md:block" />}
               <ul className="space-y-0.5">
                 {g.items.map((it) => (
                   <li key={it.href}>
@@ -213,7 +217,7 @@ export function AppShell({
         </nav>
 
         {/* Footer: account */}
-        <div className="shrink-0 space-y-1 border-t border-line p-3">
+        <div className="relative shrink-0 space-y-1 border-t border-white/10 p-3">
           {!admin && (
             <NavItem
               item={{ href: "/account", label: "My Account", icon: UserRound }}
@@ -228,23 +232,23 @@ export function AppShell({
               collapsed={collapsed}
             />
           )}
-          <div className={cn("flex items-center gap-3 rounded-xl px-2 py-2", collapsed && "md:justify-center md:px-0")}>
+          <div className={cn("flex items-center gap-3 rounded-xl bg-white/[0.04] px-2 py-2 ring-1 ring-inset ring-white/5", collapsed && "md:justify-center md:bg-transparent md:px-0 md:ring-0")}>
             <span
               title={me.full_name}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-950 text-xs font-bold text-white"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-amber-300 to-amber-500 text-xs font-extrabold text-[#0b1a3a]"
             >
               {initials(me.full_name)}
             </span>
             <span className={cn("min-w-0 flex-1", collapsed && "md:hidden")}>
-              <span className="block truncate text-sm font-bold text-forest-950">{me.full_name}</span>
-              <span className="block truncate text-xs text-muted">{me.email}</span>
+              <span className="block truncate text-sm font-bold text-white">{me.full_name}</span>
+              <span className="block truncate text-xs text-slate-400">{me.email}</span>
             </span>
             {/* Plain <a>: a prefetching <Link> would log the user out. */}
             <a
               href="/logout"
               title="Log out"
               aria-label="Log out"
-              className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg text-muted hover:bg-rose-50 hover:text-rose-600", collapsed && "md:hidden")}
+              className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-rose-500/15 hover:text-rose-300", collapsed && "md:hidden")}
             >
               <LogOut className="h-4 w-4" aria-hidden />
             </a>
@@ -252,7 +256,7 @@ export function AppShell({
           <button
             type="button"
             onClick={toggle}
-            className="hidden w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-muted transition-colors hover:bg-sage-100 hover:text-forest-950 md:flex"
+            className="hidden w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white md:flex"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
@@ -262,7 +266,11 @@ export function AppShell({
         </div>
       </aside>
 
-      <div className={cn("transition-[padding] duration-200", collapsed ? "md:pl-[76px]" : "md:pl-64")}>
+      <div className={cn("relative transition-[padding] duration-200", collapsed ? "md:pl-[76px]" : "md:pl-64")}>
+        <span
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_50%_-10%,rgb(30_95_214/0.13),transparent_65%)]"
+          aria-hidden
+        />
         <main className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 md:py-8 lg:px-8">{children}</main>
       </div>
     </div>
@@ -283,29 +291,28 @@ function NavItem({ item, active, collapsed }: { item: Item; active: boolean; col
       title={collapsed ? item.label : undefined}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
+        "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors duration-200",
         active
-          ? "bg-blue-50 text-blue-700"
+          ? "bg-linear-to-r from-forest-900 to-[#2f6fe0] text-white shadow-[0_8px_20px_-8px_rgb(30_95_214/0.9)]"
           : item.hot
-            ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200 hover:bg-amber-100"
-            : "text-ink-soft hover:bg-sage-100 hover:text-forest-950",
+            ? "bg-amber-400/10 text-amber-100 ring-1 ring-inset ring-amber-400/30 hover:bg-amber-400/15"
+            : "text-slate-300 hover:bg-white/[0.06] hover:text-white",
         collapsed && "md:justify-center md:px-0",
       )}
     >
-      {active && <span className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-forest-900" aria-hidden />}
       <Icon
-        className={cn("h-5 w-5 shrink-0", active ? "text-blue-600" : item.hot ? "text-amber-600" : "text-sage-500 group-hover:text-ink-soft")}
+        className={cn("h-5 w-5 shrink-0", active ? "text-white" : item.hot ? "text-amber-300" : "text-slate-400 group-hover:text-white")}
         aria-hidden
       />
       <span className={cn("flex-1 truncate", collapsed && "md:sr-only")}>{item.label}</span>
       {item.hot && !active && (
-        <span className={cn("rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800", collapsed && "md:hidden")}>
+        <span className={cn("rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#0b1a3a]", collapsed && "md:hidden")}>
           Must do
         </span>
       )}
-      {item.hot && collapsed && <span className="absolute right-1.5 top-1.5 hidden h-2 w-2 rounded-full bg-amber-500 md:block" aria-hidden />}
+      {item.hot && collapsed && <span className="absolute right-1.5 top-1.5 hidden h-2 w-2 rounded-full bg-amber-400 md:block" aria-hidden />}
       {item.soon && (
-        <span className={cn("rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-700", collapsed && "md:hidden")}>
+        <span className={cn("rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-300", collapsed && "md:hidden")}>
           Soon
         </span>
       )}

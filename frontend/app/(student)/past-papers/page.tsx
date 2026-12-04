@@ -23,7 +23,7 @@ export default async function PastPapersPage() {
   return (
     <div className="space-y-6">
       {/* Hero: highlighted on purpose */}
-      <section className="relative overflow-hidden rounded-2xl bg-forest-900 px-6 py-8 text-white sm:px-10">
+      <section className="relative overflow-hidden rounded-2xl hero-surface px-6 py-8 text-white sm:px-10">
         <span className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-white/15" aria-hidden />
         <span className="pointer-events-none absolute -bottom-20 right-32 h-44 w-44 rounded-full bg-white/10" aria-hidden />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">

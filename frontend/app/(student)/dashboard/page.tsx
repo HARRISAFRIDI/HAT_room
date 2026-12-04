@@ -80,11 +80,7 @@ export default async function DashboardPage() {
   return (
     <>
       {/* Welcome banner */}
-      <section className="relative mb-6 overflow-hidden rounded-2xl bg-forest-900 text-white shadow-sm">
-        <span
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_8%_0%,rgb(56_189_248/0.35),transparent_40%),radial-gradient(circle_at_80%_110%,rgb(232_121_249/0.35),transparent_45%)]"
-          aria-hidden
-        />
+      <section className="relative mb-6 overflow-hidden rounded-2xl hero-surface text-white">
         <div className="relative flex flex-col gap-6 px-5 py-7 sm:px-8 sm:py-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <p lang="ur" dir="rtl" className="urdu text-left text-xl text-sky-100">
@@ -150,7 +146,7 @@ export default async function DashboardPage() {
       {/* Past papers: highlighted on purpose */}
       <Link
         href="/past-papers"
-        className="group relative mb-6 flex flex-col gap-4 overflow-hidden rounded-2xl bg-forest-950 p-5 text-white transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-7"
+        className="group relative mb-6 flex flex-col gap-4 overflow-hidden rounded-2xl hero-navy p-5 text-white transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-7"
       >
         <span className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/15" aria-hidden />
         <div className="relative flex items-center gap-4">
@@ -558,8 +554,9 @@ export default async function DashboardPage() {
 
 function Kpi({ hue, label, sub, children }: { hue: Hue; label: string; sub: string; children: React.ReactNode }) {
   return (
-    <div className="relative min-w-0 overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-card">
+    <div className="group relative min-w-0 overflow-hidden rounded-2xl border border-line/80 bg-surface p-4 shadow-card transition-shadow duration-200 hover:shadow-hover">
       <span className={cn("absolute inset-x-0 top-0 h-1", hue.line)} aria-hidden />
+      <span className={cn("pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-80", hue.soft)} aria-hidden />
       <p className={cn("text-xs font-bold uppercase tracking-wide", hue.text)}>{label}</p>
       <div className="mt-2 flex items-center gap-3">{children}</div>
       <p className="mt-2 truncate text-xs text-muted">{sub}</p>

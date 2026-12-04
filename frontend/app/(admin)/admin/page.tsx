@@ -107,7 +107,7 @@ export default async function AdminHome() {
   return (
     <div className="space-y-6">
       {/* Banner */}
-      <section className="relative overflow-hidden rounded-2xl bg-forest-900 px-6 py-7 text-white sm:px-8">
+      <section className="relative overflow-hidden rounded-2xl hero-surface px-6 py-7 text-white sm:px-8">
         <span className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10" aria-hidden />
         <span className="pointer-events-none absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-indigo-400/20" aria-hidden />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
