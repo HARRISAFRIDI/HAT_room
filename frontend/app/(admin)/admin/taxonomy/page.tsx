@@ -22,7 +22,7 @@ export default async function TaxonomyPage() {
         {t.exams.map((exam) => (
           <Card key={exam.id}>
             <CardHeader title={`${exam.code} categories`} description="Durations (minutes) and MCQs per subject" />
-            <div className="overflow-x-auto">
+            <div className="relative overflow-x-auto">
               <table className="w-full min-w-[760px] text-sm">
                 <thead className="border-b border-line bg-paper text-left text-xs uppercase tracking-wide text-muted">
                   <tr>

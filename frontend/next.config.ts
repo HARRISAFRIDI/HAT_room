@@ -5,6 +5,26 @@ import type { NextConfig } from "next";
 const API_TARGET = (process.env.API_PROXY_TARGET ?? "http://127.0.0.1:8000").replace(/\/$/, "");
 
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_HOST;
+const isDev = process.env.NODE_ENV !== "production";
+
+// Content-Security-Policy. Next.js needs inline scripts for hydration ('unsafe-inline'),
+// but everything is limited to our own origin: no third-party scripts, no plugins, no
+// framing, forms only post here. Supabase is allowed for question images and the
+// browser's direct, signed uploads.
+const supabase = supabaseHost ? `https://${supabaseHost}` : "https://*.supabase.co";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${supabase}`,
+  "font-src 'self' data:",
+  `connect-src 'self' ${supabase}${isDev ? " ws:" : ""}`,
+  "media-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -26,6 +46,7 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Content-Security-Policy", value: csp },
         ],
       },
     ];

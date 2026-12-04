@@ -39,7 +39,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
         {data.items.length === 0 ? (
           <EmptyState title="No students found" />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[760px] text-sm">
               <thead className="border-b border-line bg-paper text-left text-xs uppercase tracking-wide text-muted">
                 <tr>

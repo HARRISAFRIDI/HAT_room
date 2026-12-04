@@ -1,6 +1,7 @@
 import uuid
 from datetime import date, datetime, time
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -8,6 +9,17 @@ from schemas.common import ORM, OptionLetter
 
 QuestionStatus = Literal["draft", "published", "archived"]
 Difficulty = Literal["easy", "medium", "hard"]
+
+
+def _https_image(v: str | None) -> str | None:
+    """Question images must be plain https links (no javascript:, data: or http:)."""
+    if v is None or not v.strip():
+        return None
+    v = v.strip()
+    parts = urlsplit(v)
+    if parts.scheme != "https" or not parts.netloc or any(c.isspace() for c in v):
+        raise ValueError("must be an https:// image link")
+    return v
 
 
 class QuestionIn(BaseModel):
@@ -36,6 +48,11 @@ class QuestionIn(BaseModel):
             raise ValueError("must not be empty")
         return v
 
+    @field_validator("image_url")
+    @classmethod
+    def _image(cls, v: str | None) -> str | None:
+        return _https_image(v)
+
 
 class QuestionPatch(BaseModel):
     exam_id: int | None = None
@@ -54,6 +71,11 @@ class QuestionPatch(BaseModel):
     marks: int | None = Field(default=None, ge=1, le=10)
     status: QuestionStatus | None = None
     source: str | None = None
+
+    @field_validator("image_url")
+    @classmethod
+    def _image(cls, v: str | None) -> str | None:
+        return _https_image(v)
 
 
 class QuestionAdminOut(ORM):

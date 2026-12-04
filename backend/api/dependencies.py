@@ -15,7 +15,7 @@ from models import User
 DB = Annotated[AsyncSession, Depends(get_db)]
 
 
-def _extract_token(request: Request) -> str | None:
+def extract_token(request: Request) -> str | None:
     auth = request.headers.get("authorization")
     if auth and auth.lower().startswith("bearer "):
         return auth[7:].strip()
@@ -25,7 +25,7 @@ def _extract_token(request: Request) -> str | None:
 def get_claims(request: Request) -> TokenClaims:
     """Stateless check (no DB hit). Used on hot paths such as autosave,
     where the SQL itself also enforces ownership."""
-    token = _extract_token(request)
+    token = extract_token(request)
     claims = decode_access_token(token) if token else None
     if claims is None:
         raise AppError(401, "unauthorized", "Please log in to continue")

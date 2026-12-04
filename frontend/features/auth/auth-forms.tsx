@@ -9,10 +9,7 @@ import { Alert } from "@/components/ui/card";
 import { Field, Input, Select } from "@/components/ui/form";
 import { api, errorMessage } from "@/lib/api/client";
 import type { Me } from "@/lib/api/types";
-
-function safeNext(raw: string | null, fallback: string) {
-  return raw && raw.startsWith("/") && !raw.startsWith("//") ? raw : fallback;
-}
+import { safeNext } from "@/lib/safe-next";
 
 export function LoginForm() {
   const router = useRouter();

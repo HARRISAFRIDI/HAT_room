@@ -4,6 +4,7 @@ from fastapi import Request
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from core.config import get_settings
 from core.errors import AppError
 
 _SQL = text(
@@ -20,12 +21,22 @@ _SQL = text(
 
 
 def client_ip(request: Request) -> str:
+    """Best client IP for rate limiting that a client cannot choose freely.
+
+    - On Vercel, x-vercel-forwarded-for is set by the platform and cannot be forged.
+    - Otherwise use the right-most X-Forwarded-For entry: it is appended by the proxy
+      closest to us (e.g. the Next.js rewrite). Earlier entries come from the client
+      and could be anything, so they are never used.
+    """
+    if get_settings().platform_ip_header_trusted:
+        platform = request.headers.get("x-vercel-forwarded-for")
+        if platform:
+            return platform.split(",")[0].strip()
     fwd = request.headers.get("x-forwarded-for")
     if fwd:
-        return fwd.split(",")[0].strip()
-    real = request.headers.get("x-real-ip")
-    if real:
-        return real.strip()
+        last = fwd.split(",")[-1].strip()
+        if last:
+            return last
     return request.client.host if request.client else "unknown"
 
 

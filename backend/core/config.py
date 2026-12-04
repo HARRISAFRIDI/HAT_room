@@ -1,5 +1,6 @@
 """Application settings loaded from environment variables (and `.env` locally)."""
 
+import os
 from functools import lru_cache
 from typing import Literal
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -26,6 +27,9 @@ class Settings(BaseSettings):
     # or lose the files already stored in Supabase.
     cookie_name: str = "qadam_session"
     cookie_secure: bool | None = None  # default: True outside development/test
+    # Trust the platform-set x-vercel-forwarded-for header for client IPs (rate limits).
+    # Default: on when running on Vercel (VERCEL=1), where clients cannot forge it.
+    trust_platform_ip_header: bool | None = None
     # Comma-separated emails. Only these admins can make or remove other admins.
     super_admin_emails: str = ""
 
@@ -57,6 +61,12 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
+
+    @property
+    def platform_ip_header_trusted(self) -> bool:
+        if self.trust_platform_ip_header is not None:
+            return self.trust_platform_ip_header
+        return os.environ.get("VERCEL") == "1"
 
     @property
     def secure_cookies(self) -> bool:

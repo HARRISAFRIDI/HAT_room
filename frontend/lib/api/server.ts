@@ -55,14 +55,14 @@ export async function serverApi<T>(path: string, opts: Opts = {}): Promise<T> {
   return data as T;
 }
 
-/** Fetch for pages: maps 401 -> login, 404 -> not-found. */
+/** Fetch for pages: maps 401 -> login, 404 (or a malformed id, 422) -> not-found. */
 export async function pageApi<T>(path: string, opts: Opts = {}, next = "/dashboard"): Promise<T> {
   try {
     return await serverApi<T>(path, opts);
   } catch (e) {
     if (e instanceof ServerApiError) {
       if (e.status === 401) redirect(`/logout?next=${encodeURIComponent(next)}`);
-      if (e.status === 404) notFound();
+      if (e.status === 404 || e.status === 422) notFound();
     }
     throw e;
   }

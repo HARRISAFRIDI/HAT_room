@@ -28,7 +28,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
             action={<LinkButton href="/dashboard">Start preparing</LinkButton>}
           />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="border-b border-line bg-paper text-left text-xs text-muted">
                 <tr>

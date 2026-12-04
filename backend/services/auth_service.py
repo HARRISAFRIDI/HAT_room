@@ -9,6 +9,7 @@ from core.config import get_settings
 from core.errors import AppError, bad_request, conflict
 from core.security import (
     create_access_token,
+    decode_access_token,
     dummy_verify,
     hash_password,
     verify_password,
@@ -130,3 +131,14 @@ async def change_password(db: AsyncSession, user: User, data: ChangePasswordIn) 
     user.token_version += 1  # signs out other devices
     await db.commit()
     return user
+
+
+async def revoke_token(db: AsyncSession, token: str | None) -> None:
+    """Logout: bump token_version so this token (and the user's other sessions) stop working."""
+    claims = decode_access_token(token) if token else None
+    if claims is None:
+        return
+    user = await db.get(User, claims.user_id)
+    if user is not None and user.token_version == claims.version:
+        user.token_version += 1
+        await db.commit()

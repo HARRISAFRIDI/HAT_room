@@ -4,6 +4,7 @@ from datetime import datetime
 from pydantic import BaseModel, EmailStr, Field, computed_field, field_validator
 
 from core.config import get_settings
+from core.passwords import check_password
 from schemas.common import ORM
 
 
@@ -20,6 +21,11 @@ class RegisterIn(BaseModel):
     def _name(cls, v: str) -> str:
         return " ".join(v.split())
 
+    @field_validator("password")
+    @classmethod
+    def _password(cls, v: str) -> str:
+        return check_password(v)
+
 
 class LoginIn(BaseModel):
     email: EmailStr
@@ -29,6 +35,11 @@ class LoginIn(BaseModel):
 class ChangePasswordIn(BaseModel):
     current_password: str = Field(min_length=1, max_length=72)
     new_password: str = Field(min_length=8, max_length=72)
+
+    @field_validator("new_password")
+    @classmethod
+    def _password(cls, v: str) -> str:
+        return check_password(v)
 
 
 class ProfileUpdateIn(BaseModel):

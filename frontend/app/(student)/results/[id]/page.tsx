@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CheckCircle2, MinusCircle, XCircle } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/shared/page-header";
@@ -40,6 +40,8 @@ export default async function ResultPage({
     if (e instanceof ServerApiError) {
       if (e.status === 401) redirect(`/logout?next=/results/${id}`);
       if (e.code === "not_submitted") redirect(`/attempt/${id}`);
+      // Someone else's attempt, a deleted one, or a malformed id: a plain "not found".
+      if (e.status === 404 || e.status === 422) notFound();
     }
     throw e;
   }
@@ -156,7 +158,7 @@ export default async function ResultPage({
         <section className="mt-8">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-xl font-extrabold">Solution review</h2>
-            <nav className="flex gap-1 overflow-x-auto rounded-lg border border-line bg-surface p-1" aria-label="Filter questions">
+            <nav className="relative flex gap-1 overflow-x-auto rounded-lg border border-line bg-surface p-1" aria-label="Filter questions">
               {FILTERS.map((f) => (
                 <Link
                   key={f.key}

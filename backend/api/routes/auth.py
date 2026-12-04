@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Request, Response
 
-from api.dependencies import DB, CurrentUser
+from api.dependencies import DB, CurrentUser, extract_token
 from core.rate_limit import client_ip, enforce
 from schemas.auth import (
     AuthOut,
@@ -34,7 +34,9 @@ async def login(data: LoginIn, request: Request, response: Response, db: DB):
 
 
 @router.post("/auth/logout", response_model=OkResponse)
-async def logout(response: Response):
+async def logout(request: Request, response: Response, db: DB):
+    # Invalidate the token itself, not just the cookie, so a copied cookie stops working.
+    await auth_service.revoke_token(db, extract_token(request))
     auth_service.clear_session_cookie(response)
     return OkResponse()
 
