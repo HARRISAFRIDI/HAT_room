@@ -4,10 +4,10 @@ import { FileQuestion } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Pagination } from "@/components/shared/pagination";
 import { Badge, Card, EmptyState } from "@/components/ui/card";
-import { LinkButton, buttonClass } from "@/components/ui/button";
-import { Input, Select } from "@/components/ui/form";
+import { LinkButton } from "@/components/ui/button";
 import { ActionButton } from "@/features/admin/action-button";
 import { QuestionActions } from "@/features/admin/question-actions";
+import { QuestionFilters } from "@/features/admin/question-filters";
 import type { QuestionRow, Taxonomy } from "@/features/admin/types";
 import { pageApi } from "@/lib/api/server";
 import type { Page } from "@/lib/api/types";
@@ -43,29 +43,7 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
         }
       />
 
-      <form className="mb-4 grid gap-2 rounded-lg border border-line bg-surface p-3 shadow-card sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_2fr_auto]">
-        <Select name="exam_id" defaultValue={sp.exam_id ?? ""} aria-label="Exam">
-          <option value="">All exams</option>
-          {tax.exams.map((e) => (
-            <option key={e.id} value={e.id}>{e.code}</option>
-          ))}
-        </Select>
-        <Select name="subject_id" defaultValue={sp.subject_id ?? ""} aria-label="Subject">
-          <option value="">All subjects</option>
-          {tax.subjects.map((s) => (
-            <option key={s.id} value={s.id}>{s.name}</option>
-          ))}
-        </Select>
-        <Select name="status" defaultValue={sp.status ?? ""} aria-label="Status">
-          <option value="">Draft + published</option>
-          <option value="draft">Draft</option>
-          <option value="published">Published</option>
-          <option value="archived">Archived</option>
-        </Select>
-        <Input name="q" defaultValue={sp.q ?? ""} placeholder="Search text or ID…" aria-label="Search" />
-        {sp.batch && <input type="hidden" name="batch" value={sp.batch} />}
-        <button className={buttonClass("primary", "md")} type="submit">Filter</button>
-      </form>
+      <QuestionFilters taxonomy={tax} total={data.total} />
 
       {(sp.batch || canBulkPublish) && (
         <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-gold-200 bg-gold-100/60 px-4 py-3 text-sm">
