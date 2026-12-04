@@ -62,7 +62,7 @@ export function PracticePanel({ category, sections }: { category: string; sectio
                 className={cn(
                   "tabular h-8 rounded-lg px-3 text-sm font-bold transition-colors",
                   count === n
-                    ? "bg-linear-to-r from-blue-600 to-indigo-600 text-white shadow-[0_4px_10px_-4px_rgb(79_70_229/0.7)]"
+                    ? "bg-forest-900 text-white shadow-sm"
                     : "text-ink-soft hover:bg-white",
                 )}
               >
@@ -84,7 +84,7 @@ export function PracticePanel({ category, sections }: { category: string; sectio
                 className={cn(
                   "h-8 rounded-lg px-3 text-sm font-bold transition-colors",
                   difficulty === d.v
-                    ? "bg-linear-to-r from-violet-600 to-fuchsia-600 text-white shadow-[0_4px_10px_-4px_rgb(139_92_246/0.7)]"
+                    ? "bg-forest-900 text-white shadow-sm"
                     : "text-ink-soft hover:bg-white",
                 )}
               >
@@ -99,7 +99,7 @@ export function PracticePanel({ category, sections }: { category: string; sectio
             type="checkbox"
             checked={timed}
             onChange={(e) => setTimed(e.target.checked)}
-            className="h-4 w-4 accent-[#2563eb]"
+            className="h-4 w-4 accent-[#1e5fd6]"
           />
           Timed (72 sec per question)
         </label>

@@ -173,9 +173,9 @@ export function AppShell({
           <div className={cn("px-3 pb-2", collapsed && "md:hidden")}>
             <Link
               href="/account#track"
-              className="flex items-center gap-3 rounded-xl border border-blue-100 bg-linear-to-r from-blue-50 to-indigo-50 px-3 py-2.5 transition-colors hover:border-blue-200"
+              className="flex items-center gap-3 rounded-xl border border-blue-100 bg-forest-50 px-3 py-2.5 transition-colors hover:border-blue-200"
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-linear-to-br from-blue-500 to-indigo-600 text-[11px] font-extrabold text-white">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-forest-900 text-[11px] font-extrabold text-white">
                 {me.target_exam}
               </span>
               <span className="min-w-0 flex-1">
@@ -231,7 +231,7 @@ export function AppShell({
           <div className={cn("flex items-center gap-3 rounded-xl px-2 py-2", collapsed && "md:justify-center md:px-0")}>
             <span
               title={me.full_name}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-violet-500 to-fuchsia-600 text-xs font-bold text-white"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-950 text-xs font-bold text-white"
             >
               {initials(me.full_name)}
             </span>
@@ -292,18 +292,18 @@ function NavItem({ item, active, collapsed }: { item: Item; active: boolean; col
         collapsed && "md:justify-center md:px-0",
       )}
     >
-      {active && <span className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-linear-to-b from-blue-500 to-indigo-600" aria-hidden />}
+      {active && <span className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-forest-900" aria-hidden />}
       <Icon
         className={cn("h-5 w-5 shrink-0", active ? "text-blue-600" : item.hot ? "text-amber-600" : "text-sage-500 group-hover:text-ink-soft")}
         aria-hidden
       />
       <span className={cn("flex-1 truncate", collapsed && "md:sr-only")}>{item.label}</span>
       {item.hot && !active && (
-        <span className={cn("rounded-full bg-linear-to-r from-amber-500 to-orange-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white", collapsed && "md:hidden")}>
+        <span className={cn("rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800", collapsed && "md:hidden")}>
           Must do
         </span>
       )}
-      {item.hot && collapsed && <span className="absolute right-1.5 top-1.5 hidden h-2 w-2 rounded-full bg-orange-500 md:block" aria-hidden />}
+      {item.hot && collapsed && <span className="absolute right-1.5 top-1.5 hidden h-2 w-2 rounded-full bg-amber-500 md:block" aria-hidden />}
       {item.soon && (
         <span className={cn("rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-700", collapsed && "md:hidden")}>
           Soon

@@ -177,7 +177,7 @@ export function PlanChooser({ hasPlan = false }: { hasPlan?: boolean }) {
                 onClick={() => setMinutes(m)}
                 className={cn(
                   "h-9 flex-1 rounded-lg text-sm font-bold transition-colors",
-                  minutes === m ? "bg-linear-to-r from-blue-600 to-indigo-600 text-white" : "text-ink-soft hover:bg-white",
+                  minutes === m ? "bg-forest-900 text-white" : "text-ink-soft hover:bg-white",
                 )}
               >
                 {m < 60 ? `${m} min` : `${m / 60} h`}

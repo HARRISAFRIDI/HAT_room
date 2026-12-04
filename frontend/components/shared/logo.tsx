@@ -26,7 +26,7 @@ export function LogoBadge({ className }: { className?: string }) {
       alt="HATroom logo"
       sizes="(max-width: 640px) 160px, 240px"
       priority
-      className={cn("h-40 w-40 rounded-3xl shadow-[0_20px_40px_-20px_rgb(37_99_235/0.6)]", className)}
+      className={cn("h-40 w-40 rounded-2xl shadow-sm", className)}
     />
   );
 }

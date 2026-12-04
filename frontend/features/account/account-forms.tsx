@@ -47,7 +47,7 @@ export function TrackSwitcher({ exams, current }: { exams: Exam[]; current: stri
             onClick={() => setExamCode(e.code)}
             className={cn(
               "h-10 flex-1 rounded-lg text-sm font-bold transition-colors",
-              examCode === e.code ? "bg-linear-to-r from-blue-600 to-indigo-600 text-white" : "text-ink-soft hover:bg-white",
+              examCode === e.code ? "bg-forest-900 text-white" : "text-ink-soft hover:bg-white",
             )}
           >
             {e.code}

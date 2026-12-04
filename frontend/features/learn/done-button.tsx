@@ -37,7 +37,7 @@ export function DoneButton({ lessonId, done, nextHref, className }: { lessonId: 
           "inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-60",
           done
             ? "border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-            : "bg-linear-to-r from-emerald-500 to-teal-600 text-white hover:from-emerald-600 hover:to-teal-700",
+            : "bg-teal-600 text-white hover:bg-teal-700",
         )}
       >
         {done ? <CheckCircle2 className="h-5 w-5" aria-hidden /> : <Circle className="h-5 w-5" aria-hidden />}

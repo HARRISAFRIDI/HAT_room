@@ -80,7 +80,7 @@ export default async function DashboardPage() {
   return (
     <>
       {/* Welcome banner */}
-      <section className="relative mb-6 overflow-hidden rounded-3xl bg-linear-to-br from-blue-600 via-indigo-600 to-violet-600 text-white shadow-[0_24px_48px_-20px_rgb(79_70_229/0.55)]">
+      <section className="relative mb-6 overflow-hidden rounded-2xl bg-forest-900 text-white shadow-sm">
         <span
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_8%_0%,rgb(56_189_248/0.35),transparent_40%),radial-gradient(circle_at_80%_110%,rgb(232_121_249/0.35),transparent_45%)]"
           aria-hidden
@@ -125,14 +125,14 @@ export default async function DashboardPage() {
       </section>
 
       {inProgress && (
-        <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-2xl border border-orange-100 bg-linear-to-r from-amber-50 via-white to-orange-50 p-4 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-5">
-          <span className="absolute inset-y-0 left-0 w-1 bg-linear-to-b from-amber-400 to-orange-500" aria-hidden />
+        <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-2xl border border-amber-100 bg-amber-50 p-4 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <span className="absolute inset-y-0 left-0 w-1 bg-amber-500" aria-hidden />
           <div className="flex min-w-0 items-center gap-3">
             <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-2xl", HUES.orange.tile)}>
               <PlayCircle className="h-5 w-5" aria-hidden />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-orange-700">Not finished yet</p>
+              <p className="text-sm font-semibold text-amber-700">Not finished yet</p>
               <p className="truncate font-bold text-forest-950">{inProgress.title}</p>
               <p className="text-xs text-muted">Started {formatDate(inProgress.started_at)}</p>
             </div>
@@ -150,7 +150,7 @@ export default async function DashboardPage() {
       {/* Past papers: highlighted on purpose */}
       <Link
         href="/past-papers"
-        className="group relative mb-6 flex flex-col gap-4 overflow-hidden rounded-3xl bg-linear-to-r from-amber-500 via-orange-500 to-rose-500 p-5 text-white transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-7"
+        className="group relative mb-6 flex flex-col gap-4 overflow-hidden rounded-2xl bg-forest-950 p-5 text-white transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-7"
       >
         <span className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/15" aria-hidden />
         <div className="relative flex items-center gap-4">
@@ -158,18 +158,18 @@ export default async function DashboardPage() {
             <ScrollText className="h-6 w-6" aria-hidden />
           </span>
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-50">
+            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-blue-50">
               <Star className="h-3.5 w-3.5 fill-current" aria-hidden /> Most important practice
             </p>
             <p className="text-lg font-extrabold">Practice past papers for {cat.code}</p>
-            <p className="text-sm text-orange-50">
+            <p className="text-sm text-blue-50">
               {ov.past_papers.available
                 ? `${ov.past_papers.solved} of ${ov.past_papers.available} solved · real papers, real timing`
                 : "Real papers, timed like the test. New papers are being added."}
             </p>
           </div>
         </div>
-        <span className="relative inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl bg-white px-4 text-sm font-bold text-orange-700 sm:self-auto">
+        <span className="relative inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl bg-white px-4 text-sm font-bold text-amber-700 sm:self-auto">
           {ov.past_papers.available > ov.past_papers.solved ? "Solve a paper" : "Open past papers"}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
         </span>
@@ -197,7 +197,7 @@ export default async function DashboardPage() {
                 <span
                   key={d.date}
                   title={`${d.date}: ${d.count} questions`}
-                  className={cn("h-2.5 w-2 rounded-sm", !d.active ? "bg-sage-200" : d.count >= daily.target ? "bg-orange-500" : "bg-amber-300")}
+                  className={cn("h-2.5 w-2 rounded-sm", !d.active ? "bg-sage-200" : d.count >= daily.target ? "bg-amber-500" : "bg-amber-300")}
                 />
               ))}
             </div>
@@ -226,11 +226,11 @@ export default async function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="min-w-0 space-y-6 lg:col-span-2">
           {/* Recommendations */}
-          <Card className="overflow-hidden rounded-3xl">
+          <Card className="overflow-hidden rounded-2xl">
             <CardHeader
               title={
                 <span className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-violet-600" aria-hidden /> Recommended for you
+                  <Sparkles className="h-4 w-4 text-indigo-600" aria-hidden /> Recommended for you
                 </span>
               }
               description="Based on your recent answers"
@@ -276,7 +276,7 @@ export default async function DashboardPage() {
           </Card>
 
           {/* Subject performance */}
-          <Card className="overflow-hidden rounded-3xl">
+          <Card className="overflow-hidden rounded-2xl">
             <CardHeader
               title="Subject performance"
               description="Accuracy, and how much of each question bank you have covered"
@@ -322,7 +322,7 @@ export default async function DashboardPage() {
           </Card>
 
           {/* Recent activity */}
-          <Card className="overflow-hidden rounded-3xl">
+          <Card className="overflow-hidden rounded-2xl">
             <CardHeader
               title="Recent activity"
               action={
@@ -385,8 +385,8 @@ export default async function DashboardPage() {
 
         <div className="min-w-0 space-y-6">
           {/* Today's plan */}
-          <Card className="relative overflow-hidden rounded-3xl p-5">
-            <span className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-blue-500 via-indigo-500 to-violet-500" aria-hidden />
+          <Card className="relative overflow-hidden rounded-2xl p-5">
+            <span className="absolute inset-x-0 top-0 h-1 bg-forest-900" aria-hidden />
             {ov.plan_today ? (
               <>
                 <div className="flex items-center justify-between gap-2">
@@ -428,7 +428,7 @@ export default async function DashboardPage() {
           </Card>
 
           {/* Goals */}
-          <Card className="rounded-3xl p-5">
+          <Card className="rounded-2xl p-5">
             <h3 className="flex items-center gap-2 text-base font-bold">
               <Target className="h-4 w-4 text-blue-600" aria-hidden /> Upcoming goals
             </h3>
@@ -463,7 +463,7 @@ export default async function DashboardPage() {
           </Card>
 
           {/* Quick actions */}
-          <Card className="rounded-3xl p-5">
+          <Card className="rounded-2xl p-5">
             <h3 className="text-base font-bold">Quick actions</h3>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
@@ -493,7 +493,7 @@ export default async function DashboardPage() {
           </Card>
 
           {/* Achievements */}
-          <Card className="rounded-3xl p-5">
+          <Card className="rounded-2xl p-5">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-bold">
                 <Award className="h-4 w-4 text-amber-600" aria-hidden /> Achievements
@@ -509,7 +509,7 @@ export default async function DashboardPage() {
                     className={cn(
                       "grid h-11 w-11 place-items-center rounded-2xl",
                       a.earned
-                        ? "bg-linear-to-br from-amber-400 to-orange-500 text-white shadow-[0_6px_14px_-6px_rgb(249_115_22/0.7)]"
+                        ? "bg-amber-500 text-white shadow-sm"
                         : "bg-sage-100 text-sage-500",
                     )}
                   >
@@ -523,7 +523,7 @@ export default async function DashboardPage() {
             </ul>
           </Card>
 
-          <Link href="/learn" className="block rounded-3xl border border-emerald-200 bg-emerald-50/60 p-5 transition-colors hover:border-emerald-300">
+          <Link href="/learn" className="block rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 transition-colors hover:border-emerald-300">
             <p className="flex items-center gap-2 text-sm font-bold text-emerald-900">
               <BookOpen className="h-4 w-4 text-emerald-600" aria-hidden /> Learn
             </p>
@@ -537,9 +537,9 @@ export default async function DashboardPage() {
             </span>
           </Link>
 
-          <Card className="rounded-3xl border-dashed p-5">
+          <Card className="rounded-2xl border-dashed p-5">
             <p className="flex items-center gap-2 text-sm font-bold text-forest-950">
-              <Brain className="h-4 w-4 text-violet-600" aria-hidden /> Coming next
+              <Brain className="h-4 w-4 text-indigo-600" aria-hidden /> Coming next
             </p>
             <p className="mt-1 text-sm text-muted">A student discussion forum is on the way.</p>
             <div className="mt-3 flex flex-wrap gap-1.5 text-xs">

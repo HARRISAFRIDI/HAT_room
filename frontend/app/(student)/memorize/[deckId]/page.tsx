@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Deck" };
 
 const STATUS: Record<CardStatus, string> = {
   new: "bg-sage-100 text-ink-soft",
-  learning: "bg-violet-50 text-violet-700",
+  learning: "bg-indigo-50 text-indigo-700",
   mastered: "bg-emerald-50 text-emerald-700",
 };
 

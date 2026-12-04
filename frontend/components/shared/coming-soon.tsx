@@ -23,7 +23,7 @@ export function ComingSoon({
 }) {
   return (
     <div className="mx-auto max-w-3xl">
-      <div className={cn("relative overflow-hidden rounded-3xl px-6 py-8 text-white sm:px-10 sm:py-10", hue.grad)}>
+      <div className={cn("relative overflow-hidden rounded-2xl px-6 py-8 text-white sm:px-10 sm:py-10", hue.grad)}>
         <span className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10" aria-hidden />
         <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-white/20 ring-1 ring-white/30">{icon}</span>
         <p className="relative mt-5 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wide">
@@ -34,7 +34,7 @@ export function ComingSoon({
       </div>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
-        <div className="rounded-3xl border border-line bg-surface p-6 shadow-card">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-card">
           <h2 className="text-base font-bold">What you will get</h2>
           <ul className="mt-4 space-y-3">
             {features.map((f) => (
@@ -47,7 +47,7 @@ export function ComingSoon({
             ))}
           </ul>
         </div>
-        <div className="rounded-3xl border border-line bg-surface p-6 shadow-card">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-card">
           <h2 className="text-base font-bold">Meanwhile, you can</h2>
           <ul className="mt-4 space-y-2">
             {meanwhile.map((m) => (

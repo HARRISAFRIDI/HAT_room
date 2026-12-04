@@ -32,20 +32,20 @@ export default async function MemorizePage() {
         description="Flashcards with spaced repetition: each card comes back just before you would forget it."
       />
 
-      <section className="relative mb-8 overflow-hidden rounded-3xl bg-linear-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-white shadow-[0_24px_48px_-20px_rgb(139_92_246/0.55)]">
+      <section className="relative mb-8 overflow-hidden rounded-2xl bg-forest-900 text-white shadow-sm">
         <span
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_0%,rgb(255_255_255/0.18),transparent_40%)]"
           aria-hidden
         />
         <div className="relative flex flex-col gap-6 px-5 py-7 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="flex items-center gap-2 text-sm font-semibold text-violet-100">
+            <p className="flex items-center gap-2 text-sm font-semibold text-blue-100">
               <Sparkles className="h-4 w-4" aria-hidden /> Today&apos;s review
             </p>
             <p className="mt-1 text-3xl font-extrabold text-white sm:text-4xl">
               {totals.due > 0 ? `${totals.due} card${totals.due === 1 ? "" : "s"} due` : totals.new > 0 ? "Learn new cards" : "All caught up"}
             </p>
-            <p className="mt-1.5 max-w-lg text-violet-50/90">
+            <p className="mt-1.5 max-w-lg text-blue-50/90">
               {totals.due > 0
                 ? "Review them now, then add up to 10 new cards."
                 : totals.new > 0
@@ -66,7 +66,7 @@ export default async function MemorizePage() {
               { k: "Reviewed today", v: totals.reviewed_today, icon: Brain },
             ].map((s) => (
               <div key={s.k} className="rounded-2xl border border-white/20 bg-white/10 px-3 py-3">
-                <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-violet-100">
+                <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-blue-100">
                   <s.icon className="h-3.5 w-3.5" aria-hidden /> {s.k}
                 </dt>
                 <dd className="tabular mt-0.5 text-2xl font-extrabold">{s.v}</dd>
@@ -77,7 +77,7 @@ export default async function MemorizePage() {
       </section>
 
       {data.decks.length === 0 ? (
-        <Card className="rounded-3xl">
+        <Card className="rounded-2xl">
           <EmptyState icon={<Brain className="h-5 w-5" />} title="No decks yet" description="Flashcard decks for your test will appear here." />
         </Card>
       ) : (

@@ -20,15 +20,15 @@ export default async function LearnPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-emerald-500 via-teal-600 to-cyan-700 px-6 py-8 text-white sm:px-10">
+      <section className="relative overflow-hidden rounded-2xl bg-forest-900 px-6 py-8 text-white sm:px-10">
         <span className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-white/10" aria-hidden />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
-            <p className="flex items-center gap-2 text-sm font-semibold text-emerald-50">
+            <p className="flex items-center gap-2 text-sm font-semibold text-blue-50">
               <BookOpen className="h-4 w-4" aria-hidden /> Learn · {me.preferred_category}
             </p>
             <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Understand, then practise</h1>
-            <p className="mt-2 text-emerald-50">
+            <p className="mt-2 text-blue-50">
               Short lessons with clear explanations, shortcut tricks and worked examples for every subject in your test.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default async function LearnPage() {
       </section>
 
       {withLessons.length === 0 ? (
-        <div className="flex flex-col items-center rounded-3xl border border-dashed border-emerald-300 bg-white px-6 py-14 text-center">
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-emerald-300 bg-white px-6 py-14 text-center">
           <span className="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">
             <BookOpen className="h-7 w-7" aria-hidden />
           </span>
@@ -83,7 +83,7 @@ export default async function LearnPage() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-emerald-700">
               <Lightbulb className="h-3.5 w-3.5" aria-hidden /> Tips
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-violet-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-indigo-700">
               <Zap className="h-3.5 w-3.5" aria-hidden /> Shortcut tricks
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-slate-700">

@@ -67,7 +67,7 @@ export default async function StudyPlansPage() {
         </div>
       )}
 
-      <section className="relative mb-6 overflow-hidden rounded-3xl bg-linear-to-br from-blue-600 via-indigo-600 to-violet-600 text-white shadow-[0_24px_48px_-20px_rgb(79_70_229/0.55)]">
+      <section className="relative mb-6 overflow-hidden rounded-2xl bg-forest-900 text-white shadow-sm">
         <span
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_0%,rgb(255_255_255/0.16),transparent_40%)]"
           aria-hidden
@@ -106,7 +106,7 @@ export default async function StudyPlansPage() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-6">
           {today && !plan.finished && (
-            <Card className="rounded-3xl p-5">
+            <Card className="rounded-2xl p-5">
               <h2 className="flex items-center gap-2 text-lg font-bold">
                 <CalendarCheck className="h-5 w-5 text-blue-600" aria-hidden /> Today · {fmt(today.date)}
               </h2>
@@ -124,7 +124,7 @@ export default async function StudyPlansPage() {
               const open = week.some((d) => d.day === plan.today);
               const doneDays = week.filter((d) => d.done).length;
               return (
-                <details key={wi} open={open} className="group rounded-3xl border border-line bg-surface shadow-card">
+                <details key={wi} open={open} className="group rounded-2xl border border-line bg-surface shadow-card">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
                     <span className="font-bold text-forest-950">
                       Week {wi + 1}
@@ -163,7 +163,7 @@ export default async function StudyPlansPage() {
         </div>
 
         <div className="min-w-0 space-y-6">
-          <Card className="rounded-3xl p-5">
+          <Card className="rounded-2xl p-5">
             <h3 className="text-base font-bold">What&apos;s in your plan</h3>
             <ul className="mt-4 space-y-2.5">
               {(Object.keys(TASK_LOOK) as (keyof typeof TASK_LOOK)[]).map((k) => {
@@ -191,9 +191,9 @@ export default async function StudyPlansPage() {
               })}
             </ul>
           </Card>
-          <Card className="rounded-3xl p-5">
+          <Card className="rounded-2xl p-5">
             <h3 className="flex items-center gap-2 text-base font-bold">
-              <Repeat className="h-4 w-4 text-violet-600" aria-hidden /> Start a different plan
+              <Repeat className="h-4 w-4 text-indigo-600" aria-hidden /> Start a different plan
             </h3>
             <p className="mt-1 text-sm text-muted">Replaces this plan. Sessions you already finished stay in your history.</p>
             <div className="mt-4">

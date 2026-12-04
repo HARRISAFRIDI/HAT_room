@@ -80,7 +80,7 @@ export function OnboardingWizard({
               className={cn(
                 "grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold",
                 i < step && "bg-emerald-500 text-white",
-                i === step && "bg-linear-to-br from-blue-500 to-indigo-600 text-white shadow-[0_4px_12px_-4px_rgb(79_70_229/0.7)]",
+                i === step && "bg-forest-900 text-white shadow-sm",
                 i > step && "bg-sage-100 text-muted",
               )}
               aria-current={i === step ? "step" : undefined}
@@ -95,7 +95,7 @@ export function OnboardingWizard({
         ))}
       </ol>
 
-      <div className="mt-8 rounded-3xl border border-line bg-surface p-5 shadow-raised sm:p-8">
+      <div className="mt-8 rounded-2xl border border-line bg-surface p-5 shadow-raised sm:p-8">
         {step === 0 && (
           <>
             <h2 className="text-xl font-bold">Which test are you preparing for?</h2>

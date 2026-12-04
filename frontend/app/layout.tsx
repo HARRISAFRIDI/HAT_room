@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2563eb",
+  themeColor: "#1e5fd6",
   // Light-only site: stops Chrome/Android "auto dark mode" from inverting the page.
   colorScheme: "only light",
   width: "device-width",

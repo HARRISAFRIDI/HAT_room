@@ -109,8 +109,8 @@ export function Reviewer({ deckId }: { deckId: number | null }) {
   if (!card) {
     const reviewed = Object.values(tally).reduce((a, b) => a + b, 0);
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-line bg-surface p-8 text-center shadow-raised">
-        <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-linear-to-br from-emerald-500 to-teal-600 text-white">
+      <div className="mx-auto max-w-xl rounded-2xl border border-line bg-surface p-8 text-center shadow-raised">
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-teal-600 text-white">
           {reviewed ? <CheckCircle2 className="h-8 w-8" aria-hidden /> : <Brain className="h-8 w-8" aria-hidden />}
         </span>
         <h1 className="mt-5 text-2xl font-extrabold">{reviewed ? "Session complete" : "Nothing to review"}</h1>
@@ -148,21 +148,21 @@ export function Reviewer({ deckId }: { deckId: number | null }) {
         </span>
       </div>
       <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-sage-100">
-        <div className="h-full rounded-full bg-linear-to-r from-violet-500 to-fuchsia-500 transition-[width] duration-300" style={{ width: `${(state.index * 100) / total}%` }} />
+        <div className="h-full rounded-full bg-forest-900 transition-[width] duration-300" style={{ width: `${(state.index * 100) / total}%` }} />
       </div>
 
       <button
         type="button"
         onClick={() => setState((s) => (s ? { ...s, flipped: true } : s))}
         disabled={state.flipped}
-        className="relative flex min-h-[300px] w-full flex-col items-center justify-center overflow-hidden rounded-3xl border border-line bg-surface p-8 text-center shadow-raised disabled:cursor-default"
+        className="relative flex min-h-[300px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface p-8 text-center shadow-raised disabled:cursor-default"
         aria-label={state.flipped ? "Answer shown" : "Show answer"}
       >
-        <span className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-violet-500 via-purple-500 to-fuchsia-500" aria-hidden />
+        <span className="absolute inset-x-0 top-0 h-1.5 bg-forest-900" aria-hidden />
         <span
           className={cn(
             "absolute right-4 top-4 rounded-full px-2 py-0.5 text-[11px] font-bold capitalize",
-            card.status === "new" ? "bg-blue-50 text-blue-700" : "bg-violet-50 text-violet-700",
+            card.status === "new" ? "bg-blue-50 text-blue-700" : "bg-indigo-50 text-indigo-700",
           )}
         >
           {card.status}
@@ -170,7 +170,7 @@ export function Reviewer({ deckId }: { deckId: number | null }) {
         <p className="text-2xl font-extrabold leading-snug text-forest-950 sm:text-3xl">{card.front}</p>
         {state.flipped ? (
           <div className="mt-6 w-full border-t border-dashed border-line pt-6">
-            <p className="text-lg font-semibold text-violet-800">{card.back}</p>
+            <p className="text-lg font-semibold text-indigo-800">{card.back}</p>
             {card.example && <p className="mt-3 text-sm italic text-muted">{card.example}</p>}
           </div>
         ) : (

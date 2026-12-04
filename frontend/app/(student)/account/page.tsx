@@ -43,10 +43,10 @@ export default async function AccountPage() {
               ))}
             </ul>
           </div>
-          <div className="mt-3 rounded-2xl border border-dashed border-orange-200 bg-orange-50/60 p-4">
+          <div className="mt-3 rounded-2xl border border-dashed border-amber-200 bg-amber-50/60 p-4">
             <p className="flex items-center gap-2 font-bold text-forest-950">
-              <Crown className="h-4 w-4 text-orange-600" aria-hidden /> Premium
-              <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-bold uppercase text-orange-700">Coming soon</span>
+              <Crown className="h-4 w-4 text-amber-600" aria-hidden /> Premium
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold uppercase text-amber-700">Coming soon</span>
             </p>
             <p className="mt-1 text-sm text-muted">Study plans, full lesson library and flashcards. Everything you use today stays free.</p>
           </div>
@@ -63,7 +63,7 @@ export default async function AccountPage() {
                 <span
                   className={cn(
                     "grid h-10 w-10 shrink-0 place-items-center rounded-xl",
-                    a.earned ? "bg-linear-to-br from-amber-400 to-orange-500 text-white" : "bg-sage-100 text-sage-500",
+                    a.earned ? "bg-amber-500 text-white" : "bg-sage-100 text-sage-500",
                   )}
                 >
                   {a.earned ? <Award className="h-5 w-5" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
@@ -105,7 +105,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <Card id={id} className="relative scroll-mt-20 overflow-hidden rounded-3xl">
+    <Card id={id} className="relative scroll-mt-20 overflow-hidden rounded-2xl">
       <span className={cn("absolute inset-x-0 top-0 h-1", hue.line)} aria-hidden />
       <div className="flex items-center gap-3 border-b border-line px-5 py-4">
         <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl", hue.tile)}>{icon}</span>

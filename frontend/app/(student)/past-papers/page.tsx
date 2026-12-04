@@ -23,7 +23,7 @@ export default async function PastPapersPage() {
   return (
     <div className="space-y-6">
       {/* Hero: highlighted on purpose */}
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-amber-500 via-orange-500 to-rose-500 px-6 py-8 text-white sm:px-10">
+      <section className="relative overflow-hidden rounded-2xl bg-forest-900 px-6 py-8 text-white sm:px-10">
         <span className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-white/15" aria-hidden />
         <span className="pointer-events-none absolute -bottom-20 right-32 h-44 w-44 rounded-full bg-white/10" aria-hidden />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -32,7 +32,7 @@ export default async function PastPapersPage() {
               <Star className="h-3.5 w-3.5 fill-current" aria-hidden /> Most important practice
             </p>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Practice Past Papers</h1>
-            <p className="mt-2 text-base text-orange-50 sm:text-lg">
+            <p className="mt-2 text-base text-blue-50 sm:text-lg">
               Real {data.category.name} papers, timed exactly like the test. Nothing prepares you better for exam day.
             </p>
           </div>
@@ -45,7 +45,7 @@ export default async function PastPapersPage() {
                 <p className="tabular text-2xl font-bold">
                   {data.totals.solved}/{data.totals.papers}
                 </p>
-                <p className="text-orange-50">papers solved</p>
+                <p className="text-blue-50">papers solved</p>
                 {best !== null && <p className="mt-1 font-semibold">Best score {best}%</p>}
               </div>
             </div>
@@ -61,7 +61,7 @@ export default async function PastPapersPage() {
           { icon: TrendingUp, title: "Find your gaps", body: "Wrong answers go to your Mistake Notebook to revise later." },
         ].map(({ icon: Icon, title, body }) => (
           <div key={title} className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-orange-600 ring-1 ring-amber-200">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-amber-600 ring-1 ring-amber-200">
               <Icon className="h-5 w-5" aria-hidden />
             </span>
             <div>
@@ -85,8 +85,8 @@ export default async function PastPapersPage() {
         </div>
 
         {data.papers.length === 0 ? (
-          <div className="flex flex-col items-center rounded-3xl border border-dashed border-amber-300 bg-white px-6 py-14 text-center">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-orange-600">
+          <div className="flex flex-col items-center rounded-2xl border border-dashed border-amber-300 bg-white px-6 py-14 text-center">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-amber-600">
               <ScrollText className="h-7 w-7" aria-hidden />
             </span>
             <p className="mt-4 text-lg font-bold text-slate-900">Past papers for {data.category.code} are coming soon</p>
@@ -106,10 +106,10 @@ export default async function PastPapersPage() {
               const tone = p.best !== null ? scoreTone(p.best) : null;
               return (
                 <li key={p.id} className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
-                  <span className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-amber-500 to-orange-500" aria-hidden />
+                  <span className="absolute inset-x-0 top-0 h-1 bg-amber-500" aria-hidden />
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-linear-to-br from-amber-500 to-orange-600 text-white">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber-600 text-white">
                         {p.year ? <span className="tabular text-sm font-extrabold">{String(p.year).slice(2)}&apos;</span> : <ScrollText className="h-5 w-5" aria-hidden />}
                       </span>
                       {p.best !== null ? (
@@ -117,7 +117,7 @@ export default async function PastPapersPage() {
                           <Award className="h-3.5 w-3.5" aria-hidden /> Best {p.best}%
                         </span>
                       ) : i === 0 ? (
-                        <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-700">Start here</span>
+                        <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">Start here</span>
                       ) : null}
                     </div>
                     <h3 className="mt-4 text-lg font-bold leading-snug text-slate-900">{p.title}</h3>

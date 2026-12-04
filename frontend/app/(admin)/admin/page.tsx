@@ -107,7 +107,7 @@ export default async function AdminHome() {
   return (
     <div className="space-y-6">
       {/* Banner */}
-      <section className="relative overflow-hidden rounded-2xl bg-linear-to-br from-blue-600 via-blue-600 to-indigo-600 px-6 py-7 text-white sm:px-8">
+      <section className="relative overflow-hidden rounded-2xl bg-forest-900 px-6 py-7 text-white sm:px-8">
         <span className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10" aria-hidden />
         <span className="pointer-events-none absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-indigo-400/20" aria-hidden />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -221,7 +221,7 @@ export default async function AdminHome() {
                         </div>
                         <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
                           <div
-                            className={cn("h-full rounded-full bg-linear-to-r", gi ? "from-cyan-500 to-blue-500" : "from-indigo-500 to-blue-500")}
+                            className={cn("h-full rounded-full", gi ? "bg-sky-500" : "bg-forest-900")}
                             style={{ width: `${Math.max(4, (r.count / max) * 100)}%` }}
                           />
                         </div>
@@ -274,7 +274,7 @@ const KPI = {
   blue: { bar: "bg-blue-500", chip: "bg-blue-50 text-blue-600", text: "text-blue-700" },
   emerald: { bar: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-600", text: "text-emerald-700" },
   amber: { bar: "bg-amber-500", chip: "bg-amber-50 text-amber-600", text: "text-amber-700" },
-  violet: { bar: "bg-violet-500", chip: "bg-violet-50 text-violet-600", text: "text-violet-700" },
+  violet: { bar: "bg-indigo-500", chip: "bg-indigo-50 text-indigo-600", text: "text-indigo-700" },
   sky: { bar: "bg-sky-500", chip: "bg-sky-50 text-sky-600", text: "text-sky-700" },
   rose: { bar: "bg-rose-500", chip: "bg-rose-50 text-rose-600", text: "text-rose-700" },
 } as const;
@@ -282,15 +282,15 @@ const KPI = {
 const TAG = {
   rose: "bg-rose-50 text-rose-700",
   blue: "bg-blue-50 text-blue-700",
-  violet: "bg-violet-50 text-violet-700",
+  violet: "bg-indigo-50 text-indigo-700",
   amber: "bg-amber-50 text-amber-800",
 } as const;
 
 const QUICK = {
-  blue: "bg-linear-to-br from-blue-500 to-blue-700",
-  violet: "bg-linear-to-br from-violet-500 to-indigo-600",
-  sky: "bg-linear-to-br from-sky-500 to-blue-600",
-  emerald: "bg-linear-to-br from-emerald-500 to-teal-600",
-  indigo: "bg-linear-to-br from-indigo-500 to-purple-600",
-  rose: "bg-linear-to-br from-rose-500 to-red-600",
+  blue: "bg-forest-900",
+  violet: "bg-indigo-600",
+  sky: "bg-sky-600",
+  emerald: "bg-teal-600",
+  indigo: "bg-indigo-600",
+  rose: "bg-rose-600",
 } as const;

@@ -87,7 +87,7 @@ export function QuizBuilder({ category, subjects }: { category: string; subjects
                 onClick={() => setCount(n)}
                 className={cn(
                   "tabular h-9 flex-1 rounded-lg text-sm font-bold transition-colors",
-                  count === n ? "bg-linear-to-r from-blue-600 to-indigo-600 text-white" : "text-ink-soft hover:bg-white",
+                  count === n ? "bg-forest-900 text-white" : "text-ink-soft hover:bg-white",
                 )}
               >
                 {n}
@@ -107,7 +107,7 @@ export function QuizBuilder({ category, subjects }: { category: string; subjects
                 onClick={() => setLevel(l.v)}
                 className={cn(
                   "h-9 flex-1 rounded-lg text-sm font-bold transition-colors",
-                  level === l.v ? "bg-linear-to-r from-violet-600 to-fuchsia-600 text-white" : "text-ink-soft hover:bg-white",
+                  level === l.v ? "bg-forest-900 text-white" : "text-ink-soft hover:bg-white",
                 )}
               >
                 {l.label}

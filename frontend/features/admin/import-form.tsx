@@ -52,9 +52,9 @@ interface LessonSummary {
 }
 
 const PURPOSES: { key: Purpose; title: string; body: string; icon: typeof ListChecks; tone: string }[] = [
-  { key: "bank", title: "Practice, quizzes & mocks", body: "MCQs for the question bank", icon: ListChecks, tone: "from-blue-500 to-indigo-600" },
-  { key: "past_paper", title: "Past paper", body: "A real paper, solved timed", icon: ScrollText, tone: "from-amber-500 to-orange-600" },
-  { key: "lesson", title: "Learning lesson", body: "Tips, tricks & explanations", icon: BookOpen, tone: "from-emerald-500 to-teal-600" },
+  { key: "bank", title: "Practice, quizzes & mocks", body: "MCQs for the question bank", icon: ListChecks, tone: "bg-forest-50 text-forest-900 ring-1 ring-inset ring-forest-100" },
+  { key: "past_paper", title: "Past paper", body: "A real paper, solved timed", icon: ScrollText, tone: "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-100" },
+  { key: "lesson", title: "Learning lesson", body: "Tips, tricks & explanations", icon: BookOpen, tone: "bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-100" },
 ];
 
 const MCQ_ACCEPT = ".pdf,.docx,.doc,.txt,.csv,.xlsx";
@@ -216,7 +216,7 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
                 on ? "border-blue-500 ring-2 ring-blue-500/20" : "border-slate-200 hover:border-slate-300",
               )}
             >
-              <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-linear-to-br text-white", tone)}>
+              <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-xl", tone)}>
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <span className="min-w-0">
@@ -521,7 +521,7 @@ function McqResult({
                 <p className="mb-1 flex flex-wrap items-center gap-1.5 text-xs">
                   <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">{p.subject}</span>
                   {p.auto && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-1.5 py-0.5 font-semibold text-indigo-700">
                       <Sparkles className="h-3 w-3" aria-hidden /> detected
                     </span>
                   )}
@@ -623,7 +623,7 @@ function LessonResult({ s, busy, onPublish, published }: { s: LessonSummary; bus
               <p className="font-semibold text-slate-900">{p.title}</p>
               <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
                 <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">{p.subject}</span>
-                {p.auto && <span className="rounded-md bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">detected</span>}
+                {p.auto && <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 font-semibold text-indigo-700">detected</span>}
                 {p.minutes} min · {p.blocks} blocks · {p.kinds.join(", ")}
               </p>
             </div>

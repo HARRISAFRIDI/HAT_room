@@ -26,10 +26,10 @@ export default async function QuizzesPage() {
         description="Short, focused quizzes with instant feedback, explanations and a score at the end."
       />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <Card className="relative overflow-hidden rounded-3xl p-5 sm:p-7">
-          <span className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-sky-500 via-blue-500 to-indigo-500" aria-hidden />
+        <Card className="relative overflow-hidden rounded-2xl p-5 sm:p-7">
+          <span className="absolute inset-x-0 top-0 h-1 bg-sky-500" aria-hidden />
           <div className="mb-6 flex items-center gap-3">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-linear-to-br from-sky-500 to-blue-600 text-white shadow-[0_6px_14px_-4px_rgb(14_165_233/0.6)]">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-600 text-white shadow-sm">
               <Zap className="h-6 w-6" aria-hidden />
             </span>
             <div>
@@ -41,11 +41,11 @@ export default async function QuizzesPage() {
         </Card>
 
         <div className="min-w-0 space-y-6">
-          <Card className="overflow-hidden rounded-3xl">
+          <Card className="overflow-hidden rounded-2xl">
             <CardHeader
               title={
                 <span className="flex items-center gap-2">
-                  <BarChart3 className="h-4 w-4 text-violet-600" aria-hidden /> Your quiz scores
+                  <BarChart3 className="h-4 w-4 text-indigo-600" aria-hidden /> Your quiz scores
                 </span>
               }
             />
@@ -76,7 +76,7 @@ export default async function QuizzesPage() {
             )}
           </Card>
 
-          <Card className="rounded-3xl p-5">
+          <Card className="rounded-2xl p-5">
             <h3 className="text-base font-bold">Performance by subject</h3>
             {stats.strong_subjects.length === 0 && stats.weak_subjects.length === 0 ? (
               <p className="mt-2 text-sm text-muted">Answer at least 5 questions in a subject to see how you are doing.</p>

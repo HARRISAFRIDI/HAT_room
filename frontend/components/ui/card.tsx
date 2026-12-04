@@ -112,10 +112,10 @@ export function StatTile({
 }) {
   const color = { neutral: "text-blue-700", success: "text-success", danger: "text-danger", gold: "text-gold-700" }[tone];
   const accent = {
-    neutral: "bg-linear-to-r from-blue-500 to-indigo-500",
-    success: "bg-linear-to-r from-emerald-500 to-teal-500",
-    danger: "bg-linear-to-r from-rose-500 to-red-500",
-    gold: "bg-linear-to-r from-amber-400 to-orange-500",
+    neutral: "bg-forest-900",
+    success: "bg-teal-500",
+    danger: "bg-rose-500",
+    gold: "bg-amber-500",
   }[tone];
   return (
     <div className="relative overflow-hidden rounded-2xl border border-line bg-surface px-4 py-3.5 shadow-card">

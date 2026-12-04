@@ -8,16 +8,17 @@
   /* Web font for the few Urdu phrases (landing page, dashboard). */
   --font-urdu-web: var(--font-nastaliq), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", serif;
 
-  /* Light blue theme from the Google Stitch design system ("HATroom light blue theme").
+  /* Professional theme anchored on the logo blue (#1E5FD6), with navy text and
+     slate neutrals (ui-ux-pro-max: Minimalism & Swiss Style, education / SaaS).
      Token names (forest/gold/sage) are kept so no component classes change:
      forest = brand blue, gold = amber accent, sage = slate neutrals. */
   --color-forest-950: #0f172a; /* deep navy: headings */
-  --color-forest-900: #2563eb; /* royal blue: primary buttons */
-  --color-forest-800: #1d4ed8; /* button hover */
-  --color-forest-700: #1d4ed8; /* links, icons, Urdu phrases */
-  --color-forest-600: #3b82f6;
-  --color-forest-100: #dbeafe; /* light panel borders */
-  --color-forest-50: #eff6ff;  /* light blue fills */
+  --color-forest-900: #1e5fd6; /* logo blue: primary buttons (5.6:1 on white) */
+  --color-forest-800: #184fb5; /* button hover */
+  --color-forest-700: #1a56c4; /* links, icons, Urdu phrases */
+  --color-forest-600: #3a78e0;
+  --color-forest-100: #d6e3fa; /* light panel borders */
+  --color-forest-50: #eef3fd;  /* light blue fills */
 
   --color-sage-500: #94a3b8;
   --color-sage-300: #cbd5e1;
@@ -30,13 +31,13 @@
   --color-gold-200: #fde68a;
   --color-gold-100: #fef3c7;
 
-  --color-paper: #f5f8ff;
+  --color-paper: #f7f9fc;
   --color-surface: #ffffff;
   --color-line: #e2e8f0;
   --color-line-strong: #cbd5e1;
   --color-ink: #0f172a;
   --color-ink-soft: #334155;
-  --color-muted: #556275;
+  --color-muted: #526072;
 
   --color-success: #15803d;
   --color-success-soft: #dcfce7;
@@ -50,9 +51,9 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 2px 8px -2px rgb(15 23 42 / 0.06);
-  --shadow-hover: 0 14px 28px -10px rgb(37 99 235 / 0.22), 0 3px 8px rgb(15 23 42 / 0.06);
-  --shadow-raised: 0 4px 16px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.04);
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-hover: 0 8px 20px -8px rgb(15 23 42 / 0.14), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-raised: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 1px 3px rgb(15 23 42 / 0.05);
 }
 
 @layer base {
@@ -71,12 +72,16 @@
     background: var(--color-forest-100);
     color: var(--color-forest-950);
   }
+  button:not(:disabled), [role="button"], a[href], label[for], summary {
+    cursor: pointer;
+  }
   :focus-visible {
     outline: 2px solid var(--color-forest-600);
     outline-offset: 2px;
   }
   h1, h2, h3, h4 {
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
     color: var(--color-forest-950);
   }
 }

@@ -11,7 +11,7 @@ import { hueAt } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 
 /** Section colours for the weightage bar, in order. */
-const SEG = ["bg-blue-500", "bg-violet-500", "bg-emerald-500", "bg-orange-500", "bg-sky-500", "bg-rose-500"];
+const SEG = ["bg-blue-500", "bg-indigo-500", "bg-emerald-500", "bg-amber-500", "bg-sky-500", "bg-rose-500"];
 
 export async function generateMetadata({ params }: { params: Promise<{ exam: string }> }): Promise<Metadata> {
   const { exam } = await params;
@@ -44,7 +44,7 @@ export default async function ExamPage({ params }: { params: Promise<{ exam: str
               key={c.id}
               href={`/prepare/${exam.code.toLowerCase()}/${c.code.toLowerCase()}`}
               className={cn(
-                "group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-card transition-[transform,border-color] duration-200 hover:-translate-y-1",
+                "group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-[transform,border-color] duration-200 hover:-translate-y-1",
                 hue.hover,
               )}
             >

@@ -15,7 +15,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   ]);
   const initialExam = (sp.exam ?? me.target_exam ?? "").toUpperCase();
   return (
-    <div className="min-h-dvh bg-linear-to-br from-blue-50 via-white to-violet-50">
+    <div className="min-h-dvh bg-paper">
       <div className="mx-auto flex max-w-4xl flex-col px-4 py-6 sm:px-6 sm:py-10">
         <Logo href="/onboarding" />
         <OnboardingWizard

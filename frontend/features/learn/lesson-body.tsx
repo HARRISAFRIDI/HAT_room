@@ -33,14 +33,14 @@ export type CalloutKind =
 
 export const CALLOUT: Record<CalloutKind, { label: string; icon: typeof Zap; box: string; chip: string; title: string }> = {
   tip: { label: "Tip", icon: Lightbulb, box: "border-emerald-200 bg-emerald-50/70", chip: "bg-emerald-500", title: "text-emerald-800" },
-  trick: { label: "Shortcut trick", icon: Zap, box: "border-violet-200 bg-violet-50/70", chip: "bg-violet-500", title: "text-violet-800" },
+  trick: { label: "Shortcut trick", icon: Zap, box: "border-indigo-200 bg-indigo-50/70", chip: "bg-indigo-500", title: "text-indigo-800" },
   definition: { label: "Definition", icon: BookMarked, box: "border-blue-200 bg-blue-50/70", chip: "bg-blue-500", title: "text-blue-800" },
   formula: { label: "Formula", icon: Sigma, box: "border-indigo-200 bg-indigo-50/70", chip: "bg-indigo-500", title: "text-indigo-800" },
   note: { label: "Note", icon: Info, box: "border-sky-200 bg-sky-50/70", chip: "bg-sky-500", title: "text-sky-800" },
   remember: { label: "Remember", icon: Brain, box: "border-amber-200 bg-amber-50/70", chip: "bg-amber-500", title: "text-amber-800" },
   mistake: { label: "Common mistake", icon: AlertTriangle, box: "border-rose-200 bg-rose-50/70", chip: "bg-rose-500", title: "text-rose-800" },
   example: { label: "Example", icon: PencilLine, box: "border-slate-200 bg-white", chip: "bg-slate-700", title: "text-slate-800" },
-  question: { label: "Try this", icon: HelpCircle, box: "border-orange-200 bg-orange-50/70", chip: "bg-orange-500", title: "text-orange-800" },
+  question: { label: "Try this", icon: HelpCircle, box: "border-amber-200 bg-amber-50/70", chip: "bg-amber-500", title: "text-amber-800" },
   solution: { label: "Solution", icon: PencilLine, box: "border-emerald-200 bg-white", chip: "bg-emerald-600", title: "text-emerald-800" },
 };
 

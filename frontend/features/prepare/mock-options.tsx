@@ -14,10 +14,10 @@ export function MockOptions({ ov, heading = "Choose how to prepare" }: { ov: Cat
       <section className="mb-10">
         {heading && <h2 className="mb-3 text-sm font-bold text-muted">{heading}</h2>}
         <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-          <Card className="relative overflow-hidden rounded-3xl border-indigo-100 bg-linear-to-br from-blue-50 via-indigo-50 to-violet-100 p-6 shadow-card sm:p-7">
+          <Card className="relative overflow-hidden rounded-2xl border-forest-100 bg-forest-50 p-6 shadow-card sm:p-7">
             <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgb(196_181_253/0.45),transparent_40%)]" aria-hidden />
-            <Timer className="pointer-events-none absolute -bottom-6 right-4 h-36 w-36 text-indigo-500/10" aria-hidden />
-            <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-linear-to-br from-blue-500 to-indigo-600 text-white shadow-[0_6px_14px_-4px_rgb(79_70_229/0.6)]">
+            <Timer className="pointer-events-none absolute -bottom-6 right-4 h-36 w-36 text-forest-900/10" aria-hidden />
+            <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-forest-900 text-white shadow-sm">
               <Timer className="h-6 w-6" aria-hidden />
             </span>
             <p className="relative mt-4 text-sm font-semibold text-indigo-700">Full mock test</p>
@@ -47,9 +47,9 @@ export function MockOptions({ ov, heading = "Choose how to prepare" }: { ov: Cat
 
           <div className="space-y-4">
             {ov.mocks.length > 0 && (
-              <Card className="overflow-hidden rounded-3xl">
-                <p className="flex items-center gap-3 border-b border-line bg-linear-to-r from-emerald-50 to-white px-5 py-3.5 text-sm font-bold text-forest-950">
-                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-linear-to-br from-emerald-500 to-teal-600 text-white">
+              <Card className="overflow-hidden rounded-2xl">
+                <p className="flex items-center gap-3 border-b border-line bg-teal-50 px-5 py-3.5 text-sm font-bold text-forest-950">
+                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-teal-600 text-white">
                     <FileText className="h-4 w-4" aria-hidden />
                   </span>
                   Fixed mock papers
@@ -78,10 +78,10 @@ export function MockOptions({ ov, heading = "Choose how to prepare" }: { ov: Cat
               </Card>
             )}
             {ov.essays && (
-              <Card className="relative overflow-hidden rounded-3xl border-orange-100 bg-linear-to-br from-amber-50 via-white to-orange-50 p-5">
-                <span className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-amber-500 to-orange-500" aria-hidden />
+              <Card className="relative overflow-hidden rounded-2xl border-amber-100 bg-amber-50 p-5">
+                <span className="absolute inset-x-0 top-0 h-1 bg-amber-500" aria-hidden />
                 <p className="flex items-center gap-3 text-sm font-bold text-forest-950">
-                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-linear-to-br from-amber-500 to-orange-600 text-white">
+                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-amber-600 text-white">
                     <PenLine className="h-4 w-4" aria-hidden />
                   </span>
                   Essay practice

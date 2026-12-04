@@ -13,10 +13,10 @@ import { cn, formatDate } from "@/lib/utils";
 export const metadata: Metadata = { title: "Mistake Notebook" };
 
 const TABS = [
-  { key: undefined, label: "All", icon: NotebookPen, tone: "from-blue-600 to-indigo-600" },
-  { key: "wrong", label: "Wrong", icon: XCircle, tone: "from-rose-500 to-pink-600" },
-  { key: "skipped", label: "Skipped", icon: CircleSlash, tone: "from-slate-500 to-slate-700" },
-  { key: "flagged", label: "Flagged", icon: Flag, tone: "from-amber-500 to-orange-600" },
+  { key: undefined, label: "All", icon: NotebookPen, tone: "bg-forest-50 text-forest-900 ring-1 ring-inset ring-forest-100" },
+  { key: "wrong", label: "Wrong", icon: XCircle, tone: "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-100" },
+  { key: "skipped", label: "Skipped", icon: CircleSlash, tone: "bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200" },
+  { key: "flagged", label: "Flagged", icon: Flag, tone: "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-100" },
 ] as const;
 
 const KIND_BADGE: Record<MistakeItem["kind"], string> = {
@@ -80,7 +80,7 @@ export default async function MistakesPage({
                 active ? "border-blue-300 bg-blue-50 shadow-card" : "border-line bg-surface hover:border-blue-200",
               )}
             >
-              <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-linear-to-br text-white", t.tone)}>
+              <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl", t.tone)}>
                 <t.icon className="h-5 w-5" aria-hidden />
               </span>
               <span>
@@ -103,7 +103,7 @@ export default async function MistakesPage({
       </div>
 
       {data.items.length === 0 ? (
-        <Card className="rounded-3xl">
+        <Card className="rounded-2xl">
           <EmptyState
             icon={<NotebookPen className="h-5 w-5" />}
             title={data.counts.all === 0 ? "Your notebook is empty" : "Nothing here"}
