@@ -25,7 +25,7 @@ export default async function LearnPage() {
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p className="flex items-center gap-2 text-sm font-semibold text-blue-50">
-              <BookOpen className="h-4 w-4" aria-hidden /> Learn · {me.preferred_category}
+              <BookOpen className="h-4 w-4" aria-hidden /> Learn · {me.preferred_category_name ?? me.preferred_category}
             </p>
             <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Understand, then practise</h1>
             <p className="mt-2 text-blue-50">
@@ -70,7 +70,7 @@ export default async function LearnPage() {
           </span>
           <p className="mt-4 text-lg font-bold text-slate-900">Lessons are on the way</p>
           <p className="mt-1 max-w-md text-sm text-slate-500">
-            Your teachers are adding lessons for {me.preferred_category}. Until then, practise by subject and read the explanation after each answer.
+            Your teachers are adding lessons for {me.preferred_category_name ?? me.preferred_category}. Until then, practise by subject and read the explanation after each answer.
           </p>
           <LinkButton href="/practice" className="mt-5">
             Practise by subject

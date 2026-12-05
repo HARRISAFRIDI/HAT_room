@@ -66,7 +66,7 @@ export function CreateMockForm({ categories }: { categories: { code: string; nam
         </Select>
       </Field>
       <Field label="Title" htmlFor="title">
-        <Input id="title" name="title" required minLength={2} placeholder="e.g. HAT-I Mock Paper 1" />
+        <Input id="title" name="title" required minLength={2} placeholder="e.g. HAT-ENGINEERING (MS) Mock Paper 1" />
       </Field>
       <Field label="Description (optional)" htmlFor="description">
         <Textarea id="description" name="description" rows={2} />

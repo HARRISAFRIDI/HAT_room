@@ -76,7 +76,7 @@ export default async function PastPapersPage() {
       <section>
         <div className="mb-3 flex items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Papers for {data.category.code}</h2>
+            <h2 className="text-lg font-bold text-slate-900">Papers for {data.category.name}</h2>
             <p className="text-sm text-slate-500">Only papers for your category are shown. Answers appear after you submit.</p>
           </div>
           <Link href="/account#track" className="text-sm font-semibold text-blue-700 hover:underline">
@@ -89,7 +89,7 @@ export default async function PastPapersPage() {
             <span className="grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-amber-600">
               <ScrollText className="h-7 w-7" aria-hidden />
             </span>
-            <p className="mt-4 text-lg font-bold text-slate-900">Past papers for {data.category.code} are coming soon</p>
+            <p className="mt-4 text-lg font-bold text-slate-900">Past papers for {data.category.name} are coming soon</p>
             <p className="mt-1 max-w-md text-sm text-slate-500">
               We are adding real papers for your category. Meanwhile, a full mock test follows the same pattern and timing.
             </p>

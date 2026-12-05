@@ -11,6 +11,8 @@ export interface Me {
   city: string | null;
   role: "student" | "admin";
   preferred_category: string | null;
+  /** Display name of the track, e.g. HAT-ENGINEERING (MS). */
+  preferred_category_name?: string | null;
   target_exam: "HAT" | "USAT" | null;
   daily_goal: number;
   created_at: string;
@@ -366,6 +368,7 @@ export interface StudyPlan {
   exam_date: string | null;
   daily_minutes: number;
   category: string;
+  category_name?: string | null;
   matches_track: boolean;
   today: number;
   finished: boolean;

@@ -23,7 +23,7 @@ export function MockOptions({ ov, heading = "Choose how to prepare" }: { ov: Cat
             <p className="relative mt-4 text-sm font-semibold text-indigo-700">Full mock test</p>
             <h3 className="relative mt-1 text-2xl font-extrabold text-forest-950">Real exam conditions</h3>
             <p className="relative mt-1.5 max-w-lg text-sm text-ink-soft">
-              {ov.total_mcqs} MCQs in {c.mcq_duration_min} minutes with the official {c.code} weightage
+              {ov.total_mcqs} MCQs in {c.mcq_duration_min} minutes with the official {c.name} weightage
               {ov.essays ? `, then two essays in ${ov.essays.duration_min} minutes (type them, or write on paper and self-score)` : ""}.
               Refreshing the page will not stop the timer or lose your answers.
             </p>
@@ -39,7 +39,7 @@ export function MockOptions({ ov, heading = "Choose how to prepare" }: { ov: Cat
               size="lg"
               className="relative mt-6"
               disabled={ov.total_available === 0}
-              confirmText={`Start the ${c.code} full mock now? The ${c.mcq_duration_min}-minute timer starts immediately.`}
+              confirmText={`Start the ${c.name} full mock now? The ${c.mcq_duration_min}-minute timer starts immediately.`}
             >
               Start full mock
             </StartButton>

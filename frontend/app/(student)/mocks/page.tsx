@@ -11,9 +11,9 @@ export default async function MocksPage() {
   return (
     <>
       <PageHeader
-        eyebrow={`${ov.exam.code} · ${ov.category.code}`}
+        eyebrow={`${ov.exam.code} · ${ov.category.name}`}
         title="Mock Tests"
-        description={`Full-length papers with the official ${ov.category.code} sections, number of questions and timing.`}
+        description={`Full-length papers with the official ${ov.category.name} sections, number of questions and timing.`}
       />
       <MockOptions ov={ov} heading={null} />
     </>

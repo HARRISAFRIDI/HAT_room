@@ -32,7 +32,7 @@ export default async function StudyPlansPage() {
     return (
       <>
         <PageHeader
-          eyebrow={`${me.target_exam} · ${me.preferred_category}`}
+          eyebrow={`${me.target_exam} · ${me.preferred_category_name ?? me.preferred_category}`}
           title="Study Plans"
           description="Get a day-by-day plan for your test: what to practise, when to take mocks and when to revise."
         />
@@ -54,7 +54,7 @@ export default async function StudyPlansPage() {
   return (
     <>
       <PageHeader
-        eyebrow={`${plan.category} · ${plan.kind === "custom" ? "Custom" : `${plan.kind}-day`} plan`}
+        eyebrow={`${plan.category_name ?? plan.category} · ${plan.kind === "custom" ? "Custom" : `${plan.kind}-day`} plan`}
         title="Study Plan"
         description={`${fmt(plan.start_date)} to ${fmt(plan.end_date)} · about ${plan.daily_minutes} minutes a day`}
         action={<DeletePlanButton />}
@@ -63,7 +63,7 @@ export default async function StudyPlansPage() {
       {!plan.matches_track && (
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-          This plan is for {plan.category}, but your track is now {me.preferred_category}. Create a new plan below to match it.
+          This plan is for {plan.category_name ?? plan.category}, but your track is now {me.preferred_category_name ?? me.preferred_category}. Create a new plan below to match it.
         </div>
       )}
 

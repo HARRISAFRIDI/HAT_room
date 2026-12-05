@@ -166,8 +166,7 @@ export function OnboardingWizard({
                         <Target className="h-5 w-5" aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block font-extrabold text-forest-950">{c.code}</span>
-                        {c.name !== c.code && <span className="block truncate text-xs text-muted">{c.name}</span>}
+                        <span className="block font-extrabold text-forest-950">{c.name}</span>
                       </span>
                       {selected && <Check className="h-5 w-5 shrink-0 text-blue-600" aria-hidden />}
                     </span>

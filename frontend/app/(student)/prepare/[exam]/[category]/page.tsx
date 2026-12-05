@@ -33,7 +33,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ exam:
         items={[
           { href: "/dashboard", label: "Dashboard" },
           { href: `/prepare/${examSlug}`, label: ov.exam.code },
-          { label: c.code },
+          { label: c.name },
         ]}
       />
       <PageHeader

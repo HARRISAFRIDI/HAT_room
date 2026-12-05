@@ -212,7 +212,7 @@ async def run_import(
         if cat is None:
             raise bad_request("Choose the category this past paper belongs to.")
         if not (paper_title or "").strip():
-            raise bad_request("Give the past paper a title, for example 'HAT-I Past Paper 2024'.")
+            raise bad_request("Give the past paper a title, for example 'HAT-ENGINEERING (MS) Past Paper 2024'.")
     exam_for_scope = t.exam_by_code.get((default_exam or "").upper())
     allowed = _allowed_subjects(t, exam_for_scope["id"] if exam_for_scope else None, cat)
     if default_subject and _resolve_subject(t, default_subject) is None:
@@ -274,7 +274,7 @@ async def run_import(
         if subject_id is None and raw_subject:
             problems.append(f"unknown subject '{raw_subject}'")
         elif subject_id is not None and cat is not None and subject_id not in allowed.values():
-            problems.append(f"{t.subjects[subject_id]['name']} is not part of {cat['code']}")
+            problems.append(f"{t.subjects[subject_id]['name']} is not part of {cat['name']}")
         elif subject_id is None:
             blob = " ".join(r.get(f, "") for f in ("stem", "option_a", "option_b", "option_c", "option_d"))
             subject_id = subject_detect.classify(blob, allowed)

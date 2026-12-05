@@ -88,8 +88,7 @@ export default async function DashboardPage() {
             </p>
             <h1 className="mt-1 text-2xl font-extrabold text-white sm:text-4xl">Welcome back, {firstName}</h1>
             <p className="mt-2 max-w-xl text-blue-50/90">
-              Your {cat.exam} preparation for <span className="font-bold text-white">{cat.code}</span>
-              {cat.name !== cat.code ? ` (${cat.name})` : ""}.{" "}
+              Your {cat.exam} preparation for <span className="font-bold text-white">{cat.name}</span>.{" "}
               {ov.streak.active_today ? "Great work today, keep going." : "Answer a few questions today to keep your streak."}
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -157,7 +156,7 @@ export default async function DashboardPage() {
             <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-blue-50">
               <Star className="h-3.5 w-3.5 fill-current" aria-hidden /> Most important practice
             </p>
-            <p className="text-lg font-extrabold">Practice past papers for {cat.code}</p>
+            <p className="text-lg font-extrabold">Practice past papers for {cat.name}</p>
             <p className="text-sm text-blue-50">
               {ov.past_papers.available
                 ? `${ov.past_papers.solved} of ${ov.past_papers.available} solved · real papers, real timing`
@@ -415,7 +414,7 @@ export default async function DashboardPage() {
                 <h3 className="flex items-center gap-2 text-base font-bold">
                   <CalendarCheck className="h-4 w-4 text-blue-600" aria-hidden /> Study plan
                 </h3>
-                <p className="mt-1 text-sm text-muted">Get a 30-day, 14-day or custom plan for {cat.code}: what to do every day, built around your weak subjects.</p>
+                <p className="mt-1 text-sm text-muted">Get a 30-day, 14-day or custom plan for {cat.name}: what to do every day, built around your weak subjects.</p>
                 <LinkButton href="/study-plans" size="sm" className="mt-4">
                   Make my plan <ArrowRight className="h-4 w-4" aria-hidden />
                 </LinkButton>

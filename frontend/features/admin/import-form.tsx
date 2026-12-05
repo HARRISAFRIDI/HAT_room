@@ -274,7 +274,7 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
         setDone(`${r.updated} lesson${r.updated === 1 ? "" : "s"} published. Students see them in Learn now.`);
       } else if (kind === "paper" && mcq?.paper_id) {
         await api(`/admin/mock-tests/${mcq.paper_id}`, { method: "PATCH", body: { status: "published" } });
-        setDone(`Past paper published. ${cat?.code ?? ""} students can solve it now.`);
+        setDone(`Past paper published. ${cat?.name ?? ""} students can solve it now.`);
       } else {
         // One batch, or every imported batch that is not published yet.
         const batches = batch
@@ -409,7 +409,7 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
           {purpose === "past_paper" && (
             <div className="space-y-3 rounded-xl bg-amber-50/60 p-4 ring-1 ring-amber-200">
               <Field label="Paper title" htmlFor="ptitle">
-                <Input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={`e.g. ${cat?.code ?? "HAT-I"} Past Paper 2024`} maxLength={160} />
+                <Input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={`e.g. ${cat?.name ?? "HAT-ENGINEERING (MS)"} Past Paper 2024`} maxLength={160} />
               </Field>
               <p className="text-xs font-semibold text-amber-900">Optional details students will see on the paper</p>
               <div className="grid gap-3 sm:grid-cols-4">

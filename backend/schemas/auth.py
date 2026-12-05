@@ -58,6 +58,7 @@ class MeOut(ORM):
     city: str | None
     role: str
     preferred_category: str | None = None
+    preferred_category_name: str | None = None
     target_exam: str | None = None
     daily_goal: int = 20
     created_at: datetime

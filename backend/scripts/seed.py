@@ -51,11 +51,11 @@ SUBJECTS = [
 ]
 
 HAT_CATEGORIES = [
-    ("HAT-I", "HAT-I", ["Engineering and Technology", "Computer Science", "Mathematics", "Statistics", "Physics"], (30, 30, 40)),
-    ("HAT-II", "HAT-II", ["Management Sciences", "Business Education"], (30, 40, 30)),
-    ("HAT-III", "HAT-III", ["Arts and Humanities", "Social Sciences", "Psychology (Clinical and Applied)", "Law"], (40, 35, 25)),
-    ("HAT-IV", "HAT-IV", ["Agriculture and Veterinary Sciences", "Biological and Medical Sciences", "Physical Sciences", "Education", "Media and Mass Communication"], (40, 30, 30)),
-    ("HAT-GENERAL", "HAT-General", ["Religious Studies (Madrassa graduates)"], (40, 30, 30)),
+    ("HAT-I", "HAT-ENGINEERING (MS)", ["Engineering and Technology", "Computer Science", "Mathematics", "Statistics", "Physics"], (30, 30, 40)),
+    ("HAT-II", "HAT-MANAGEMENT SCIENCES (MS)", ["Management Sciences", "Business Education"], (30, 40, 30)),
+    ("HAT-III", "HAT-ARTS AND HUMANITIES (MS)", ["Arts and Humanities", "Social Sciences", "Psychology (Clinical and Applied)", "Law"], (40, 35, 25)),
+    ("HAT-IV", "HAT-MEDICAL (MS)", ["Agriculture and Veterinary Sciences", "Biological and Medical Sciences", "Physical Sciences", "Education", "Media and Mass Communication"], (40, 30, 30)),
+    ("HAT-GENERAL", "HAT-GENERAL (MS)", ["Religious Studies (Madrassa graduates)"], (40, 30, 30)),
 ]
 
 USAT_CATEGORIES = [

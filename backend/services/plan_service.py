@@ -101,7 +101,7 @@ def build_tasks(
             day_tasks.insert(1, {"kind": "quiz", "title": "Light warm-up quiz (10 questions)",
                                  "ref_id": None, "count": 10, "minutes": 15})
         elif day in mock_days:
-            day_tasks.insert(0, {"kind": "mock", "title": f"Full mock test ({cat['code']}, {mock_min} min)",
+            day_tasks.insert(0, {"kind": "mock", "title": f"Full mock test ({cat.get('name') or cat['code']}, {mock_min} min)",
                                  "ref_id": None, "count": None, "minutes": mock_min})
         else:
             study_day += 1
@@ -254,6 +254,7 @@ async def current(db: AsyncSession, user: User) -> dict:
         "exam_date": plan.exam_date,
         "daily_minutes": plan.daily_minutes,
         "category": cat.get("code"),
+        "category_name": cat.get("name"),
         "matches_track": plan.category_id == user.preferred_category_id,
         "today": today_day,
         "finished": finished,

@@ -39,11 +39,12 @@ def clear_session_cookie(response: Response) -> None:
 
 
 async def me_payload(db: AsyncSession, user: User) -> dict:
-    preferred = target_exam = None
+    preferred = preferred_name = target_exam = None
     if user.preferred_category_id or user.target_exam_id:
         t = await get_taxonomy(db)
         cat = t.categories.get(user.preferred_category_id) if user.preferred_category_id else None
         preferred = cat["code"] if cat else None
+        preferred_name = cat["name"] if cat else None
         exam_id = cat["exam_id"] if cat else user.target_exam_id
         exam = t.exams.get(exam_id) if exam_id else None
         target_exam = exam["code"] if exam else None
@@ -55,6 +56,7 @@ async def me_payload(db: AsyncSession, user: User) -> dict:
         "city": user.city,
         "role": user.role,
         "preferred_category": preferred,
+        "preferred_category_name": preferred_name,
         "target_exam": target_exam,
         "daily_goal": user.daily_goal,
         "created_at": user.created_at,

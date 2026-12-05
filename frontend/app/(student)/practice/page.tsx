@@ -16,7 +16,7 @@ export default async function PracticePage() {
   return (
     <>
       <PageHeader
-        eyebrow={`${ov.exam.code} · ${c.code}`}
+        eyebrow={`${ov.exam.code} · ${c.name}`}
         title="Practice"
         description="Choose a section or a subject from your question bank. Check each answer as you go and read the explanation."
         action={

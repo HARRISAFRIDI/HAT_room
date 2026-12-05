@@ -110,7 +110,7 @@ export function PaperUploadForm({ taxonomy }: { taxonomy: Taxonomy }) {
     <form onSubmit={onSubmit} className="space-y-4">
       {msg && <Alert tone={msg.ok ? "success" : "danger"}>{msg.text}</Alert>}
       <Field label="Title" htmlFor="title">
-        <Input id="title" name="title" required minLength={2} placeholder="e.g. HAT-I Past Paper 2024" />
+        <Input id="title" name="title" required minLength={2} placeholder="e.g. HAT-ENGINEERING (MS) Past Paper 2024" />
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="1 · Test" htmlFor="exam">

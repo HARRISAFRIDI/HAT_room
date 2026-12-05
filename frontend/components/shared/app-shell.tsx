@@ -184,7 +184,7 @@ export function AppShell({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-400">Your track</span>
-                <span className="block truncate text-sm font-bold text-white">{me.preferred_category}</span>
+                <span className="block text-sm font-bold leading-snug text-white [overflow-wrap:anywhere]">{me.preferred_category_name ?? me.preferred_category}</span>
               </span>
               <Repeat className="h-4 w-4 shrink-0 text-blue-300" aria-label="Switch test" />
             </Link>

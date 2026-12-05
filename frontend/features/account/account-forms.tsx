@@ -67,8 +67,7 @@ export function TrackSwitcher({ exams, current }: { exams: Exam[]; current: stri
               category === c.code ? "border-blue-500 bg-blue-50" : "border-line hover:border-blue-200",
             )}
           >
-            <span className="block text-sm font-bold text-forest-950">{c.code}</span>
-            {c.name !== c.code && <span className="block truncate text-xs text-muted">{c.name}</span>}
+            <span className="block text-sm font-bold text-forest-950">{c.name}</span>
           </button>
         ))}
       </div>

@@ -25,7 +25,7 @@ export default async function AccountPage() {
       <PageHeader eyebrow="My Account" title={me.full_name} description={`${me.email} · member since ${formatDate(me.created_at)}`} />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section id="track" icon={<Repeat className="h-5 w-5" aria-hidden />} hue={HUES.blue} title="Test track" sub={`Currently ${me.target_exam} · ${me.preferred_category}`}>
+        <Section id="track" icon={<Repeat className="h-5 w-5" aria-hidden />} hue={HUES.blue} title="Test track" sub={`Currently ${me.preferred_category_name ?? me.preferred_category}`}>
           <TrackSwitcher exams={exams} current={me.preferred_category} />
         </Section>
 

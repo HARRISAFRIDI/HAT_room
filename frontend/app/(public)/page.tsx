@@ -169,8 +169,8 @@ export default function LandingPage() {
               preview={
                 <ul className="space-y-2 text-sm">
                   {[
-                    ["HAT-I, August 2024", "Solved", "bg-emerald-100 text-emerald-800"],
-                    ["HAT-I, March 2024", "New", "bg-amber-100 text-amber-800"],
+                    ["HAT-ENGINEERING (MS), 2024", "Solved", "bg-emerald-100 text-emerald-800"],
+                    ["HAT-MEDICAL (MS), 2024", "New", "bg-amber-100 text-amber-800"],
                     ["USAT-E, 2024", "New", "bg-amber-100 text-amber-800"],
                   ].map(([t, st, c]) => (
                     <li key={t} className="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-amber-100">

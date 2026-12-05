@@ -40,7 +40,8 @@ export default async function TaxonomyPage() {
                       return (
                         <tr key={c.id} className="align-top">
                           <td className="px-4 py-3">
-                            <p className="font-bold text-forest-900">{c.code}</p>
+                            <p className="font-bold text-forest-900">{c.name}</p>
+                            <p className="text-xs text-muted">Code {c.code}</p>
                             <p className="tabular text-xs text-muted">{bps.reduce((a, b) => a + b.mcq_count, 0)} MCQs</p>
                           </td>
                           <td className="px-4 py-3">

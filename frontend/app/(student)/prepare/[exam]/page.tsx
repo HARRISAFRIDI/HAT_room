@@ -58,8 +58,7 @@ export default async function ExamPage({ params }: { params: Promise<{ exam: str
                     <GraduationCap className="h-5 w-5" aria-hidden />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xl font-extrabold leading-tight text-white">{c.code}</p>
-                    {c.name !== c.code && <p className="truncate text-sm font-medium text-white/90">{c.name}</p>}
+                    <p className="text-xl font-extrabold leading-tight text-white">{c.name}</p>
                   </div>
                 </div>
               </div>

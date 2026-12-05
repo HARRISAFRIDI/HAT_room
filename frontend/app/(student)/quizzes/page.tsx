@@ -21,7 +21,7 @@ export default async function QuizzesPage() {
   return (
     <>
       <PageHeader
-        eyebrow={`${ov.exam.code} · ${ov.category.code}`}
+        eyebrow={`${ov.exam.code} · ${ov.category.name}`}
         title="Quizzes"
         description="Short, focused quizzes with instant feedback, explanations and a score at the end."
       />

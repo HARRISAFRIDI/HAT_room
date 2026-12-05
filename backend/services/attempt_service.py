@@ -149,7 +149,7 @@ async def create_practice(db: AsyncSession, user: User, data: PracticeIn) -> Att
         section_id=section_id,
         subject_id=subject_id,
         topic_id=topic_id,
-        title=f"{cat['code']}: {title}",
+        title=f"{cat['name']}: {title}",
         question_count=len(picked),
         started_at=now,
         deadline_at=(
@@ -238,7 +238,7 @@ async def create_full_mock(db: AsyncSession, user: User, data: FullMockIn) -> tu
         await submit(db, user.id, existing.id)
 
     duration = cat["mcq_duration_min"]
-    title = f"{cat['code']}: Full Mock Test"
+    title = f"{cat['name']}: Full Mock Test"
     mock_test_id = None
     if data.mock_test_id is not None:
         mock = (
@@ -266,7 +266,7 @@ async def create_full_mock(db: AsyncSession, user: User, data: FullMockIn) -> tu
             )
         ).mappings()
         paper = [dict(r) for r in rows]
-        duration, title, mock_test_id = mock.duration_min, f"{cat['code']}: {mock.title}", mock.id
+        duration, title, mock_test_id = mock.duration_min, f"{cat['name']}: {mock.title}", mock.id
     else:
         paper = await _generated_paper(db, t, cat)
 
@@ -441,7 +441,7 @@ async def create_essay_practice(db: AsyncSession, user: User, category: str) -> 
         user_id=user.id,
         category_id=cat["id"],
         mode="essay",
-        title=f"{cat['code']}: Essay Practice",
+        title=f"{cat['name']}: Essay Practice",
         status="submitted",
         question_count=0,
         started_at=now,
