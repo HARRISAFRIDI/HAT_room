@@ -27,6 +27,12 @@ class Settings(BaseSettings):
     # or lose the files already stored in Supabase.
     cookie_name: str = "qadam_session"
     cookie_secure: bool | None = None  # default: True outside development/test
+    # --- Google sign-in (OAuth 2.0 / OpenID Connect) ---
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    # Public address of the website, used for Google's redirect URI. When unset it is
+    # taken from the request (X-Forwarded-Host / Host), which works behind the Next.js proxy.
+    site_url: str | None = None
     # Trust the platform-set x-vercel-forwarded-for header for client IPs (rate limits).
     # Default: on when running on Vercel (VERCEL=1), where clients cannot forge it.
     trust_platform_ip_header: bool | None = None
@@ -61,6 +67,10 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
+
+    @property
+    def google_enabled(self) -> bool:
+        return bool(self.google_client_id and self.google_client_secret)
 
     @property
     def platform_ip_header_trusted(self) -> bool:

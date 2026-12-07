@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+
+import { LegalPage, contactLine } from "../legal";
+
+export const metadata: Metadata = { title: "Privacy policy" };
+export const dynamic = "force-static";
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage title="Privacy policy" updated="7 December 2026">
+      <p>
+        HATroom is a free preparation platform for the HAT and USAT tests in Pakistan. This page explains what
+        information we keep about you, why, and what you can ask us to do with it.
+      </p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li>
+          <b>Account details:</b> your name and email address. If you add them, your phone number and city.
+        </li>
+        <li>
+          <b>If you continue with Google:</b> your name, email address and Google account ID, shared by Google with
+          your permission. We do not receive your Google password, contacts, files or anything else.
+        </li>
+        <li>
+          <b>Your preparation:</b> the test and category you choose, your answers, scores, study plans, flashcard
+          progress and the questions you mark for review.
+        </li>
+        <li>
+          <b>Technical data:</b> your IP address, kept briefly to stop repeated failed logins and abuse.
+        </li>
+      </ul>
+
+      <h2>How we use it</h2>
+      <ul>
+        <li>To sign you in and keep your progress, results and study plan.</li>
+        <li>To show your dashboard, weak areas and recommendations.</li>
+        <li>To keep the service secure and working.</li>
+      </ul>
+      <p>We do not sell your information, show you advertising based on it, or share it with other companies for marketing.</p>
+
+      <h2>Cookies</h2>
+      <p>
+        We use one essential cookie to keep you signed in, and a short-lived cookie while you sign in with Google. We do
+        not use advertising or tracking cookies.
+      </p>
+
+      <h2>Where it is stored</h2>
+      <p>
+        Your data is stored in our database hosted by Supabase, and the website runs on Vercel. Both act for us as
+        service providers. Passwords are stored only as secure one-way hashes.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep your account and progress while your account is open. When you ask us to delete your account, we delete it and your progress.</p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>You can update your name, phone and city on your Account page at any time.</li>
+        <li>You can ask us for a copy of your data, or to delete your account. {contactLine()}</li>
+        <li>You can remove HATroom&apos;s access to your Google account at any time in your Google Account settings.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>HATroom is meant for students preparing for university admission tests. If you are under 18, use it with a parent&apos;s or guardian&apos;s knowledge.</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy, we will update the date at the top of this page.</p>
+    </LegalPage>
+  );
+}

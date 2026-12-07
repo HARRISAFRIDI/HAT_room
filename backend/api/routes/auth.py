@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Request, Response
+from fastapi.responses import RedirectResponse
 
 from api.dependencies import DB, CurrentUser, extract_token
+from core.config import get_settings
+from core.errors import AppError
 from core.rate_limit import client_ip, enforce
 from schemas.auth import (
     AuthOut,
@@ -11,7 +14,7 @@ from schemas.auth import (
     RegisterIn,
 )
 from schemas.common import OkResponse
-from services import auth_service
+from services import auth_service, google_auth
 
 router = APIRouter(tags=["auth"])
 
@@ -31,6 +34,67 @@ async def login(data: LoginIn, request: Request, response: Response, db: DB):
     user = await auth_service.authenticate(db, data)
     auth_service.set_session_cookie(response, user)
     return {"user": await auth_service.me_payload(db, user)}
+
+
+@router.get("/auth/google/start", include_in_schema=False)
+async def google_start(request: Request, next: str | None = None):
+    """Sends the browser to Google's account chooser."""
+    try:
+        url, flow = google_auth.start(request, next)
+    except AppError:
+        return RedirectResponse("/login?error=google_unavailable", status_code=302)
+    res = RedirectResponse(url, status_code=302)
+    res.set_cookie(
+        google_auth.FLOW_COOKIE,
+        flow,
+        max_age=google_auth.FLOW_TTL,
+        httponly=True,
+        secure=get_settings().secure_cookies,
+        samesite="lax",
+        path=google_auth.FLOW_COOKIE_PATH,
+    )
+    return res
+
+
+@router.get("/auth/google/callback", include_in_schema=False)
+async def google_callback(
+    request: Request,
+    db: DB,
+    code: str | None = None,
+    state: str | None = None,
+    error: str | None = None,
+):
+    """Google sends the student back here; sign them in and continue in the app."""
+
+    def fail(reason: str) -> RedirectResponse:
+        res = RedirectResponse(f"/login?error={reason}", status_code=302)
+        res.delete_cookie(google_auth.FLOW_COOKIE, path=google_auth.FLOW_COOKIE_PATH)
+        return res
+
+    if error:  # the student pressed Cancel on Google's page
+        return fail("google_cancelled")
+    try:
+        await enforce(db, f"login:ip:{client_ip(request)}", limit=40, window_sec=900)
+        flow = google_auth.read_flow(request.cookies.get(google_auth.FLOW_COOKIE), state)
+        if not code:
+            raise google_auth.GoogleSignInError("google_failed")
+        claims = await google_auth.exchange_code(code, flow["cv"], google_auth.redirect_uri(request))
+        user, created = await google_auth.find_or_create_user(db, claims)
+    except google_auth.GoogleSignInError as exc:
+        return fail(exc.code)
+    except AppError as exc:
+        return fail("rate_limited" if exc.status == 429 else "google_failed")
+
+    if user.role == "admin":
+        dest = "/admin"
+    elif created or user.preferred_category_id is None:
+        dest = "/onboarding"
+    else:
+        dest = flow.get("nx") or "/dashboard"
+    res = RedirectResponse(dest, status_code=302)
+    res.delete_cookie(google_auth.FLOW_COOKIE, path=google_auth.FLOW_COOKIE_PATH)
+    auth_service.set_session_cookie(res, user)
+    return res
 
 
 @router.post("/auth/logout", response_model=OkResponse)

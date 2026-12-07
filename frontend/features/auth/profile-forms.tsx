@@ -52,7 +52,7 @@ export function ProfileForm({ me }: { me: Me }) {
   );
 }
 
-export function PasswordForm() {
+export function PasswordForm({ hasPassword = true }: { hasPassword?: boolean }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -69,10 +69,10 @@ export function PasswordForm() {
     try {
       await api("/me/password", {
         method: "POST",
-        body: { current_password: f.get("current_password"), new_password: f.get("new_password") },
+        body: { current_password: hasPassword ? f.get("current_password") : null, new_password: f.get("new_password") },
       });
       form.reset();
-      setMsg({ ok: true, text: "Password changed." });
+      setMsg({ ok: true, text: hasPassword ? "Password changed." : "Password set. You can now also log in with your email." });
     } catch (err) {
       setMsg({ ok: false, text: errorMessage(err) });
     } finally {
@@ -83,9 +83,13 @@ export function PasswordForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {msg && <Alert tone={msg.ok ? "success" : "danger"}>{msg.text}</Alert>}
-      <Field label="Current password" htmlFor="current_password">
-        <Input id="current_password" name="current_password" type="password" autoComplete="current-password" required />
-      </Field>
+      {hasPassword ? (
+        <Field label="Current password" htmlFor="current_password">
+          <Input id="current_password" name="current_password" type="password" autoComplete="current-password" required />
+        </Field>
+      ) : (
+        <p className="text-sm text-muted">You signed up with Google. Set a password if you also want to log in with your email.</p>
+      )}
       <Field label="New password" htmlFor="new_password" hint="At least 8 characters">
         <Input id="new_password" name="new_password" type="password" autoComplete="new-password" required minLength={8} />
       </Field>
@@ -93,7 +97,7 @@ export function PasswordForm() {
         <Input id="confirm" name="confirm" type="password" autoComplete="new-password" required />
       </Field>
       <Button type="submit" loading={loading}>
-        Update password
+        {hasPassword ? "Update password" : "Set password"}
       </Button>
     </form>
   );

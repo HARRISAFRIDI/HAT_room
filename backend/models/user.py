@@ -22,7 +22,9 @@ class User(Base, TimestampMixin):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid7)
     email: Mapped[str] = mapped_column(String(254), unique=True)  # stored lower-case
-    password_hash: Mapped[str] = mapped_column(String(100))
+    # None for accounts created with Google until the student sets a password.
+    password_hash: Mapped[str | None] = mapped_column(String(100))
+    google_sub: Mapped[str | None] = mapped_column(String(64), unique=True)  # Google account id
     full_name: Mapped[str] = mapped_column(String(120))
     phone: Mapped[str | None] = mapped_column(String(30))
     city: Mapped[str | None] = mapped_column(String(80))

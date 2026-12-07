@@ -59,6 +59,8 @@ async def me_payload(db: AsyncSession, user: User) -> dict:
         "preferred_category_name": preferred_name,
         "target_exam": target_exam,
         "daily_goal": user.daily_goal,
+        "has_password": user.password_hash is not None,
+        "google_linked": user.google_sub is not None,
         "created_at": user.created_at,
     }
 
@@ -99,6 +101,9 @@ async def authenticate(db: AsyncSession, data: LoginIn) -> User:
     if user is None:
         await dummy_verify(data.password)
         raise AppError(401, "invalid_credentials", "Incorrect email or password")
+    if user.password_hash is None:  # Google-only account: same answer as a wrong password
+        await dummy_verify(data.password)
+        raise AppError(401, "invalid_credentials", "Incorrect email or password")
     if not await verify_password(data.password, user.password_hash):
         raise AppError(401, "invalid_credentials", "Incorrect email or password")
     if not user.is_active:
@@ -127,7 +132,10 @@ async def update_profile(db: AsyncSession, user: User, data: ProfileUpdateIn) ->
 
 
 async def change_password(db: AsyncSession, user: User, data: ChangePasswordIn) -> User:
-    if not await verify_password(data.current_password, user.password_hash):
+    # Accounts created with Google have no password yet: they may set one directly.
+    if user.password_hash is not None and not await verify_password(
+        data.current_password or "", user.password_hash
+    ):
         raise bad_request("Current password is incorrect", "invalid_password")
     user.password_hash = await hash_password(data.new_password)
     user.token_version += 1  # signs out other devices

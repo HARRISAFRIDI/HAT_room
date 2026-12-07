@@ -13,6 +13,9 @@ export interface Me {
   preferred_category: string | null;
   /** Display name of the track, e.g. HAT-ENGINEERING (MS). */
   preferred_category_name?: string | null;
+  /** False for accounts created with Google that have not set a password. */
+  has_password?: boolean;
+  google_linked?: boolean;
   target_exam: "HAT" | "USAT" | null;
   daily_goal: number;
   created_at: string;

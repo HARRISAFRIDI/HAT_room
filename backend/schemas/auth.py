@@ -33,7 +33,8 @@ class LoginIn(BaseModel):
 
 
 class ChangePasswordIn(BaseModel):
-    current_password: str = Field(min_length=1, max_length=72)
+    # Optional only for Google accounts that have no password yet (checked in the service).
+    current_password: str | None = Field(default=None, max_length=72)
     new_password: str = Field(min_length=8, max_length=72)
 
     @field_validator("new_password")
@@ -61,6 +62,8 @@ class MeOut(ORM):
     preferred_category_name: str | None = None
     target_exam: str | None = None
     daily_goal: int = 20
+    has_password: bool = True
+    google_linked: bool = False
     created_at: datetime
 
     @computed_field

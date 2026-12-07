@@ -81,8 +81,8 @@ export default async function AccountPage() {
           <ProfileForm me={me} />
         </Section>
 
-        <Section id="password" icon={<KeyRound className="h-5 w-5" aria-hidden />} hue={HUES.rose} title="Change password" sub="Other devices will be signed out">
-          <PasswordForm />
+        <Section id="password" icon={<KeyRound className="h-5 w-5" aria-hidden />} hue={HUES.rose} title={me.has_password === false ? "Set a password" : "Change password"} sub={me.has_password === false ? "Optional: log in with email too" : "Other devices will be signed out"}>
+          <PasswordForm hasPassword={me.has_password !== false} />
         </Section>
       </div>
     </>

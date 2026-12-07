@@ -23,6 +23,8 @@ const FOOTER_LINKS = [
     links: [
       { href: "/register", label: "Create free account" },
       { href: "/login", label: "Log in" },
+      { href: "/privacy", label: "Privacy policy" },
+      { href: "/terms", label: "Terms of service" },
     ],
   },
 ];
