@@ -82,7 +82,7 @@ export function CreateMockForm({ categories }: { categories: { code: string; nam
   );
 }
 
-export function EssayTopicForm() {
+export function EssayTopicForm({ exams = ["USAT"] }: { exams?: string[] }) {
   const { busy, msg, submit } = useSubmit();
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -91,7 +91,7 @@ export function EssayTopicForm() {
     const ok = await submit(
       "/admin/essay-topics",
       "POST",
-      { exam: "USAT", essay_type: f.get("essay_type"), prompt: f.get("prompt") },
+      { exam: f.get("exam") ?? exams[0], essay_type: f.get("essay_type"), prompt: f.get("prompt") },
       "Essay topic added.",
     );
     if (ok) form.reset();
@@ -99,6 +99,17 @@ export function EssayTopicForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-3">
       <Msg msg={msg} />
+      {exams.length > 1 && (
+        <Field label="Test" htmlFor="essay_exam">
+          <Select id="essay_exam" name="exam" defaultValue={exams.includes("USAT") ? "USAT" : exams[0]}>
+            {exams.map((ex) => (
+              <option key={ex} value={ex}>
+                {ex}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      )}
       <Field label="Type" htmlFor="essay_type">
         <Select id="essay_type" name="essay_type">
           <option value="argument">Argument-based (15 marks)</option>

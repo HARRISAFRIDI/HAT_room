@@ -17,7 +17,7 @@ export type AdminDeck = {
   description: string | null;
   status: "draft" | "published";
   sort_order: number;
-  exam: "HAT" | "USAT" | null;
+  exam: string | null;
   subject_id: number | null;
 };
 
@@ -45,7 +45,7 @@ function useAction() {
   return { busy, msg, run, router };
 }
 
-function DeckFields({ subjects, deck }: { subjects: Subject[]; deck?: AdminDeck }) {
+function DeckFields({ subjects, exams, deck }: { subjects: Subject[]; exams: string[]; deck?: AdminDeck }) {
   return (
     <>
       <Field label="Title" htmlFor="title">
@@ -61,9 +61,12 @@ function DeckFields({ subjects, deck }: { subjects: Subject[]; deck?: AdminDeck 
         </Field>
         <Field label="Test" htmlFor="exam">
           <Select id="exam" name="exam" defaultValue={deck?.exam ?? ""}>
-            <option value="">Both HAT and USAT</option>
-            <option value="HAT">HAT only</option>
-            <option value="USAT">USAT only</option>
+            <option value="">Every test</option>
+            {exams.map((ex) => (
+              <option key={ex} value={ex}>
+                {ex} only
+              </option>
+            ))}
           </Select>
         </Field>
       </div>
@@ -94,7 +97,7 @@ function deckBody(f: FormData) {
   };
 }
 
-export function CreateDeckForm({ subjects }: { subjects: Subject[] }) {
+export function CreateDeckForm({ subjects, exams }: { subjects: Subject[]; exams: string[] }) {
   const { busy, msg, run, router } = useAction();
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -107,7 +110,7 @@ export function CreateDeckForm({ subjects }: { subjects: Subject[] }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {msg && <Alert tone={msg.ok ? "success" : "danger"}>{msg.text}</Alert>}
-      <DeckFields subjects={subjects} />
+      <DeckFields subjects={subjects} exams={exams} />
       <Field label="Cards (optional)" htmlFor="cards" hint={LINES_HINT}>
         <Textarea id="cards" name="cards" rows={6} placeholder={"Abate | to become less intense | The storm abated.\nCandid | honest and direct"} />
       </Field>
@@ -118,7 +121,7 @@ export function CreateDeckForm({ subjects }: { subjects: Subject[] }) {
   );
 }
 
-export function EditDeckForm({ deck, subjects }: { deck: AdminDeck; subjects: Subject[] }) {
+export function EditDeckForm({ deck, subjects, exams }: { deck: AdminDeck; subjects: Subject[]; exams: string[] }) {
   const { busy, msg, run } = useAction();
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -128,7 +131,7 @@ export function EditDeckForm({ deck, subjects }: { deck: AdminDeck; subjects: Su
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {msg && <Alert tone={msg.ok ? "success" : "danger"}>{msg.text}</Alert>}
-      <DeckFields subjects={subjects} deck={deck} />
+      <DeckFields subjects={subjects} exams={exams} deck={deck} />
       <Button type="submit" loading={busy}>
         Save deck
       </Button>

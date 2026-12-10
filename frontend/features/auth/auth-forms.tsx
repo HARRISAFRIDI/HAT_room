@@ -57,7 +57,7 @@ export function LoginForm() {
   );
 }
 
-export function RegisterForm() {
+export function RegisterForm({ exams = ["HAT", "USAT"] }: { exams?: string[] }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -126,8 +126,11 @@ export function RegisterForm() {
       <Field label="I am preparing for" htmlFor="target_exam">
         <Select id="target_exam" name="target_exam" defaultValue="">
           <option value="">Not sure yet</option>
-          <option value="HAT">HAT</option>
-          <option value="USAT">USAT</option>
+          {exams.map((ex) => (
+            <option key={ex} value={ex}>
+              {ex}
+            </option>
+          ))}
         </Select>
       </Field>
       <Button type="submit" size="lg" className="w-full" loading={loading}>

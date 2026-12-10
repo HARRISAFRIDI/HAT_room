@@ -8,7 +8,7 @@ import { buttonClass } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
 import { ActionButton } from "@/features/admin/action-button";
 import { Columns, Donut, HBars, Legend } from "@/features/admin/charts";
-import { EXAM_COLOR, FEATURE, foldSlices, shortDay, timeAgo, type FeatureKey } from "@/features/admin/student-meta";
+import { examColor, FEATURE, foldSlices, shortDay, timeAgo, type FeatureKey } from "@/features/admin/student-meta";
 import { getMe, pageApi } from "@/lib/api/server";
 import type { Page } from "@/lib/api/types";
 import { cn, formatDate } from "@/lib/utils";
@@ -65,7 +65,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
   const examSlices = s.by_exam.map((e) => ({
     label: e.exam === "None" ? "Not chosen yet" : e.exam,
     value: e.count,
-    color: EXAM_COLOR[e.exam] ?? EXAM_COLOR.None,
+    color: examColor(e.exam),
   }));
   const firstSlices = foldSlices(
     s.first_choice.map((f) => ({ label: FEATURE[f.key].label, value: f.count, color: FEATURE[f.key].color })),
@@ -120,11 +120,11 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
           <CardHeader
             title="Category chosen"
             description="The HAT or USAT category each student prepares for"
-            action={<Legend items={exams.map((e) => ({ label: e, color: EXAM_COLOR[e] ?? EXAM_COLOR.None }))} />}
+            action={<Legend items={exams.map((e) => ({ label: e, color: examColor(e) }))} />}
           />
           <div className="max-h-[320px] overflow-y-auto p-5">
             <HBars
-              data={s.by_category.map((c) => ({ label: c.name, sub: c.code, value: c.count, color: EXAM_COLOR[c.exam] }))}
+              data={s.by_category.map((c) => ({ label: c.name, sub: c.code, value: c.count, color: examColor(c.exam) }))}
               empty="No student has chosen a category yet"
             />
           </div>
@@ -183,7 +183,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
                           <span
                             className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-xs font-bold text-ink"
                           >
-                            <span className="h-2 w-2 rounded-full" style={{ background: EXAM_COLOR[st.exam] }} aria-hidden />
+                            <span className="h-2 w-2 rounded-full" style={{ background: examColor(st.exam) }} aria-hidden />
                             {st.exam}
                           </span>
                           <span className="mt-1 block max-w-[200px] text-xs text-ink-soft">{st.category_name ?? "No category yet"}</span>

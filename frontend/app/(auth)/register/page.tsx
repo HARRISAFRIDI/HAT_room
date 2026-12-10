@@ -4,10 +4,16 @@ import { Suspense } from "react";
 
 import { RegisterForm } from "@/features/auth/auth-forms";
 import { GoogleSignIn } from "@/features/auth/google-button";
+import { serverApi } from "@/lib/api/server";
+import type { Exam } from "@/lib/api/types";
 
 export const metadata: Metadata = { title: "Create account" };
 
-export default function RegisterPage() {
+export default async function RegisterPage() {
+  // Every test students can prepare for; the form falls back to HAT and USAT if the API is down.
+  const exams = await serverApi<Exam[]>("/exams", { revalidate: 300 })
+    .then((list) => list.map((e) => e.code))
+    .catch(() => undefined);
   return (
     <>
       <h1 className="text-3xl font-extrabold">Create your account</h1>
@@ -15,7 +21,7 @@ export default function RegisterPage() {
       <Suspense>
         <GoogleSignIn label="Sign up with Google" />
       </Suspense>
-      <RegisterForm />
+      <RegisterForm exams={exams} />
       <p className="mt-6 text-center text-xs text-muted">
         By creating an account you agree to our{" "}
         <Link href="/terms" className="font-semibold text-forest-900 hover:underline">Terms</Link> and{" "}

@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 
 import { LinkButton } from "@/components/ui/button";
+import { Columns, Donut, HBars } from "@/features/admin/charts";
+import { FEATURE, OTHER, examColor, foldSlices, shortDay, type FeatureKey } from "@/features/admin/student-meta";
 import type { Taxonomy } from "@/features/admin/types";
 import { subjectsForExam } from "@/features/admin/types";
 import { pageApi } from "@/lib/api/server";
@@ -35,6 +37,9 @@ interface Stats {
   lesson_drafts: number;
   decks: number;
   bank: { exam: string; subject: string; count: number }[];
+  activity?: { day: string; n: number }[];
+  modes?: { feature: string; n: number }[];
+  students_by_exam?: { exam: string | null; n: number }[];
 }
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -95,9 +100,23 @@ export default async function AdminHome() {
     return { exam: e, rows, max, total: rows.reduce((a, r) => a + r.count, 0) };
   });
 
+  const activity = s.activity ?? [];
+  const week = activity.slice(-7).reduce((a, d) => a + d.n, 0);
+  const lastWeek = activity.slice(0, 7).reduce((a, d) => a + d.n, 0);
+  const modeSlices = foldSlices(
+    (s.modes ?? []).map((m) => {
+      const f = FEATURE[m.feature as FeatureKey];
+      return { label: f?.label ?? m.feature, value: m.n, color: f?.color ?? OTHER };
+    }),
+  );
+  const examSlices = (s.students_by_exam ?? [])
+    .map((e) => ({ label: e.exam ?? "Not chosen", value: e.n, color: examColor(e.exam) }))
+    .filter((e) => e.value > 0)
+    .sort((a, b) => b.value - a.value);
+
   const quick = [
     { href: "/admin/import", icon: FileUp, title: "Import MCQs", body: "PDF, Word, TXT, CSV or Excel for practice, quizzes and mocks.", cta: "Launch import", tone: "blue" },
-    { href: "/admin/import?purpose=past_paper", icon: ScrollText, title: "Upload past paper", body: "A real HAT or USAT paper students solve under exam timing.", cta: "Add paper", tone: "violet" },
+    { href: "/admin/import?purpose=past_paper", icon: ScrollText, title: "Upload past paper", body: "A real test paper students solve under exam timing.", cta: "Add paper", tone: "violet" },
     { href: "/admin/import?purpose=lesson", icon: BookOpen, title: "Upload lesson", body: "DOCX or TXT with tips, tricks, definitions and examples.", cta: "Add lesson", tone: "sky" },
     { href: "/admin/mocks", icon: ClipboardList, title: "New mock test", body: "Freeze a full paper built from the official weightage.", cta: "Build mock", tone: "emerald" },
     { href: "/admin/decks", icon: Brain, title: "Flashcard deck", body: "Vocabulary, formulas and facts with spaced repetition.", cta: "Build deck", tone: "indigo" },
@@ -120,7 +139,7 @@ export default async function AdminHome() {
               </span>
             </div>
             <p className="mt-2 max-w-2xl text-sm text-blue-100 sm:text-base">
-              Your HAT &amp; USAT content at a glance: question bank, past papers, lessons and student activity.
+              Your {tax.exams.map((e) => e.code).join(", ").replace(/, ([^,]*)$/, " & $1")} content at a glance: question bank, past papers, lessons and student activity.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -135,9 +154,9 @@ export default async function AdminHome() {
       </section>
 
       {/* KPIs */}
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6" aria-label="Key numbers">
+      <section className="stagger grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6" aria-label="Key numbers">
         {kpis.map(({ label, value, sub, icon: Icon, tone }) => (
-          <div key={label} className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+          <div key={label} className="lift relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
             <span className={cn("absolute inset-x-0 top-0 h-[3px]", KPI[tone].bar)} aria-hidden />
             <div className="flex items-start justify-between gap-2">
               <p className="text-xs font-medium text-slate-500">{label}</p>
@@ -149,6 +168,45 @@ export default async function AdminHome() {
             <p className={cn("mt-0.5 text-xs font-medium", KPI[tone].text)}>{sub}</p>
           </div>
         ))}
+      </section>
+
+      {/* Charts */}
+      <section className="stagger grid gap-6 lg:grid-cols-[1.5fr_1fr_1fr]" aria-label="Activity charts">
+        <div className="lift rounded-2xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+          <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">Tests started, last 14 days</h2>
+              <p className="text-sm text-slate-500">Practice, quizzes, mocks and past papers</p>
+            </div>
+            <div className="text-right">
+              <p className="tabular text-xl font-bold text-slate-900">{fmt(week)}</p>
+              <p className={cn("text-xs font-semibold", week >= lastWeek ? "text-emerald-700" : "text-rose-700")}>
+                {week >= lastWeek ? "▲" : "▼"} {fmt(Math.abs(week - lastWeek))} vs week before
+              </p>
+            </div>
+          </header>
+          <div className="px-5 py-5">
+            <Columns data={activity.map((d) => ({ key: d.day, label: shortDay(d.day), value: d.n }))} unit={["test", "tests"]} tickEvery={3} />
+          </div>
+        </div>
+        <div className="lift rounded-2xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+          <header className="border-b border-slate-100 px-5 py-4">
+            <h2 className="text-base font-semibold text-slate-900">What students use</h2>
+            <p className="text-sm text-slate-500">Tests started in the last 30 days</p>
+          </header>
+          <div className="px-5 py-5">
+            {modeSlices.length ? <Donut data={modeSlices} centerLabel="tests" stacked /> : <p className="py-10 text-center text-sm text-slate-500">No tests in 30 days</p>}
+          </div>
+        </div>
+        <div className="lift rounded-2xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+          <header className="border-b border-slate-100 px-5 py-4">
+            <h2 className="text-base font-semibold text-slate-900">Students by test</h2>
+            <p className="text-sm text-slate-500">The test each student is preparing for</p>
+          </header>
+          <div className="px-5 py-5">
+            {examSlices.length ? <Donut data={examSlices} centerLabel="students" stacked /> : <p className="py-10 text-center text-sm text-slate-500">No students yet</p>}
+          </div>
+        </div>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
@@ -200,35 +258,21 @@ export default async function AdminHome() {
             <span className="tabular rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{fmt(s.published)} total</span>
           </header>
           <div className="space-y-6 px-5 py-5">
-            {byExam.map(({ exam, rows, max, total }, gi) => (
+            {byExam.map(({ exam, rows, max, total }) => (
               <div key={exam.id}>
                 <div className="mb-3 flex items-center justify-between">
-                  <p className={cn("flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider", gi ? "text-cyan-700" : "text-indigo-700")}>
-                    <span className={cn("h-2 w-2 rounded-full", gi ? "bg-cyan-500" : "bg-indigo-500")} aria-hidden />
+                  <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                    <span className="h-2 w-2 rounded-full" style={{ background: examColor(exam.code) }} aria-hidden />
                     {exam.code} · {exam.name}
                   </p>
                   <span className="tabular text-xs font-medium text-slate-500">{fmt(total)}</span>
                 </div>
-                {rows.length === 0 ? (
-                  <p className="text-sm text-slate-500">Nothing published yet.</p>
-                ) : (
-                  <ul className="space-y-3">
-                    {rows.map((r) => (
-                      <li key={r.subject}>
-                        <div className="flex items-baseline justify-between gap-3 text-sm">
-                          <span className="truncate font-medium text-slate-800">{r.subject}</span>
-                          <span className="tabular font-semibold text-slate-900">{fmt(r.count)}</span>
-                        </div>
-                        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
-                          <div
-                            className={cn("h-full rounded-full", gi ? "bg-sky-500" : "bg-forest-900")}
-                            style={{ width: `${Math.max(4, (r.count / max) * 100)}%` }}
-                          />
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <HBars
+                  data={rows.map((r) => ({ label: r.subject, value: r.count }))}
+                  color={examColor(exam.code)}
+                  max={max}
+                  empty="Nothing published yet."
+                />
               </div>
             ))}
           </div>
@@ -241,7 +285,7 @@ export default async function AdminHome() {
           <h2 className="text-base font-semibold text-slate-900">Quick actions</h2>
           <p className="text-sm text-slate-500">Everything you add most often</p>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+        <div className="stagger grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
           {quick.map(({ href, icon: Icon, title, body, cta, tone }) => (
             <Link
               key={title}

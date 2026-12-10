@@ -101,7 +101,7 @@ export function OnboardingWizard({
             <h2 className="text-xl font-bold">Which test are you preparing for?</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {exams.map((e) => {
-                const look = EXAM_LOOK[e.code] ?? EXAM_LOOK.HAT;
+                const look = EXAM_LOOK[e.code as keyof typeof EXAM_LOOK] ?? EXAM_LOOK.HAT;
                 const Icon = look.icon;
                 const selected = examCode === e.code;
                 return (

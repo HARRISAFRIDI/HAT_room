@@ -42,7 +42,7 @@ export default async function PapersPage() {
           backend environment, then run <code>python -m scripts.setup_storage</code>. MCQ import (CSV/Excel) works without it.
         </Alert>
       )}
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="stagger grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card>
           <CardHeader title="Uploaded papers" />
           {papers.length === 0 ? (

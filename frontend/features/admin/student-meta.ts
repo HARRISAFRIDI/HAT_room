@@ -41,7 +41,18 @@ export const FEATURE: Record<FeatureKey, { label: string; color: string; icon: L
   essays: { label: "Essays", color: OTHER, icon: PenLine, unit: ["essay", "essays"] },
 };
 
-export const EXAM_COLOR: Record<string, string> = { HAT: SERIES[0], USAT: SERIES[1], None: OTHER };
+const EXAM_FIXED: Record<string, string> = { HAT: SERIES[0], USAT: SERIES[1] };
+// Tests added later take the remaining hues, chosen from the code so a test keeps its colour.
+const EXAM_SPARE = [SERIES[6], SERIES[2], SERIES[4], SERIES[3], SERIES[5]];
+
+/** The colour of a test on every chart and tree: HAT blue, USAT orange, new tests a stable spare hue. */
+export function examColor(code: string | null | undefined): string {
+  if (!code || code === "None") return OTHER;
+  if (EXAM_FIXED[code]) return EXAM_FIXED[code];
+  let h = 0;
+  for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return EXAM_SPARE[h % EXAM_SPARE.length];
+}
 
 /** Pages the student app reports (POST /me/visits), keyed by the first path segment. */
 export const AREA_BY_PATH: Record<string, string> = {

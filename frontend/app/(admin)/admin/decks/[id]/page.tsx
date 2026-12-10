@@ -28,7 +28,7 @@ export default async function DeckEditPage({ params }: { params: Promise<{ id: s
         description={`${deck.card_count} cards`}
         action={<DeckStatusButtons deck={deck} />}
       />
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="stagger grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <Card className="overflow-hidden">
           <CardHeader title="Cards" description="Edits apply straight away. Students keep their progress on edited cards." />
           {deck.cards.length === 0 ? (
@@ -50,7 +50,7 @@ export default async function DeckEditPage({ params }: { params: Promise<{ id: s
           <Card>
             <CardHeader title="Deck details" />
             <div className="p-5">
-              <EditDeckForm deck={deck} subjects={subjects} />
+              <EditDeckForm deck={deck} subjects={subjects} exams={tax.exams.map((e) => e.code)} />
             </div>
           </Card>
         </div>

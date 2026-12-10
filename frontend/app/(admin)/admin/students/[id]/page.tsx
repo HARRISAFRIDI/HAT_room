@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/shared/page-header";
 import { Badge, Card, CardHeader, ProgressBar, StatTile } from "@/components/ui/card";
 import { ActionButton } from "@/features/admin/action-button";
 import { Columns, Donut, HBars, ScoreLine } from "@/features/admin/charts";
-import { AREA_LABEL, EXAM_COLOR, FEATURE, OTHER, foldSlices, shortDay, timeAgo, type FeatureKey } from "@/features/admin/student-meta";
+import { AREA_LABEL, examColor, FEATURE, OTHER, foldSlices, shortDay, timeAgo, type FeatureKey } from "@/features/admin/student-meta";
 import { getMe, pageApi } from "@/lib/api/server";
 import { cn, formatDate, formatDay } from "@/lib/utils";
 
@@ -149,7 +149,7 @@ export default async function StudentDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Journey + effort */}
-      <section className="grid gap-4 lg:grid-cols-5">
+      <section className="stagger grid gap-4 lg:grid-cols-5">
         <Card className="viz-rise min-w-0 lg:col-span-3">
           <CardHeader
             title="Journey"
@@ -209,7 +209,7 @@ export default async function StudentDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Scores + activity */}
-      <section className="grid gap-4 lg:grid-cols-2">
+      <section className="stagger grid gap-4 lg:grid-cols-2">
         <Card className="viz-rise min-w-0">
           <CardHeader title="Score trend" description={`Accuracy in the last ${d.scores.length} submitted test${d.scores.length === 1 ? "" : "s"}, dots coloured by feature`} />
           <div className="p-5">
@@ -233,7 +233,7 @@ export default async function StudentDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Subjects + topics */}
-      <section className="grid gap-4 lg:grid-cols-2">
+      <section className="stagger grid gap-4 lg:grid-cols-2">
         <Card className="viz-rise min-w-0">
           <CardHeader title="Accuracy by subject" description="Submitted tests only" />
           <div className="p-5">
@@ -270,7 +270,7 @@ export default async function StudentDetailPage({ params }: { params: Promise<{ 
       </section>
 
       {/* Feature table + plan */}
-      <section className="grid gap-4 lg:grid-cols-3">
+      <section className="stagger grid gap-4 lg:grid-cols-3">
         <Card className="viz-rise min-w-0 lg:col-span-2">
           <CardHeader title="Feature by feature" description="What was done in each part of the app" />
           <div className="overflow-x-auto">
@@ -352,7 +352,7 @@ export default async function StudentDetailPage({ params }: { params: Promise<{ 
             <div className="p-5">
               <HBars
                 empty="No tests taken yet"
-                data={d.categories.map((c) => ({ label: c.name, sub: c.code, value: c.attempts, color: EXAM_COLOR[c.exam] }))}
+                data={d.categories.map((c) => ({ label: c.name, sub: c.code, value: c.attempts, color: examColor(c.exam) }))}
               />
             </div>
           </Card>

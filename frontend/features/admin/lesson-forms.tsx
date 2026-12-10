@@ -12,7 +12,7 @@ export interface AdminLesson {
   id: number;
   title: string;
   summary: string | null;
-  exam: "HAT" | "USAT" | null;
+  exam: string | null;
   category: string | null;
   category_name: string | null;
   subject_id: number | null;
@@ -86,7 +86,7 @@ export function LessonEditForm({
             name="scope"
             defaultValue={lesson.category ? `cat:${lesson.category}` : lesson.exam ? `exam:${lesson.exam}` : ""}
           >
-            {["HAT", "USAT"].map((ex) => (
+            {[...new Set(categories.map((c) => c.exam))].map((ex) => (
               <optgroup key={ex} label={ex}>
                 {categories
                   .filter((c) => c.exam === ex)

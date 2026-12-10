@@ -10,11 +10,15 @@ from api.dependencies import DB, AdminUser, require_admin
 from core.config import get_settings
 from core.errors import bad_request
 from schemas.admin import (
+    BlueprintIn,
     BlueprintPatch,
     BulkStatusIn,
+    CategoryIn,
     CategoryPatch,
     EssayTopicIn,
     EssayTopicPatch,
+    ExamIn,
+    ExamPatch,
     GradeIn,
     ImportUploadIn,
     MockTestIn,
@@ -26,6 +30,8 @@ from schemas.admin import (
     QuestionIn,
     QuestionListItem,
     QuestionPatch,
+    SectionIn,
+    SectionPatch,
     StudentPatch,
     SubjectIn,
     TopicIn,
@@ -63,6 +69,44 @@ async def system() -> dict:
 @router.get("/taxonomy")
 async def taxonomy(db: DB) -> dict:
     return await admin_service.taxonomy_tree(db)
+
+
+@router.post("/exams", status_code=201)
+async def create_exam(data: ExamIn, admin: AdminUser, db: DB) -> dict:
+    return await admin_service.create_exam(db, admin, data)
+
+
+@router.patch("/exams/{eid}", response_model=OkResponse)
+async def patch_exam(eid: int, data: ExamPatch, admin: AdminUser, db: DB):
+    await admin_service.patch_exam(db, admin, eid, data)
+    return OkResponse()
+
+
+@router.post("/sections", status_code=201)
+async def create_section(data: SectionIn, admin: AdminUser, db: DB) -> dict:
+    return await admin_service.create_section(db, admin, data)
+
+
+@router.patch("/sections/{sid}", response_model=OkResponse)
+async def patch_section(sid: int, data: SectionPatch, admin: AdminUser, db: DB):
+    await admin_service.patch_section(db, admin, sid, data)
+    return OkResponse()
+
+
+@router.post("/categories", status_code=201)
+async def create_category(data: CategoryIn, admin: AdminUser, db: DB) -> dict:
+    return await admin_service.create_category(db, admin, data)
+
+
+@router.post("/blueprints", status_code=201)
+async def create_blueprint(data: BlueprintIn, admin: AdminUser, db: DB) -> dict:
+    return await admin_service.create_blueprint(db, admin, data)
+
+
+@router.delete("/blueprints/{bid}", response_model=OkResponse)
+async def delete_blueprint(bid: int, admin: AdminUser, db: DB):
+    await admin_service.delete_blueprint(db, admin, bid)
+    return OkResponse()
 
 
 @router.patch("/categories/{cid}", response_model=OkResponse)

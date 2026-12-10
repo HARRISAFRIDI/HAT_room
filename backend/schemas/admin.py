@@ -150,6 +150,50 @@ class BlueprintPatch(BaseModel):
     mcq_count: int = Field(ge=1, le=200)
 
 
+
+class ExamIn(BaseModel):
+    """A test such as HAT or USAT (codes are upper case, e.g. NAT or GAT-GENERAL)."""
+
+    code: str = Field(pattern="^[A-Z][A-Z0-9-]{1,15}$")
+    name: str = Field(min_length=2, max_length=120)
+    description: str | None = Field(default=None, max_length=2000)
+
+
+class ExamPatch(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=120)
+    description: str | None = Field(default=None, max_length=2000)
+    sort_order: int | None = Field(default=None, ge=0, le=999)
+
+
+class SectionIn(BaseModel):
+    exam_id: int
+    name: str = Field(min_length=2, max_length=120)
+    kind: Literal["mcq", "essay"] = "mcq"
+
+
+class SectionPatch(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=120)
+    sort_order: int | None = Field(default=None, ge=0, le=999)
+
+
+class CategoryIn(BaseModel):
+    exam_id: int
+    code: str = Field(pattern="^[A-Z][A-Z0-9-]{1,23}$")
+    name: str = Field(min_length=2, max_length=120)
+    description: str | None = Field(default=None, max_length=2000)
+    mcq_duration_min: int = Field(ge=1, le=600)
+    essay_duration_min: int | None = Field(default=None, ge=1, le=300)
+
+
+class BlueprintIn(BaseModel):
+    """One subject of a category's paper: which section it sits in and how many MCQs."""
+
+    category_id: int
+    section_id: int
+    subject_id: int
+    mcq_count: int = Field(ge=1, le=200)
+
+
 class SubjectIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
 
@@ -184,7 +228,7 @@ class MockTestPatch(BaseModel):
 
 
 class EssayTopicIn(BaseModel):
-    exam: str = Field(default="USAT", pattern="^(HAT|USAT)$")
+    exam: str = Field(default="USAT", pattern="^[A-Z][A-Z0-9-]{1,15}$")
     essay_type: Literal["argument", "narrative"]
     prompt: str = Field(min_length=5, max_length=2000)
     status: QuestionStatus = "published"

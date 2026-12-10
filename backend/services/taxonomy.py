@@ -70,7 +70,13 @@ async def get_taxonomy(db: AsyncSession) -> Taxonomy:
 async def _load(db: AsyncSession) -> Taxonomy:
     t = Taxonomy()
     for e in (await db.execute(select(Exam).order_by(Exam.sort_order, Exam.id))).scalars():
-        d = {"id": e.id, "code": e.code, "name": e.name, "description": e.description}
+        d = {
+            "id": e.id,
+            "code": e.code,
+            "name": e.name,
+            "description": e.description,
+            "sort_order": e.sort_order,
+        }
         t.exams[e.id] = d
         t.exam_by_code[e.code] = d
 

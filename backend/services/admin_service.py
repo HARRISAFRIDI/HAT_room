@@ -3,7 +3,7 @@
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,25 +16,33 @@ from models import (
     Deck,
     EssaySubmission,
     EssayTopic,
+    Exam,
     FileObject,
     Lesson,
     MockTest,
     MockTestQuestion,
     Paper,
     Question,
+    Section,
     Subject,
     Topic,
     User,
 )
 from schemas.admin import (
+    BlueprintIn,
     BlueprintPatch,
+    CategoryIn,
     CategoryPatch,
     EssayTopicIn,
     EssayTopicPatch,
+    ExamIn,
+    ExamPatch,
     MockTestIn,
     MockTestPatch,
     PaperIn,
     PaperPatch,
+    SectionIn,
+    SectionPatch,
     StudentPatch,
     SubjectIn,
     TopicIn,
@@ -44,6 +52,7 @@ from services import storage_service
 from services import taxonomy as taxonomy_cache
 from services.attempt_service import _generated_paper
 from services.audit import audit
+from services.student_insights_service import MODE_FEATURE_SQL
 from services.taxonomy import get_taxonomy
 from utils.text import slugify
 
@@ -82,8 +91,45 @@ async def stats(db: AsyncSession) -> dict:
             .group_by(Question.exam_id, Question.subject_id)
         )
     ).all()
+    # Overview charts: attempts per day (last 14 days, Pakistan time), the mode mix of the
+    # last 30 days, and how many students picked each test.
+    days = await db.execute(
+        text(
+            """
+            SELECT d::date AS day, count(a.id) AS n
+            FROM generate_series(
+                (now() AT TIME ZONE 'Asia/Karachi')::date - 13,
+                (now() AT TIME ZONE 'Asia/Karachi')::date, interval '1 day') AS d
+            LEFT JOIN attempts a ON (a.started_at AT TIME ZONE 'Asia/Karachi')::date = d::date
+            GROUP BY 1 ORDER BY 1
+            """
+        )
+    )
+    modes = await db.execute(
+        text(
+            f"""
+            SELECT {MODE_FEATURE_SQL} AS feature, count(*) AS n FROM attempts a
+            WHERE a.started_at > now() - interval '30 days' GROUP BY 1 ORDER BY 2 DESC
+            """
+        )
+    )
+    by_exam = await db.execute(
+        text(
+            """
+            SELECT coalesce(c.exam_id, u.target_exam_id) AS exam_id, count(*) AS n
+            FROM users u LEFT JOIN categories c ON c.id = u.preferred_category_id
+            WHERE u.role = 'student' GROUP BY 1
+            """
+        )
+    )
     return {
         **row._asdict(),
+        "activity": [{"day": r["day"].isoformat(), "n": r["n"]} for r in days.mappings()],
+        "modes": [{"feature": r["feature"], "n": r["n"]} for r in modes.mappings()],
+        "students_by_exam": [
+            {"exam": t.exams[r["exam_id"]]["code"] if r["exam_id"] in t.exams else None, "n": r["n"]}
+            for r in by_exam.mappings()
+        ],
         "bank": [
             {"exam": t.exams[e]["code"], "subject": t.subjects[s]["name"], "count": n}
             for e, s, n in sorted(by_subject, key=lambda x: (x[0], -x[2]))
@@ -117,7 +163,200 @@ async def taxonomy_tree(db: AsyncSession) -> dict:
         "blueprints": [
             {**b, "category_id": cid} for cid, rows in t.blueprints_by_category.items() for b in rows
         ],
+        "counts": await _tree_counts(db),
     }
+
+
+async def _tree_counts(db: AsyncSession) -> dict:
+    """Numbers shown on the structure tree: students, papers and published MCQs."""
+    students = await db.execute(
+        text(
+            "SELECT preferred_category_id AS id, count(*) AS n FROM users "
+            "WHERE role = 'student' AND preferred_category_id IS NOT NULL GROUP BY 1"
+        )
+    )
+    papers = await db.execute(
+        text(
+            "SELECT category_id AS id, kind, count(*) AS n FROM mock_tests "
+            "WHERE status = 'published' GROUP BY 1, 2"
+        )
+    )
+    bank = await db.execute(
+        text(
+            "SELECT exam_id, subject_id, count(*) AS n FROM questions "
+            "WHERE status = 'published' GROUP BY 1, 2"
+        )
+    )
+    per_cat: dict[str, dict[str, int]] = {}
+    for r in students.mappings():
+        per_cat.setdefault(str(r["id"]), {})["students"] = r["n"]
+    for r in papers.mappings():
+        key = "past_papers" if r["kind"] == "past_paper" else "mocks"
+        c = per_cat.setdefault(str(r["id"]), {})
+        c[key] = c.get(key, 0) + r["n"]
+    return {
+        "categories": per_cat,
+        "bank": [
+            {"exam_id": r["exam_id"], "subject_id": r["subject_id"], "n": r["n"]}
+            for r in bank.mappings()
+        ],
+    }
+
+
+async def _commit_taxonomy(db: AsyncSession, message: str) -> None:
+    try:
+        await db.commit()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise conflict(message) from exc
+    taxonomy_cache.invalidate()
+
+
+async def create_exam(db: AsyncSession, admin: User, data: ExamIn) -> dict:
+    """A new test next to HAT and USAT. It starts empty: add sections and categories next."""
+    order = (await db.execute(select(func.coalesce(func.max(Exam.sort_order), 0)))).scalar_one()
+    e = Exam(
+        code=data.code.upper(),
+        name=data.name.strip(),
+        description=data.description,
+        sort_order=order + 1,
+    )
+    db.add(e)
+    try:
+        await db.flush()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise conflict("A test with this code already exists") from exc
+    audit(db, admin, "exam.create", "exam", e.id, {"code": e.code})
+    await _commit_taxonomy(db, "A test with this code already exists")
+    return {"id": e.id, "code": e.code, "name": e.name}
+
+
+async def patch_exam(db: AsyncSession, admin: User, eid: int, data: ExamPatch) -> None:
+    e = await db.get(Exam, eid)
+    if e is None:
+        raise not_found("Exam")
+    changes = data.model_dump(exclude_unset=True)
+    for k, v in changes.items():
+        setattr(e, k, v.strip() if isinstance(v, str) and k == "name" else v)
+    audit(db, admin, "exam.update", "exam", eid, changes)
+    await _commit_taxonomy(db, "Could not update the test")
+
+
+async def create_section(db: AsyncSession, admin: User, data: SectionIn) -> dict:
+    if await db.get(Exam, data.exam_id) is None:
+        raise not_found("Exam")
+    order = (
+        await db.execute(
+            select(func.coalesce(func.max(Section.sort_order), 0)).where(
+                Section.exam_id == data.exam_id
+            )
+        )
+    ).scalar_one()
+    s = Section(
+        exam_id=data.exam_id,
+        code=slugify(data.name)[:32],
+        name=data.name.strip(),
+        kind=data.kind,
+        sort_order=order + 1,
+    )
+    db.add(s)
+    try:
+        await db.flush()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise conflict("This test already has a section with that name") from exc
+    audit(db, admin, "section.create", "section", s.id)
+    await _commit_taxonomy(db, "This test already has a section with that name")
+    return {"id": s.id, "exam_id": s.exam_id, "code": s.code, "name": s.name, "kind": s.kind}
+
+
+async def patch_section(db: AsyncSession, admin: User, sid: int, data: SectionPatch) -> None:
+    s = await db.get(Section, sid)
+    if s is None:
+        raise not_found("Section")
+    changes = data.model_dump(exclude_unset=True)
+    for k, v in changes.items():
+        setattr(s, k, v.strip() if isinstance(v, str) else v)
+    audit(db, admin, "section.update", "section", sid, changes)
+    await _commit_taxonomy(db, "Could not update the section")
+
+
+async def create_category(db: AsyncSession, admin: User, data: CategoryIn) -> dict:
+    if await db.get(Exam, data.exam_id) is None:
+        raise not_found("Exam")
+    order = (
+        await db.execute(
+            select(func.coalesce(func.max(Category.sort_order), 0)).where(
+                Category.exam_id == data.exam_id
+            )
+        )
+    ).scalar_one()
+    c = Category(
+        exam_id=data.exam_id,
+        code=data.code.upper(),
+        name=data.name.strip(),
+        description=data.description,
+        disciplines=[],
+        mcq_duration_min=data.mcq_duration_min,
+        essay_duration_min=data.essay_duration_min,
+        sort_order=order + 1,
+    )
+    db.add(c)
+    try:
+        await db.flush()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise conflict("A category with this code already exists") from exc
+    audit(db, admin, "category.create", "category", c.id, {"code": c.code})
+    await _commit_taxonomy(db, "A category with this code already exists")
+    return {"id": c.id, "code": c.code, "name": c.name}
+
+
+async def create_blueprint(db: AsyncSession, admin: User, data: BlueprintIn) -> dict:
+    """Add a subject to a category's paper, inside one of its test's sections."""
+    cat = await db.get(Category, data.category_id)
+    if cat is None:
+        raise not_found("Category")
+    sec = await db.get(Section, data.section_id)
+    if sec is None or sec.exam_id != cat.exam_id:
+        raise bad_request("That section belongs to another test")
+    if sec.kind != "mcq":
+        raise bad_request("Subjects can only go in an MCQ section")
+    if await db.get(Subject, data.subject_id) is None:
+        raise not_found("Subject")
+    order = (
+        await db.execute(
+            select(func.coalesce(func.max(Blueprint.sort_order), 0)).where(
+                Blueprint.category_id == cat.id, Blueprint.section_id == sec.id
+            )
+        )
+    ).scalar_one()
+    bp = Blueprint(
+        category_id=cat.id,
+        section_id=sec.id,
+        subject_id=data.subject_id,
+        mcq_count=data.mcq_count,
+        sort_order=order + 1,
+    )
+    db.add(bp)
+    try:
+        await db.flush()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise conflict("This subject is already in the category's paper") from exc
+    audit(db, admin, "blueprint.create", "blueprint", bp.id)
+    await _commit_taxonomy(db, "This subject is already in the category's paper")
+    return {"id": bp.id}
+
+
+async def delete_blueprint(db: AsyncSession, admin: User, bid: int) -> None:
+    bp = await db.get(Blueprint, bid)
+    if bp is None:
+        raise not_found("Blueprint")
+    await db.delete(bp)
+    audit(db, admin, "blueprint.delete", "blueprint", bid)
+    await _commit_taxonomy(db, "Could not remove the subject")
 
 
 async def patch_category(db: AsyncSession, admin: User, cid: int, data: CategoryPatch) -> None:
@@ -364,6 +603,8 @@ async def list_essay_topics(db: AsyncSession) -> list[dict]:
 
 async def create_essay_topic(db: AsyncSession, admin: User, data: EssayTopicIn) -> dict:
     t = await get_taxonomy(db)
+    if data.exam not in t.exam_by_code:
+        raise not_found("Exam")
     e = EssayTopic(
         exam_id=t.exam_by_code[data.exam]["id"],
         essay_type=data.essay_type,

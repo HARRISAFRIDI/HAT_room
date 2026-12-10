@@ -35,7 +35,7 @@ export default async function AdminLessonPage({ params }: { params: Promise<{ id
           </div>
         }
       />
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="stagger grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.05)] sm:p-8">
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Student preview</p>
           <LessonBody blocks={lesson.body} />

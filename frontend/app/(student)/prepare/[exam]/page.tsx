@@ -33,7 +33,9 @@ export default async function ExamPage({ params }: { params: Promise<{ exam: str
         description={
           exam.code === "HAT"
             ? "Pick the category that matches your academic discipline. Each category has its own section weightage."
-            : "Pick your USAT category. Verbal and Quantitative are common, and the subject section depends on your category."
+            : exam.code === "USAT"
+              ? "Pick your USAT category. Verbal and Quantitative are common, and the subject section depends on your category."
+              : (exam.description ?? "Pick the category you are preparing for.")
         }
       />
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">

@@ -4,6 +4,7 @@ import { ScrollText, Upload } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { LinkButton } from "@/components/ui/button";
 import { ActionButton } from "@/features/admin/action-button";
+import { examColor } from "@/features/admin/student-meta";
 import { pageApi } from "@/lib/api/server";
 import { cn, formatClock, formatDate, formatDay } from "@/lib/utils";
 
@@ -82,7 +83,8 @@ export default async function AdminPastPapers() {
                       </p>
                     </td>
                     <td className="px-3 py-2.5">
-                      <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", p.exam === "HAT" ? "bg-indigo-50 text-indigo-700" : "bg-cyan-50 text-cyan-700")}>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+                        <span className="h-2 w-2 rounded-full" style={{ background: examColor(p.exam) }} aria-hidden />
                         {p.category_code}
                       </span>
                     </td>

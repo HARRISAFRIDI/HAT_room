@@ -35,7 +35,7 @@ export default async function DecksPage() {
         title="Flashcard decks"
         description="Vocabulary, formulas and facts for the Memorize section. Students see published decks for their test and category."
       />
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="stagger grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <Card>
           <CardHeader title={`All decks (${decks.length})`} />
           {decks.length === 0 ? (
@@ -62,7 +62,7 @@ export default async function DecksPage() {
         <Card>
           <CardHeader title="New deck" />
           <div className="p-5">
-            <CreateDeckForm subjects={tax.subjects.map((s) => ({ id: s.id, name: s.name }))} />
+            <CreateDeckForm subjects={tax.subjects.map((s) => ({ id: s.id, name: s.name }))} exams={tax.exams.map((e) => e.code)} />
           </div>
         </Card>
       </div>

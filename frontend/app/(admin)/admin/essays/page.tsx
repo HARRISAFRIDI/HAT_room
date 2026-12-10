@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Badge, Card, CardHeader, EmptyState } from "@/components/ui/card";
 import { ActionButton } from "@/features/admin/action-button";
 import { EssayTopicForm } from "@/features/admin/forms";
+import type { Taxonomy } from "@/features/admin/types";
 import { pageApi } from "@/lib/api/server";
 import type { Page } from "@/lib/api/types";
 import { formatDate } from "@/lib/utils";
@@ -25,16 +26,21 @@ interface Topic {
 
 export default async function EssaysAdminPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const status = (await searchParams).status === "graded" ? "graded" : "submitted";
-  const [queue, topics] = await Promise.all([
+  const [queue, topics, tax] = await Promise.all([
     pageApi<Page<QueueItem>>(`/admin/essays?status=${status}`, {}, "/admin/essays"),
     pageApi<Topic[]>("/admin/essay-topics", {}, "/admin/essays"),
+    pageApi<Taxonomy>("/admin/taxonomy", {}, "/admin/essays"),
   ]);
+  // Tests whose paper has an essay section.
+  const essayExams = tax.exams
+    .filter((e) => tax.sections.some((s) => s.exam_id === e.id && s.kind === "essay"))
+    .map((e) => e.code);
   const byType = (t: string) => topics.filter((x) => x.essay_type === t);
 
   return (
     <>
-      <PageHeader eyebrow="USAT" title="Essays" description="Grade submitted essays and manage the topic pool (3 of each type are offered per attempt)." />
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <PageHeader eyebrow={essayExams.join(" · ") || "USAT"} title="Essays" description="Grade submitted essays and manage the topic pool (3 of each type are offered per attempt)." />
+      <div className="stagger grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card>
           <CardHeader
             title="Grading queue"
@@ -75,7 +81,7 @@ export default async function EssaysAdminPage({ searchParams }: { searchParams: 
           <Card>
             <CardHeader title="Add essay topic" />
             <div className="p-5">
-              <EssayTopicForm />
+              <EssayTopicForm exams={essayExams.length ? essayExams : ["USAT"]} />
             </div>
           </Card>
           {(["argument", "narrative"] as const).map((t) => (

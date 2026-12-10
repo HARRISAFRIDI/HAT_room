@@ -16,7 +16,7 @@ export interface Me {
   /** False for accounts created with Google that have not set a password. */
   has_password?: boolean;
   google_linked?: boolean;
-  target_exam: "HAT" | "USAT" | null;
+  target_exam: string | null;
   daily_goal: number;
   created_at: string;
   is_super_admin: boolean;
@@ -42,7 +42,7 @@ export interface CategoryBrief {
 
 export interface Exam {
   id: number;
-  code: "HAT" | "USAT";
+  code: string;
   name: string;
   description: string | null;
   categories: CategoryBrief[];
@@ -251,7 +251,7 @@ export type RecAction =
   | { type: "link"; href: string };
 
 export interface Overview {
-  category: { code: string; name: string; exam: "HAT" | "USAT" };
+  category: { code: string; name: string; exam: string };
   progress: { percent: number; seen: number; bank: number; answered: number; accuracy: number };
   streak: {
     current: number;
@@ -398,7 +398,7 @@ export interface PastPaper {
 
 export interface PastPapers {
   category: { code: string; name: string };
-  exam: "HAT" | "USAT";
+  exam: string;
   papers: PastPaper[];
   totals: { papers: number; solved: number };
 }

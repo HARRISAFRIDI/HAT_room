@@ -14,7 +14,7 @@ class RegisterIn(BaseModel):
     password: str = Field(min_length=8, max_length=72)
     phone: str | None = Field(default=None, max_length=30)
     city: str | None = Field(default=None, max_length=80)
-    target_exam: str | None = Field(default=None, pattern="^(HAT|USAT)$")
+    target_exam: str | None = Field(default=None, pattern="^[A-Z][A-Z0-9-]{1,15}$")
 
     @field_validator("full_name")
     @classmethod

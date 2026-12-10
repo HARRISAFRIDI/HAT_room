@@ -1,5 +1,5 @@
 export interface Taxonomy {
-  exams: { id: number; code: string; name: string }[];
+  exams: { id: number; code: string; name: string; description: string | null; sort_order: number }[];
   categories: {
     id: number;
     exam_id: number;
@@ -15,6 +15,11 @@ export interface Taxonomy {
   subjects: { id: number; slug: string; name: string }[];
   topics: { id: number; subject_id: number; name: string; is_active: boolean; sort_order: number }[];
   blueprints: { id: number; category_id: number; section_id: number; subject_id: number; mcq_count: number }[];
+  /** Numbers for the structure tree (keyed by category id as a string). */
+  counts?: {
+    categories: Record<string, { students?: number; past_papers?: number; mocks?: number }>;
+    bank: { exam_id: number; subject_id: number; n: number }[];
+  };
 }
 
 export interface AdminQuestion {

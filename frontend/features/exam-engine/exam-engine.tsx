@@ -416,7 +416,7 @@ export function ExamEngine({ attempt }: { attempt: Attempt }) {
           {isPractice
             ? "You will see your score and the solutions for every question."
             : "Once submitted, you cannot change your answers. Unanswered questions score zero."}
-          {attempt.category.exam === "USAT" && attempt.essay_status === "pending" && " The essay section starts right after."}
+          {attempt.essay_status === "pending" && " The essay section starts right after."}
         </p>
         {submitError && <p className="mt-3 text-sm text-danger">{submitError}</p>}
         <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

@@ -29,7 +29,7 @@ export default async function MocksPage() {
         title="Fixed mock tests"
         description="Students can always take a random full mock. Fixed mocks are frozen papers you curate and publish."
       />
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="stagger grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <Card>
           <CardHeader title="All mock tests" />
           {mocks.length === 0 ? (

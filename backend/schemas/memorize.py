@@ -14,7 +14,7 @@ class DeckIn(BaseModel):
     kind: DeckKind
     title: str = Field(min_length=2, max_length=160)
     description: str | None = Field(default=None, max_length=2000)
-    exam: Literal["HAT", "USAT"] | None = None  # None = both tests
+    exam: str | None = Field(default=None, pattern="^[A-Z][A-Z0-9-]{1,15}$")  # None = every test
     subject_id: int | None = None  # None = every category
     status: Literal["draft", "published"] = "draft"
     sort_order: int = Field(default=0, ge=0, le=999)
@@ -25,7 +25,7 @@ class DeckPatch(BaseModel):
     kind: DeckKind | None = None
     title: str | None = Field(default=None, min_length=2, max_length=160)
     description: str | None = Field(default=None, max_length=2000)
-    exam: Literal["HAT", "USAT"] | None = None
+    exam: str | None = Field(default=None, pattern="^[A-Z][A-Z0-9-]{1,15}$")
     subject_id: int | None = None
     status: Literal["draft", "published"] | None = None
     sort_order: int | None = Field(default=None, ge=0, le=999)

@@ -118,7 +118,7 @@ export function StatTile({
     gold: "bg-amber-500",
   }[tone];
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line/80 bg-surface px-4 py-3.5 shadow-card">
+    <div className="lift relative overflow-hidden rounded-2xl border border-line/80 bg-surface px-4 py-3.5 shadow-card">
       <span className={cn("absolute inset-x-0 top-0 h-1", accent)} aria-hidden />
       <span className={cn("pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full opacity-10", accent)} aria-hidden />
       <p className="text-xs font-semibold text-muted">{label}</p>
