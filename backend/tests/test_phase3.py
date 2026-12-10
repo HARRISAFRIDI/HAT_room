@@ -282,3 +282,33 @@ async def test_publish_drafts_all_random_and_percent(admin):
     pp_batch = r.json()["batch"]
     res = await admin.post("/admin/questions/publish-drafts", json={"mode": "all", "batch": pp_batch})
     assert res.json()["matched"] == 0
+
+
+async def test_lessons_stay_in_their_category(admin, other_student):
+    """A lesson uploaded for USAT-COM is only shown to USAT-COM, never to USAT-M."""
+    body = b"Lesson: Double entry basics\nEvery debit has a credit.\n\nLesson: Exam day plan\nSleep well."
+    r = await admin.post(
+        "/admin/lessons/import",
+        files={"file": ("acc.txt", body, "text/plain")},
+        data={"category": "USAT-COM", "subject": "accounting", "publish": "true", "dry_run": "false"},
+    )
+    assert r.status_code == 200, r.text
+    ids = r.json()["created"]
+    assert (await admin.get(f"/admin/lessons/{ids[0]}")).json()["category"] == "USAT-COM"
+
+    def titles(home):
+        return {les["title"] for sub in home["subjects"] for les in sub["lessons"]}
+
+    await other_student.patch("/me", json={"preferred_category": "USAT-COM"})
+    assert {"Double entry basics", "Exam day plan"} <= titles((await other_student.get("/learn")).json())
+
+    await other_student.patch("/me", json={"preferred_category": "USAT-M"})
+    assert not {"Double entry basics", "Exam day plan"} & titles((await other_student.get("/learn")).json())
+    assert (await other_student.get(f"/learn/lessons/{ids[0]}")).status_code == 404
+
+    # Admin can move a lesson to another category.
+    # (its subject must exist in that category too; a general lesson has none)
+    await admin.patch(f"/admin/lessons/{ids[1]}", json={"category": "USAT-M", "subject_id": None})
+    assert "Exam day plan" in titles((await other_student.get("/learn")).json())
+    for i in ids:
+        await admin.delete(f"/admin/lessons/{i}")

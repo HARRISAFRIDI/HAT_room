@@ -154,12 +154,16 @@ class StudyPlanTask(Base):
 class Lesson(Base, TimestampMixin):
     """A Learn lesson imported from DOCX/TXT. Body is a list of typed blocks
     (heading, paragraph, list, tip, trick, definition, example, solution, formula, note...).
-    exam_id / subject_id NULL = shown to every test / category."""
+    category_id set = only that category's students see it (and only if its subject is in that
+    category). exam_id / subject_id NULL = shown to every test / category."""
 
     __tablename__ = "lessons"
 
     id: Mapped[int] = mapped_column(Integer, Identity(), primary_key=True)
     exam_id: Mapped[int | None] = mapped_column(ForeignKey("exams.id", ondelete="SET NULL"))
+    category_id: Mapped[int | None] = mapped_column(
+        ForeignKey("categories.id", ondelete="CASCADE"), index=True
+    )
     subject_id: Mapped[int | None] = mapped_column(ForeignKey("subjects.id", ondelete="SET NULL"))
     title: Mapped[str] = mapped_column(String(200))
     summary: Mapped[str | None] = mapped_column(Text)

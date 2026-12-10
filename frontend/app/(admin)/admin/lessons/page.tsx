@@ -66,7 +66,7 @@ export default async function AdminLessons() {
                         {l.title}
                       </Link>
                       <p className="truncate text-xs text-slate-500">
-                        {l.exam ?? "HAT & USAT"} · {l.minutes} min · {l.blocks} blocks · updated {formatDate(l.updated_at)}
+                        {l.category_name ?? (l.exam ? `Every ${l.exam} category` : "HAT & USAT")} · {l.minutes} min · {l.blocks} blocks · updated {formatDate(l.updated_at)}
                       </p>
                     </div>
                     <span

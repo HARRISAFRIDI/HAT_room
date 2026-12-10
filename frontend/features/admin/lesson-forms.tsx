@@ -13,6 +13,8 @@ export interface AdminLesson {
   title: string;
   summary: string | null;
   exam: "HAT" | "USAT" | null;
+  category: string | null;
+  category_name: string | null;
   subject_id: number | null;
   subject: string | null;
   minutes: number;
@@ -23,7 +25,21 @@ export interface AdminLesson {
   updated_at: string;
 }
 
-export function LessonEditForm({ lesson, subjects }: { lesson: AdminLesson; subjects: { id: number; name: string }[] }) {
+function scopeBody(v: string): { category: string | null; exam?: string | null } {
+  if (v.startsWith("cat:")) return { category: v.slice(4) };
+  if (v.startsWith("exam:")) return { category: null, exam: v.slice(5) };
+  return { category: null, exam: null };
+}
+
+export function LessonEditForm({
+  lesson,
+  subjects,
+  categories,
+}: {
+  lesson: AdminLesson;
+  subjects: { id: number; name: string }[];
+  categories: { code: string; name: string; exam: string }[];
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -39,7 +55,8 @@ export function LessonEditForm({ lesson, subjects }: { lesson: AdminLesson; subj
         body: {
           title: f.get("title"),
           summary: f.get("summary") || null,
-          exam: f.get("exam") || null,
+          // "cat:USAT-COM" = one category; "exam:USAT" = every category of a test; "" = everyone.
+          ...scopeBody(String(f.get("scope") ?? "")),
           subject_id: f.get("subject_id") ? Number(f.get("subject_id")) : null,
           sort_order: Number(f.get("sort_order") || 0),
         },
@@ -63,11 +80,25 @@ export function LessonEditForm({ lesson, subjects }: { lesson: AdminLesson; subj
         <Textarea id="summary" name="summary" rows={3} maxLength={1000} defaultValue={lesson.summary ?? ""} />
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="Test" htmlFor="exam">
-          <Select id="exam" name="exam" defaultValue={lesson.exam ?? ""}>
-            <option value="">Both HAT and USAT</option>
-            <option value="HAT">HAT only</option>
-            <option value="USAT">USAT only</option>
+        <Field label="Shown to" htmlFor="scope" hint="Only students of this category see the lesson.">
+          <Select
+            id="scope"
+            name="scope"
+            defaultValue={lesson.category ? `cat:${lesson.category}` : lesson.exam ? `exam:${lesson.exam}` : ""}
+          >
+            {["HAT", "USAT"].map((ex) => (
+              <optgroup key={ex} label={ex}>
+                {categories
+                  .filter((c) => c.exam === ex)
+                  .map((c) => (
+                    <option key={c.code} value={`cat:${c.code}`}>
+                      {c.name}
+                    </option>
+                  ))}
+                <option value={`exam:${ex}`}>Every {ex} category</option>
+              </optgroup>
+            ))}
+            <option value="">Every category of HAT and USAT</option>
           </Select>
         </Field>
         <Field label="Order" htmlFor="sort_order" hint="Lower comes first.">

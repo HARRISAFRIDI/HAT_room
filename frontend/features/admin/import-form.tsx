@@ -195,6 +195,7 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
   const missing =
     !exam ? "Choose the test first." :
     purpose === "past_paper" && !cat ? "Choose the category of this past paper." :
+    isLesson && !cat ? "Choose the category these lessons are for. Only that category's students will see them." :
     purpose === "past_paper" && title.trim().length < 2 ? "Give the past paper a title." :
     files.length === 0 ? "Choose a file." : null;
 
@@ -361,7 +362,7 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
             </div>
           </Step>
 
-          <Step n={2} title="Category" hint={purpose === "past_paper" ? "required" : "optional"}>
+          <Step n={2} title="Category" hint={purpose === "past_paper" || isLesson ? "required" : "optional"}>
             <Select
               aria-label="Category"
               value={category}
@@ -373,7 +374,7 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
                 reset();
               }}
             >
-              <option value="">{purpose === "past_paper" ? "Choose category…" : `All ${exam?.code ?? ""} categories`}</option>
+              <option value="">{purpose === "past_paper" || isLesson ? "Choose category…" : `All ${exam?.code ?? ""} categories`}</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.code}>
                   {c.name}

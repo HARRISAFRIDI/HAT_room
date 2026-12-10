@@ -7,6 +7,7 @@ class LessonPatch(BaseModel):
     title: str | None = Field(None, min_length=2, max_length=200)
     summary: str | None = Field(None, max_length=1000)
     exam: Literal["HAT", "USAT"] | None = None
+    category: str | None = Field(None, max_length=24)
     subject_id: int | None = None
     status: Literal["draft", "published"] | None = None
     sort_order: int | None = Field(None, ge=0, le=32000)

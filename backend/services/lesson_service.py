@@ -94,6 +94,7 @@ async def import_file(
     rows = [
         Lesson(
             exam_id=exam_obj["id"] if exam_obj else None,
+            category_id=cat["id"] if cat else None,
             subject_id=les["subject_id"],
             title=les["title"],
             summary=les["summary"],
@@ -121,6 +122,8 @@ def _admin_row(t: Taxonomy, les: Lesson, with_body: bool = False) -> dict:
         "title": les.title,
         "summary": les.summary,
         "exam": t.exams[les.exam_id]["code"] if les.exam_id in t.exams else None,
+        "category": t.categories[les.category_id]["code"] if les.category_id in t.categories else None,
+        "category_name": t.categories[les.category_id]["name"] if les.category_id in t.categories else None,
         "subject_id": les.subject_id,
         "subject": _subject_name(t, les.subject_id),
         "minutes": les.minutes,
@@ -159,6 +162,14 @@ async def admin_patch(db: AsyncSession, admin: User, lid: int, data: LessonPatch
         if code and code not in t.exam_by_code:
             raise not_found("Exam")
         les.exam_id = t.exam_by_code[code]["id"] if code else None
+    if "category" in changes:
+        code = changes.pop("category")
+        if code:
+            cat = t.category(code)
+            les.category_id = cat["id"]
+            les.exam_id = cat["exam_id"]
+        else:
+            les.category_id = None
     if "subject_id" in changes and changes["subject_id"] is not None and changes["subject_id"] not in t.subjects:
         raise not_found("Subject")
     for k, v in changes.items():
@@ -192,6 +203,7 @@ async def admin_delete(db: AsyncSession, admin: User, lid: int) -> None:
 
 _VISIBLE = """
   l.status = 'published'
+  AND (l.category_id IS NULL OR l.category_id = :cat_id)
   AND (l.exam_id IS NULL OR l.exam_id = :exam_id)
   AND (l.subject_id IS NULL OR cardinality(CAST(:sids AS int[])) = 0
        OR l.subject_id = ANY(CAST(:sids AS int[])))
@@ -213,7 +225,7 @@ async def home(db: AsyncSession, user: User) -> dict:
                 ORDER BY l.sort_order, l.id
                 """
             ),
-            {"uid": user.id, "exam_id": exam_id, "sids": sids},
+            {"uid": user.id, "exam_id": exam_id, "sids": sids, "cat_id": user.preferred_category_id},
         )
     ).mappings().all()
     groups: dict[int | None, list[dict]] = {}
@@ -262,7 +274,13 @@ async def lesson(db: AsyncSession, user: User, lid: int) -> dict:
                 WHERE l.id = :id AND {_VISIBLE}
                 """
             ),
-            {"uid": user.id, "id": lid, "exam_id": exam_id, "sids": sids},
+            {
+                "uid": user.id,
+                "id": lid,
+                "exam_id": exam_id,
+                "sids": sids,
+                "cat_id": user.preferred_category_id,
+            },
         )
     ).mappings().first()
     if row is None:
@@ -276,7 +294,12 @@ async def lesson(db: AsyncSession, user: User, lid: int) -> dict:
                 ORDER BY l.sort_order, l.id
                 """
             ),
-            {"exam_id": exam_id, "sids": sids, "sid": row["subject_id"]},
+            {
+                "exam_id": exam_id,
+                "sids": sids,
+                "sid": row["subject_id"],
+                "cat_id": user.preferred_category_id,
+            },
         )
     ).all()
     ids = [s.id for s in siblings]

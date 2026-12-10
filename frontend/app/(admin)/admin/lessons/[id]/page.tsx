@@ -42,7 +42,15 @@ export default async function AdminLessonPage({ params }: { params: Promise<{ id
         </article>
         <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.05)] lg:sticky lg:top-6">
           <h2 className="mb-4 text-base font-semibold text-slate-900">Details</h2>
-          <LessonEditForm lesson={lesson} subjects={tax.subjects} />
+          <LessonEditForm
+            lesson={lesson}
+            subjects={tax.subjects}
+            categories={tax.categories.map((c) => ({
+              code: c.code,
+              name: c.name,
+              exam: tax.exams.find((e) => e.id === c.exam_id)?.code ?? "",
+            }))}
+          />
           <p className="mt-4 text-xs text-slate-500">To change the lesson text, edit your file and upload it again, then delete this copy.</p>
         </aside>
       </div>
