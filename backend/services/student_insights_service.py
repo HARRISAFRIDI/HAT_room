@@ -42,7 +42,7 @@ MODE_FEATURE_SQL = """
 """
 
 # Every feature event as (user_id, feature, at). Visits to non-feature pages are left out.
-EVENTS_SQL = f"""
+_ACTIVITY_SQL = f"""
   SELECT a.user_id, {MODE_FEATURE_SQL} AS feature, a.started_at AS at FROM attempts a
   UNION ALL
   SELECT p.user_id, 'learn', p.completed_at FROM lesson_progress p
@@ -50,10 +50,31 @@ EVENTS_SQL = f"""
   SELECT r.user_id, 'memorize', r.last_reviewed_at FROM card_reviews r
   UNION ALL
   SELECT s.user_id, 'study_plans', s.created_at FROM study_plans s
+"""
+_VISITS_SQL = f"""
   UNION ALL
   SELECT v.user_id, v.area, v.first_at FROM section_visits v
    WHERE v.area IN ({", ".join(f"'{k}'" for k in FEATURES)})
 """
+
+# The section_visits table comes with migration d7f3b9a2e6c1. Until it exists in a database,
+# visit tracking is off and the pages use activity rows only (no error, no redeploy needed).
+_visits_ready = False
+
+
+async def _has_visits(db: AsyncSession) -> bool:
+    global _visits_ready
+    if not _visits_ready:
+        _visits_ready = bool(
+            (
+                await db.execute(text("SELECT to_regclass('public.section_visits') IS NOT NULL"))
+            ).scalar()
+        )
+    return _visits_ready
+
+
+def _events_sql(visits: bool) -> str:
+    return _ACTIVITY_SQL + (_VISITS_SQL if visits else "")
 
 
 def _pct(a: int | float, b: int | float) -> float:
@@ -65,6 +86,8 @@ def _pct(a: int | float, b: int | float) -> float:
 
 async def record_visit(db: AsyncSession, user: User, area: str) -> None:
     """Upsert one visit. The client sends each area once per browser session."""
+    if not await _has_visits(db):
+        return
     await db.execute(
         text(
             """
@@ -84,6 +107,7 @@ async def record_visit(db: AsyncSession, user: User, area: str) -> None:
 async def summary(db: AsyncSession) -> dict:
     """Charts above the student list: tracks chosen, feature reach, signups, first choice."""
     st = "SELECT id FROM users WHERE role = 'student'"
+    EVENTS_SQL = _events_sql(await _has_visits(db))
 
     async def rows(sql: str):
         return (await db.execute(text(sql))).all()
@@ -182,6 +206,11 @@ async def summary(db: AsyncSession) -> dict:
 async def list_students(db: AsyncSession, q: str | None, page: int, page_size: int) -> dict:
     """Student table rows with track, features used, first choice and average score."""
     where = "WHERE (u.full_name ILIKE :like OR u.email ILIKE :like)" if q else ""
+    visits = await _has_visits(db)
+    EVENTS_SQL = _events_sql(visits)
+    last_visit = (
+        "(SELECT max(v.last_at) FROM section_visits v WHERE v.user_id = p.id)" if visits else "NULL"
+    )
     rows = (
         await db.execute(
             text(
@@ -203,7 +232,7 @@ async def list_students(db: AsyncSession, q: str | None, page: int, page_size: i
                      ORDER BY ev.at, ev.feature LIMIT 1) AS first_feature,
                   greatest(p.last_login_at,
                     (SELECT max(ev.at) FROM ev WHERE ev.user_id = p.id),
-                    (SELECT max(v.last_at) FROM section_visits v WHERE v.user_id = p.id)) AS last_active_at
+                    {last_visit}) AS last_active_at
                 FROM page p
                 LEFT JOIN exams ex ON ex.id = p.target_exam_id
                 LEFT JOIN categories c ON c.id = p.preferred_category_id
@@ -249,6 +278,8 @@ async def student_detail(db: AsyncSession, uid: uuid.UUID) -> dict:
     if user is None:
         raise not_found("Student")
     p = {"uid": uid}
+    has_visits = await _has_visits(db)
+    EVENTS_SQL = _events_sql(has_visits)
 
     head = (
         await db.execute(
@@ -308,17 +339,21 @@ async def student_detail(db: AsyncSession, uid: uuid.UUID) -> dict:
             )
         ).all()
     }
-    visits = {
-        v.area: v
-        for v in (
-            await db.execute(
-                text(
-                    "SELECT area, first_at, last_at, visits FROM section_visits WHERE user_id = :uid"
-                ),
-                p,
-            )
-        ).all()
-    }
+    visits = (
+        {
+            v.area: v
+            for v in (
+                await db.execute(
+                    text(
+                        "SELECT area, first_at, last_at, visits FROM section_visits WHERE user_id = :uid"
+                    ),
+                    p,
+                )
+            ).all()
+        }
+        if has_visits
+        else {}
+    )
     used = {r.feature: r for r in usage}
     features = [
         {
