@@ -1,46 +1,96 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Clock3, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock3, ListChecks, Target } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/shared/page-header";
 import { DoneButton } from "@/features/learn/done-button";
-import { LessonBody, headingId } from "@/features/learn/lesson-body";
+import { CALLOUT, LEARNING_PATH, LessonBody, lessonTopics } from "@/features/learn/lesson-body";
 import { StartButton } from "@/features/prepare/start-button";
 import { pageApi } from "@/lib/api/server";
 import type { LessonDetail } from "@/lib/api/types";
+import { cn } from "@/lib/utils";
 
 export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const l = await pageApi<LessonDetail>(`/learn/lessons/${encodeURIComponent(id)}`, {}, `/learn/${id}`);
-  const toc = l.body.map((b, i) => (b.t === "h" ? { id: headingId(i), text: b.text } : null)).filter(Boolean) as { id: string; text: string }[];
+  const topics = lessonTopics(l.body);
   const nextHref = l.next ? `/learn/${l.next.id}` : undefined;
+  const present = new Set(l.body.flatMap((b) => (b.t === "callout" ? [b.kind] : [])));
+  const path = LEARNING_PATH.filter((k) => present.has(k));
 
   return (
     <div className="mx-auto max-w-6xl">
       <Breadcrumbs items={[{ href: "/learn", label: "Learn" }, { label: l.subject.name }]} />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <article className="min-w-0">
-          <header className="mb-8 border-b border-slate-200 pb-6">
-            <p className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700">{l.subject.name}</span>
-              <span className="text-slate-500">
+          <header className="mb-8">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+              <span className="rounded-full bg-forest-50 px-2.5 py-0.5 font-semibold text-forest-700">{l.subject.name}</span>
+              <span>
                 Lesson {l.position} of {l.count}
               </span>
-              <span className="flex items-center gap-1 text-slate-500">
+              <span className="flex items-center gap-1">
                 <Clock3 className="h-3.5 w-3.5" aria-hidden /> {l.minutes} min read
               </span>
             </p>
-            <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-[2.5rem]">{l.title}</h1>
+            <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-forest-950 sm:text-[2.5rem]">{l.title}</h1>
             {l.summary && <p className="mt-3 max-w-2xl text-lg text-slate-600">{l.summary}</p>}
           </header>
+
+          {/* Contents first: what this lesson covers, and how each topic is laid out. */}
+          {topics.length > 0 && (
+            <section aria-labelledby="contents" className="mb-10 max-w-[44rem] overflow-hidden rounded-2xl border border-forest-100 bg-white">
+              <div className="bg-forest-50 px-5 py-4">
+                <h2 id="contents" className="flex items-center gap-2 text-base font-bold text-forest-950">
+                  <ListChecks className="h-5 w-5 text-forest-700" aria-hidden /> In this lesson
+                </h2>
+                <p className="mt-0.5 text-sm text-slate-600">
+                  {topics.length === 1 ? "One topic" : `${topics.length} topics`}, about {l.minutes} minutes. Read them in order.
+                </p>
+              </div>
+              <ol className="divide-y divide-slate-100">
+                {topics.map((t, i) => (
+                  <li key={t.id}>
+                    <a href={`#${t.id}`} className="group flex items-center gap-4 px-5 py-3 hover:bg-slate-50">
+                      <span className="tabular grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest-900 text-sm font-bold text-white">{i + 1}</span>
+                      <span className="flex-1 font-semibold text-slate-900 group-hover:text-forest-700">{t.text}</span>
+                      <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-forest-700" aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              {path.length > 2 && (
+                <div className="border-t border-slate-100 px-5 py-4">
+                  <p className="text-sm font-semibold text-slate-700">Each topic walks you through</p>
+                  <ul className="mt-2 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+                    {path.map((k, i) => {
+                      const c = CALLOUT[k];
+                      const Icon = c.icon;
+                      return (
+                        <li key={k} className="flex items-center gap-1.5">
+                          {i > 0 && <span className="text-slate-300" aria-hidden>›</span>}
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-2.5 text-slate-700">
+                            <span className={cn("grid h-5 w-5 place-items-center rounded-full text-white", c.chip)}>
+                              <Icon className="h-3 w-3" aria-hidden />
+                            </span>
+                            {k === "analogy" ? "Analogy" : k === "example" ? "Example" : c.label}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
 
           <div className="max-w-[44rem]">
             <LessonBody blocks={l.body} />
           </div>
 
           {/* Finish */}
-          <div className="mt-10 max-w-[44rem] rounded-2xl border border-slate-200 bg-slate-50 p-5">
-            <p className="font-semibold text-slate-900">{l.done ? "You have learned this lesson." : "Finished reading?"}</p>
-            <p className="mt-0.5 text-sm text-slate-500">Lock it in with a few questions on {l.subject.name}.</p>
+          <div className="mt-12 max-w-[44rem] rounded-2xl hero-surface p-5 text-white sm:p-6">
+            <p className="text-lg font-bold">{l.done ? "You have learned this lesson." : "Finished reading?"}</p>
+            <p className="mt-0.5 text-sm text-blue-50">Lock it in with 10 quick MCQs on {l.subject.name}.</p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <DoneButton lessonId={l.id} done={l.done} nextHref={nextHref} className="sm:w-64" />
               {l.subject.id !== null && (
@@ -53,21 +103,21 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
 
           <nav className="mt-6 grid max-w-[44rem] gap-3 sm:grid-cols-2" aria-label="Lessons">
             {l.prev ? (
-              <Link href={`/learn/${l.prev.id}`} className="group rounded-2xl border border-slate-200 bg-white p-4 hover:border-slate-300">
+              <Link href={`/learn/${l.prev.id}`} className="group rounded-2xl border border-slate-200 bg-white p-4 hover:border-forest-100 hover:bg-forest-50/40">
                 <span className="flex items-center gap-1 text-xs font-semibold text-slate-500">
-                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Previous
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Previous lesson
                 </span>
-                <span className="mt-1 block font-semibold text-slate-900 group-hover:text-blue-700">{l.prev.title}</span>
+                <span className="mt-1 block font-semibold text-slate-900 group-hover:text-forest-700">{l.prev.title}</span>
               </Link>
             ) : (
               <span />
             )}
             {l.next && (
-              <Link href={`/learn/${l.next.id}`} className="group rounded-2xl border border-slate-200 bg-white p-4 text-right hover:border-slate-300">
+              <Link href={`/learn/${l.next.id}`} className="group rounded-2xl border border-slate-200 bg-white p-4 text-right hover:border-forest-100 hover:bg-forest-50/40">
                 <span className="flex items-center justify-end gap-1 text-xs font-semibold text-slate-500">
-                  Next <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  Next lesson <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </span>
-                <span className="mt-1 block font-semibold text-slate-900 group-hover:text-blue-700">{l.next.title}</span>
+                <span className="mt-1 block font-semibold text-slate-900 group-hover:text-forest-700">{l.next.title}</span>
               </Link>
             )}
           </nav>
@@ -75,22 +125,23 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
 
         <aside className="hidden lg:block">
           <div className="sticky top-6 space-y-4">
-            {toc.length > 1 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">On this page</p>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {toc.map((t) => (
+            {topics.length > 1 && (
+              <nav aria-label="Topics" className="rounded-2xl border border-slate-200 bg-white p-4">
+                <p className="text-sm font-bold text-forest-950">Topics</p>
+                <ol className="mt-3 space-y-2.5 text-sm">
+                  {topics.map((t, i) => (
                     <li key={t.id}>
-                      <a href={`#${t.id}`} className="block text-slate-600 hover:text-blue-700">
-                        {t.text}
+                      <a href={`#${t.id}`} className="flex gap-2.5 text-slate-600 hover:text-forest-700">
+                        <span className="tabular grid h-5 w-5 shrink-0 place-items-center rounded-full bg-forest-50 text-[11px] font-bold text-forest-700">{i + 1}</span>
+                        <span>{t.text}</span>
                       </a>
                     </li>
                   ))}
-                </ul>
-              </div>
+                </ol>
+              </nav>
             )}
             <DoneButton lessonId={l.id} done={l.done} nextHref={nextHref} />
-            <Link href="/learn" className="block text-center text-sm font-semibold text-blue-700 hover:underline">
+            <Link href="/learn" className="block text-center text-sm font-semibold text-forest-700 hover:underline">
               All lessons
             </Link>
           </div>

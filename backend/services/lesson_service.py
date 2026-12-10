@@ -218,7 +218,8 @@ async def home(db: AsyncSession, user: User) -> dict:
             text(
                 f"""
                 SELECT l.id, l.title, l.summary, l.minutes, l.subject_id,
-                       (p.lesson_id IS NOT NULL) AS done
+                       (p.lesson_id IS NOT NULL) AS done,
+                       jsonb_path_query_array(l.body, '$[*] ? (@.t == "h").text') AS topics
                 FROM lessons l
                 LEFT JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = :uid
                 WHERE {_VISIBLE}
@@ -231,7 +232,7 @@ async def home(db: AsyncSession, user: User) -> dict:
     groups: dict[int | None, list[dict]] = {}
     for r in rows:
         groups.setdefault(r["subject_id"], []).append(
-            {k: r[k] for k in ("id", "title", "summary", "minutes", "done")}
+            {k: r[k] for k in ("id", "title", "summary", "minutes", "done", "topics")}
         )
     order = [*sids, *[k for k in groups if k is not None and k not in sids]]
     subjects = [

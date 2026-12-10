@@ -15,6 +15,7 @@ Writing guide (shown to admins):
     Trick: x% of y = y% of x.
     Formula: Percentage change = (new - old) / old x 100
     Remember: ...      Note: ...      Common mistake: ...
+    Concept: the one idea to understand first.    Analogy: it is like ...
     Example: What is 15% of 80?
     Solution: 10% = 8, 5% = 4, so 15% = 12.
 
@@ -46,6 +47,8 @@ CALLOUTS = {
     "remember": "remember", "memory trick": "remember",
     "common mistake": "mistake", "mistake": "mistake", "avoid": "mistake", "caution": "mistake",
     "question": "question", "practice": "question", "try this": "question", "q": "question",
+    "concept": "concept", "key idea": "concept", "big idea": "concept",
+    "analogy": "analogy", "think of it like": "analogy",
 }
 MULTI = {"example", "solution", "question"}  # keep following paragraphs
 

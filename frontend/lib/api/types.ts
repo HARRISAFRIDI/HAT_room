@@ -409,6 +409,8 @@ export interface LessonCard {
   summary: string | null;
   minutes: number;
   done: boolean;
+  /** Topic headings, in reading order. */
+  topics?: string[];
 }
 
 export interface LearnHome {

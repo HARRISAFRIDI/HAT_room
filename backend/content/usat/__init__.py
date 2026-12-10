@@ -1,0 +1,30 @@
+"""USAT learning lessons written from the topics the USAT mock tests cover.
+
+USAT only: lessons are saved with exam = USAT and no category, so every USAT category
+that has the subject sees them and HAT students never do.
+"""
+
+from content.usat import (
+    arts,
+    biology,
+    business,
+    chemistry,
+    english,
+    maths,
+    physics,
+    quant,
+    sciences_more,
+)
+from content.usat.builder import build
+
+SOURCE = "HATroom USAT lessons"
+
+_MODULES = (english, quant, maths, physics, chemistry, biology, sciences_more, business, arts)
+
+
+def all_lessons() -> list[dict]:
+    """Built lessons, in reading order, each with a sort_order that keeps subjects together."""
+    out = []
+    for i, lesson in enumerate((les for m in _MODULES for les in m.LESSONS), start=1):
+        out.append({**build(lesson), "sort_order": 100 + i})
+    return out
