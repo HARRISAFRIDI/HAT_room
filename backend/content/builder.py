@@ -1,4 +1,4 @@
-"""Builds USAT learning lessons in the Learn block format.
+"""Builds USAT and HAT learning lessons in the Learn block format.
 
 Every lesson opens with what it covers (the student page lists the topics from the
 headings), then each topic walks the same path so students always know what comes next:

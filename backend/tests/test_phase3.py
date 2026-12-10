@@ -314,17 +314,7 @@ async def test_lessons_stay_in_their_category(admin, other_student):
         await admin.delete(f"/admin/lessons/{i}")
 
 
-async def test_usat_learning_lessons_are_usat_only(other_student):
-    """The built-in USAT lessons: every topic follows the learning path, USAT categories see
-    their own subjects, HAT never sees them, and publishing twice updates instead of copying."""
-    from sqlalchemy import text
-
-    from content.usat import SOURCE, all_lessons
-    from db.session import build_engine
-    from scripts.seed_usat_lessons import to_sql, upsert
-    from tests.conftest import TEST_DB
-
-    lessons = all_lessons()
+def _check_learning_path(lessons):
     assert len({les["title"] for les in lessons}) == len(lessons)
     for les in lessons:
         heads = [i for i, b in enumerate(les["body"]) if b["t"] == "h"]
@@ -333,14 +323,38 @@ async def test_usat_learning_lessons_are_usat_only(other_student):
             assert les["body"][i + 1].get("kind") == "concept", les["title"]
         kinds = {b.get("kind") for b in les["body"]}
         assert {"concept", "example", "tip", "remember", "analogy"} <= kinds, les["title"]
-    assert "BEGIN;" in to_sql()
+        assert any(b.get("ur") for b in les["body"]), les["title"]
+
+
+async def test_built_in_lessons_stay_in_their_exam(other_student):
+    """The built-in USAT and HAT lessons: every topic follows the learning path, each exam's
+    categories see only their own exam's lessons and subjects, and publishing twice updates
+    instead of copying."""
+    from sqlalchemy import text
+
+    from content import hat, usat
+    from db.session import build_engine
+    from scripts.seed_lessons import to_sql, upsert
+    from tests.conftest import TEST_DB
+
+    usat_lessons, hat_lessons = usat.all_lessons(), hat.all_lessons()
+    _check_learning_path(usat_lessons)
+    _check_learning_path(hat_lessons)
+    assert "BEGIN;" in to_sql(hat) and "'HAT'" in to_sql(hat)
 
     engine = build_engine(TEST_DB, pool_size=0)
     async with engine.begin() as conn:
-        await upsert(conn)
-        await upsert(conn)  # idempotent
-        n = await conn.scalar(text("SELECT count(*) FROM lessons WHERE source_name = :s"), {"s": SOURCE})
-    assert n == len(lessons)
+        for pack in (usat, hat):
+            await upsert(conn, pack)
+            await upsert(conn, pack)  # idempotent
+        for pack, lessons in ((usat, usat_lessons), (hat, hat_lessons)):
+            n = await conn.scalar(
+                text("SELECT count(*) FROM lessons WHERE source_name = :s"), {"s": pack.SOURCE}
+            )
+            assert n == len(lessons)
+
+    usat_titles = {les["title"] for les in usat_lessons}
+    hat_titles = {les["title"] for les in hat_lessons}
 
     def by_title(home):
         return {les["title"]: les for sub in home["subjects"] for les in sub["lessons"]}
@@ -351,6 +365,7 @@ async def test_usat_learning_lessons_are_usat_only(other_student):
         assert "Cells, enzymes and energy" in home  # biology
         assert "Synonyms and antonyms" in home  # shared English
         assert "Accounting equation and double entry" not in home
+        assert not set(home) & hat_titles
         assert home["Cells, enzymes and energy"]["topics"][0] == "The cell and its organelles"
         lid = home["Cells, enzymes and energy"]["id"]
         detail = (await other_student.get(f"/learn/lessons/{lid}")).json()
@@ -361,10 +376,17 @@ async def test_usat_learning_lessons_are_usat_only(other_student):
         assert "Accounting equation and double entry" in home
         assert "Cells, enzymes and energy" not in home
 
-        await other_student.patch("/me", json={"preferred_category": "HAT-I"})
-        home = by_title((await other_student.get("/learn")).json())
-        assert not set(home) & {les["title"] for les in lessons}
+        for cat in ("HAT-I", "HAT-IV"):
+            await other_student.patch("/me", json={"preferred_category": cat})
+            home = by_title((await other_student.get("/learn")).json())
+            assert not set(home) & usat_titles
+            assert hat_titles <= set(home), cat
+            syl = home["Syllogisms"]["topics"]
+            assert syl == ["All, No and Some statements", "Testing a conclusion"]
     finally:
         async with engine.begin() as conn:
-            await conn.execute(text("DELETE FROM lessons WHERE source_name = :s"), {"s": SOURCE})
+            for pack in (usat, hat):
+                await conn.execute(
+                    text("DELETE FROM lessons WHERE source_name = :s"), {"s": pack.SOURCE}
+                )
         await engine.dispose()

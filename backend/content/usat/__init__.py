@@ -4,6 +4,7 @@ USAT only: lessons are saved with exam = USAT and no category, so every USAT cat
 that has the subject sees them and HAT students never do.
 """
 
+from content.builder import build
 from content.usat import (
     arts,
     biology,
@@ -15,8 +16,8 @@ from content.usat import (
     quant,
     sciences_more,
 )
-from content.usat.builder import build
 
+EXAM = "USAT"
 SOURCE = "HATroom USAT lessons"
 
 _MODULES = (english, quant, maths, physics, chemistry, biology, sciences_more, business, arts)

@@ -1,4 +1,4 @@
-from content.usat.builder import Lesson, Topic
+from content.builder import Lesson, Topic
 
 S = "english-verbal"
 
