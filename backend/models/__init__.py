@@ -16,7 +16,7 @@ from models.learning import (
     StudyPlan,
     StudyPlanTask,
 )
-from models.misc import AuditLog, Bookmark, FileObject, Paper, RateLimit
+from models.misc import AuditLog, Bookmark, FileObject, Paper, RateLimit, SectionVisit
 from models.question import Question
 from models.taxonomy import Blueprint, Category, Exam, Section, Subject, Topic
 from models.user import User
@@ -46,6 +46,7 @@ __all__ = [
     "RateLimit",
     "Result",
     "Section",
+    "SectionVisit",
     "Subject",
     "Topic",
     "User",

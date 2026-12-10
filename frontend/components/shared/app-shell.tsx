@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 
 import { Logo, LogoMark } from "@/components/shared/logo";
+import { VisitTracker } from "@/features/admin/visit-tracker";
 import type { Me } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
@@ -272,6 +273,7 @@ export function AppShell({
           aria-hidden
         />
         <main className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 md:py-8 lg:px-8">{children}</main>
+        {!admin && <VisitTracker />}
       </div>
     </div>
   );

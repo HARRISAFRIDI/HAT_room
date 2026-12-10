@@ -3,7 +3,7 @@
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -389,45 +389,6 @@ async def patch_essay_topic(db: AsyncSession, admin: User, eid: int, data: Essay
 
 
 # ------------------------------------------------------------------ students
-
-
-async def list_students(db: AsyncSession, q: str | None, page: int, page_size: int) -> dict:
-    attempts = (
-        select(func.count()).where(Attempt.user_id == User.id).correlate(User).scalar_subquery()
-    )
-    stmt = select(
-        User.id,
-        User.full_name,
-        User.email,
-        User.phone,
-        User.city,
-        User.role,
-        User.is_active,
-        User.created_at,
-        User.last_login_at,
-        attempts.label("attempts"),
-        func.count().over().label("total"),
-    )
-    if q:
-        like = f"%{q.strip()}%"
-        stmt = stmt.where(or_(User.full_name.ilike(like), User.email.ilike(like)))
-    rows = (
-        await db.execute(
-            stmt.order_by(User.created_at.desc()).offset((page - 1) * page_size).limit(page_size)
-        )
-    ).all()
-    return {
-        "items": [
-            {
-                **{k: v for k, v in r._asdict().items() if k != "total"},
-                "is_super_admin": get_settings().is_super_admin(r.role, r.email),
-            }
-            for r in rows
-        ],
-        "total": rows[0].total if rows else 0,
-        "page": page,
-        "page_size": page_size,
-    }
 
 
 async def patch_student(db: AsyncSession, admin: User, uid: uuid.UUID, data: StudentPatch) -> None:

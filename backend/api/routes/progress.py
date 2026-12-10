@@ -1,9 +1,11 @@
 from typing import Literal
 
 from fastapi import APIRouter, Query, Response
+from pydantic import BaseModel
 
 from api.dependencies import DB, CurrentUser
-from services import dashboard_service, progress_service
+from models.misc import VISIT_AREAS
+from services import dashboard_service, progress_service, student_insights_service
 
 router = APIRouter(tags=["progress"])
 NO_STORE = "private, no-store"
@@ -28,3 +30,14 @@ async def my_mistakes(
 ) -> dict:
     response.headers["Cache-Control"] = NO_STORE
     return await progress_service.mistakes(db, user, kind, subject_id, page, page_size)
+
+
+class VisitIn(BaseModel):
+    area: Literal[VISIT_AREAS]  # type: ignore[valid-type]
+
+
+@router.post("/me/visits", status_code=204)
+async def record_visit(data: VisitIn, user: CurrentUser, db: DB) -> Response:
+    """The app reports each area a student opens, once per browser session."""
+    await student_insights_service.record_visit(db, user, data.area)
+    return Response(status_code=204)

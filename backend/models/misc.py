@@ -1,4 +1,4 @@
-"""Files, papers, bookmarks, audit log and rate limiting."""
+"""Files, papers, bookmarks, audit log, rate limiting and section visits."""
 
 import uuid
 from datetime import datetime
@@ -122,3 +122,38 @@ class RateLimit(Base):
     key: Mapped[str] = mapped_column(String(200), primary_key=True)
     window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     count: Mapped[int] = mapped_column(Integer)
+
+
+VISIT_AREAS = (
+    "dashboard",
+    "study_plans",
+    "past_papers",
+    "learn",
+    "practice",
+    "quizzes",
+    "mocks",
+    "memorize",
+    "mistakes",
+    "history",
+    "results",
+    "forum",
+    "more",
+    "profile",
+)
+
+
+class SectionVisit(Base):
+    """Which parts of the app a student opens: first and last visit per area.
+
+    `visits` counts browser sessions (the client reports each area once per session),
+    so it measures how often a student comes back to an area, not raw page loads."""
+
+    __tablename__ = "section_visits"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    area: Mapped[str] = mapped_column(String(20), primary_key=True)
+    first_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    last_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    visits: Mapped[int] = mapped_column(Integer, default=1, server_default="1")

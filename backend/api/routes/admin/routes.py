@@ -41,6 +41,7 @@ from services import (
     import_service,
     question_service,
     storage_service,
+    student_insights_service,
 )
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
@@ -296,7 +297,19 @@ async def list_students(
     page: int = Query(1, ge=1),
     page_size: int = Query(25, ge=1, le=100),
 ) -> dict:
-    return await admin_service.list_students(db, q, page, page_size)
+    return await student_insights_service.list_students(db, q, page, page_size)
+
+
+@router.get("/students/summary")
+async def students_summary(db: DB) -> dict:
+    """Charts for the student list: tests chosen, feature reach, signups, first choice."""
+    return await student_insights_service.summary(db)
+
+
+@router.get("/students/{uid}")
+async def student_detail(uid: uuid.UUID, db: DB) -> dict:
+    """Everything one student did: track, features, journey, scores, subjects, activity."""
+    return await student_insights_service.student_detail(db, uid)
 
 
 @router.patch("/students/{uid}", response_model=OkResponse)
