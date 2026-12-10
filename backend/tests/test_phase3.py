@@ -73,6 +73,13 @@ def test_lesson_parser_blocks():
     assert ex["text"] == "What is 15% of 80?" and ex["solution"].endswith("2. 8 + 4 = 12")
 
 
+def test_lesson_parser_urdu_line_joins_the_callout_above():
+    text = "Lesson: Tenses\nConcept: Time words decide the tense.\nTip: Find the time word first.\nUrdu: پہلے وقت بتانے والا لفظ تلاش کریں۔\nAnalogy: Road signs."
+    body = lesson_parser.parse(text.split("\n"), "x")[0]["body"]
+    assert [b["kind"] for b in body] == ["concept", "tip", "analogy"]
+    assert body[1]["ur"] == "پہلے وقت بتانے والا لفظ تلاش کریں۔" and "ur" not in body[2]
+
+
 async def test_import_without_subject_and_past_paper(admin, other_student):
     files = {"file": ("paper.txt", PAPER.encode(), "text/plain")}
     # Category picked, no subject: headings + keywords decide.

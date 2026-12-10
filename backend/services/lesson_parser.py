@@ -16,6 +16,7 @@ Writing guide (shown to admins):
     Formula: Percentage change = (new - old) / old x 100
     Remember: ...      Note: ...      Common mistake: ...
     Concept: the one idea to understand first.    Analogy: it is like ...
+    Urdu: ایک مختصر جملہ                   <- one Urdu line, shown under the tip/note above it
     Example: What is 15% of 80?
     Solution: 10% = 8, 5% = 4, so 15% = 12.
 
@@ -58,6 +59,7 @@ _LABEL = re.compile(
     re.IGNORECASE,
 )
 _LESSON = re.compile(r"^(?:lesson|chapter|topic)\s*\d{0,3}\s*[:\-–.]\s*(.+)$", re.IGNORECASE)
+_URDU = re.compile(r"^(?:urdu|اردو)\s*[:\-–—]\s*(.+)$", re.IGNORECASE)
 _DIRECTIVE = re.compile(r"^(subject|summary)\s*[:\-]\s*(.+)$", re.IGNORECASE)
 _BULLET = re.compile(r"^(?:[-*•▪●–]\s+)(.+)$")
 _NUMBERED = re.compile(r"^(?:\d{1,2}|[a-z])[.)]\s+(.+)$")
@@ -184,6 +186,15 @@ def parse(lines: list[str], default_title: str) -> list[dict]:
             continue
 
         plain = line.replace("**", "")
+        m = _URDU.match(plain)
+        if m:  # an Urdu line belongs to the callout just above it
+            close()
+            prev = body()[-1] if body() else None
+            if prev and prev["t"] == "callout" and "ur" not in prev:
+                prev["ur"] = m.group(1).strip()
+            else:
+                body().append({"t": "p", "text": m.group(1).strip()})
+            continue
         m = _LABEL.match(plain)
         if m:
             close()
