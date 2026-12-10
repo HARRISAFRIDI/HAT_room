@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Clock3, ListChecks, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock3, Crown, ListChecks, Lock, Target } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/shared/page-header";
 import { DoneButton } from "@/features/learn/done-button";
@@ -36,8 +36,41 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
             {l.summary && <p className="mt-3 max-w-2xl text-lg text-slate-600">{l.summary}</p>}
           </header>
 
+          {l.locked && (
+            <section aria-labelledby="locked" className="mb-10 max-w-[44rem] overflow-hidden rounded-2xl border border-amber-200 bg-white">
+              <div className="bg-gradient-to-br from-amber-100 via-amber-50 to-white px-5 py-6 sm:px-6">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-amber-400 text-forest-950">
+                  <Lock className="h-5 w-5" aria-hidden />
+                </span>
+                <h2 id="locked" className="mt-3 text-xl font-extrabold text-forest-950">This lesson is part of Premium</h2>
+                <p className="mt-1 text-sm text-slate-700">
+                  The first lessons of every subject are free. Premium opens every lesson, every past paper and all section-wise practice.
+                </p>
+                <Link
+                  href="/premium"
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-bold text-forest-950 hover:bg-amber-500"
+                >
+                  <Crown className="h-4 w-4" aria-hidden /> Get Premium: Rs 200 for 30 days
+                </Link>
+              </div>
+              {topics.length > 0 && (
+                <div className="border-t border-amber-100 px-5 py-4 sm:px-6">
+                  <p className="text-sm font-semibold text-slate-700">What you will learn</p>
+                  <ol className="mt-2 space-y-2 text-sm text-slate-700">
+                    {topics.map((t, i) => (
+                      <li key={t.id} className="flex items-center gap-3">
+                        <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-bold text-slate-500">{i + 1}</span>
+                        {t.text}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </section>
+          )}
+
           {/* Contents first: what this lesson covers, and how each topic is laid out. */}
-          {topics.length > 0 && (
+          {!l.locked && topics.length > 0 && (
             <section aria-labelledby="contents" className="mb-10 max-w-[44rem] overflow-hidden rounded-2xl border border-forest-100 bg-white">
               <div className="bg-forest-50 px-5 py-4">
                 <h2 id="contents" className="flex items-center gap-2 text-base font-bold text-forest-950">
@@ -83,23 +116,27 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
             </section>
           )}
 
-          <div className="max-w-[44rem]">
-            <LessonBody blocks={l.body} />
-          </div>
+          {!l.locked && (
+            <div className="max-w-[44rem]">
+              <LessonBody blocks={l.body} />
+            </div>
+          )}
 
           {/* Finish */}
-          <div className="mt-12 max-w-[44rem] rounded-2xl hero-surface p-5 text-white sm:p-6">
-            <p className="text-lg font-bold">{l.done ? "You have learned this lesson." : "Finished reading?"}</p>
-            <p className="mt-0.5 text-sm text-blue-50">Lock it in with 10 quick MCQs on {l.subject.name}.</p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-              <DoneButton lessonId={l.id} done={l.done} nextHref={nextHref} className="sm:w-64" />
-              {l.subject.id !== null && (
-                <StartButton endpoint="/practice" body={{ mode: "subject", ref_id: l.subject.id, count: 10 }} variant="secondary" size="lg">
-                  <Target className="h-4 w-4" aria-hidden /> Practise 10 MCQs
-                </StartButton>
-              )}
+          {!l.locked && (
+            <div className="mt-12 max-w-[44rem] rounded-2xl hero-surface p-5 text-white sm:p-6">
+              <p className="text-lg font-bold">{l.done ? "You have learned this lesson." : "Finished reading?"}</p>
+              <p className="mt-0.5 text-sm text-blue-50">Lock it in with 10 quick MCQs on {l.subject.name}.</p>
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <DoneButton lessonId={l.id} done={l.done} nextHref={nextHref} className="sm:w-64" />
+                {l.subject.id !== null && (
+                  <StartButton endpoint="/practice" body={{ mode: "subject", ref_id: l.subject.id, count: 10 }} variant="secondary" size="lg">
+                    <Target className="h-4 w-4" aria-hidden /> Practise 10 MCQs
+                  </StartButton>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
           <nav className="mt-6 grid max-w-[44rem] gap-3 sm:grid-cols-2" aria-label="Lessons">
             {l.prev ? (
@@ -125,7 +162,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
 
         <aside className="hidden lg:block">
           <div className="sticky top-6 space-y-4">
-            {topics.length > 1 && (
+            {!l.locked && topics.length > 1 && (
               <nav aria-label="Topics" className="rounded-2xl border border-slate-200 bg-white p-4">
                 <p className="text-sm font-bold text-forest-950">Topics</p>
                 <ol className="mt-3 space-y-2.5 text-sm">
@@ -140,7 +177,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                 </ol>
               </nav>
             )}
-            <DoneButton lessonId={l.id} done={l.done} nextHref={nextHref} />
+            {!l.locked && <DoneButton lessonId={l.id} done={l.done} nextHref={nextHref} />}
             <Link href="/learn" className="block text-center text-sm font-semibold text-forest-700 hover:underline">
               All lessons
             </Link>

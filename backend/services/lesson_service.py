@@ -6,10 +6,11 @@ from sqlalchemy import delete, func, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from core.config import get_settings
 from core.errors import bad_request, not_found
 from models import Lesson, LessonProgress, User
 from schemas.learn import LessonPatch
-from services import lesson_parser, subject_detect
+from services import lesson_parser, premium_service, subject_detect
 from services.audit import audit
 from services.import_service import _allowed_subjects, _resolve_subject
 from services.memorize_service import _scope
@@ -229,10 +230,14 @@ async def home(db: AsyncSession, user: User) -> dict:
             {"uid": user.id, "exam_id": exam_id, "sids": sids, "cat_id": user.preferred_category_id},
         )
     ).mappings().all()
+    premium = premium_service.is_premium(user)
+    free = get_settings().free_lessons_per_subject
     groups: dict[int | None, list[dict]] = {}
     for r in rows:
-        groups.setdefault(r["subject_id"], []).append(
+        group = groups.setdefault(r["subject_id"], [])
+        group.append(
             {k: r[k] for k in ("id", "title", "summary", "minutes", "done", "topics")}
+            | {"locked": not premium and len(group) >= free}
         )
     order = [*sids, *[k for k in groups if k is not None and k not in sids]]
     subjects = [
@@ -253,11 +258,16 @@ async def home(db: AsyncSession, user: User) -> dict:
             {"id": None, "name": GENERAL, "slug": "general", "lessons": general,
              "total": len(general), "done": sum(1 for x in general if x["done"])}
         )
-    nxt = next((les for s in subjects for les in s["lessons"] if not les["done"]), None)
+    nxt = next(
+        (les for s in subjects for les in s["lessons"] if not les["done"] and not les["locked"]),
+        None,
+    )
     return {
         "subjects": subjects,
         "totals": {"lessons": len(rows), "done": sum(1 for r in rows if r["done"])},
         "next": nxt,
+        "premium": premium,
+        "free_lessons_per_subject": free,
     }
 
 
@@ -307,8 +317,16 @@ async def lesson(db: AsyncSession, user: User, lid: int) -> dict:
     i = ids.index(lid) if lid in ids else -1
     prev = siblings[i - 1] if i > 0 else None
     nxt = siblings[i + 1] if 0 <= i < len(ids) - 1 else None
+    # Free plan: the first few lessons of each subject. A locked lesson shows its title,
+    # summary and topic list, never its body.
+    locked = (
+        not premium_service.is_premium(user) and i >= get_settings().free_lessons_per_subject
+    )
+    body = row["body"]
     return {
-        **{k: row[k] for k in ("id", "title", "summary", "minutes", "body", "done")},
+        **{k: row[k] for k in ("id", "title", "summary", "minutes", "done")},
+        "body": [b for b in body if b.get("t") == "h"] if locked else body,
+        "locked": locked,
         "subject": {
             "id": row["subject_id"],
             "name": _subject_name(t, row["subject_id"]) or GENERAL,
@@ -322,7 +340,8 @@ async def lesson(db: AsyncSession, user: User, lid: int) -> dict:
 
 
 async def set_done(db: AsyncSession, user: User, lid: int, done: bool) -> None:
-    await lesson(db, user, lid)  # visibility check
+    if (await lesson(db, user, lid))["locked"]:  # visibility + premium check
+        raise premium_service.premium_required("lesson", "This lesson is part of Premium.")
     if done:
         await db.execute(
             pg_insert(LessonProgress)

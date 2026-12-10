@@ -6,6 +6,7 @@ import { Award, CalendarDays, CheckCircle2, Clock3, ListChecks, ScrollText, Star
 import { LinkButton } from "@/components/ui/button";
 import { Ring } from "@/components/ui/ring";
 import { StartButton } from "@/features/prepare/start-button";
+import { FreePlanNote } from "@/features/premium/premium-prompt";
 import { pageApi, requireUser } from "@/lib/api/server";
 import type { PastPapers } from "@/lib/api/types";
 import { scoreTone } from "@/lib/palette";
@@ -52,6 +53,10 @@ export default async function PastPapersPage() {
           )}
         </div>
       </section>
+
+      {data.access && (
+        <FreePlanNote left={data.access.left} free={data.access.free} what={{ one: "past paper", many: "past papers" }} />
+      )}
 
       {/* Why */}
       <section className="grid gap-3 sm:grid-cols-3" aria-label="Why past papers">

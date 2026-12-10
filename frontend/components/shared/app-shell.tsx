@@ -8,6 +8,7 @@ import {
   Brain,
   CalendarCheck,
   ClipboardList,
+  Crown,
   FileQuestion,
   FileText,
   LayoutDashboard,
@@ -27,6 +28,7 @@ import {
   Upload,
   UserRound,
   Users,
+  Wallet,
   X,
   Zap,
 } from "lucide-react";
@@ -38,7 +40,7 @@ import { cn } from "@/lib/utils";
 
 export const SIDEBAR_COOKIE = "hatroom_sidebar";
 
-type Item = { href: string; label: string; icon: typeof Target; soon?: boolean; exact?: boolean; hot?: boolean };
+type Item = { href: string; label: string; icon: typeof Target; soon?: boolean; exact?: boolean; hot?: boolean; badge?: string };
 type Group = { title?: string; items: Item[] };
 
 const STUDENT: Group[] = [
@@ -86,7 +88,13 @@ const ADMIN: Group[] = [
       { href: "/admin/taxonomy", label: "Structure", icon: Network },
     ],
   },
-  { title: "People", items: [{ href: "/admin/students", label: "Students", icon: Users }] },
+  {
+    title: "People",
+    items: [
+      { href: "/admin/students", label: "Students", icon: Users },
+      { href: "/admin/payments", label: "Payments", icon: Wallet },
+    ],
+  },
 ];
 
 export function AppShell({
@@ -221,6 +229,13 @@ export function AppShell({
         <div className="relative shrink-0 space-y-1 border-t border-white/10 p-3">
           {!admin && (
             <NavItem
+              item={{ href: "/premium", label: "Premium", icon: Crown, badge: me.is_premium ? "Active" : "Get it" }}
+              active={pathname.startsWith("/premium")}
+              collapsed={collapsed}
+            />
+          )}
+          {!admin && (
+            <NavItem
               item={{ href: "/account", label: "My Account", icon: UserRound }}
               active={pathname.startsWith("/account")}
               collapsed={collapsed}
@@ -313,6 +328,11 @@ function NavItem({ item, active, collapsed }: { item: Item; active: boolean; col
         </span>
       )}
       {item.hot && collapsed && <span className="absolute right-1.5 top-1.5 hidden h-2 w-2 rounded-full bg-amber-400 md:block" aria-hidden />}
+      {item.badge && (
+        <span className={cn("rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#0b1a3a]", collapsed && "md:hidden")}>
+          {item.badge}
+        </span>
+      )}
       {item.soon && (
         <span className={cn("rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-300", collapsed && "md:hidden")}>
           Soon

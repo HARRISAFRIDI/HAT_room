@@ -65,6 +65,8 @@ class MeOut(ORM):
     has_password: bool = True
     google_linked: bool = False
     created_at: datetime
+    is_premium: bool = False
+    premium_until: datetime | None = None
 
     @computed_field
     @property

@@ -1,0 +1,359 @@
+"""Premium access: what the free plan includes, payment requests, and super-admin review.
+
+Free plan (limits in settings): per category, `free_past_papers` past-paper attempts and
+`free_practice_sessions` subject/section practice sessions; in Learn, the first
+`free_lessons_per_subject` lessons of each subject. Premium opens everything for
+`premium_days` days. Admins always have full access.
+
+A student pays (Easypaisa), uploads the receipt screenshot, and a super admin approves
+it; approving adds the days to whatever premium time the student still has.
+"""
+
+import uuid
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy import func, select, text, update
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from core.config import get_settings
+from core.errors import AppError, bad_request, conflict, forbidden, not_found
+from models import Attempt, PaymentRequest, User
+from services.audit import audit
+from services.taxonomy import get_taxonomy
+
+PRACTICE_MODES = ("subject", "section")
+
+_IMAGE_TYPES = {
+    b"\xff\xd8\xff": "image/jpeg",
+    b"\x89PNG\r\n\x1a\n": "image/png",
+}
+
+
+def utcnow() -> datetime:
+    return datetime.now(UTC)
+
+
+def is_premium(user: User) -> bool:
+    if user.role == "admin":
+        return True
+    return user.premium_until is not None and user.premium_until > utcnow()
+
+
+def info(user: User) -> dict:
+    """The premium fields of /me."""
+    return {"is_premium": is_premium(user), "premium_until": user.premium_until}
+
+
+def premium_required(feature: str, message: str) -> AppError:
+    s = get_settings()
+    return AppError(
+        402,
+        "premium_required",
+        message,
+        {"feature": feature, "price": s.premium_price_rs, "days": s.premium_days},
+    )
+
+
+async def _used(db: AsyncSession, user_id: uuid.UUID, category_id: int, modes: tuple) -> int:
+    return (
+        await db.scalar(
+            select(func.count())
+            .select_from(Attempt)
+            .where(
+                Attempt.user_id == user_id,
+                Attempt.category_id == category_id,
+                Attempt.mode.in_(modes),
+            )
+        )
+    ) or 0
+
+
+async def ensure_practice(db: AsyncSession, user: User, category_id: int) -> None:
+    if is_premium(user):
+        return
+    if (
+        await _used(db, user.id, category_id, PRACTICE_MODES)
+        >= get_settings().free_practice_sessions
+    ):
+        raise premium_required(
+            "practice",
+            "You have used your free practice session for this test. "
+            "Get Premium to practise every section and subject.",
+        )
+
+
+async def ensure_past_paper(db: AsyncSession, user: User, category_id: int) -> None:
+    if is_premium(user):
+        return
+    if await _used(db, user.id, category_id, ("past_paper",)) >= get_settings().free_past_papers:
+        raise premium_required(
+            "past_paper",
+            "You have used your free past paper for this test. "
+            "Get Premium to solve all past papers.",
+        )
+
+
+async def usage(db: AsyncSession, user: User, category_id: int | None) -> dict:
+    """What the free plan has left in the student's category (for banners)."""
+    s = get_settings()
+    premium = is_premium(user)
+    out = {
+        "premium": premium,
+        "free_lessons_per_subject": s.free_lessons_per_subject,
+        "past_papers": {"free": s.free_past_papers, "used": 0, "left": None},
+        "practice": {"free": s.free_practice_sessions, "used": 0, "left": None},
+    }
+    if category_id is None:
+        return out
+    for key, modes, free in (
+        ("past_papers", ("past_paper",), s.free_past_papers),
+        ("practice", PRACTICE_MODES, s.free_practice_sessions),
+    ):
+        used = await _used(db, user.id, category_id, modes)
+        out[key] = {"free": free, "used": used, "left": None if premium else max(0, free - used)}
+    return out
+
+
+def _request_out(r: PaymentRequest) -> dict:
+    return {
+        "id": r.id,
+        "amount": r.amount,
+        "transaction_ref": r.transaction_ref,
+        "sender_number": r.sender_number,
+        "note": r.note,
+        "status": r.status,
+        "days": r.days,
+        "admin_note": r.admin_note,
+        "created_at": r.created_at,
+        "reviewed_at": r.reviewed_at,
+    }
+
+
+async def status(db: AsyncSession, user: User) -> dict:
+    s = get_settings()
+    latest = (
+        await db.execute(
+            select(PaymentRequest)
+            .where(PaymentRequest.user_id == user.id)
+            .order_by(PaymentRequest.created_at.desc())
+            .limit(1)
+        )
+    ).scalar_one_or_none()
+    return {
+        **info(user),
+        "price": s.premium_price_rs,
+        "days": s.premium_days,
+        "payment": {
+            "method": s.payment_method,
+            "account_number": s.payment_account_number,
+            "account_name": s.payment_account_name,
+        },
+        "usage": await usage(db, user, user.preferred_category_id),
+        "request": _request_out(latest) if latest else None,
+    }
+
+
+def _image_type(data: bytes) -> str | None:
+    for magic, kind in _IMAGE_TYPES.items():
+        if data.startswith(magic):
+            return kind
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+def _clean(v: str | None, n: int) -> str | None:
+    v = (v or "").strip()
+    return v[:n] or None
+
+
+async def submit(
+    db: AsyncSession,
+    user: User,
+    receipt: bytes,
+    transaction_ref: str | None,
+    sender_number: str | None,
+    note: str | None,
+) -> dict:
+    s = get_settings()
+    if not receipt:
+        raise bad_request("Attach a screenshot of your payment receipt.", "no_receipt")
+    if len(receipt) > s.max_receipt_mb * 1024 * 1024:
+        raise bad_request(f"The screenshot must be under {s.max_receipt_mb} MB.", "receipt_too_big")
+    kind = _image_type(receipt)
+    if kind is None:
+        raise bad_request("Upload the receipt as a JPG, PNG or WebP image.", "receipt_type")
+    req = PaymentRequest(
+        user_id=user.id,
+        amount=s.premium_price_rs,
+        transaction_ref=_clean(transaction_ref, 64),
+        sender_number=_clean(sender_number, 30),
+        note=_clean(note, 300),
+        receipt=receipt,
+        receipt_type=kind,
+        days=s.premium_days,
+    )
+    db.add(req)
+    try:
+        await db.commit()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise conflict(
+            "Your earlier receipt is still being checked. You will get access once it is approved.",
+            "payment_pending",
+        ) from exc
+    await db.refresh(req)
+    return _request_out(req)
+
+
+# ------------------------------------------------------------------ admin
+
+
+def _require_super(admin: User) -> None:
+    if not get_settings().is_super_admin(admin.role, admin.email):
+        raise forbidden("Only a super admin can approve payments or change premium access.")
+
+
+async def admin_list(db: AsyncSession, status_filter: str | None) -> dict:
+    t = await get_taxonomy(db)
+    where = "WHERE p.status = :st" if status_filter else ""
+    rows = (
+        (
+            await db.execute(
+                text(
+                    f"""
+                SELECT p.id, p.amount, p.transaction_ref, p.sender_number, p.note, p.status,
+                       p.days, p.admin_note, p.created_at, p.reviewed_at, length(p.receipt) AS size,
+                       u.id AS user_id, u.full_name, u.email, u.phone, u.premium_until,
+                       u.preferred_category_id, r.full_name AS reviewer
+                FROM payment_requests p
+                JOIN users u ON u.id = p.user_id
+                LEFT JOIN users r ON r.id = p.reviewed_by
+                {where}
+                ORDER BY (p.status = 'pending') DESC, p.created_at DESC
+                LIMIT 200
+                """
+                ),
+                {"st": status_filter} if status_filter else {},
+            )
+        )
+        .mappings()
+        .all()
+    )
+    counts = dict(
+        (
+            await db.execute(text("SELECT status, count(*) FROM payment_requests GROUP BY status"))
+        ).all()
+    )
+    now = utcnow()
+    items = []
+    for r in rows:
+        cat = t.categories.get(r["preferred_category_id"]) if r["preferred_category_id"] else None
+        items.append(
+            {
+                **{k: r[k] for k in r if k != "preferred_category_id"},
+                "category": cat["name"] if cat else None,
+                "premium_active": bool(r["premium_until"] and r["premium_until"] > now),
+            }
+        )
+    active = (
+        (
+            await db.execute(
+                text(
+                    """
+                SELECT id AS user_id, full_name, email, premium_until FROM users
+                WHERE premium_until > now() ORDER BY premium_until
+                """
+                )
+            )
+        )
+        .mappings()
+        .all()
+    )
+    return {
+        "items": items,
+        "counts": {k: counts.get(k, 0) for k in ("pending", "approved", "rejected")},
+        "premium_users": [dict(a) for a in active],
+    }
+
+
+async def pending_count(db: AsyncSession) -> int:
+    return (
+        await db.scalar(
+            select(func.count())
+            .select_from(PaymentRequest)
+            .where(PaymentRequest.status == "pending")
+        )
+    ) or 0
+
+
+async def admin_receipt(db: AsyncSession, rid: int) -> tuple[bytes, str]:
+    row = (
+        await db.execute(
+            select(PaymentRequest.receipt, PaymentRequest.receipt_type).where(
+                PaymentRequest.id == rid
+            )
+        )
+    ).first()
+    if row is None:
+        raise not_found("Payment")
+    return row[0], row[1]
+
+
+async def _extend(db: AsyncSession, user_id: uuid.UUID, days: int) -> datetime:
+    user = await db.get(User, user_id, with_for_update=True)
+    if user is None:
+        raise not_found("Student")
+    now = utcnow()
+    start = user.premium_until if user.premium_until and user.premium_until > now else now
+    user.premium_until = start + timedelta(days=days)
+    return user.premium_until
+
+
+async def admin_review(
+    db: AsyncSession, admin: User, rid: int, approve: bool, days: int | None, note: str | None
+) -> dict:
+    _require_super(admin)
+    req = await db.get(PaymentRequest, rid, with_for_update=True)
+    if req is None:
+        raise not_found("Payment")
+    if req.status != "pending":
+        raise conflict("This payment has already been reviewed.", "already_reviewed")
+    req.status = "approved" if approve else "rejected"
+    req.reviewed_by = admin.id
+    req.reviewed_at = utcnow()
+    req.admin_note = _clean(note, 300)
+    until = None
+    if approve:
+        req.days = days or req.days
+        until = await _extend(db, req.user_id, req.days)
+    audit(
+        db,
+        admin,
+        f"payment.{req.status}",
+        "payment_request",
+        req.id,
+        {"user_id": str(req.user_id), "days": req.days if approve else None},
+    )
+    await db.commit()
+    return {"id": req.id, "status": req.status, "premium_until": until}
+
+
+async def admin_set_premium(
+    db: AsyncSession, admin: User, user_id: uuid.UUID, days: int | None
+) -> dict:
+    """Give a student `days` more premium days, or end premium now (days = None)."""
+    _require_super(admin)
+    if days:
+        until = await _extend(db, user_id, days)
+    else:
+        res = await db.execute(
+            update(User).where(User.id == user_id).values(premium_until=None).returning(User.id)
+        )
+        if res.first() is None:
+            raise not_found("Student")
+        until = None
+    audit(db, admin, "premium.grant" if days else "premium.revoke", "user", user_id, {"days": days})
+    await db.commit()
+    return {"user_id": user_id, "premium_until": until}

@@ -38,6 +38,8 @@ class User(Base, TimestampMixin):
     # Questions per day the student aims for (dashboard goal ring).
     daily_goal: Mapped[int] = mapped_column(SmallInteger, default=20, server_default="20")
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Premium is open until this time (set when a super admin approves a payment).
+    premium_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     __table_args__ = (
         CheckConstraint("role IN ('student','admin')", name="role_valid"),

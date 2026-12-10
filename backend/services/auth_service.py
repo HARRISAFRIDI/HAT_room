@@ -16,6 +16,7 @@ from core.security import (
 )
 from models import User
 from schemas.auth import ChangePasswordIn, LoginIn, ProfileUpdateIn, RegisterIn
+from services import premium_service
 from services.taxonomy import get_taxonomy
 
 
@@ -62,6 +63,7 @@ async def me_payload(db: AsyncSession, user: User) -> dict:
         "has_password": user.password_hash is not None,
         "google_linked": user.google_sub is not None,
         "created_at": user.created_at,
+        **premium_service.info(user),
     }
 
 

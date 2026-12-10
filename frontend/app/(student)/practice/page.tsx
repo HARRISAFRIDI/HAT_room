@@ -4,15 +4,19 @@ import { Layers } from "lucide-react";
 
 import { PageHeader } from "@/components/shared/page-header";
 import { PracticePanel } from "@/features/prepare/practice-panel";
+import { FreePlanNote } from "@/features/premium/premium-prompt";
+import { pageApi } from "@/lib/api/server";
 import { getTrack } from "@/lib/api/track";
+import type { PremiumStatus } from "@/lib/api/types";
 import { hueAt } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Practice" };
 
 export default async function PracticePage() {
-  const { ov } = await getTrack("/practice");
+  const [{ ov }, premium] = await Promise.all([getTrack("/practice"), pageApi<PremiumStatus>("/premium", {}, "/practice")]);
   const c = ov.category;
+  const allowance = premium.usage.practice;
   return (
     <>
       <PageHeader
@@ -42,6 +46,12 @@ export default async function PracticePage() {
           );
         })}
       </div>
+      <FreePlanNote
+        left={allowance.left}
+        free={allowance.free}
+        what={{ one: "practice session", many: "practice sessions" }}
+        className="mb-6"
+      />
       <PracticePanel category={c.code} sections={ov.sections} />
     </>
   );

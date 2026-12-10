@@ -20,6 +20,9 @@ export interface Me {
   daily_goal: number;
   created_at: string;
   is_super_admin: boolean;
+  /** Premium is open (admins always). */
+  is_premium?: boolean;
+  premium_until?: string | null;
 }
 
 export interface SectionSummary {
@@ -401,6 +404,8 @@ export interface PastPapers {
   exam: string;
   papers: PastPaper[];
   totals: { papers: number; solved: number };
+  /** Free plan: past-paper attempts allowed in this category (left is null with Premium). */
+  access?: FreeAllowance & { premium: boolean };
 }
 
 export interface LessonCard {
@@ -411,12 +416,16 @@ export interface LessonCard {
   done: boolean;
   /** Topic headings, in reading order. */
   topics?: string[];
+  /** Part of Premium: the student sees the card but cannot open the lesson. */
+  locked?: boolean;
 }
 
 export interface LearnHome {
   subjects: { id: number | null; name: string; slug: string; lessons: LessonCard[]; total: number; done: number }[];
   totals: { lessons: number; done: number };
   next: LessonCard | null;
+  premium?: boolean;
+  free_lessons_per_subject?: number;
 }
 
 export interface LessonDetail {
@@ -431,4 +440,61 @@ export interface LessonDetail {
   count: number;
   prev: { id: number; title: string } | null;
   next: { id: number; title: string } | null;
+  /** Premium lesson on the free plan: body holds only the topic headings. */
+  locked?: boolean;
+}
+
+// ------------------------------------------------------------------ premium
+
+export interface FreeAllowance {
+  free: number;
+  used: number;
+  /** null when the student has Premium. */
+  left: number | null;
+}
+
+export interface PaymentRequestOut {
+  id: number;
+  amount: number;
+  transaction_ref: string | null;
+  sender_number: string | null;
+  note: string | null;
+  status: "pending" | "approved" | "rejected";
+  days: number;
+  admin_note: string | null;
+  created_at: string;
+  reviewed_at: string | null;
+}
+
+export interface PremiumStatus {
+  is_premium: boolean;
+  premium_until: string | null;
+  price: number;
+  days: number;
+  payment: { method: string; account_number: string; account_name: string };
+  usage: {
+    premium: boolean;
+    free_lessons_per_subject: number;
+    past_papers: FreeAllowance;
+    practice: FreeAllowance;
+  };
+  request: PaymentRequestOut | null;
+}
+
+export interface AdminPayment extends PaymentRequestOut {
+  size: number;
+  user_id: string;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  premium_until: string | null;
+  premium_active: boolean;
+  category: string | null;
+  reviewer: string | null;
+}
+
+export interface AdminPayments {
+  items: AdminPayment[];
+  counts: { pending: number; approved: number; rejected: number };
+  premium_users: { user_id: string; full_name: string; email: string; premium_until: string }[];
 }

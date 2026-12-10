@@ -54,3 +54,8 @@ export function errorMessage(e: unknown): string {
   }
   return "Something went wrong. Please try again.";
 }
+
+/** The free plan's limit was reached: show the Premium prompt instead of a plain error. */
+export function isPremiumError(e: unknown): e is ApiError {
+  return e instanceof ApiError && e.code === "premium_required";
+}

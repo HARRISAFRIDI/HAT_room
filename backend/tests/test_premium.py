@@ -1,0 +1,170 @@
+"""Premium: the free plan's limits, the payment request, and super-admin approval."""
+
+import uuid
+
+from sqlalchemy import text
+
+from core.config import get_settings
+
+PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+
+
+def _paper(tag: str) -> str:
+    return f"""SECTION 1: ENGLISH
+1. ({tag}) Choose the word closest in meaning to CANDID.
+A) frank B) shy C) angry D) late
+Answer: A
+
+Quantitative Reasoning
+2. ({tag}) What is 20% of 150?
+A) 20 B) 25 C) 30 D) 35
+Answer: C
+"""
+
+
+async def _past_paper(admin, title: str) -> int:
+    r = await admin.post(
+        "/admin/questions/import",
+        files={"file": ("p.txt", _paper(uuid.uuid4().hex).encode(), "text/plain")},
+        data={
+            "category": "HAT-I",
+            "purpose": "past_paper",
+            "paper_title": title,
+            "publish": "true",
+            "dry_run": "false",
+        },
+    )
+    assert r.status_code == 200, r.text
+    pid = r.json()["paper_id"]
+    await admin.patch(f"/admin/mock-tests/{pid}", json={"status": "published"})
+    return pid
+
+
+async def test_free_plan_limits(admin, free_student, question_bank):
+    me = (await free_student.get("/me")).json()
+    assert me["is_premium"] is False and me["premium_until"] is None
+    await free_student.patch("/me", json={"preferred_category": "HAT-I"})
+
+    # Practice: one free subject/section session per category; quizzes stay free.
+    ov = (await free_student.get("/categories/HAT-I/overview")).json()
+    sec = ov["sections"][0]
+    body = {"category": "HAT-I", "mode": "section", "ref_id": sec["id"], "count": 5}
+    assert (await free_student.post("/practice", json=body)).status_code == 201
+    sub = {**body, "mode": "subject", "ref_id": sec["subjects"][0]["id"]}
+    r = await free_student.post("/practice", json=sub)
+    assert r.status_code == 402 and r.json()["error"]["code"] == "premium_required"
+    assert r.json()["error"]["details"]["feature"] == "practice"
+    quiz = {"category": "HAT-I", "mode": "quiz", "count": 5}
+    assert (await free_student.post("/practice", json=quiz)).status_code == 201
+
+    # Past papers: one free attempt per category; the started one can still be resumed.
+    a = await _past_paper(admin, "Premium test paper A")
+    b = await _past_paper(admin, "Premium test paper B")
+    pp = (await free_student.get("/past-papers")).json()
+    assert pp["access"] == {"free": 1, "used": 0, "left": 1, "premium": False}
+    first = await free_student.post(f"/past-papers/{a}/start")
+    assert first.status_code == 201, first.text
+    assert (await free_student.post(f"/past-papers/{a}/start")).json()["resumed"] is True
+    r = await free_student.post(f"/past-papers/{b}/start")
+    assert r.status_code == 402 and r.json()["error"]["details"]["feature"] == "past_paper"
+    assert (await free_student.get("/past-papers")).json()["access"]["left"] == 0
+
+    status = (await free_student.get("/premium")).json()
+    assert status["price"] == 200 and status["days"] == 30
+    assert status["payment"]["account_number"] == get_settings().payment_account_number
+    assert status["usage"]["practice"]["left"] == 0 and status["request"] is None
+
+
+async def test_free_plan_lessons(free_student):
+    from content import hat
+    from db.session import build_engine
+    from scripts.seed_lessons import upsert
+    from tests.conftest import TEST_DB
+
+    engine = build_engine(TEST_DB, pool_size=0)
+    async with engine.begin() as conn:
+        await upsert(conn, hat)
+    free = get_settings().free_lessons_per_subject
+    try:
+        await free_student.patch("/me", json={"preferred_category": "HAT-II"})
+        home = (await free_student.get("/learn")).json()
+        assert home["premium"] is False
+        for sub in home["subjects"]:
+            locks = [les["locked"] for les in sub["lessons"]]
+            assert locks == [i >= free for i in range(len(locks))], sub["name"]
+        assert home["next"] and not home["next"]["locked"]
+        quant = next(s for s in home["subjects"] if s["slug"] == "quantitative")
+        locked = quant["lessons"][free]
+        detail = (await free_student.get(f"/learn/lessons/{locked['id']}")).json()
+        assert detail["locked"] is True
+        assert detail["body"] and all(b["t"] == "h" for b in detail["body"])  # topics only
+        r = await free_student.put(f"/learn/lessons/{locked['id']}/done", json={"done": True})
+        assert r.status_code == 402
+        opened = (await free_student.get(f"/learn/lessons/{quant['lessons'][0]['id']}")).json()
+        assert opened["locked"] is False and any(b.get("kind") == "example" for b in opened["body"])
+    finally:
+        async with engine.begin() as conn:
+            await conn.execute(
+                text("DELETE FROM lessons WHERE source_name = :s"), {"s": hat.SOURCE}
+            )
+        await engine.dispose()
+
+
+async def test_payment_request_and_super_admin_approval(admin, free_student, monkeypatch):
+    # Only an image is accepted.
+    r = await free_student.post(
+        "/premium/requests", files={"receipt": ("r.txt", b"not an image", "text/plain")}
+    )
+    assert r.status_code == 400 and r.json()["error"]["code"] == "receipt_type"
+
+    r = await free_student.post(
+        "/premium/requests",
+        files={"receipt": ("r.png", PNG, "image/png")},
+        data={"transaction_ref": "TX123456", "sender_number": "03001234567"},
+    )
+    assert r.status_code == 201, r.text
+    rid = r.json()["id"]
+    assert r.json()["status"] == "pending" and r.json()["amount"] == 200
+    # One open request at a time.
+    again = await free_student.post(
+        "/premium/requests", files={"receipt": ("r.png", PNG, "image/png")}
+    )
+    assert again.status_code == 409
+    assert (await free_student.get("/premium")).json()["request"]["status"] == "pending"
+
+    # Students cannot see the admin list; admins see the request and its receipt.
+    assert (await free_student.get("/admin/payments")).status_code == 403
+    listing = (await admin.get("/admin/payments?status=pending")).json()
+    assert any(i["id"] == rid and i["transaction_ref"] == "TX123456" for i in listing["items"])
+    assert listing["counts"]["pending"] >= 1
+    receipt = await admin.get(f"/admin/payments/{rid}/receipt")
+    assert receipt.status_code == 200 and receipt.content == PNG
+    assert receipt.headers["content-type"] == "image/png"
+
+    # A plain admin cannot approve; a super admin can.
+    review = {"approve": True}
+    assert (await admin.post(f"/admin/payments/{rid}/review", json=review)).status_code == 403
+    monkeypatch.setattr(get_settings(), "super_admin_emails", "admin@test.pk")
+    r = await admin.post(f"/admin/payments/{rid}/review", json=review)
+    assert r.status_code == 200, r.text
+    assert (await admin.post(f"/admin/payments/{rid}/review", json=review)).status_code == 409
+
+    me = (await free_student.get("/me")).json()
+    assert me["is_premium"] is True and me["premium_until"]
+    status = (await free_student.get("/premium")).json()
+    assert status["is_premium"] and status["request"]["status"] == "approved"
+
+    # Ending premium locks things again.
+    r = await admin.post(f"/admin/students/{me['id']}/premium", json={"days": None})
+    assert r.status_code == 200 and r.json()["premium_until"] is None
+    assert (await free_student.get("/me")).json()["is_premium"] is False
+
+    # A rejected request lets the student try again.
+    r = await free_student.post("/premium/requests", files={"receipt": ("r.png", PNG, "image/png")})
+    rid2 = r.json()["id"]
+    r = await admin.post(
+        f"/admin/payments/{rid2}/review", json={"approve": False, "note": "Amount not received"}
+    )
+    assert r.json()["status"] == "rejected"
+    status = (await free_student.get("/premium")).json()
+    assert status["request"]["admin_note"] == "Amount not received" and not status["is_premium"]

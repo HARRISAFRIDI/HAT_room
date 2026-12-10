@@ -67,6 +67,20 @@ async def _client(app, email: str, password: str, register: bool) -> httpx.Async
     return c
 
 
+async def _set_premium(email: str, on: bool) -> None:
+    """Most tests use many practice sessions, so the shared students have Premium."""
+    engine = build_engine(TEST_DB, pool_size=0)
+    async with engine.begin() as conn:
+        await conn.execute(
+            text(
+                "UPDATE users SET premium_until = CASE WHEN :on THEN now() + interval '1 year' END"
+                " WHERE email = :e"
+            ),
+            {"on": on, "e": email},
+        )
+    await engine.dispose()
+
+
 @pytest.fixture(scope="session")
 async def admin(app):
     c = await _client(app, "admin@test.pk", "admin-pass-123", register=False)
@@ -77,12 +91,12 @@ async def admin(app):
 @pytest.fixture(scope="session")
 async def student(app):
     c = await _client(app, "student@test.pk", "student-pass-123", register=True)
+    await _set_premium("student@test.pk", True)
     yield c
     await c.aclose()
 
 
-@pytest.fixture
-async def other_student(app):
+async def _fresh_student(app, premium: bool) -> httpx.AsyncClient:
     import uuid
 
     # Many tests register a fresh student from one IP; reset the sign-up limit (10/hour).
@@ -90,7 +104,24 @@ async def other_student(app):
     async with engine.begin() as conn:
         await conn.execute(text("DELETE FROM rate_limits WHERE key LIKE 'register:%'"))
     await engine.dispose()
-    c = await _client(app, f"s-{uuid.uuid4().hex[:8]}@test.pk", "student-pass-123", register=True)
+    email = f"s-{uuid.uuid4().hex[:8]}@test.pk"
+    c = await _client(app, email, "student-pass-123", register=True)
+    if premium:
+        await _set_premium(email, True)
+    return c
+
+
+@pytest.fixture
+async def other_student(app):
+    c = await _fresh_student(app, premium=True)
+    yield c
+    await c.aclose()
+
+
+@pytest.fixture
+async def free_student(app):
+    """A new student on the free plan."""
+    c = await _fresh_student(app, premium=False)
     yield c
     await c.aclose()
 

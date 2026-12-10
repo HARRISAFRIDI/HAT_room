@@ -1,0 +1,88 @@
+"""Premium: the student's plan and payment request, and the super-admin review."""
+
+import uuid
+from typing import Literal
+
+from fastapi import APIRouter, File, Form, Query, Response, UploadFile
+from pydantic import BaseModel, Field
+
+from api.dependencies import DB, AdminUser, CurrentUser
+from core.config import get_settings
+from core.errors import bad_request
+from services import premium_service
+
+router = APIRouter(tags=["premium"])
+admin = APIRouter(prefix="/admin", tags=["admin"])
+
+NO_STORE = "private, no-store"
+
+
+@router.get("/premium")
+async def premium_status(user: CurrentUser, db: DB, response: Response) -> dict:
+    response.headers["Cache-Control"] = NO_STORE
+    return await premium_service.status(db, user)
+
+
+@router.post("/premium/requests", status_code=201)
+async def submit_payment(
+    user: CurrentUser,
+    db: DB,
+    receipt: UploadFile = File(...),
+    transaction_ref: str | None = Form(None, max_length=64),
+    sender_number: str | None = Form(None, max_length=30),
+    note: str | None = Form(None, max_length=300),
+) -> dict:
+    limit = get_settings().max_receipt_mb * 1024 * 1024
+    data = await receipt.read(limit + 1)
+    if len(data) > limit:
+        raise bad_request("The screenshot is too large.", "receipt_too_big")
+    return await premium_service.submit(db, user, data, transaction_ref, sender_number, note)
+
+
+# ------------------------------------------------------------------ admin
+
+
+@admin.get("/payments")
+async def payments(
+    _: AdminUser,
+    db: DB,
+    response: Response,
+    status: Literal["pending", "approved", "rejected"] | None = Query(None),
+) -> dict:
+    response.headers["Cache-Control"] = NO_STORE
+    return await premium_service.admin_list(db, status)
+
+
+@admin.get("/payments/pending-count")
+async def payments_pending(_: AdminUser, db: DB) -> dict:
+    return {"pending": await premium_service.pending_count(db)}
+
+
+@admin.get("/payments/{rid}/receipt")
+async def payment_receipt(rid: int, _: AdminUser, db: DB) -> Response:
+    data, kind = await premium_service.admin_receipt(db, rid)
+    return Response(
+        data,
+        media_type=kind,
+        headers={"Cache-Control": NO_STORE, "X-Content-Type-Options": "nosniff"},
+    )
+
+
+class ReviewIn(BaseModel):
+    approve: bool
+    days: int | None = Field(None, ge=1, le=366)
+    note: str | None = Field(None, max_length=300)
+
+
+@admin.post("/payments/{rid}/review")
+async def review_payment(rid: int, data: ReviewIn, user: AdminUser, db: DB) -> dict:
+    return await premium_service.admin_review(db, user, rid, data.approve, data.days, data.note)
+
+
+class PremiumIn(BaseModel):
+    days: int | None = Field(None, ge=1, le=366)  # None = end premium now
+
+
+@admin.post("/students/{user_id}/premium")
+async def set_premium(user_id: uuid.UUID, data: PremiumIn, user: AdminUser, db: DB) -> dict:
+    return await premium_service.admin_set_premium(db, user, user_id, data.days)

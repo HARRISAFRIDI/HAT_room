@@ -6,7 +6,8 @@ import { BookOpen, Layers, Play } from "lucide-react";
 
 import { Badge } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/button";
-import { api, errorMessage } from "@/lib/api/client";
+import { PremiumPrompt } from "@/features/premium/premium-prompt";
+import { api, errorMessage, isPremiumError } from "@/lib/api/client";
 import type { SectionOut } from "@/lib/api/types";
 import { hueAt, type Hue } from "@/lib/palette";
 import { cn } from "@/lib/utils";
@@ -27,11 +28,13 @@ export function PracticePanel({ category, sections }: { category: string; sectio
   const [difficulty, setDifficulty] = useState<Difficulty>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [premium, setPremium] = useState<string | null>(null);
   const multiSubject = sections.filter((s) => s.subjects.length > 1);
 
   async function start(mode: "subject" | "section", refId: number, key: string) {
     setBusy(key);
     setError(null);
+    setPremium(null);
     try {
       const { id } = await api<{ id: string }>("/practice", {
         method: "POST",
@@ -39,7 +42,8 @@ export function PracticePanel({ category, sections }: { category: string; sectio
       });
       router.push(`/attempt/${id}`);
     } catch (e) {
-      setError(errorMessage(e));
+      if (isPremiumError(e)) setPremium(e.message);
+      else setError(errorMessage(e));
       setBusy(null);
     }
   }
@@ -105,6 +109,7 @@ export function PracticePanel({ category, sections }: { category: string; sectio
         </label>
       </div>
       {error && <p className="mt-3 text-sm text-danger">{error}</p>}
+      {premium && <PremiumPrompt message={premium} className="mt-3" />}
 
       {/* Section-wise */}
       <h3 className="mb-3 mt-8 flex items-center gap-2 text-sm font-bold text-ink-soft">

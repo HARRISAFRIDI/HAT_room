@@ -32,7 +32,7 @@ from models import (
     User,
 )
 from schemas.attempt import CheckIn, FullMockIn, PracticeIn, SaveAnswersIn
-from services import progress_service
+from services import premium_service, progress_service
 from services.taxonomy import Taxonomy, get_taxonomy
 
 PRACTICE_SECONDS_PER_QUESTION = 72  # 120 min / 100 MCQs
@@ -120,6 +120,8 @@ async def create_practice(db: AsyncSession, user: User, data: PracticeIn) -> Att
         title = f"{name} - Quiz" if data.mode == "quiz" else f"{name} - Mistake Revision"
     if data.difficulty:
         title += f" ({data.difficulty.title()})"
+    if data.mode in premium_service.PRACTICE_MODES:
+        await premium_service.ensure_practice(db, user, cat["id"])
 
     if data.mode == "mistakes":
         picked = await progress_service.mistake_question_ids(
@@ -349,6 +351,7 @@ async def create_past_paper(db: AsyncSession, user: User, paper_id: int) -> tupl
         if not is_expired(existing):
             return existing, True
         await submit(db, user.id, existing.id)
+    await premium_service.ensure_past_paper(db, user, cat["id"])
 
     rows = (
         await db.execute(
@@ -425,6 +428,8 @@ async def past_papers(db: AsyncSession, user: User) -> dict:
             "papers": len(papers),
             "solved": sum(1 for p in papers if p["attempts"]),
         },
+        "access": (await premium_service.usage(db, user, cat["id"]))["past_papers"]
+        | {"premium": premium_service.is_premium(user)},
     }
 
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, BookOpen, CheckCircle2, Clock3, Eye, ListChecks, Target } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, Clock3, Crown, Eye, ListChecks, Lock, Target } from "lucide-react";
 
 import { LinkButton } from "@/components/ui/button";
 import { pageApi, requireUser } from "@/lib/api/server";
@@ -25,19 +25,23 @@ function LessonTile({ l, n, hue }: { l: LessonCard; n: number; hue: Hue }) {
       href={`/learn/${l.id}`}
       className={cn(
         "group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600",
-        l.done ? "border-emerald-200" : "border-slate-200 hover:border-forest-100 hover:shadow-[0_10px_30px_-18px_rgb(30_95_214/0.5)]",
+        l.done
+          ? "border-emerald-200"
+          : l.locked
+            ? "border-amber-200 bg-amber-50/30 hover:border-amber-300"
+            : "border-slate-200 hover:border-forest-100 hover:shadow-[0_10px_30px_-18px_rgb(30_95_214/0.5)]",
       )}
     >
-      <span className={cn("h-1 w-full", l.done ? "bg-emerald-500" : hue.bar)} aria-hidden />
+      <span className={cn("h-1 w-full", l.done ? "bg-emerald-500" : l.locked ? "bg-amber-300" : hue.bar)} aria-hidden />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start gap-3">
           <span
             className={cn(
               "tabular grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-bold",
-              l.done ? "bg-emerald-500 text-white" : cn(hue.soft, hue.text),
+              l.done ? "bg-emerald-500 text-white" : l.locked ? "bg-amber-100 text-amber-700" : cn(hue.soft, hue.text),
             )}
           >
-            {l.done ? <CheckCircle2 className="h-5 w-5" aria-label="Learned" /> : n}
+            {l.done ? <CheckCircle2 className="h-5 w-5" aria-label="Learned" /> : l.locked ? <Lock className="h-4 w-4" aria-label="Premium" /> : n}
           </span>
           <div className="min-w-0 flex-1">
             <h3 className="font-bold leading-snug text-forest-950 group-hover:text-forest-700">{l.title}</h3>
@@ -62,9 +66,15 @@ function LessonTile({ l, n, hue }: { l: LessonCard; n: number; hue: Hue }) {
             <Clock3 className="h-3.5 w-3.5" aria-hidden /> {l.minutes} min
             {topics.length > 0 && <span className="ml-1.5">· {topics.length === 1 ? "1 topic" : `${topics.length} topics`}</span>}
           </span>
-          <span className={cn("inline-flex items-center gap-1", l.done ? "text-emerald-700" : "text-forest-700")}>
-            {l.done ? "Read again" : "Start"} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
-          </span>
+          {l.locked ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">
+              <Crown className="h-3.5 w-3.5" aria-hidden /> Premium
+            </span>
+          ) : (
+            <span className={cn("inline-flex items-center gap-1", l.done ? "text-emerald-700" : "text-forest-700")}>
+              {l.done ? "Read again" : "Start"} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </span>
+          )}
         </div>
       </div>
     </Link>
@@ -142,6 +152,22 @@ export default async function LearnPage() {
         </div>
       ) : (
         <>
+          {data.premium === false && (
+            <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="flex items-center gap-2.5 text-sm text-amber-950">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-700">
+                  <Crown className="h-4 w-4" aria-hidden />
+                </span>
+                <span>
+                  <b>Free plan:</b> the first {data.free_lessons_per_subject ?? 2} lessons of every subject are open. Lessons marked Premium open with Premium.
+                </span>
+              </p>
+              <Link href="/premium" className="inline-flex shrink-0 items-center justify-center rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-bold text-forest-950 hover:bg-amber-500">
+                Get Premium
+              </Link>
+            </div>
+          )}
+
           {/* How a lesson works: three steps, in order. */}
           <section aria-labelledby="how" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
             <h2 id="how" className="text-base font-bold text-forest-950">

@@ -52,6 +52,20 @@ class Settings(BaseSettings):
     # --- exam engine ---
     attempt_grace_seconds: int = 30
 
+    # --- premium ---
+    # Free plan: this many past papers and practice sessions per category, and the first
+    # this-many lessons of each subject. Premium (paid, approved by a super admin) opens all.
+    premium_price_rs: int = 200
+    premium_days: int = 30
+    free_past_papers: int = 1
+    free_practice_sessions: int = 1
+    free_lessons_per_subject: int = 2
+    # Where students send the payment (shown on the Premium page).
+    payment_method: str = "Easypaisa"
+    payment_account_number: str = "03315459913"
+    payment_account_name: str = "Haris Habib"
+    max_receipt_mb: int = 4
+
     @field_validator("database_url", "database_url_migrations")
     @classmethod
     def _strip(cls, v: str | None) -> str | None:
