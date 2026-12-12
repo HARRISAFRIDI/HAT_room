@@ -7,7 +7,7 @@ import { LinkButton } from "@/components/ui/button";
 import { Ring } from "@/components/ui/ring";
 import { StartButton } from "@/features/prepare/start-button";
 import { FreePlanNote } from "@/features/premium/premium-prompt";
-import { pageApi, requireUser } from "@/lib/api/server";
+import { pageApi, requireUser, ServerApiError } from "@/lib/api/server";
 import type { PastPapers } from "@/lib/api/types";
 import { scoreTone } from "@/lib/palette";
 import { cn, formatClock, formatDay } from "@/lib/utils";
@@ -15,9 +15,16 @@ import { cn, formatClock, formatDay } from "@/lib/utils";
 export const metadata: Metadata = { title: "Past Papers" };
 
 export default async function PastPapersPage() {
-  const me = await requireUser("/past-papers");
-  if (!me.preferred_category) redirect("/onboarding");
-  const data = await pageApi<PastPapers>("/past-papers", {}, "/past-papers");
+  // Both at once: each is a round trip to the API.
+  const [me, data] = await Promise.all([
+    requireUser("/past-papers"),
+    // 409 no_track: the student has not chosen a test yet (sent to onboarding below).
+    pageApi<PastPapers>("/past-papers", {}, "/past-papers").catch((e) => {
+      if (e instanceof ServerApiError && e.status === 409) return null;
+      throw e;
+    }),
+  ]);
+  if (!me.preferred_category || !data) redirect("/onboarding");
   const best = data.papers.reduce<number | null>((m, p) => (p.best === null ? m : Math.max(m ?? 0, p.best)), null);
   const pct = data.totals.papers ? Math.round((data.totals.solved / data.totals.papers) * 100) : 0;
 

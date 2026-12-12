@@ -182,9 +182,9 @@ function ChapterRow({ l, n, book }: { l: LessonCard; n: number; book: Book }) {
 }
 
 export default async function LearnPage() {
-  const me = await requireUser("/learn");
+  // Both at once: each is a round trip to the API.
+  const [me, data] = await Promise.all([requireUser("/learn"), pageApi<LearnHome>("/learn", {}, "/learn")]);
   if (!me.preferred_category) redirect("/onboarding");
-  const data = await pageApi<LearnHome>("/learn", {}, "/learn");
   const pct = data.totals.lessons ? Math.round((data.totals.done / data.totals.lessons) * 100) : 0;
   const withLessons = data.subjects.filter((s) => s.total > 0);
   const track = me.preferred_category_name ?? me.preferred_category;

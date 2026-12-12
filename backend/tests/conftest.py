@@ -24,6 +24,10 @@ import httpx  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 
 from db.session import build_engine  # noqa: E402
+from services import bank_cache  # noqa: E402
+
+# Tests change the bank and read counts right after; no caching here.
+bank_cache.TTL_SECONDS = 0
 
 
 def _run(*args: str) -> None:

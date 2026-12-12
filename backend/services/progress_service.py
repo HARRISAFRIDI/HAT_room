@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.errors import AppError
 from models import User
+from services import bank_cache
 from services.taxonomy import Taxonomy, get_taxonomy
 
 PKT = timezone(timedelta(hours=5))
@@ -275,7 +276,10 @@ async def overview(db: AsyncSession, user: User) -> dict:
     p = {"uid": user.id, "sids": sids, "exam_id": cat["exam_id"]}
 
     stats = {r[0]: r for r in (await db.execute(_SUBJECT_STATS, p)).all()}
-    bank = dict((await db.execute(_BANK, p)).all())
+    async def load_bank() -> dict:
+        return dict((await db.execute(_BANK, p)).all())
+
+    bank = await bank_cache.get(("bank", cat["exam_id"], tuple(sids)), load_bank)
     days = {r[0]: r[1] for r in (await db.execute(_DAYS, p)).all()}
     tot = (await db.execute(_TOTALS, {**p, "week_start": week_start})).mappings().one()
     scores = (await db.execute(_SCORES, p)).mappings().all()

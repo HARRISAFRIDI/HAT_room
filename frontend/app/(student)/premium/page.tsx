@@ -28,8 +28,7 @@ function Row({ label, free, premium }: { label: string; free: string | null; pre
 }
 
 export default async function PremiumPage() {
-  await requireUser("/premium");
-  const s = await pageApi<PremiumStatus>("/premium", {}, "/premium");
+  const [, s] = await Promise.all([requireUser("/premium"), pageApi<PremiumStatus>("/premium", {}, "/premium")]);
   const req = s.request;
   const pending = req?.status === "pending";
   const freeLessons = s.usage.free_lessons_per_subject;

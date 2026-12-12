@@ -2,6 +2,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models import EssayTopic, MockTest, Question
+from services import bank_cache
 from services.taxonomy import Taxonomy, get_taxonomy
 
 
@@ -44,8 +45,9 @@ async def category_overview(db: AsyncSession, code: str) -> dict:
     subject_ids = [r["subject_id"] for r in bp]
 
     # One grouped query gives availability per subject and per topic.
-    counts: dict[tuple[int, int | None], int] = {}
-    if subject_ids:
+    async def load_counts() -> dict[tuple[int, int | None], int]:
+        if not subject_ids:
+            return {}
         rows = await db.execute(
             select(Question.subject_id, Question.topic_id, func.count())
             .where(
@@ -55,8 +57,9 @@ async def category_overview(db: AsyncSession, code: str) -> dict:
             )
             .group_by(Question.subject_id, Question.topic_id)
         )
-        for subject_id, topic_id, n in rows:
-            counts[(subject_id, topic_id)] = n
+        return {(subject_id, topic_id): n for subject_id, topic_id, n in rows}
+
+    counts = await bank_cache.get(("topics", exam["id"], tuple(subject_ids)), load_counts)
 
     sections: dict[int, dict] = {}
     for row in bp:
