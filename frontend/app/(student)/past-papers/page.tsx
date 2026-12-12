@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Award, CalendarDays, CheckCircle2, Clock3, ListChecks, ScrollText, Snowflake, Star, Target, TrendingUp } from "lucide-react";
+import { Award, CalendarDays, CheckCircle2, Clock3, ListChecks, ScrollText, Snowflake, Star } from "lucide-react";
 
 import { LinkButton } from "@/components/ui/button";
 import { Ring } from "@/components/ui/ring";
@@ -52,29 +52,6 @@ export default async function PastPapersPage() {
             </div>
           )}
         </div>
-      </section>
-
-      {data.access && (
-        <FreePlanNote left={data.access.left} free={data.access.free} what={{ one: "past paper", many: "past papers" }} />
-      )}
-
-      {/* Why */}
-      <section className="grid gap-3 sm:grid-cols-3" aria-label="Why past papers">
-        {[
-          { icon: Target, title: "Know the real pattern", body: "See exactly how questions are asked and which topics repeat." },
-          { icon: Clock3, title: "Beat the clock", body: "Solve under the real time limit so speed becomes natural." },
-          { icon: TrendingUp, title: "Find your gaps", body: "Wrong answers go to your Mistake Notebook to revise later." },
-        ].map(({ icon: Icon, title, body }) => (
-          <div key={title} className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-amber-600 ring-1 ring-amber-200">
-              <Icon className="h-5 w-5" aria-hidden />
-            </span>
-            <div>
-              <p className="font-semibold text-slate-900">{title}</p>
-              <p className="text-sm text-slate-600">{body}</p>
-            </div>
-          </div>
-        ))}
       </section>
 
       {/* Papers: frosted glass cards on a glowing stage */}
@@ -184,6 +161,10 @@ export default async function PastPapersPage() {
           </ul>
         )}
       </section>
+
+      {data.access && (
+        <FreePlanNote left={data.access.left} free={data.access.free} what={{ one: "past paper", many: "past papers" }} />
+      )}
     </div>
   );
 }
