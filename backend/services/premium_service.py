@@ -7,18 +7,24 @@ Free plan (limits in settings): per category, `free_past_papers` past-paper atte
 
 A student pays (Easypaisa), uploads the receipt screenshot, and a super admin approves
 it; approving adds the days to whatever premium time the student still has.
+
+A super admin can switch Premium off for the whole site: then every student gets full
+access for free and new payment requests are paused. Students who already paid keep
+their premium_until untouched, so their days are still there when it is switched on.
 """
 
+import time
 import uuid
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func, select, text, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.config import get_settings
 from core.errors import AppError, bad_request, conflict, forbidden, not_found
-from models import Attempt, PaymentRequest, User
+from models import AppSetting, Attempt, PaymentRequest, User
 from services.audit import audit
 from services.taxonomy import get_taxonomy
 
@@ -40,9 +46,46 @@ def is_premium(user: User) -> bool:
     return user.premium_until is not None and user.premium_until > utcnow()
 
 
-def info(user: User) -> dict:
+# ------------------------------------------------------------------ site switch
+
+_FLAG = "premium_enabled"
+_FLAG_TTL = 15  # seconds each server instance trusts its copy of the switch
+_flag_cache: tuple[float, bool] | None = None
+
+
+async def enabled(db: AsyncSession) -> bool:
+    """Is Premium switched on for the site? On unless a super admin turned it off."""
+    global _flag_cache
+    now = time.monotonic()
+    if _flag_cache is not None and now - _flag_cache[0] < _FLAG_TTL:
+        return _flag_cache[1]
+    # Until the app_settings table exists (migration b7d2e4f1c9a6), Premium stays on.
+    if await db.scalar(text("SELECT to_regclass('public.app_settings') IS NOT NULL")):
+        row = await db.scalar(select(AppSetting.value).where(AppSetting.key == _FLAG))
+    else:
+        row = None
+    value = bool(row.get("on", True)) if isinstance(row, dict) else True
+    _flag_cache = (now, value)
+    return value
+
+
+def forget_switch() -> None:
+    global _flag_cache
+    _flag_cache = None
+
+
+async def has_access(db: AsyncSession, user: User) -> bool:
+    """Full access: Premium is switched off for everyone, or this student has Premium."""
+    return is_premium(user) or not await enabled(db)
+
+
+async def info(db: AsyncSession, user: User) -> dict:
     """The premium fields of /me."""
-    return {"is_premium": is_premium(user), "premium_until": user.premium_until}
+    return {
+        "is_premium": is_premium(user),
+        "premium_until": user.premium_until,
+        "premium_enabled": await enabled(db),
+    }
 
 
 def premium_required(feature: str, message: str) -> AppError:
@@ -70,7 +113,7 @@ async def _used(db: AsyncSession, user_id: uuid.UUID, category_id: int, modes: t
 
 
 async def ensure_practice(db: AsyncSession, user: User, category_id: int) -> None:
-    if is_premium(user):
+    if await has_access(db, user):
         return
     if (
         await _used(db, user.id, category_id, PRACTICE_MODES)
@@ -84,7 +127,7 @@ async def ensure_practice(db: AsyncSession, user: User, category_id: int) -> Non
 
 
 async def ensure_past_paper(db: AsyncSession, user: User, category_id: int) -> None:
-    if is_premium(user):
+    if await has_access(db, user):
         return
     if await _used(db, user.id, category_id, ("past_paper",)) >= get_settings().free_past_papers:
         raise premium_required(
@@ -97,7 +140,7 @@ async def ensure_past_paper(db: AsyncSession, user: User, category_id: int) -> N
 async def usage(db: AsyncSession, user: User, category_id: int | None) -> dict:
     """What the free plan has left in the student's category (for banners)."""
     s = get_settings()
-    premium = is_premium(user)
+    premium = await has_access(db, user)
     out = {
         "premium": premium,
         "free_lessons_per_subject": s.free_lessons_per_subject,
@@ -141,7 +184,7 @@ async def status(db: AsyncSession, user: User) -> dict:
         )
     ).scalar_one_or_none()
     return {
-        **info(user),
+        **await info(db, user),
         "price": s.premium_price_rs,
         "days": s.premium_days,
         "payment": {
@@ -177,6 +220,11 @@ async def submit(
     note: str | None,
 ) -> dict:
     s = get_settings()
+    if not await enabled(db):
+        raise conflict(
+            "Premium is switched off right now: everything is free, so there is nothing to pay.",
+            "premium_off",
+        )
     if not receipt:
         raise bad_request("Attach a screenshot of your payment receipt.", "no_receipt")
     if len(receipt) > s.max_receipt_mb * 1024 * 1024:
@@ -272,6 +320,7 @@ async def admin_list(db: AsyncSession, status_filter: str | None) -> dict:
         .all()
     )
     return {
+        "enabled": await enabled(db),
         "items": items,
         "counts": {k: counts.get(k, 0) for k in ("pending", "approved", "rejected")},
         "premium_users": [dict(a) for a in active],
@@ -357,3 +406,21 @@ async def admin_set_premium(
     audit(db, admin, "premium.grant" if days else "premium.revoke", "user", user_id, {"days": days})
     await db.commit()
     return {"user_id": user_id, "premium_until": until}
+
+
+async def admin_set_enabled(db: AsyncSession, admin: User, on: bool) -> dict:
+    """Switch Premium on or off for the whole site. Paid students keep their days."""
+    _require_super(admin)
+    stmt = (
+        pg_insert(AppSetting)
+        .values(key=_FLAG, value={"on": on}, updated_by=admin.id)
+        .on_conflict_do_update(
+            index_elements=[AppSetting.key],
+            set_={"value": {"on": on}, "updated_by": admin.id, "updated_at": func.now()},
+        )
+    )
+    await db.execute(stmt)
+    audit(db, admin, "premium.switch_on" if on else "premium.switch_off", "app_setting", None, {})
+    await db.commit()
+    forget_switch()
+    return {"enabled": on}

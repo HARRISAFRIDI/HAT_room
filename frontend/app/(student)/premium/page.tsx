@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check, CheckCircle2, Clock3, Crown, Minus, ShieldCheck, XCircle } from "lucide-react";
+import { Check, CheckCircle2, Clock3, Crown, Gift, Minus, ShieldCheck, XCircle } from "lucide-react";
 
 import { CopyNumber, PaymentForm } from "@/features/premium/payment-form";
 import { pageApi, requireUser } from "@/lib/api/server";
@@ -31,6 +31,8 @@ export default async function PremiumPage() {
   const [, s] = await Promise.all([requireUser("/premium"), pageApi<PremiumStatus>("/premium", {}, "/premium")]);
   const req = s.request;
   const pending = req?.status === "pending";
+  // A super admin can switch Premium off: then everything is free and payments pause.
+  const on = s.premium_enabled !== false;
   const freeLessons = s.usage.free_lessons_per_subject;
 
   return (
@@ -68,6 +70,21 @@ export default async function PremiumPage() {
           </div>
         </div>
       </section>
+
+      {!on && (
+        <div role="status" className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-emerald-950">
+          <Gift className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden />
+          <div>
+            <p className="font-bold">Everything is free right now</p>
+            <p className="mt-0.5 text-sm">
+              All past papers, practice and lessons are open to every student, so there is nothing to pay.
+              {s.is_premium && s.premium_until
+                ? ` Your Premium is safe: your days until ${formatDate(s.premium_until)} are kept.`
+                : " Payments are paused for now."}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Latest request */}
       {req && (
@@ -148,7 +165,7 @@ export default async function PremiumPage() {
       </section>
 
       {/* How to pay */}
-      {!pending && (
+      {on && !pending && (
         <section aria-labelledby="pay" className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <div>
             <h2 id="pay" className="text-lg font-bold text-forest-950">

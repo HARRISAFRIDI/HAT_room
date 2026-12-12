@@ -67,6 +67,7 @@ class MeOut(ORM):
     created_at: datetime
     is_premium: bool = False
     premium_until: datetime | None = None
+    premium_enabled: bool = True
 
     @computed_field
     @property

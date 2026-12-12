@@ -429,7 +429,7 @@ async def past_papers(db: AsyncSession, user: User) -> dict:
             "solved": sum(1 for p in papers if p["attempts"]),
         },
         "access": (await premium_service.usage(db, user, cat["id"]))["past_papers"]
-        | {"premium": premium_service.is_premium(user)},
+        | {"premium": await premium_service.has_access(db, user)},
     }
 
 

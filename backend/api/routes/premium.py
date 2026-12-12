@@ -58,6 +58,16 @@ async def payments_pending(_: AdminUser, db: DB) -> dict:
     return {"pending": await premium_service.pending_count(db)}
 
 
+class SwitchIn(BaseModel):
+    enabled: bool
+
+
+@admin.put("/payments/switch")
+async def premium_switch(data: SwitchIn, user: AdminUser, db: DB) -> dict:
+    """Turn Premium on or off for every student (super admin). Paid days are kept."""
+    return await premium_service.admin_set_enabled(db, user, data.enabled)
+
+
 @admin.get("/payments/{rid}/receipt")
 async def payment_receipt(rid: int, _: AdminUser, db: DB) -> Response:
     data, kind = await premium_service.admin_receipt(db, rid)

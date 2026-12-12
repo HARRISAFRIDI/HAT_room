@@ -227,7 +227,8 @@ export function AppShell({
 
         {/* Footer: account */}
         <div className="relative shrink-0 space-y-1 border-t border-white/10 p-3">
-          {!admin && (
+          {/* Premium switched off for the site: nothing to buy, so only paid students see it. */}
+          {!admin && (me.premium_enabled !== false || me.is_premium) && (
             <NavItem
               item={{ href: "/premium", label: "Premium", icon: Crown, badge: me.is_premium ? "Active" : "Get it" }}
               active={pathname.startsWith("/premium")}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Crown, ExternalLink, ShieldAlert } from "lucide-react";
+import { Crown, ExternalLink, Power, ShieldAlert } from "lucide-react";
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Badge, EmptyState } from "@/components/ui/card";
@@ -43,6 +43,8 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
           Only a super admin can approve or reject payments and change Premium. You can view them here.
         </div>
       )}
+
+      <PremiumSwitch enabled={data.enabled} canChange={canReview} paid={data.premium_users.length} />
 
       <nav className="mb-5 flex flex-wrap gap-2" aria-label="Payment status">
         {TABS.map((t) => {
@@ -172,5 +174,55 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         )}
       </section>
     </>
+  );
+}
+
+/** Site-wide switch: Premium on (free plan limits apply) or off (everything free). */
+function PremiumSwitch({ enabled, canChange, paid }: { enabled: boolean; canChange: boolean; paid: number }) {
+  return (
+    <section
+      aria-label="Premium for all students"
+      className={cn(
+        "mb-6 flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between",
+        enabled ? "border-emerald-200 bg-emerald-50/60" : "border-slate-300 bg-slate-50",
+      )}
+    >
+      <div className="flex items-start gap-3">
+        <span
+          className={cn(
+            "grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white",
+            enabled ? "bg-emerald-600" : "bg-slate-500",
+          )}
+        >
+          <Power className="h-5 w-5" aria-hidden />
+        </span>
+        <div>
+          <p className="font-bold text-forest-950">
+            Premium is {enabled ? "on" : "off"} for all students
+          </p>
+          <p className="mt-0.5 max-w-2xl text-sm text-slate-600">
+            {enabled
+              ? "Free students get 1 past paper and 1 practice session per test, and the first lessons of each subject. Premium opens everything."
+              : "Everything is open to every student for free, and new payments are paused. Turn it back on to bring the free-plan limits back."}{" "}
+            Students who already paid keep their Premium days either way{paid ? ` (${paid} now)` : ""}.
+          </p>
+        </div>
+      </div>
+      {canChange && (
+        <ActionButton
+          path="/admin/payments/switch"
+          method="PUT"
+          body={{ enabled: !enabled }}
+          variant={enabled ? "secondary" : "primary"}
+          confirmText={
+            enabled
+              ? "Turn Premium off? Every student gets everything free and payments pause. Paid students keep their days."
+              : "Turn Premium on? Free students go back to the free-plan limits. Paid students keep their days."
+          }
+        >
+          {enabled ? "Turn Premium off" : "Turn Premium on"}
+        </ActionButton>
+      )}
+    </section>
   );
 }

@@ -23,6 +23,8 @@ export interface Me {
   /** Premium is open (admins always). */
   is_premium?: boolean;
   premium_until?: string | null;
+  /** false: a super admin switched Premium off, so everything is free for everyone. */
+  premium_enabled?: boolean;
 }
 
 export interface SectionSummary {
@@ -471,6 +473,7 @@ export interface PaymentRequestOut {
 export interface PremiumStatus {
   is_premium: boolean;
   premium_until: string | null;
+  premium_enabled?: boolean;
   price: number;
   days: number;
   payment: { method: string; account_number: string; account_name: string };
@@ -496,6 +499,8 @@ export interface AdminPayment extends PaymentRequestOut {
 }
 
 export interface AdminPayments {
+  /** Premium switched on for the site. */
+  enabled: boolean;
   items: AdminPayment[];
   counts: { pending: number; approved: number; rejected: number };
   premium_users: { user_id: string; full_name: string; email: string; premium_until: string }[];

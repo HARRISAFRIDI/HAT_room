@@ -230,7 +230,7 @@ async def home(db: AsyncSession, user: User) -> dict:
             {"uid": user.id, "exam_id": exam_id, "sids": sids, "cat_id": user.preferred_category_id},
         )
     ).mappings().all()
-    premium = premium_service.is_premium(user)
+    premium = await premium_service.has_access(db, user)
     free = get_settings().free_lessons_per_subject
     groups: dict[int | None, list[dict]] = {}
     for r in rows:
@@ -323,7 +323,8 @@ async def lesson(db: AsyncSession, user: User, lid: int) -> dict:
     # Free plan: the first few lessons of each subject. A locked lesson shows its title,
     # summary and topic list, never its body.
     locked = (
-        not premium_service.is_premium(user) and i >= get_settings().free_lessons_per_subject
+        i >= get_settings().free_lessons_per_subject
+        and not await premium_service.has_access(db, user)
     )
     body = row["body"]
     return {

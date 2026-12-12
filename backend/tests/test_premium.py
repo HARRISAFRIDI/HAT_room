@@ -168,3 +168,47 @@ async def test_payment_request_and_super_admin_approval(admin, free_student, mon
     assert r.json()["status"] == "rejected"
     status = (await free_student.get("/premium")).json()
     assert status["request"]["admin_note"] == "Amount not received" and not status["is_premium"]
+
+
+async def test_super_admin_switches_premium_off_for_everyone(
+    admin, free_student, other_student, question_bank, monkeypatch
+):
+    """Off: every student gets everything free and payments pause. Paid days are kept."""
+    from services import premium_service
+
+    await free_student.patch("/me", json={"preferred_category": "HAT-I"})
+    a = await _past_paper(admin, "Switch paper A")
+    b = await _past_paper(admin, "Switch paper B")
+    assert (await free_student.post(f"/past-papers/{a}/start")).status_code == 201
+    assert (await free_student.post(f"/past-papers/{b}/start")).status_code == 402
+    paid_until = (await other_student.get("/me")).json()["premium_until"]
+    assert paid_until is not None
+
+    # Only a super admin can flip it.
+    assert (await admin.put("/admin/payments/switch", json={"enabled": False})).status_code == 403
+    monkeypatch.setattr(get_settings(), "super_admin_emails", "admin@test.pk")
+    try:
+        r = await admin.put("/admin/payments/switch", json={"enabled": False})
+        assert r.status_code == 200 and r.json() == {"enabled": False}
+        assert (await admin.get("/admin/payments")).json()["enabled"] is False
+
+        me = (await free_student.get("/me")).json()
+        assert me["premium_enabled"] is False and me["is_premium"] is False
+        assert (await free_student.post(f"/past-papers/{b}/start")).status_code == 201
+        assert (await free_student.get("/past-papers")).json()["access"]["left"] is None
+        home = (await free_student.get("/learn")).json()
+        assert not any(les["locked"] for s in home["subjects"] for les in s["lessons"])
+        r = await free_student.post(
+            "/premium/requests", files={"receipt": ("r.png", PNG, "image/png")}
+        )
+        assert r.status_code == 409 and r.json()["error"]["code"] == "premium_off"
+        # The paying student's days are untouched.
+        assert (await other_student.get("/me")).json()["premium_until"] == paid_until
+
+        r = await admin.put("/admin/payments/switch", json={"enabled": True})
+        assert r.json() == {"enabled": True}
+        assert (await free_student.get("/me")).json()["premium_enabled"] is True
+        assert (await free_student.get("/past-papers")).json()["access"]["left"] == 0
+        assert (await other_student.get("/me")).json()["premium_until"] == paid_until
+    finally:
+        premium_service.forget_switch()
