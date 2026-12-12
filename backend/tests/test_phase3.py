@@ -100,6 +100,22 @@ async def test_import_without_subject_and_past_paper(admin, other_student):
     bad = await admin.post("/admin/questions/import", files=files, data={"category": "HAT-I", "purpose": "past_paper", "dry_run": "true"})
     assert bad.status_code == 400
 
+    # A past paper is from an earlier year: never this year or later, by year, date or title.
+    from datetime import UTC, datetime
+
+    now = datetime.now(UTC).year
+    for extra in (
+        {"paper_title": "HAT-I Past Paper", "paper_year": str(now)},
+        {"paper_title": "HAT-I Past Paper", "paper_date": f"{now}-03-01"},
+        {"paper_title": f"HAT-I Model Paper {now}"},
+    ):
+        bad = await admin.post(
+            "/admin/questions/import",
+            files=files,
+            data={"category": "HAT-I", "purpose": "past_paper", "dry_run": "true", **extra},
+        )
+        assert bad.status_code == 400, (extra, bad.text)
+
     r = await admin.post(
         "/admin/questions/import",
         files={"file": ("paper.txt", PAPER.encode(), "text/plain")},
@@ -113,6 +129,10 @@ async def test_import_without_subject_and_past_paper(admin, other_student):
     assert all(p["id"] != pid for p in (await admin.get("/admin/mock-tests")).json())
     detail = (await admin.get(f"/admin/mock-tests/{pid}")).json()
     assert detail["kind"] == "past_paper" and detail["drafts"] == 5
+    edit = await admin.patch(f"/admin/mock-tests/{pid}", json={"year": now + 1})
+    assert edit.status_code == 400
+    edit = await admin.patch(f"/admin/mock-tests/{pid}", json={"title": f"HAT-I Past Paper {now}"})
+    assert edit.status_code == 400
 
     # Students of the category see it only once published; others never.
     await other_student.patch("/me", json={"preferred_category": "HAT-I"})

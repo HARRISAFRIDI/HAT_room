@@ -48,7 +48,7 @@ from schemas.admin import (
     TopicIn,
     TopicPatch,
 )
-from services import storage_service
+from services import past_paper_rules, storage_service
 from services import taxonomy as taxonomy_cache
 from services.attempt_service import _generated_paper
 from services.audit import audit
@@ -556,6 +556,8 @@ async def patch_mock(db: AsyncSession, admin: User, mock_id: int, data: MockTest
     if m is None:
         raise not_found("Mock test")
     changes = data.model_dump(exclude_unset=True)
+    if m.kind == "past_paper":
+        past_paper_rules.check(changes.get("title"), changes.get("year"), changes.get("held_on"))
     for k, v in changes.items():
         setattr(m, k, v)
     if changes.get("status") == "published" and m.published_at is None:

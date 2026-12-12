@@ -17,7 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.errors import bad_request
 from models import MockTest, MockTestQuestion, Question, Topic, User
-from services import document_parser, subject_detect
+from services import document_parser, past_paper_rules, subject_detect
 from services import taxonomy as taxonomy_cache
 from services.audit import audit
 from services.taxonomy import Taxonomy, get_taxonomy
@@ -213,6 +213,7 @@ async def run_import(
             raise bad_request("Choose the category this past paper belongs to.")
         if not (paper_title or "").strip():
             raise bad_request("Give the past paper a title, for example 'HAT-ENGINEERING (MS) Past Paper 2024'.")
+        past_paper_rules.check(paper_title, paper_year, paper_date)
     exam_for_scope = t.exam_by_code.get((default_exam or "").upper())
     allowed = _allowed_subjects(t, exam_for_scope["id"] if exam_for_scope else None, cat)
     if default_subject and _resolve_subject(t, default_subject) is None:
