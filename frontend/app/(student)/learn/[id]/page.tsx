@@ -5,13 +5,16 @@ import { Breadcrumbs } from "@/components/shared/page-header";
 import { DoneButton } from "@/features/learn/done-button";
 import { CALLOUT, LEARNING_PATH, LessonBody, lessonTopics } from "@/features/learn/lesson-body";
 import { StartButton } from "@/features/prepare/start-button";
-import { pageApi } from "@/lib/api/server";
+import { pageApi, requireUser } from "@/lib/api/server";
 import type { LessonDetail } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
 export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const l = await pageApi<LessonDetail>(`/learn/lessons/${encodeURIComponent(id)}`, {}, `/learn/${id}`);
+  const [l, me] = await Promise.all([
+    pageApi<LessonDetail>(`/learn/lessons/${encodeURIComponent(id)}`, {}, `/learn/${id}`),
+    requireUser(`/learn/${id}`),
+  ]);
   const topics = lessonTopics(l.body);
   const nextHref = l.next ? `/learn/${l.next.id}` : undefined;
   const present = new Set(l.body.flatMap((b) => (b.t === "callout" ? [b.kind] : [])));
@@ -129,8 +132,13 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
               <p className="mt-0.5 text-sm text-blue-50">Lock it in with 10 quick MCQs on {l.subject.name}.</p>
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                 <DoneButton lessonId={l.id} done={l.done} nextHref={nextHref} className="sm:w-64" />
-                {l.subject.id !== null && (
-                  <StartButton endpoint="/practice" body={{ mode: "subject", ref_id: l.subject.id, count: 10 }} variant="secondary" size="lg">
+                {l.subject.id !== null && me.preferred_category && (
+                  <StartButton
+                    endpoint="/practice"
+                    body={{ category: me.preferred_category, mode: "subject", ref_id: l.subject.id, count: 10 }}
+                    variant="secondary"
+                    size="lg"
+                  >
                     <Target className="h-4 w-4" aria-hidden /> Practise 10 MCQs
                   </StartButton>
                 )}
