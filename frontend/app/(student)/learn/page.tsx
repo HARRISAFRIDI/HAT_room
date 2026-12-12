@@ -25,7 +25,6 @@ import {
 import { LinkButton } from "@/components/ui/button";
 import { pageApi, requireUser } from "@/lib/api/server";
 import type { LearnHome, LessonCard } from "@/lib/api/types";
-import { hueAt, type Hue } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Learn" };
@@ -35,6 +34,23 @@ const STEPS = [
   { icon: Eye, title: "Try the example yourself", text: "Work it out first, then open the solution to check. Tips and memory tricks follow." },
   { icon: Target, title: "Mark it learned and practise", text: "Finish with 10 MCQs on the subject so the lesson sticks." },
 ];
+
+/**
+ * Cover colours for the books of one test, in order. Each is a clearly different
+ * colour family so two subjects never look like the same book.
+ */
+const BOOKS = [
+  { cover: "bg-linear-to-br from-blue-600 to-blue-900", soft: "bg-blue-50", text: "text-blue-700", dot: "bg-blue-600" },
+  { cover: "bg-linear-to-br from-rose-600 to-rose-900", soft: "bg-rose-50", text: "text-rose-700", dot: "bg-rose-600" },
+  { cover: "bg-linear-to-br from-emerald-600 to-emerald-900", soft: "bg-emerald-50", text: "text-emerald-700", dot: "bg-emerald-600" },
+  { cover: "bg-linear-to-br from-orange-500 to-orange-800", soft: "bg-orange-50", text: "text-orange-700", dot: "bg-orange-500" },
+  { cover: "bg-linear-to-br from-purple-600 to-purple-900", soft: "bg-purple-50", text: "text-purple-700", dot: "bg-purple-600" },
+  { cover: "bg-linear-to-br from-cyan-600 to-cyan-900", soft: "bg-cyan-50", text: "text-cyan-700", dot: "bg-cyan-600" },
+  { cover: "bg-linear-to-br from-stone-600 to-stone-900", soft: "bg-stone-100", text: "text-stone-700", dot: "bg-stone-600" },
+  { cover: "bg-linear-to-br from-fuchsia-600 to-fuchsia-900", soft: "bg-fuchsia-50", text: "text-fuchsia-700", dot: "bg-fuchsia-600" },
+] as const;
+type Book = (typeof BOOKS)[number];
+const bookAt = (i: number): Book => BOOKS[i % BOOKS.length];
 
 /** A small picture for each subject's cover, matched on its slug. */
 function SubjectIcon({ slug, className }: { slug: string; className?: string }) {
@@ -58,7 +74,7 @@ function BookCover({
   total,
   done,
   minutes,
-  hue,
+  book,
 }: {
   name: string;
   slug: string;
@@ -66,7 +82,7 @@ function BookCover({
   total: number;
   done: number;
   minutes: number;
-  hue: Hue;
+  book: Book;
 }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return (
@@ -77,7 +93,7 @@ function BookCover({
       <div
         className={cn(
           "relative flex aspect-[3/4] flex-col overflow-hidden rounded-l-md rounded-r-xl text-white shadow-[0_18px_40px_-20px_rgb(15_23_42/0.7)]",
-          hue.grad,
+          book.cover,
         )}
       >
         {/* Spine */}
@@ -120,7 +136,7 @@ function BookCover({
   );
 }
 
-function ChapterRow({ l, n, hue }: { l: LessonCard; n: number; hue: Hue }) {
+function ChapterRow({ l, n, book }: { l: LessonCard; n: number; book: Book }) {
   const topics = l.topics ?? [];
   return (
     <Link
@@ -130,7 +146,7 @@ function ChapterRow({ l, n, hue }: { l: LessonCard; n: number; hue: Hue }) {
       <span
         className={cn(
           "tabular grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold",
-          l.done ? "bg-emerald-500 text-white" : l.locked ? "bg-amber-100 text-amber-700" : cn(hue.soft, hue.text),
+          l.done ? "bg-emerald-500 text-white" : l.locked ? "bg-amber-100 text-amber-700" : cn(book.soft, book.text),
         )}
       >
         {l.done ? <CheckCircle2 className="h-5 w-5" aria-label="Learned" /> : l.locked ? <Lock className="h-4 w-4" aria-label="Premium" /> : n}
@@ -276,14 +292,14 @@ export default async function LearnPage() {
           {withLessons.length > 1 && (
             <nav aria-label="Subjects" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
               {withLessons.map((s, si) => {
-                const hue = hueAt(si);
+                const book = bookAt(si);
                 return (
                   <a
                     key={s.slug}
                     href={`#sub-${s.slug}`}
                     className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-slate-700 hover:border-forest-100 hover:text-forest-700"
                   >
-                    <span className={cn("h-2 w-2 rounded-full", hue.dot)} aria-hidden />
+                    <span className={cn("h-2 w-2 rounded-full", book.dot)} aria-hidden />
                     {s.name}
                     <span className="tabular text-xs font-medium text-slate-400">
                       {s.done}/{s.total}
@@ -295,7 +311,7 @@ export default async function LearnPage() {
           )}
 
           {withLessons.map((s, si) => {
-            const hue = hueAt(si);
+            const book = bookAt(si);
             const minutes = s.lessons.reduce((m, l) => m + l.minutes, 0);
             const next = s.lessons.find((l) => !l.done && !l.locked);
             return (
@@ -305,7 +321,7 @@ export default async function LearnPage() {
                 aria-label={s.name}
                 className="scroll-mt-24 grid gap-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04)] sm:p-7 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10"
               >
-                <BookCover name={s.name} slug={s.slug} volume={si + 1} total={s.total} done={s.done} minutes={minutes} hue={hue} />
+                <BookCover name={s.name} slug={s.slug} volume={si + 1} total={s.total} done={s.done} minutes={minutes} book={book} />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 px-3 pb-3 sm:px-4">
                     <div>
@@ -323,7 +339,7 @@ export default async function LearnPage() {
                   <ol className="mt-2 divide-y divide-dashed divide-slate-200">
                     {s.lessons.map((l, i) => (
                       <li key={l.id}>
-                        <ChapterRow l={l} n={i + 1} hue={hue} />
+                        <ChapterRow l={l} n={i + 1} book={book} />
                       </li>
                     ))}
                   </ol>
