@@ -1,7 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, BookOpen, CheckCircle2, Clock3, Crown, Eye, ListChecks, Lock, Target } from "lucide-react";
+import {
+  ArrowRight,
+  Atom,
+  BookOpen,
+  Brain,
+  CheckCircle2,
+  Clock3,
+  Cpu,
+  Crown,
+  Dna,
+  Eye,
+  FlaskConical,
+  Globe2,
+  Landmark,
+  Languages,
+  ListChecks,
+  Lock,
+  Sigma,
+  Target,
+} from "lucide-react";
 
 import { LinkButton } from "@/components/ui/button";
 import { pageApi, requireUser } from "@/lib/api/server";
@@ -17,54 +36,118 @@ const STEPS = [
   { icon: Target, title: "Mark it learned and practise", text: "Finish with 10 MCQs on the subject so the lesson sticks." },
 ];
 
-function LessonTile({ l, n, hue }: { l: LessonCard; n: number; hue: Hue }) {
+/** A small picture for each subject's cover, matched on its slug. */
+function SubjectIcon({ slug, className }: { slug: string; className?: string }) {
+  const s = slug.toLowerCase();
+  if (/english|verbal|language|urdu/.test(s)) return <Languages className={className} aria-hidden />;
+  if (/quant|math|numer|arith/.test(s)) return <Sigma className={className} aria-hidden />;
+  if (/analy|logic|reason|iq/.test(s)) return <Brain className={className} aria-hidden />;
+  if (/phys/.test(s)) return <Atom className={className} aria-hidden />;
+  if (/chem/.test(s)) return <FlaskConical className={className} aria-hidden />;
+  if (/bio|medic/.test(s)) return <Dna className={className} aria-hidden />;
+  if (/comput|cs|it\b/.test(s)) return <Cpu className={className} aria-hidden />;
+  if (/econ|business|commerce|account|manage/.test(s)) return <Landmark className={className} aria-hidden />;
+  if (/general|gk|current|islam|pak/.test(s)) return <Globe2 className={className} aria-hidden />;
+  return <BookOpen className={className} aria-hidden />;
+}
+
+function BookCover({
+  name,
+  slug,
+  volume,
+  total,
+  done,
+  minutes,
+  hue,
+}: {
+  name: string;
+  slug: string;
+  volume: number;
+  total: number;
+  done: number;
+  minutes: number;
+  hue: Hue;
+}) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return (
+    <div className="relative mx-auto w-full max-w-[17rem] self-start lg:sticky lg:top-24 lg:mx-0">
+      {/* Page edges peeking out behind the cover */}
+      <span className="absolute inset-y-2 -right-1.5 left-3 rounded-r-lg bg-white shadow-sm ring-1 ring-slate-200" aria-hidden />
+      <span className="absolute inset-y-1 -right-0.5 left-2 rounded-r-lg bg-slate-50 ring-1 ring-slate-200" aria-hidden />
+      <div
+        className={cn(
+          "relative flex aspect-[3/4] flex-col overflow-hidden rounded-l-md rounded-r-xl text-white shadow-[0_18px_40px_-20px_rgb(15_23_42/0.7)]",
+          hue.grad,
+        )}
+      >
+        {/* Spine */}
+        <span className="absolute inset-y-0 left-0 w-4 bg-black/25" aria-hidden />
+        <span className="absolute inset-y-0 left-4 w-px bg-white/25" aria-hidden />
+        {/* Soft light on the cloth */}
+        <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10" aria-hidden />
+        {/* Embossed frame */}
+        <div className="relative m-3 ml-7 flex flex-1 flex-col rounded-lg border border-white/30 p-4">
+          <p className="text-[11px] font-semibold tracking-[0.14em] text-white/70">HATroom · Book {volume}</p>
+          <span className="mt-4 grid h-12 w-12 place-items-center rounded-full bg-white/15 ring-1 ring-white/30">
+            <SubjectIcon slug={slug} className="h-6 w-6" />
+          </span>
+          <p className="mt-3 text-2xl font-extrabold leading-tight tracking-tight">{name}</p>
+          <span className="mt-2 h-0.5 w-10 rounded-full bg-white/60" aria-hidden />
+          <p className="mt-2 text-sm text-white/80">
+            {total} {total === 1 ? "lesson" : "lessons"} · {minutes} min
+          </p>
+          <div className="mt-auto">
+            <div className="flex items-baseline justify-between text-xs font-semibold text-white/85">
+              <span>{done === total ? "Finished" : "Progress"}</span>
+              <span className="tabular">
+                {done}/{total}
+              </span>
+            </div>
+            <div
+              className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/25"
+              role="progressbar"
+              aria-valuenow={pct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${name} lessons learned`}
+            >
+              <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ChapterRow({ l, n, hue }: { l: LessonCard; n: number; hue: Hue }) {
   const topics = l.topics ?? [];
-  const shown = topics.slice(0, 3);
   return (
     <Link
       href={`/learn/${l.id}`}
-      className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600",
-        l.done
-          ? "border-emerald-200"
-          : l.locked
-            ? "border-amber-200 bg-amber-50/30 hover:border-amber-300"
-            : "border-slate-200 hover:border-forest-100 hover:shadow-[0_10px_30px_-18px_rgb(30_95_214/0.5)]",
-      )}
+      className="group flex items-start gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600 sm:px-4"
     >
-      <span className={cn("h-1 w-full", l.done ? "bg-emerald-500" : l.locked ? "bg-amber-300" : hue.bar)} aria-hidden />
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start gap-3">
-          <span
-            className={cn(
-              "tabular grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-bold",
-              l.done ? "bg-emerald-500 text-white" : l.locked ? "bg-amber-100 text-amber-700" : cn(hue.soft, hue.text),
-            )}
-          >
-            {l.done ? <CheckCircle2 className="h-5 w-5" aria-label="Learned" /> : l.locked ? <Lock className="h-4 w-4" aria-label="Premium" /> : n}
-          </span>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-bold leading-snug text-forest-950 group-hover:text-forest-700">{l.title}</h3>
-            {l.summary && <p className="mt-1 line-clamp-2 text-sm text-slate-500">{l.summary}</p>}
-          </div>
-        </div>
-
-        {shown.length > 0 && (
-          <ul className="mt-4 space-y-1.5 border-t border-dashed border-slate-200 pt-3 text-sm text-slate-700">
-            {shown.map((t) => (
-              <li key={t} className="flex gap-2">
-                <span className={cn("mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full", hue.dot)} aria-hidden />
-                <span className="line-clamp-1">{t}</span>
-              </li>
-            ))}
-            {topics.length > shown.length && <li className="pl-3.5 text-xs font-medium text-slate-400">+{topics.length - shown.length} more</li>}
-          </ul>
+      <span
+        className={cn(
+          "tabular grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold",
+          l.done ? "bg-emerald-500 text-white" : l.locked ? "bg-amber-100 text-amber-700" : cn(hue.soft, hue.text),
         )}
-
-        <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-xs font-semibold">
-          <span className="flex items-center gap-1 text-slate-400">
+      >
+        {l.done ? <CheckCircle2 className="h-5 w-5" aria-label="Learned" /> : l.locked ? <Lock className="h-4 w-4" aria-label="Premium" /> : n}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold text-slate-400">Chapter {n}</p>
+        <div className="flex items-baseline gap-2">
+          <h3 className="min-w-0 font-bold leading-snug text-forest-950 group-hover:text-forest-700">{l.title}</h3>
+          <span className="hidden min-w-6 flex-1 translate-y-[-0.2em] border-b-2 border-dotted border-slate-200 sm:block" aria-hidden />
+          <span className="tabular hidden shrink-0 items-center gap-1 text-xs font-semibold text-slate-400 sm:flex">
             <Clock3 className="h-3.5 w-3.5" aria-hidden /> {l.minutes} min
-            {topics.length > 0 && <span className="ml-1.5">· {topics.length === 1 ? "1 topic" : `${topics.length} topics`}</span>}
+          </span>
+        </div>
+        {topics.length > 0 && <p className="mt-0.5 line-clamp-1 text-sm text-slate-500">{topics.join(" · ")}</p>}
+        <p className="mt-1.5 flex items-center gap-3 text-xs font-semibold">
+          <span className="flex items-center gap-1 text-slate-400 sm:hidden">
+            <Clock3 className="h-3.5 w-3.5" aria-hidden /> {l.minutes} min
           </span>
           {l.locked ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">
@@ -72,10 +155,11 @@ function LessonTile({ l, n, hue }: { l: LessonCard; n: number; hue: Hue }) {
             </span>
           ) : (
             <span className={cn("inline-flex items-center gap-1", l.done ? "text-emerald-700" : "text-forest-700")}>
-              {l.done ? "Read again" : "Start"} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              {l.done ? "Read again" : "Start reading"}
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </span>
           )}
-        </div>
+        </p>
       </div>
     </Link>
   );
@@ -212,34 +296,38 @@ export default async function LearnPage() {
 
           {withLessons.map((s, si) => {
             const hue = hueAt(si);
-            const sp = Math.round((s.done / s.total) * 100);
+            const minutes = s.lessons.reduce((m, l) => m + l.minutes, 0);
+            const next = s.lessons.find((l) => !l.done && !l.locked);
             return (
-              <section key={s.slug} aria-labelledby={`sub-${s.slug}`} className="scroll-mt-24">
-                <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className={cn("grid h-11 w-11 place-items-center rounded-xl text-white", hue.grad)}>
-                      <BookOpen className="h-5 w-5" aria-hidden />
-                    </span>
+              <section
+                key={s.slug}
+                id={`sub-${s.slug}`}
+                aria-label={s.name}
+                className="scroll-mt-24 grid gap-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04)] sm:p-7 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10"
+              >
+                <BookCover name={s.name} slug={s.slug} volume={si + 1} total={s.total} done={s.done} minutes={minutes} hue={hue} />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 px-3 pb-3 sm:px-4">
                     <div>
-                      <h2 id={`sub-${s.slug}`} className="scroll-mt-24 text-xl font-extrabold tracking-tight text-forest-950">
-                        {s.name}
-                      </h2>
+                      <h2 className="text-xl font-extrabold tracking-tight text-forest-950">Contents</h2>
                       <p className="text-sm text-slate-500">
-                        {s.done} of {s.total} {s.total === 1 ? "lesson" : "lessons"} learned
+                        {s.done} of {s.total} {s.total === 1 ? "chapter" : "chapters"} learned
                       </p>
                     </div>
+                    {next && (
+                      <Link href={`/learn/${next.id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-forest-50 px-3 py-1.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">
+                        {s.done ? "Continue" : "Open the book"} <ArrowRight className="h-4 w-4" aria-hidden />
+                      </Link>
+                    )}
                   </div>
-                  <div className="h-2 w-32 overflow-hidden rounded-full bg-slate-100" aria-hidden>
-                    <div className={cn("h-full rounded-full", hue.bar)} style={{ width: `${sp}%` }} />
-                  </div>
+                  <ol className="mt-2 divide-y divide-dashed divide-slate-200">
+                    {s.lessons.map((l, i) => (
+                      <li key={l.id}>
+                        <ChapterRow l={l} n={i + 1} hue={hue} />
+                      </li>
+                    ))}
+                  </ol>
                 </div>
-                <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                  {s.lessons.map((l, i) => (
-                    <li key={l.id}>
-                      <LessonTile l={l} n={i + 1} hue={hue} />
-                    </li>
-                  ))}
-                </ol>
               </section>
             );
           })}
