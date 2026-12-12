@@ -138,6 +138,11 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                     body={{ category: me.preferred_category, mode: "subject", ref_id: l.subject.id, count: 10 }}
                     variant="secondary"
                     size="lg"
+                    warning={
+                      (l.subject_done ?? 0) < l.count ? (
+                        <PractiseEarlyNote done={l.subject_done ?? 0} count={l.count} subject={l.subject.name} />
+                      ) : undefined
+                    }
                   >
                     <Target className="h-4 w-4" aria-hidden /> Practise 10 MCQs
                   </StartButton>
@@ -192,6 +197,19 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           </div>
         </aside>
       </div>
+    </div>
+  );
+}
+
+/** Practice draws from the whole subject, so warn before it covers lessons not read yet. */
+function PractiseEarlyNote({ done, count, subject }: { done: number; count: number; subject: string }) {
+  return (
+    <div lang="ur" dir="rtl" className="text-right">
+      <p className="urdu text-[17px] font-semibold text-amber-900">براہِ کرم پہلے تمام اسباق مکمل کریں، پھر پریکٹس شروع کریں۔</p>
+      <p className="urdu mt-1 text-[15px] text-slate-700">
+        اس پریکٹس میں {subject} کے تمام اسباق سے سوالات (MCQs) آئیں گے، ان میں وہ سوالات بھی ہوں گے جو آپ نے ابھی نہیں پڑھے۔ آپ
+        نے {count} میں سے {done} سبق مکمل کیے ہیں۔
+      </p>
     </div>
   );
 }

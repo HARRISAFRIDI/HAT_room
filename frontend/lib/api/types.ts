@@ -438,6 +438,8 @@ export interface LessonDetail {
   subject: { id: number | null; name: string; slug: string | null };
   position: number;
   count: number;
+  /** Lessons of this subject the student has finished. */
+  subject_done?: number;
   prev: { id: number; title: string } | null;
   next: { id: number; title: string } | null;
   /** Premium lesson on the free plan: body holds only the topic headings. */

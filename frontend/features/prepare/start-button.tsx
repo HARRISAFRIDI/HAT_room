@@ -17,6 +17,7 @@ export function StartButton({
   disabled,
   essays = false,
   confirmText,
+  warning,
 }: {
   endpoint: "/practice" | "/attempts" | "/essay-practice" | `/past-papers/${number}/start`;
   body: Record<string, unknown>;
@@ -27,13 +28,20 @@ export function StartButton({
   disabled?: boolean;
   essays?: boolean;
   confirmText?: string;
+  /** Shown on the first click; the student can still start from inside it. */
+  warning?: ReactNode;
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [premium, setPremium] = useState<string | null>(null);
+  const [warned, setWarned] = useState(false);
 
-  async function start() {
+  async function start(force = false) {
+    if (warning && !warned && !force) {
+      setWarned(true);
+      return;
+    }
     if (confirmText && !window.confirm(confirmText)) return;
     setLoading(true);
     setError(null);
@@ -50,9 +58,22 @@ export function StartButton({
 
   return (
     <div className={className}>
-      <Button variant={variant} size={size} onClick={start} loading={loading} disabled={disabled} className="w-full sm:w-auto">
+      <Button variant={variant} size={size} onClick={() => start()} loading={loading} disabled={disabled} className="w-full sm:w-auto">
         {children}
       </Button>
+      {warning && warned && (
+        <div role="alert" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-left text-slate-800">
+          {warning}
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <Button size="sm" onClick={() => start(true)} loading={loading}>
+              Start practice anyway
+            </Button>
+            <Button size="sm" variant="secondary" onClick={() => setWarned(false)} disabled={loading}>
+              Keep learning
+            </Button>
+          </div>
+        </div>
+      )}
       {error && <p className="mt-2 text-sm text-danger">{error}</p>}
       {premium && <PremiumPrompt message={premium} className="mt-2 text-left" />}
     </div>

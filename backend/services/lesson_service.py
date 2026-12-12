@@ -300,12 +300,15 @@ async def lesson(db: AsyncSession, user: User, lid: int) -> dict:
         await db.execute(
             text(
                 f"""
-                SELECT l.id, l.title FROM lessons l
+                SELECT l.id, l.title, (p.lesson_id IS NOT NULL) AS done
+                FROM lessons l
+                LEFT JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = :uid
                 WHERE {_VISIBLE} AND l.subject_id IS NOT DISTINCT FROM :sid
                 ORDER BY l.sort_order, l.id
                 """
             ),
             {
+                "uid": user.id,
                 "exam_id": exam_id,
                 "sids": sids,
                 "sid": row["subject_id"],
@@ -334,6 +337,8 @@ async def lesson(db: AsyncSession, user: User, lid: int) -> dict:
         },
         "position": i + 1,
         "count": len(ids),
+        # Lessons of this subject the student has finished (practice covers all of them).
+        "subject_done": sum(1 for x in siblings if x.done),
         "prev": {"id": prev.id, "title": prev.title} if prev else None,
         "next": {"id": nxt.id, "title": nxt.title} if nxt else None,
     }
