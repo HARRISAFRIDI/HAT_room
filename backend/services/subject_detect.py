@@ -105,10 +105,71 @@ _HEADING_PREFIX = re.compile(
 _QUESTION_OR_OPTION = re.compile(r"^(?:q(?:uestion)?\.?\s*)?\d+\s*[.):\-]|^\(?[a-d][).:\-]\s", re.IGNORECASE)
 
 
-def classify(text: str, allowed: dict[str, int]) -> int | None:
-    """Best subject id for `text` among `allowed` (slug -> id). None if nothing matched."""
+# Rules for the three aptitude sections (HAT and USAT), checked in order. They look at
+# what a question asks, not at loose words: "number" or "statement" appear everywhere.
+_I = re.IGNORECASE
+_V_FIRST = re.compile(r"passage|the author", _I)
+_ANALOGY = re.compile(r"[A-Z]+ : [A-Z]+ ::")
+_ANALYTICAL = re.compile(
+    r"weaken|strengthen|assumption|argument|conclusion|logically follow|must be true|could be true"
+    r"|cannot be true|must be false|statements?:|conditions?:|syllogism|seated|sitting|numbered"
+    r"|different cities|can be inferred|adjacent countries|cannot share|next to each other"
+    r"|comes before|comes immediately|one-way|circuit|which statement"
+    r"|in (?:position|place|turn|slot|page)s? [0-9]",
+    _I,
+)
+_Q_FIRST = re.compile(r"is an? _+ number|sqrt|clock|angle|degrees", _I)
+_BLANK = re.compile(r"_{3,}")
+_MATHS_SIGN = re.compile(r"[=^]")
+_NOT_GRAMMAR = re.compile(r"property|is called|probability", _I)
+_NUMERIC_OPTION = re.compile(r"[0-9=^+∩∪]")
+_VERBAL = re.compile(
+    r"synonym|antonym|opposite in meaning|closest in meaning|similar in meaning|meaning of"
+    r"|correctly spelled|misspell|idiom|grammatically",
+    _I,
+)
+_QUANT = re.compile(
+    r"[=^√%]|[0-9]|log|variance|median|ratio|proportion|speed|percent|average|subset|universal set"
+    r"|property|equation|value of|area|perimeter|triangle|interest|profit|probability",
+    _I,
+)
+
+
+def aptitude_section(stem: str, options: list[str]) -> str | None:
+    """'english-verbal', 'analytical' or 'quantitative' for an aptitude MCQ, None if unclear."""
+    opts = "".join(o or "" for o in options)
+    if _V_FIRST.search(stem) or _ANALOGY.search(stem):
+        return "english-verbal"
+    if _ANALYTICAL.search(stem):
+        return "analytical"
+    if _Q_FIRST.search(stem):
+        return "quantitative"
+    if (
+        _BLANK.search(stem)
+        and not _MATHS_SIGN.search(stem)
+        and not _NOT_GRAMMAR.search(stem)
+        and not _NUMERIC_OPTION.search(opts)
+    ):
+        return "english-verbal"
+    if _VERBAL.search(stem):
+        return "english-verbal"
+    if _QUANT.search(stem):
+        return "quantitative"
+    return None
+
+
+def classify(text: str, allowed: dict[str, int], stem: str | None = None, options: list[str] | None = None) -> int | None:
+    """Best subject id for `text` among `allowed` (slug -> id). None if nothing matched.
+
+    With `stem` and `options`, the aptitude rules decide first between verbal, analytical
+    and quantitative, when that section is allowed.
+    """
     if not allowed:
         return None
+    if stem is not None:
+        section = aptitude_section(stem, options or [])
+        if section in allowed:
+            return allowed[section]
     low = text.lower()
     best, best_score = None, 0
     for slug, sid in allowed.items():

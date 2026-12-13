@@ -278,7 +278,12 @@ async def run_import(
             problems.append(f"{t.subjects[subject_id]['name']} is not part of {cat['name']}")
         elif subject_id is None:
             blob = " ".join(r.get(f, "") for f in ("stem", "option_a", "option_b", "option_c", "option_d"))
-            subject_id = subject_detect.classify(blob, allowed)
+            subject_id = subject_detect.classify(
+                blob,
+                allowed,
+                stem=r.get("stem", ""),
+                options=[r.get(f, "") for f in ("option_a", "option_b", "option_c", "option_d")],
+            )
             auto = True
             if subject_id is None:
                 subject_id = fallback_id
