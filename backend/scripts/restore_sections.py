@@ -12,6 +12,8 @@ cannot place are skipped.
 import argparse
 import asyncio
 import csv
+import hashlib
+import json
 import time
 
 from sqlalchemy import text
@@ -57,34 +59,45 @@ async def _main(exam: str, paths: list[str], apply: bool) -> None:
     s = get_settings()
     engine = build_engine(s.database_url_migrations or s.database_url, pool_size=0)
     batch = time.strftime("restore-%Y%m%d%H%M%S")
+    src = (
+        "WITH r AS (SELECT * FROM json_to_recordset(CAST(:rows AS json)) AS x(stem text, option_a text, "
+        "option_b text, option_c text, option_d text, correct text, explanation text, difficulty text, "
+        "section text)), e AS (SELECT id FROM exams WHERE code = :exam), "
+        "m AS (SELECT * FROM r) "
+    )
+    insert_sql = text(
+        src + "INSERT INTO questions (exam_id, subject_id, stem, option_a, option_b, option_c, option_d, "
+        "correct_option, explanation, difficulty, status, import_batch, published_at) "
+        "SELECT e.id, sub.id, m.stem, m.option_a, m.option_b, m.option_c, m.option_d, m.correct, "
+        "m.explanation, m.difficulty, 'published', :batch, now() "
+        "FROM m JOIN subjects sub ON sub.slug = m.section CROSS JOIN e"
+    )
     async with engine.begin() as conn:
-        await conn.execute(text(
-            "CREATE TEMP TABLE _restore (stem text, option_a text, option_b text, option_c text, "
-            "option_d text, correct text, explanation text, difficulty text, section text) ON COMMIT DROP"
-        ))
-        for i in range(0, len(rows), 1000):
-            await conn.execute(text(
-                "INSERT INTO _restore VALUES (:stem, :option_a, :option_b, :option_c, :option_d, "
-                ":correct, :explanation, :difficulty, :section)"
-            ), rows[i:i + 1000])
-        missing = (await conn.execute(text(
-            "SELECT r.section, count(*) FROM _restore r WHERE NOT EXISTS (SELECT 1 FROM questions q "
-            "JOIN exams e ON e.id = q.exam_id WHERE e.code = :exam AND q.stem = r.stem) GROUP BY 1"
-        ), {"exam": exam})).all()
-        print("Missing from the bank:", dict(missing) or "none")
-        if not apply:
-            print("Dry run: nothing written. Add --apply to add them.")
-            await conn.rollback()
-        else:
-            added = (await conn.execute(text(
-                "INSERT INTO questions (exam_id, subject_id, stem, option_a, option_b, option_c, option_d, "
-                "correct_option, explanation, difficulty, status, import_batch, published_at) "
-                "SELECT e.id, sub.id, r.stem, r.option_a, r.option_b, r.option_c, r.option_d, r.correct, "
-                "r.explanation, r.difficulty, 'published', :batch, now() "
-                "FROM _restore r JOIN subjects sub ON sub.slug = r.section JOIN exams e ON e.code = :exam "
-                "WHERE NOT EXISTS (SELECT 1 FROM questions q WHERE q.exam_id = e.id AND q.stem = r.stem)"
-            ), {"exam": exam, "batch": batch})).rowcount
-            print(f"Added {added} questions (batch {batch}).")
+        await conn.execute(text("SET LOCAL statement_timeout = '300s'"))
+        have = {
+            h for (h,) in await conn.execute(text(
+                "SELECT md5(q.stem) FROM questions q JOIN exams e ON e.id = q.exam_id WHERE e.code = :exam"
+            ), {"exam": exam})
+        }
+        missing = [r for r in rows if hashlib.md5(r["stem"].encode()).hexdigest() not in have]
+        by_section: dict[str, int] = {}
+        for r in missing:
+            by_section[r["section"]] = by_section.get(r["section"], 0) + 1
+        print(f"{len(have)} questions already in the bank; missing: {by_section or 'none'}")
+    if not apply:
+        print("Dry run: nothing written. Add --apply to add them.")
+    else:
+        # One transaction per batch: on a slow link, finished batches stay saved and a
+        # rerun skips them (they are then already in the bank).
+        added = 0
+        for i in range(0, len(missing), 500):
+            async with engine.begin() as conn:
+                await conn.execute(text("SET LOCAL statement_timeout = '300s'"))
+                added += (await conn.execute(insert_sql, {
+                    "rows": json.dumps(missing[i:i + 500]), "exam": exam, "batch": batch,
+                })).rowcount
+            print(f"  {min(i + 500, len(missing))}/{len(missing)}", flush=True)
+        print(f"Added {added} questions (batch {batch}).")
     await engine.dispose()
 
 
