@@ -505,3 +505,58 @@ export interface AdminPayments {
   counts: { pending: number; approved: number; rejected: number };
   premium_users: { user_id: string; full_name: string; email: string; premium_until: string }[];
 }
+
+// ------------------------------------------------------------------ forum
+
+export type ForumSection = "general" | "verbal" | "analytical" | "quantitative" | "subjects" | "admissions";
+
+export interface ForumAuthor {
+  id: string | null;
+  name: string;
+  /** Posted by the HATroom team (an admin). */
+  team: boolean;
+}
+
+export interface ForumThreadSummary {
+  id: number;
+  section: ForumSection;
+  title: string;
+  /** HAT or USAT; null when posted for everyone. */
+  exam: string | null;
+  author: ForumAuthor;
+  pinned: boolean;
+  locked: boolean;
+  reply_count: number;
+  created_at: string;
+  last_activity_at: string;
+  mine: boolean;
+}
+
+export interface ForumList {
+  threads: ForumThreadSummary[];
+  total: number;
+  page: number;
+  page_size: number;
+  sections: ForumSection[];
+  can_moderate: boolean;
+  banned: boolean;
+}
+
+export interface ForumPostOut {
+  id: number;
+  body: string;
+  author: ForumAuthor;
+  created_at: string;
+  mine: boolean;
+}
+
+export interface ForumThreadPage {
+  thread: ForumThreadSummary & { body: string };
+  posts: ForumPostOut[];
+  can_moderate: boolean;
+  banned: boolean;
+}
+
+export interface ForumBans {
+  bans: { user_id: string; name: string; email: string; reason: string | null; created_at: string }[];
+}

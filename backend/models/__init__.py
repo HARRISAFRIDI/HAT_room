@@ -7,6 +7,7 @@ from models.attempt import (
     MockTestQuestion,
     Result,
 )
+from models.forum import ForumBan, ForumPost, ForumThread
 from models.learning import (
     Card,
     CardReview,
@@ -40,6 +41,9 @@ __all__ = [
     "EssayTopic",
     "Exam",
     "FileObject",
+    "ForumBan",
+    "ForumPost",
+    "ForumThread",
     "MockTest",
     "MockTestQuestion",
     "Paper",

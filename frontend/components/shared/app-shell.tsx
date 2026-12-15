@@ -61,7 +61,7 @@ const STUDENT: Group[] = [
   {
     title: "Community",
     items: [
-      { href: "/forum", label: "Discussion Forum", icon: MessagesSquare, soon: true },
+      { href: "/forum", label: "Discussion Forum", icon: MessagesSquare },
       { href: "/more", label: "More", icon: LayoutGrid },
     ],
   },
@@ -93,6 +93,7 @@ const ADMIN: Group[] = [
     items: [
       { href: "/admin/students", label: "Students", icon: Users },
       { href: "/admin/payments", label: "Payments", icon: Wallet },
+      { href: "/admin/forum", label: "Forum", icon: MessagesSquare },
     ],
   },
 ];
