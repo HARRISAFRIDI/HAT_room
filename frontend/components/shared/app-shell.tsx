@@ -223,10 +223,10 @@ export function AppShell({
               </ul>
             </div>
           ))}
-        </nav>
 
-        {/* Footer: account */}
-        <div className="relative shrink-0 space-y-1 border-t border-white/10 p-3">
+          {/* Account: scrolls with the menu, so it never covers the links above. */}
+          <div className="mt-5 space-y-1 border-t border-white/10 pt-4">
+          <p className={cn("mb-1.5 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-500", collapsed && "md:hidden")}>Account</p>
           {/* Premium switched off for the site: nothing to buy, so only paid students see it. */}
           {!admin && (me.premium_enabled !== false || me.is_premium) && (
             <NavItem
@@ -270,6 +270,11 @@ export function AppShell({
               <LogOut className="h-4 w-4" aria-hidden />
             </a>
           </div>
+          </div>
+        </nav>
+
+        {/* Footer: only the collapse switch, on wide screens */}
+        <div className="relative hidden shrink-0 border-t border-white/10 p-2 md:block">
           <button
             type="button"
             onClick={toggle}
