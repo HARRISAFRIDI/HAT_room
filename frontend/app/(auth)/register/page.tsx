@@ -7,7 +7,11 @@ import { GoogleSignIn } from "@/features/auth/google-button";
 import { serverApi } from "@/lib/api/server";
 import type { Exam } from "@/lib/api/types";
 
-export const metadata: Metadata = { title: "Create account" };
+export const metadata: Metadata = {
+  title: "Create a free account",
+  description: "Create a free HATroom account and start preparing for HAT or USAT with past papers, full mock tests and worked solutions.",
+  alternates: { canonical: "/register" },
+};
 
 export default async function RegisterPage() {
   // Every test students can prepare for; the form falls back to HAT and USAT if the API is down.

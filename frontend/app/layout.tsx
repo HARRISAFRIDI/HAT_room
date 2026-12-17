@@ -3,6 +3,8 @@ import { Noto_Nastaliq_Urdu, Plus_Jakarta_Sans } from "next/font/google";
 
 import "./globals.css";
 
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+
 // One variable font file covers every weight we use (400-800).
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -21,11 +23,45 @@ const nastaliq = Noto_Nastaliq_Urdu({
   variable: "--font-nastaliq",
 });
 
+const DESCRIPTION =
+  "Prepare for the HEC HAT and USAT tests free: past papers, full-length mock tests with the official weightage, subject practice, lessons and a worked solution for every MCQ.";
+
 export const metadata: Metadata = {
-  title: { default: "HATroom - HAT & USAT Preparation", template: "%s | HATroom" },
-  description:
-    "HATroom - Your Next Step Starts Here. Subject and section practice, full-length mock tests, USAT essays, results and detailed solutions for HAT and USAT.",
-  applicationName: "HATroom",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "HATroom: HAT & USAT Test Preparation, Past Papers and Mock Tests", template: "%s | HATroom" },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "HAT test",
+    "USAT test",
+    "HAT test preparation",
+    "USAT test preparation",
+    "HEC HAT",
+    "HEC USAT",
+    "HAT past papers",
+    "USAT past papers",
+    "HAT mock test",
+    "USAT mock test",
+    "Higher Education Aptitude Test",
+    "Undergraduate Studies Admission Test",
+    "ETC HEC test",
+    "Pakistan",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    locale: "en_PK",
+    title: "HATroom: HAT & USAT Test Preparation",
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image", title: "HATroom: HAT & USAT Test Preparation", description: DESCRIPTION },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // Set in Vercel once Google Search Console gives the code (HTML tag method).
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {

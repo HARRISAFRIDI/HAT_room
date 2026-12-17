@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { LegalPage, contactLine } from "../legal";
 
-export const metadata: Metadata = { title: "Terms of service" };
+export const metadata: Metadata = { title: "Terms of service", alternates: { canonical: "/terms" } };
 export const dynamic = "force-static";
 
 export default function TermsPage() {

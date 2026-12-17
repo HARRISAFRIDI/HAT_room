@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { LegalPage, contactLine } from "../legal";
 
-export const metadata: Metadata = { title: "Privacy policy" };
+export const metadata: Metadata = { title: "Privacy policy", alternates: { canonical: "/privacy" } };
 export const dynamic = "force-static";
 
 export default function PrivacyPage() {

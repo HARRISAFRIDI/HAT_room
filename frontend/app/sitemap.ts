@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+
+import { SITE_URL } from "@/lib/site";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly") => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
+    changeFrequency,
+    priority,
+  });
+  return [
+    page("/", 1, "weekly"),
+    page("/hat-test", 0.9, "monthly"),
+    page("/usat-test", 0.9, "monthly"),
+    page("/register", 0.6, "yearly"),
+    page("/login", 0.4, "yearly"),
+    page("/privacy", 0.2, "yearly"),
+    page("/terms", 0.2, "yearly"),
+  ];
+}

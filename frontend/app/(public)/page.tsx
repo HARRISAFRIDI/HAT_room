@@ -18,8 +18,30 @@ import {
 
 import heroImage from "@/assets/scholarship-hero.jpg";
 import { LinkButton } from "@/components/ui/button";
+import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 export const dynamic = "force-static";
+
+/** Who we are and what the site is, for Google's knowledge panel and sitelinks. */
+const JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon.png`,
+    email: SUPPORT_EMAIL,
+    description: "Free HAT and USAT test preparation in Pakistan: past papers, full mock tests and worked solutions.",
+    areaServed: "PK",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    alternateName: ["HATroom HAT USAT", "hatrooom.com"],
+    url: SITE_URL,
+  },
+];
 
 // A real sequence, so numbering is meaningful here.
 const steps = [
@@ -32,6 +54,7 @@ const steps = [
 export default function LandingPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       {/* Hero: scholarship poster as the background, with the full poster beside the text */}
       <section className="relative isolate overflow-hidden bg-[#0b1a3a] text-white">
         <Image

@@ -40,6 +40,17 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost }] : [],
   },
+  // One address for Google: the old vercel.app address forwards to hatrooom.com.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "hatroom.vercel.app" }],
+        destination: "https://hatrooom.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [{ source: "/api/v1/:path*", destination: `${API_TARGET}/api/v1/:path*` }];
   },

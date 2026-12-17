@@ -5,7 +5,8 @@ import { LinkButton } from "@/components/ui/button";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
 const NAV = [
-  { href: "/#how", label: "How it works" },
+  { href: "/hat-test", label: "HAT test" },
+  { href: "/usat-test", label: "USAT test" },
   { href: "/#features", label: "Features" },
 ];
 
@@ -13,6 +14,8 @@ const FOOTER_LINKS = [
   {
     title: "Prepare",
     links: [
+      { href: "/hat-test", label: "HAT test guide" },
+      { href: "/usat-test", label: "USAT test guide" },
       { href: "/register", label: "Past papers" },
       { href: "/register", label: "Full mock tests" },
       { href: "/register", label: "Practice by subject" },

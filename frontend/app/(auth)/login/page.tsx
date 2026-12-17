@@ -4,7 +4,11 @@ import { Suspense } from "react";
 import { LoginForm } from "@/features/auth/auth-forms";
 import { GoogleSignIn } from "@/features/auth/google-button";
 
-export const metadata: Metadata = { title: "Log in" };
+export const metadata: Metadata = {
+  title: "Log in",
+  description: "Log in to HATroom to continue your HAT or USAT preparation: past papers, mock tests and your results.",
+  alternates: { canonical: "/login" },
+};
 
 export default function LoginPage() {
   return (
