@@ -17,8 +17,9 @@ export function DoneButton({ lessonId, done, nextHref, className }: { lessonId: 
     setError(null);
     try {
       await api(`/learn/lessons/${lessonId}/done`, { method: "PUT", body: { done: !done } });
+      // Refresh first: it drops cached pages, so /learn shows the new progress.
+      router.refresh();
       if (!done && nextHref) router.push(nextHref);
-      else router.refresh();
     } catch (e) {
       setError(errorMessage(e));
     } finally {

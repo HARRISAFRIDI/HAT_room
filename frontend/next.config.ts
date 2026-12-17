@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   compress: true,
+  experimental: {
+    // Keep a visited page for 30 s in the browser, so going back to it is instant
+    // instead of another round trip. Actions call router.refresh(), which drops it.
+    staleTimes: { dynamic: 30 },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost }] : [],

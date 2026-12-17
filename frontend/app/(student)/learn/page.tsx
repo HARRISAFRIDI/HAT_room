@@ -36,7 +36,7 @@ const STEPS = [
 ];
 
 /**
- * Cover colours for the books of one test, in order. Each is a clearly different
+ * Card colours for the subjects of one test, in order. Each is a clearly different
  * colour family so two subjects never look like the same book.
  */
 const BOOKS = [
@@ -67,69 +67,65 @@ function SubjectIcon({ slug, className }: { slug: string; className?: string }) 
   return <BookOpen className={className} aria-hidden />;
 }
 
-function BookCover({
+/** The coloured top of a subject card: name, size, progress and where to carry on. */
+function SubjectBanner({
   name,
   slug,
-  volume,
   total,
   done,
   minutes,
+  next,
   book,
 }: {
   name: string;
   slug: string;
-  volume: number;
   total: number;
   done: number;
   minutes: number;
+  next?: LessonCard;
   book: Book;
 }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return (
-    <div className="relative mx-auto w-full max-w-[17rem] self-start lg:sticky lg:top-24 lg:mx-0">
-      {/* Page edges peeking out behind the cover */}
-      <span className="absolute inset-y-2 -right-1.5 left-3 rounded-r-lg bg-white shadow-sm ring-1 ring-slate-200" aria-hidden />
-      <span className="absolute inset-y-1 -right-0.5 left-2 rounded-r-lg bg-slate-50 ring-1 ring-slate-200" aria-hidden />
-      <div
-        className={cn(
-          "relative flex aspect-[3/4] flex-col overflow-hidden rounded-l-md rounded-r-xl text-white shadow-[0_18px_40px_-20px_rgb(15_23_42/0.7)]",
-          book.cover,
-        )}
-      >
-        {/* Spine */}
-        <span className="absolute inset-y-0 left-0 w-4 bg-black/25" aria-hidden />
-        <span className="absolute inset-y-0 left-4 w-px bg-white/25" aria-hidden />
-        {/* Soft light on the cloth */}
-        <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10" aria-hidden />
-        {/* Embossed frame */}
-        <div className="relative m-3 ml-7 flex flex-1 flex-col rounded-lg border border-white/30 p-4">
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-white/70">HATroom · Book {volume}</p>
-          <span className="mt-4 grid h-12 w-12 place-items-center rounded-full bg-white/15 ring-1 ring-white/30">
+    <div className={cn("relative overflow-hidden px-5 py-5 text-white sm:px-7", book.cover)}>
+      <span className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-white/10" aria-hidden />
+      <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/30">
             <SubjectIcon slug={slug} className="h-6 w-6" />
           </span>
-          <p className="mt-3 text-2xl font-extrabold leading-tight tracking-tight">{name}</p>
-          <span className="mt-2 h-0.5 w-10 rounded-full bg-white/60" aria-hidden />
-          <p className="mt-2 text-sm text-white/80">
-            {total} {total === 1 ? "lesson" : "lessons"} · {minutes} min
-          </p>
-          <div className="mt-auto">
-            <div className="flex items-baseline justify-between text-xs font-semibold text-white/85">
-              <span>{done === total ? "Finished" : "Progress"}</span>
-              <span className="tabular">
-                {done}/{total}
-              </span>
-            </div>
-            <div
-              className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/25"
-              role="progressbar"
-              aria-valuenow={pct}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label={`${name} lessons learned`}
-            >
-              <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
-            </div>
+          <div className="min-w-0">
+            <h2 className="truncate text-xl font-extrabold tracking-tight sm:text-2xl">{name}</h2>
+            <p className="text-sm text-white/80">
+              {total} {total === 1 ? "lesson" : "lessons"} · {minutes} min
+            </p>
           </div>
+        </div>
+        {next && (
+          <Link
+            href={`/learn/${next.id}`}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-white/90"
+          >
+            {done ? "Continue" : "Start"} <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        )}
+      </div>
+      <div className="relative mt-4">
+        <div className="flex items-baseline justify-between text-xs font-semibold text-white/85">
+          <span>{done === total ? "Finished" : "Progress"}</span>
+          <span className="tabular">
+            {done} of {total} learned
+          </span>
+        </div>
+        <div
+          className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/25"
+          role="progressbar"
+          aria-valuenow={pct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={`${name} lessons learned`}
+        >
+          <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
         </div>
       </div>
     </div>
@@ -319,31 +315,16 @@ export default async function LearnPage() {
                 key={s.slug}
                 id={`sub-${s.slug}`}
                 aria-label={s.name}
-                className="scroll-mt-24 grid gap-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04)] sm:p-7 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10"
+                className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white"
               >
-                <BookCover name={s.name} slug={s.slug} volume={si + 1} total={s.total} done={s.done} minutes={minutes} book={book} />
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 px-3 pb-3 sm:px-4">
-                    <div>
-                      <h2 className="text-xl font-extrabold tracking-tight text-forest-950">Contents</h2>
-                      <p className="text-sm text-slate-500">
-                        {s.done} of {s.total} {s.total === 1 ? "chapter" : "chapters"} learned
-                      </p>
-                    </div>
-                    {next && (
-                      <Link href={`/learn/${next.id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-forest-50 px-3 py-1.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">
-                        {s.done ? "Continue" : "Open the book"} <ArrowRight className="h-4 w-4" aria-hidden />
-                      </Link>
-                    )}
-                  </div>
-                  <ol className="mt-2 divide-y divide-dashed divide-slate-200">
-                    {s.lessons.map((l, i) => (
-                      <li key={l.id}>
-                        <ChapterRow l={l} n={i + 1} book={book} />
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+                <SubjectBanner name={s.name} slug={s.slug} total={s.total} done={s.done} minutes={minutes} next={next} book={book} />
+                <ol className="divide-y divide-dashed divide-slate-200 px-2 py-2 sm:px-3">
+                  {s.lessons.map((l, i) => (
+                    <li key={l.id}>
+                      <ChapterRow l={l} n={i + 1} book={book} />
+                    </li>
+                  ))}
+                </ol>
               </section>
             );
           })}
