@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check, CheckCircle2, Clock3, Crown, Gift, Minus, ShieldCheck, XCircle } from "lucide-react";
+import { Check, CheckCircle2, Clock3, Crown, Gift, Mail, Minus, ShieldCheck, XCircle } from "lucide-react";
 
 import { CopyNumber, PaymentForm } from "@/features/premium/payment-form";
 import { pageApi, requireUser } from "@/lib/api/server";
 import type { PremiumStatus } from "@/lib/api/types";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { cn, formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Premium" };
@@ -210,6 +211,29 @@ export default async function PremiumPage() {
           </div>
         </section>
       )}
+
+      {/* Help */}
+      <section aria-labelledby="help" className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex items-start gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-700">
+            <Mail className="h-5 w-5" aria-hidden />
+          </span>
+          <div>
+            <h2 id="help" className="text-base font-bold text-forest-950">
+              Questions about payment or Premium?
+            </h2>
+            <p className="mt-0.5 text-sm text-slate-600">
+              Email us with your account email and a screenshot if you have one. We reply as soon as we can.
+            </p>
+          </div>
+        </div>
+        <a
+          href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("HATroom Premium")}`}
+          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-forest-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-forest-950"
+        >
+          <Mail className="h-4 w-4" aria-hidden /> {SUPPORT_EMAIL}
+        </a>
+      </section>
     </div>
   );
 }

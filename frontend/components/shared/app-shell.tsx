@@ -14,6 +14,7 @@ import {
   LayoutDashboard,
   LayoutGrid,
   LogOut,
+  Mail,
   Menu,
   MessagesSquare,
   Network,
@@ -36,6 +37,7 @@ import {
 import { Logo, LogoMark } from "@/components/shared/logo";
 import { VisitTracker } from "@/features/admin/visit-tracker";
 import type { Me } from "@/lib/api/types";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const SIDEBAR_COOKIE = "hatroom_sidebar";
@@ -242,6 +244,9 @@ export function AppShell({
               active={pathname.startsWith("/account")}
               collapsed={collapsed}
             />
+          )}
+          {!admin && (
+            <NavItem item={{ href: `mailto:${SUPPORT_EMAIL}`, label: "Contact us", icon: Mail }} active={false} collapsed={collapsed} />
           )}
           {me.role === "admin" && (
             <NavItem

@@ -1,18 +1,17 @@
 import type { ReactNode } from "react";
 
-/** Contact sentence for the legal pages. Set NEXT_PUBLIC_CONTACT_EMAIL in Vercel to show an address. */
+import { SUPPORT_EMAIL } from "@/lib/site";
+
+/** Contact sentence for the legal pages. */
 export function contactLine() {
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
-  return email ? (
+  return (
     <>
       Email us at{" "}
-      <a href={`mailto:${email}`} className="font-semibold">
-        {email}
+      <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold">
+        {SUPPORT_EMAIL}
       </a>
       .
     </>
-  ) : (
-    <>Contact the HATroom team through our official support channels.</>
   );
 }
 

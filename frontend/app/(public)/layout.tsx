@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/shared/logo";
 import { LinkButton } from "@/components/ui/button";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 const NAV = [
   { href: "/#how", label: "How it works" },
@@ -87,6 +88,12 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             </p>
             <p lang="ur" dir="rtl" className="urdu mt-3 text-left text-lg text-amber-200">
               آپ کا اگلا قدم یہیں سے شروع ہوتا ہے
+            </p>
+            <p className="mt-4 text-sm">
+              Questions? Email{" "}
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-white underline-offset-2 hover:text-amber-200 hover:underline">
+                {SUPPORT_EMAIL}
+              </a>
             </p>
           </div>
           {FOOTER_LINKS.map((col) => (
