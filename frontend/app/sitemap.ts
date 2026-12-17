@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { CATEGORY_GUIDES } from "@/lib/category-guides";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "weekly"),
     page("/hat-test", 0.9, "monthly"),
     page("/usat-test", 0.9, "monthly"),
+    ...CATEGORY_GUIDES.map((g) => page(`/${g.exam.toLowerCase()}-test/${g.slug}`, 0.8, "monthly")),
     page("/register", 0.6, "yearly"),
     page("/login", 0.4, "yearly"),
     page("/privacy", 0.2, "yearly"),

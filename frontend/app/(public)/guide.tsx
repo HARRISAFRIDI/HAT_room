@@ -11,7 +11,12 @@ export interface Faq {
 }
 
 /** Structured data so Google can show the FAQ and the page's place in the site. */
-function JsonLd({ path, title, faqs }: { path: string; title: string; faqs: Faq[] }) {
+interface Crumb {
+  href: string;
+  label: string;
+}
+
+function JsonLd({ path, title, faqs, crumbs }: { path: string; title: string; faqs: Faq[]; crumbs: Crumb[] }) {
   const data = [
     {
       "@context": "https://schema.org",
@@ -23,7 +28,8 @@ function JsonLd({ path, title, faqs }: { path: string; title: string; faqs: Faq[
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: title, item: `${SITE_URL}${path}` },
+        ...crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 2, name: c.label, item: `${SITE_URL}${c.href}` })),
+        { "@type": "ListItem", position: crumbs.length + 2, name: title, item: `${SITE_URL}${path}` },
       ],
     },
   ];
@@ -39,6 +45,7 @@ export function GuidePage({
   points,
   faqs,
   other,
+  crumbs = [],
   children,
 }: {
   path: string;
@@ -48,18 +55,29 @@ export function GuidePage({
   points: string[];
   faqs: Faq[];
   other: { href: string; label: string };
+  /** Pages between the home page and this one, for the breadcrumb. */
+  crumbs?: Crumb[];
   children: ReactNode;
 }) {
   return (
     <>
-      <JsonLd path={path} title={title} faqs={faqs} />
+      <JsonLd path={path} title={title} faqs={faqs} crumbs={crumbs} />
       <section className="bg-[#0b1a3a] text-white">
         <div className="container-page py-14 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-blue-100/80">
             <Link href="/" className="hover:text-white">
               HATroom
             </Link>{" "}
-            / <span className="text-white">{eyebrow}</span>
+            /{" "}
+            {crumbs.map((c) => (
+              <span key={c.href}>
+                <Link href={c.href} className="hover:text-white">
+                  {c.label}
+                </Link>{" "}
+                /{" "}
+              </span>
+            ))}
+            <span className="text-white">{eyebrow}</span>
           </nav>
           <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl">{title}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-blue-50/90">{intro}</p>

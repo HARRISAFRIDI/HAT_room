@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+
+import { CATEGORY_GUIDES } from "@/lib/category-guides";
 
 import { HAT } from "@/lib/exam-data";
 
 import { GuidePage, GuideSection, type Faq } from "../guide";
 
 export const dynamic = "force-static";
+
+const guideFor = (code: string) => CATEGORY_GUIDES.find((g) => g.code === code)?.slug ?? "";
 
 const TITLE = "HAT Test 2027: Pattern, Categories, Past Papers and Mock Tests";
 const DESCRIPTION =
@@ -81,7 +86,9 @@ export default function HatTestPage() {
               {HAT.categories.map((c) => (
                 <tr key={c.code} className="border-t border-slate-100">
                   <th scope="row" className="px-4 py-3 font-bold text-[#0b1a3a]">
-                    {c.code}
+                    <Link href={`/hat-test/${guideFor(c.code)}`} className="text-blue-700 underline-offset-2 hover:underline">
+                      {c.code}
+                    </Link>
                   </th>
                   <td className="px-4 py-3">{c.disciplines}</td>
                   <td className="tabular px-4 py-3 font-semibold">{c.split.map((n) => `${n}%`).join(" / ")}</td>
