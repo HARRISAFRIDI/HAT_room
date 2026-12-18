@@ -50,6 +50,10 @@ const BOOKS = [
   { cover: "bg-linear-to-br from-fuchsia-600 to-fuchsia-900", soft: "bg-fuchsia-50", text: "text-fuchsia-700", dot: "bg-fuchsia-600" },
 ] as const;
 type Book = (typeof BOOKS)[number];
+
+/** Frosted glass over the subject colour, the same as the Mock Tests cards. */
+const GLASS =
+  "relative overflow-hidden rounded-2xl border border-white/35 bg-white/[0.12] shadow-[0_24px_50px_-24px_rgb(3_10_30/0.7),inset_0_1px_0_rgb(255_255_255/0.5),inset_0_-1px_0_rgb(255_255_255/0.12)] backdrop-blur-xl";
 const bookAt = (i: number): Book => BOOKS[i % BOOKS.length];
 
 /** A small picture for each subject's cover, matched on its slug. */
@@ -75,7 +79,6 @@ function SubjectBanner({
   done,
   minutes,
   next,
-  book,
 }: {
   name: string;
   slug: string;
@@ -83,19 +86,17 @@ function SubjectBanner({
   done: number;
   minutes: number;
   next?: LessonCard;
-  book: Book;
 }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return (
-    <div className={cn("relative overflow-hidden px-5 py-5 text-white sm:px-7", book.cover)}>
-      <span className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-white/10" aria-hidden />
+    <div className="relative px-1 pb-5 text-white sm:px-2">
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/30">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] ring-1 ring-white/35">
             <SubjectIcon slug={slug} className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <h2 className="truncate text-xl font-extrabold tracking-tight sm:text-2xl">{name}</h2>
+            <h2 className="truncate text-xl font-extrabold tracking-tight text-white sm:text-2xl">{name}</h2>
             <p className="text-sm text-white/80">
               {total} {total === 1 ? "lesson" : "lessons"} · {minutes} min
             </p>
@@ -132,41 +133,45 @@ function SubjectBanner({
   );
 }
 
-function ChapterRow({ l, n, book }: { l: LessonCard; n: number; book: Book }) {
+function ChapterRow({ l, n }: { l: LessonCard; n: number }) {
   const topics = l.topics ?? [];
   return (
     <Link
       href={`/learn/${l.id}`}
-      className="group flex items-start gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600 sm:px-4"
+      className="group flex items-start gap-4 rounded-2xl px-3 py-3.5 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4"
     >
       <span
         className={cn(
-          "tabular grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold",
-          l.done ? "bg-emerald-500 text-white" : l.locked ? "bg-amber-100 text-amber-700" : cn(book.soft, book.text),
+          "tabular grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold ring-1",
+          l.done
+            ? "bg-emerald-400 text-emerald-950 ring-emerald-200"
+            : l.locked
+              ? "bg-amber-300 text-amber-950 ring-amber-100"
+              : "bg-white/15 text-white ring-white/35 shadow-[inset_0_1px_0_rgb(255_255_255/0.45)]",
         )}
       >
         {l.done ? <CheckCircle2 className="h-5 w-5" aria-label="Learned" /> : l.locked ? <Lock className="h-4 w-4" aria-label="Premium" /> : n}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold text-slate-400">Chapter {n}</p>
+        <p className="text-xs font-semibold text-white/65">Chapter {n}</p>
         <div className="flex items-baseline gap-2">
-          <h3 className="min-w-0 font-bold leading-snug text-forest-950 group-hover:text-forest-700">{l.title}</h3>
-          <span className="hidden min-w-6 flex-1 translate-y-[-0.2em] border-b-2 border-dotted border-slate-200 sm:block" aria-hidden />
-          <span className="tabular hidden shrink-0 items-center gap-1 text-xs font-semibold text-slate-400 sm:flex">
+          <h3 className="min-w-0 font-bold leading-snug text-white">{l.title}</h3>
+          <span className="hidden min-w-6 flex-1 translate-y-[-0.2em] border-b-2 border-dotted border-white/25 sm:block" aria-hidden />
+          <span className="tabular hidden shrink-0 items-center gap-1 text-xs font-semibold text-white/70 sm:flex">
             <Clock3 className="h-3.5 w-3.5" aria-hidden /> {l.minutes} min
           </span>
         </div>
-        {topics.length > 0 && <p className="mt-0.5 line-clamp-1 text-sm text-slate-500">{topics.join(" · ")}</p>}
+        {topics.length > 0 && <p className="mt-0.5 line-clamp-1 text-sm text-white/75">{topics.join(" · ")}</p>}
         <p className="mt-1.5 flex items-center gap-3 text-xs font-semibold">
-          <span className="flex items-center gap-1 text-slate-400 sm:hidden">
+          <span className="flex items-center gap-1 text-white/70 sm:hidden">
             <Clock3 className="h-3.5 w-3.5" aria-hidden /> {l.minutes} min
           </span>
           {l.locked ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-300 px-2 py-0.5 text-amber-950">
               <Crown className="h-3.5 w-3.5" aria-hidden /> Premium
             </span>
           ) : (
-            <span className={cn("inline-flex items-center gap-1", l.done ? "text-emerald-700" : "text-forest-700")}>
+            <span className="inline-flex items-center gap-1 text-white">
               {l.done ? "Read again" : "Start reading"}
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </span>
@@ -315,13 +320,19 @@ export default async function LearnPage() {
                 key={s.slug}
                 id={`sub-${s.slug}`}
                 aria-label={s.name}
-                className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                className={cn(
+                  "relative isolate scroll-mt-24 overflow-hidden rounded-3xl p-4 shadow-[0_24px_50px_-28px_rgb(3_10_30/0.8)] sm:p-6",
+                  book.cover,
+                )}
               >
-                <SubjectBanner name={s.name} slug={s.slug} total={s.total} done={s.done} minutes={minutes} next={next} book={book} />
-                <ol className="divide-y divide-dashed divide-slate-200 px-2 py-2 sm:px-3">
+                {/* Soft light behind the glass */}
+                <span className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full bg-white/20 blur-2xl" aria-hidden />
+                <span className="pointer-events-none absolute -bottom-24 left-10 -z-10 h-56 w-56 rounded-full bg-black/20 blur-2xl" aria-hidden />
+                <SubjectBanner name={s.name} slug={s.slug} total={s.total} done={s.done} minutes={minutes} next={next} />
+                <ol className={cn(GLASS, "divide-y divide-white/15 p-1.5 sm:p-2")}>
                   {s.lessons.map((l, i) => (
                     <li key={l.id}>
-                      <ChapterRow l={l} n={i + 1} book={book} />
+                      <ChapterRow l={l} n={i + 1} />
                     </li>
                   ))}
                 </ol>
