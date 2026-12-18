@@ -118,6 +118,20 @@ export default function HatTestPage() {
           </li>
         </ul>
       </GuideSection>
+      <GuideSection id="more" title="More guides">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <Link href="/hat-passing-marks" className="font-semibold text-blue-700 underline">
+              HAT passing marks
+            </Link>
+          </li>
+          <li>
+            <Link href="/hat-vs-gat" className="font-semibold text-blue-700 underline">
+              HAT vs GAT
+            </Link>
+          </li>
+        </ul>
+      </GuideSection>
     </GuidePage>
   );
 }

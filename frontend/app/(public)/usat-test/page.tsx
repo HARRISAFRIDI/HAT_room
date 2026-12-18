@@ -105,6 +105,15 @@ export default function UsatTestPage() {
           </li>
         </ul>
       </GuideSection>
+      <GuideSection id="more" title="More guides">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <Link href="/usat-registration" className="font-semibold text-blue-700 underline">
+              How to register for USAT
+            </Link>
+          </li>
+        </ul>
+      </GuideSection>
     </GuidePage>
   );
 }

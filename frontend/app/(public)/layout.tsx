@@ -12,10 +12,18 @@ const NAV = [
 
 const FOOTER_LINKS = [
   {
-    title: "Prepare",
+    title: "Guides",
     links: [
       { href: "/hat-test", label: "HAT test guide" },
       { href: "/usat-test", label: "USAT test guide" },
+      { href: "/hat-passing-marks", label: "HAT passing marks" },
+      { href: "/usat-registration", label: "USAT registration" },
+      { href: "/hat-vs-gat", label: "HAT vs GAT" },
+    ],
+  },
+  {
+    title: "Prepare",
+    links: [
       { href: "/register", label: "Past papers" },
       { href: "/register", label: "Full mock tests" },
       { href: "/register", label: "Practice by subject" },
@@ -82,7 +90,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           </div>
         </div>
 
-        <div className="container-page relative grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="container-page relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo inverted />
             <p className="mt-4 max-w-sm leading-relaxed">

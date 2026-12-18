@@ -1,0 +1,36 @@
+# HATroom
+
+> HATroom (https://hatrooom.com) is a free preparation website for Pakistan's HEC admission tests: HAT (Higher Education Aptitude Test, for MS, MPhil and PhD) and USAT (Undergraduate Studies Admission Test, for BS). Students practise past papers, subject and section MCQs, full-length mock tests with the official weightage, short lessons, flashcards and USAT essays. Every MCQ has a worked solution.
+
+HATroom is free to use; an optional Premium plan opens every past paper and lesson. The site is in English, with short Urdu notes. Students register at https://hatrooom.com/register.
+
+## Test guides
+
+- [HAT test guide](https://hatrooom.com/hat-test): HAT paper pattern (100 MCQs, 120 minutes), HAT-I to HAT-IV and HAT-General categories with Verbal, Analytical and Quantitative weightage.
+- [USAT test guide](https://hatrooom.com/usat-test): USAT pattern (75 MCQs in 100 minutes, then 2 essays in 40 minutes) and the six categories.
+- [HAT passing marks](https://hatrooom.com/hat-passing-marks): minimum score, validity (2 years) and how to score higher.
+- [USAT registration](https://hatrooom.com/usat-registration): how to apply on the HEC ETC portal, pay by 1Link/1Bill and get the roll number slip.
+- [HAT vs GAT](https://hatrooom.com/hat-vs-gat): how HEC's HAT compares with the NTS GAT General test.
+
+## HAT categories
+
+- [HAT-I (Engineering)](https://hatrooom.com/hat-test/hat-1): Verbal 30, Analytical 30, Quantitative 40.
+- [HAT-II (Management Sciences)](https://hatrooom.com/hat-test/hat-2): Verbal 30, Analytical 40, Quantitative 30.
+- [HAT-III (Arts and Humanities)](https://hatrooom.com/hat-test/hat-3): Verbal 40, Analytical 35, Quantitative 25.
+- [HAT-IV (Medical and Biological Sciences)](https://hatrooom.com/hat-test/hat-4): Verbal 40, Analytical 30, Quantitative 30.
+- [HAT-General (Religious Studies)](https://hatrooom.com/hat-test/hat-general): Verbal 40, Analytical 30, Quantitative 30.
+
+## USAT categories
+
+Every USAT category has Verbal Reasoning 20 and Quantitative Reasoning 25 MCQs, plus 30 subject MCQs:
+
+- [USAT-E (Engineering)](https://hatrooom.com/usat-test/usat-e): Physics 10, Chemistry 10, Mathematics 10.
+- [USAT-M (Medical)](https://hatrooom.com/usat-test/usat-m): Physics 8, Chemistry 8, Biology 14.
+- [USAT-CS (Computer Science)](https://hatrooom.com/usat-test/usat-cs): Physics 8, Computer Science 14, Mathematics 8.
+- [USAT-GS (General Science)](https://hatrooom.com/usat-test/usat-gs): Mathematics 10, Statistics 10, Economics 10.
+- [USAT-COM (Commerce)](https://hatrooom.com/usat-test/usat-com): Accounting 10, Commerce 10, Economics 10.
+- [USAT-A (Arts and Humanities)](https://hatrooom.com/usat-test/usat-a): Islamiat/Ethics 10, Pakistan Studies 10, General Knowledge 10.
+
+## Contact
+
+- Email: support@hatrooom.com
