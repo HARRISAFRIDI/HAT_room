@@ -5,6 +5,8 @@ to USAT students only; each open gets a short-lived signed link, so the file is 
 public.
 """
 
+import asyncio
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.config import get_settings
@@ -22,7 +24,7 @@ BOOKS: list[dict] = [
         "publisher": "Dogar Brothers",
         "pages": 310,
         "path": "books/dogar-usat-guide.pdf",
-        "order_url": "https://dogar.com.pk/books/sat/undergraduate-studies-admission-test-guide/",
+        "order_url": "https://dogar.com.pk/search?type=product&q=usat",
     },
 ]
 LINK_SECONDS = 6 * 3600  # long enough to read in one sitting
@@ -54,5 +56,12 @@ async def open_book(db: AsyncSession, user: User, slug: str) -> dict:
     if not get_settings().storage_enabled:
         raise AppError(503, "storage_disabled", "The book is not available right now. Try again later.")
     bucket = get_settings().storage_private_bucket
-    url = await storage_service.create_signed_download(bucket, book["path"], expires_in=LINK_SECONDS)
-    return {k: book[k] for k in _PUBLIC} | {"url": url}
+    # Both are round trips to storage: ask at the same time.
+    size, url = await asyncio.gather(
+        storage_service.object_size(bucket, book["path"]),
+        storage_service.create_signed_download(bucket, book["path"], expires_in=LINK_SECONDS),
+    )
+    if not size:
+        raise AppError(503, "book_missing", "The book is being added. Try again later.")
+    # The size lets the reader fetch only the pages on screen (storage hides it from browsers).
+    return {k: book[k] for k in _PUBLIC} | {"url": url, "size": size}

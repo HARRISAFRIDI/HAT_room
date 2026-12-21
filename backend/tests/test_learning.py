@@ -155,7 +155,11 @@ async def test_dogar_book_for_usat_only(other_student, monkeypatch):
     async def fake_link(bucket: str, path: str, expires_in: int = 300) -> str:
         return f"https://storage.test/{bucket}/{path}?expires={expires_in}"
 
+    async def fake_size(bucket: str, path: str) -> int:
+        return 22_451_886
+
     monkeypatch.setattr(storage_service, "create_signed_download", fake_link)
+    monkeypatch.setattr(storage_service, "object_size", fake_size)
     monkeypatch.setattr(get_settings(), "supabase_url", "https://storage.test")
     monkeypatch.setattr(get_settings(), "supabase_service_role_key", "test-key")
 
@@ -173,4 +177,5 @@ async def test_dogar_book_for_usat_only(other_student, monkeypatch):
     r = await other_student.get("/learn/books/dogar-usat")
     assert r.status_code == 200
     assert r.json()["url"].endswith("books/dogar-usat-guide.pdf?expires=21600")
+    assert r.json()["size"] == 22_451_886
     assert (await other_student.get("/learn/books/nope")).status_code == 404

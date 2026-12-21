@@ -443,6 +443,8 @@ export interface StudyBook {
 /** A book opened for reading: `url` is a private link that expires after a few hours. */
 export interface StudyBookOpen extends StudyBook {
   url: string;
+  /** File size in bytes, so the reader can fetch only the pages it shows. */
+  size: number;
 }
 
 export interface LessonDetail {

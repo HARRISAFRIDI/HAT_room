@@ -97,6 +97,19 @@ async def object_exists(bucket: str, path: str) -> bool:
     return r.status_code == 200
 
 
+async def object_size(bucket: str, path: str) -> int | None:
+    """Size in bytes of a stored file, or None if it is missing."""
+    _require_enabled()
+    async with httpx.AsyncClient(timeout=15) as client:
+        r = await client.head(f"{_base()}/object/{bucket}/{path}", headers=_headers())
+    if r.status_code != 200:
+        return None
+    try:
+        return int(r.headers.get("content-length", ""))
+    except ValueError:
+        return None
+
+
 def public_url(bucket: str, path: str) -> str:
     return f"{_base()}/object/public/{bucket}/{path}"
 

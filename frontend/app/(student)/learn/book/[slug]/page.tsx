@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Info, Library, ShoppingBag } from "lucide-react";
+import { ArrowLeft, BookOpen, Info, Library, ShoppingBag } from "lucide-react";
+
+import { BookReader } from "@/features/learn/book-reader";
 
 import { pageApi, requireUser, ServerApiError } from "@/lib/api/server";
 import type { StudyBookOpen } from "@/lib/api/types";
@@ -41,12 +43,10 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
           </div>
           <div className="flex flex-wrap gap-2">
             <a
-              href={book.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#reader"
               className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-emerald-900 transition-colors hover:bg-white/90"
             >
-              <ExternalLink className="h-4 w-4" aria-hidden /> Open the book
+              <BookOpen className="h-4 w-4" aria-hidden /> Start reading
             </a>
             <a
               href={book.order_url}
@@ -72,11 +72,9 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
         </span>
       </p>
 
-      {/* Phones open PDFs in their own viewer, so the reader is shown on larger screens only. */}
-      <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 md:block">
-        <iframe src={book.url} title={`${book.title} by ${book.publisher}`} className="h-[85vh] w-full" />
+      <div id="reader" className="scroll-mt-4">
+        <BookReader url={book.url} size={book.size} title={`${book.title} by ${book.publisher}`} pages={book.pages} />
       </div>
-      <p className="text-sm text-slate-500 md:hidden">On a phone, tap <b>Open the book</b> to read it in your phone&apos;s PDF viewer.</p>
     </div>
   );
 }
