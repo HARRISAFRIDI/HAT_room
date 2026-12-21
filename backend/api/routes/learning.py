@@ -5,6 +5,7 @@ from schemas.common import OkResponse
 from schemas.learn import LessonDoneIn, LessonIdsIn, LessonPatch
 from schemas.memorize import CardIn, CardPatch, DeckIn, DeckPatch, PlanIn, ReviewIn, TaskDoneIn
 from services import (
+    book_service,
     deck_admin_service,
     import_files,
     lesson_service,
@@ -30,6 +31,13 @@ async def learn_home(user: CurrentUser, db: DB, response: Response) -> dict:
 async def learn_lesson(lesson_id: int, user: CurrentUser, db: DB, response: Response) -> dict:
     response.headers["Cache-Control"] = NO_STORE
     return await lesson_service.lesson(db, user, lesson_id)
+
+
+@router.get("/learn/books/{slug}")
+async def learn_book(slug: str, user: CurrentUser, db: DB, response: Response) -> dict:
+    """A short-lived link to read a study book (USAT students only for the Dogar guide)."""
+    response.headers["Cache-Control"] = NO_STORE
+    return await book_service.open_book(db, user, slug)
 
 
 @router.put("/learn/lessons/{lesson_id}/done", response_model=OkResponse)

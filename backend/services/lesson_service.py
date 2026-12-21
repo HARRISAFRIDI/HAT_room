@@ -10,7 +10,7 @@ from core.config import get_settings
 from core.errors import bad_request, not_found
 from models import Lesson, LessonProgress, User
 from schemas.learn import LessonPatch
-from services import lesson_parser, premium_service, subject_detect
+from services import book_service, lesson_parser, premium_service, subject_detect
 from services.audit import audit
 from services.import_service import _allowed_subjects, _resolve_subject
 from services.memorize_service import _scope
@@ -268,6 +268,7 @@ async def home(db: AsyncSession, user: User) -> dict:
         "next": nxt,
         "premium": premium,
         "free_lessons_per_subject": free,
+        "books": await book_service.books_for(db, user),
     }
 
 

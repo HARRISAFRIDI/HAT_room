@@ -16,6 +16,7 @@ import {
   Globe2,
   Landmark,
   Languages,
+  Library,
   ListChecks,
   Lock,
   Sigma,
@@ -24,7 +25,7 @@ import {
 
 import { LinkButton } from "@/components/ui/button";
 import { pageApi, requireUser } from "@/lib/api/server";
-import type { LearnHome, LessonCard } from "@/lib/api/types";
+import type { LearnHome, LessonCard, StudyBook } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Learn" };
@@ -182,6 +183,50 @@ function ChapterRow({ l, n }: { l: LessonCard; n: number }) {
   );
 }
 
+/** USAT only: choose between HATroom's lessons and the Dogar Brothers book. */
+function StudyChoice({ book, hasLessons }: { book: StudyBook; hasLessons: boolean }) {
+  return (
+    <section aria-labelledby="choose" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <h2 id="choose" className="text-base font-bold text-forest-950">
+        How do you want to learn?
+      </h2>
+      <p className="mt-0.5 text-sm text-slate-500">Pick one to start. You can switch at any time.</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <a
+          href={hasLessons ? "#lessons" : "/practice"}
+          className="group relative overflow-hidden rounded-2xl bg-linear-to-br from-blue-600 to-blue-900 p-5 text-white shadow-[0_18px_40px_-24px_rgb(15_23_42/0.8)] transition-transform motion-safe:hover:-translate-y-0.5"
+        >
+          <span className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/15" aria-hidden />
+          <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-white/20 ring-1 ring-white/35">
+            <BookOpen className="h-5 w-5" aria-hidden />
+          </span>
+          <h3 className="relative mt-3 text-lg font-extrabold text-white">HATroom lessons</h3>
+          <p className="relative mt-1 text-sm text-white/85">Short step-by-step lessons with examples, tips and 10 practice MCQs.</p>
+          <span className="relative mt-3 inline-flex items-center gap-1 text-sm font-semibold">
+            Learn with HATroom <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </a>
+        <Link
+          href={`/learn/book/${book.slug}`}
+          className="group relative overflow-hidden rounded-2xl bg-linear-to-br from-emerald-600 to-emerald-900 p-5 text-white shadow-[0_18px_40px_-24px_rgb(15_23_42/0.8)] transition-transform motion-safe:hover:-translate-y-0.5"
+        >
+          <span className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/15" aria-hidden />
+          <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-white/20 ring-1 ring-white/35">
+            <Library className="h-5 w-5" aria-hidden />
+          </span>
+          <h3 className="relative mt-3 text-lg font-extrabold text-white">{book.publisher} USAT book</h3>
+          <p className="relative mt-1 text-sm text-white/85">
+            Read the {book.title} by {book.publisher}, all {book.pages} pages, inside HATroom.
+          </p>
+          <span className="relative mt-3 inline-flex items-center gap-1 text-sm font-semibold">
+            Read the book <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default async function LearnPage() {
   // Both at once: each is a round trip to the API.
   const [me, data] = await Promise.all([requireUser("/learn"), pageApi<LearnHome>("/learn", {}, "/learn")]);
@@ -238,6 +283,8 @@ export default async function LearnPage() {
         </div>
       </section>
 
+      {data.books?.[0] && <StudyChoice book={data.books[0]} hasLessons={withLessons.length > 0} />}
+
       {withLessons.length === 0 ? (
         <div className="flex flex-col items-center rounded-2xl border border-dashed border-forest-100 bg-white px-6 py-14 text-center">
           <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest-50 text-forest-700">
@@ -270,7 +317,7 @@ export default async function LearnPage() {
           )}
 
           {/* How a lesson works: three steps, in order. */}
-          <section aria-labelledby="how" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <section id="lessons" aria-labelledby="how" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
             <h2 id="how" className="text-base font-bold text-forest-950">
               How each lesson works
             </h2>

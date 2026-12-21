@@ -146,3 +146,31 @@ async def test_study_plan_flow(other_student, question_bank):
     assert p2["id"] != plan["id"] and p2["days"] == 10 and p2["progress"]["done"] == 0
     await other_student.delete("/study-plans/current")
     assert (await other_student.get("/study-plans/current")).status_code == 404
+
+
+async def test_dogar_book_for_usat_only(other_student, monkeypatch):
+    from core.config import get_settings
+    from services import storage_service
+
+    async def fake_link(bucket: str, path: str, expires_in: int = 300) -> str:
+        return f"https://storage.test/{bucket}/{path}?expires={expires_in}"
+
+    monkeypatch.setattr(storage_service, "create_signed_download", fake_link)
+    monkeypatch.setattr(get_settings(), "supabase_url", "https://storage.test")
+    monkeypatch.setattr(get_settings(), "supabase_service_role_key", "test-key")
+
+    # A HAT student is not offered the Dogar USAT guide and cannot open it.
+    await other_student.patch("/me", json={"preferred_category": "HAT-I"})
+    r = await other_student.get("/learn")
+    assert r.status_code == 200 and r.json()["books"] == []
+    assert (await other_student.get("/learn/books/dogar-usat")).status_code == 404
+
+    # A USAT student sees it and gets a private, expiring link.
+    await other_student.patch("/me", json={"preferred_category": "USAT-M"})
+    books = (await other_student.get("/learn")).json()["books"]
+    assert [b["slug"] for b in books] == ["dogar-usat"]
+    assert books[0]["publisher"] == "Dogar Brothers" and "url" not in books[0]
+    r = await other_student.get("/learn/books/dogar-usat")
+    assert r.status_code == 200
+    assert r.json()["url"].endswith("books/dogar-usat-guide.pdf?expires=21600")
+    assert (await other_student.get("/learn/books/nope")).status_code == 404
