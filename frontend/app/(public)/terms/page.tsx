@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { LegalPage, contactLine } from "../legal";
 
-export const metadata: Metadata = { title: "Terms of service", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = { title: "Terms of service", description: "The terms for using HATroom, the HAT and USAT preparation website, including your account and the content on the site.", alternates: { canonical: "/terms" } };
 export const dynamic = "force-static";
 
 export default function TermsPage() {

@@ -92,13 +92,13 @@ export default function UsatTestPage() {
       <GuideSection id="prepare" title="How to prepare for USAT on HATroom">
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <b>Solve USAT past papers</b> for your category to learn the level of the questions.
+            <Link href="/past-papers" className="font-semibold text-blue-700 underline">Solve USAT past papers</Link> for your category to learn the level of the questions.
           </li>
           <li>
             <b>Practise subject by subject</b>, for example Physics or Biology, and read the solution after each answer.
           </li>
           <li>
-            <b>Sit full USAT mock tests</b> with the real timer, including the essay part.
+            <Link href="/mock-tests" className="font-semibold text-blue-700 underline">Sit full USAT mock tests</Link> with the real timer, including the essay part.
           </li>
           <li>
             <b>Learn with short lessons</b> and flashcards, then revise your wrong answers in the Mistake Notebook.

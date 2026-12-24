@@ -2,7 +2,12 @@ import Link from "next/link";
 
 import { Logo } from "@/components/shared/logo";
 import { LinkButton } from "@/components/ui/button";
+import { guidesFor } from "@/lib/category-guides";
 import { SUPPORT_EMAIL } from "@/lib/site";
+
+import { categoryPath, examPath } from "./category-links";
+import { FEATURES } from "./feature-parts";
+import { MobileMenu } from "./mobile-menu";
 
 const NAV = [
   { href: "/hat-test", label: "HAT test" },
@@ -23,12 +28,7 @@ const FOOTER_LINKS = [
   },
   {
     title: "Prepare",
-    links: [
-      { href: "/register", label: "Past papers" },
-      { href: "/register", label: "Full mock tests" },
-      { href: "/register", label: "Practice by subject" },
-      { href: "/register", label: "Lessons and flashcards" },
-    ],
+    links: FEATURES,
   },
   {
     title: "Your account",
@@ -40,6 +40,50 @@ const FOOTER_LINKS = [
     ],
   },
 ];
+
+/** Links inside the phone menu: both test guides, all 11 categories and the feature pages. */
+function MobileLinks() {
+  const item = "flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-50/90 hover:bg-white/10 hover:text-white";
+  const heading = "px-3 text-sm font-bold text-amber-300";
+  return (
+    <div className="space-y-5">
+      {(["HAT", "USAT"] as const).map((exam) => (
+        <div key={exam}>
+          <p className={heading}>{exam} preparation</p>
+          <ul className="mt-1 grid grid-cols-2 gap-x-2">
+            <li className="col-span-2">
+              <Link href={examPath(exam)} className={item}>
+                {exam} test guide
+              </Link>
+            </li>
+            {guidesFor(exam).map((g) => (
+              <li key={g.slug}>
+                <Link href={categoryPath(g)} className={item}>
+                  {g.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div className="border-t border-white/10 pt-5">
+        <p className={heading}>Prepare</p>
+        <ul className="mt-1 grid grid-cols-2 gap-x-2">
+          {FEATURES.map((f) => (
+            <li key={f.href}>
+              <Link href={f.href} className={item}>
+                {f.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Link href="/login" className="flex h-12 items-center justify-center rounded-lg border border-white/30 font-semibold text-white hover:bg-white/10 sm:hidden">
+        Log in
+      </Link>
+    </div>
+  );
+}
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -55,12 +99,15 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/login" className="inline-flex h-11 items-center rounded-lg px-3 text-sm font-semibold text-blue-50/90 transition-colors hover:bg-white/10 hover:text-white md:h-9">
+            <Link href="/login" className="hidden h-11 items-center rounded-lg px-3 text-sm font-semibold text-blue-50/90 transition-colors hover:bg-white/10 hover:text-white sm:inline-flex md:h-9">
               Log in
             </Link>
             <LinkButton href="/register" size="sm" variant="gold" className="h-11 px-4 md:h-9">
               Start free
             </LinkButton>
+            <MobileMenu>
+              <MobileLinks />
+            </MobileMenu>
           </div>
         </div>
       </header>

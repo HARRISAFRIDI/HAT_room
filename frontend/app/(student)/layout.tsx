@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { AppShell, SIDEBAR_COOKIE } from "@/components/shared/app-shell";
 import { requireUser } from "@/lib/api/server";
+
+/** Private pages: never in search results. */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const [me, jar] = await Promise.all([requireUser(), cookies()]);

@@ -4,6 +4,13 @@
 
 HATroom is free to use; an optional Premium plan opens every past paper and lesson. The site is in English, with short Urdu notes. Students register at https://hatrooom.com/register.
 
+## Features
+
+- [Past papers](https://hatrooom.com/past-papers): how to use HAT and USAT past papers, with sample questions and solutions.
+- [Mock tests](https://hatrooom.com/mock-tests): full timed mocks, and a time plan for each section by category.
+- [Practice](https://hatrooom.com/practice): sections and subjects to practise, with sample questions.
+- [Learn](https://hatrooom.com/learn): short lessons, with three free previews.
+
 ## Test guides
 
 - [HAT test guide](https://hatrooom.com/hat-test): HAT paper pattern (100 MCQs, 120 minutes), HAT-I to HAT-IV and HAT-General categories with Verbal, Analytical and Quantitative weightage.

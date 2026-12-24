@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { LegalPage, contactLine } from "../legal";
 
-export const metadata: Metadata = { title: "Privacy policy", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: "Privacy policy", description: "How HATroom handles the information of students who prepare for HAT and USAT on the site, and how to contact us about it.", alternates: { canonical: "/privacy" } };
 export const dynamic = "force-static";
 
 export default function PrivacyPage() {

@@ -102,13 +102,13 @@ export default function HatTestPage() {
       <GuideSection id="prepare" title="How to prepare for HAT on HATroom">
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <b>Solve HAT past papers</b> to see the real style of questions in Verbal, Analytical and Quantitative.
+            <Link href="/past-papers" className="font-semibold text-blue-700 underline">Solve HAT past papers</Link> to see the real style of questions in Verbal, Analytical and Quantitative.
           </li>
           <li>
             <b>Practise one section at a time</b>, for example only Analytical Reasoning, until your accuracy improves.
           </li>
           <li>
-            <b>Sit full HAT mock tests</b> with the 120-minute timer and the weightage of your category.
+            <Link href="/mock-tests" className="font-semibold text-blue-700 underline">Sit full HAT mock tests</Link> with the 120-minute timer and the weightage of your category.
           </li>
           <li>
             <b>Read the worked solution</b> for every question, and revise your wrong answers in the Mistake Notebook.

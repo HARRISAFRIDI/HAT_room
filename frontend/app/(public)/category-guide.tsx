@@ -116,7 +116,15 @@ export function CategoryGuidePage({ slug, exam }: { slug: string; exam: "HAT" | 
             <li key={t}>{t}</li>
           ))}
           <li>
-            Solve <b>{g.code} past papers</b> and sit a <b>full mock test</b> every week on HATroom, then read the worked solution for each
+            Solve{" "}
+            <Link href="/past-papers" className="font-semibold text-blue-700 underline">
+              {g.code} past papers
+            </Link>{" "}
+            and sit a{" "}
+            <Link href="/mock-tests" className="font-semibold text-blue-700 underline">
+              full mock test
+            </Link>{" "}
+            every week on HATroom, then read the worked solution for each
             wrong answer.
           </li>
         </ul>

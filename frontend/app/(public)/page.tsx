@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
   BookOpenCheck,
   Brain,
   CalendarCheck,
@@ -19,6 +20,8 @@ import {
 import heroImage from "@/assets/scholarship-hero.jpg";
 import { LinkButton } from "@/components/ui/button";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
+
+import { CategoryCards } from "./category-links";
 
 export const dynamic = "force-static";
 
@@ -146,6 +149,22 @@ export default function LandingPage() {
         </ol>
       </section>
 
+      {/* Every category guide, one click from the homepage */}
+      <section id="categories" className="container-page scroll-mt-20 pb-16 md:pb-24">
+        <div className="grid gap-6 lg:grid-cols-2">
+          <CategoryPanel
+            exam="HAT"
+            title="HAT Preparation"
+            body="For MS, MPhil and PhD admission. Choose your category to see its syllabus, weightage and tips."
+          />
+          <CategoryPanel
+            exam="USAT"
+            title="USAT Preparation"
+            body="For BS admission. Choose the category that matches your FSc, ICS, ICom or FA subjects."
+          />
+        </div>
+      </section>
+
       {/* Features: a bento of what students actually use, each with a glimpse of the real screen */}
       <section id="features" className="scroll-mt-20 bg-white py-16 md:py-24">
         <div className="container-page">
@@ -176,6 +195,9 @@ export default function LandingPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link href="/mock-tests" className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-bold text-amber-300 hover:underline">
+                    See how mock tests work <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
                 </div>
                 <MockPreview />
               </div>
@@ -187,6 +209,7 @@ export default function LandingPage() {
               tone="amber"
               icon={ScrollText}
               title="Real past papers"
+              link={{ href: "/past-papers", label: "About past papers" }}
               body="Solve papers from earlier tests with the same timing. Their questions stay fresh until you sit them."
               badge="Most important"
               preview={
@@ -213,6 +236,7 @@ export default function LandingPage() {
               tone="teal"
               icon={BookOpenCheck}
               title="Short lessons with tricks"
+              link={{ href: "/learn", label: "Preview the lessons" }}
               body="Quick reads on each topic: the rule, a worked example and the shortcut that saves time in the test."
               preview={
                 <div className="rounded-xl bg-white p-3 text-sm shadow-sm ring-1 ring-teal-100">
@@ -230,6 +254,7 @@ export default function LandingPage() {
               tone="blue"
               icon={Target}
               title="Practice by section or subject"
+              link={{ href: "/practice", label: "Try practice questions" }}
               body="Drill only Quantitative, or only Physics. Check each answer as you go, or switch on the timer."
               preview={
                 <ul className="space-y-2.5 rounded-xl bg-white p-3 text-xs shadow-sm ring-1 ring-forest-100">
@@ -342,7 +367,7 @@ const TONES = {
   rose: { panel: "from-rose-100 via-rose-50 to-white", icon: "bg-rose-100 text-rose-800", border: "border-rose-100" },
 } as const;
 
-/** Feature card: a glimpse of the real screen on top, then what it does. Not clickable, so no hover lift. */
+/** Feature card: a glimpse of the real screen on top, then what it does. The card is not clickable, so no hover lift; some have a link. */
 function FeatureCard({
   tone,
   icon,
@@ -350,6 +375,7 @@ function FeatureCard({
   body,
   preview,
   badge,
+  link,
   className = "",
 }: {
   tone: keyof typeof TONES;
@@ -358,6 +384,7 @@ function FeatureCard({
   body: string;
   preview: React.ReactNode;
   badge?: string;
+  link?: { href: string; label: string };
   className?: string;
 }) {
   const t = TONES[tone];
@@ -377,8 +404,29 @@ function FeatureCard({
             <Star className="h-3.5 w-3.5 fill-current" aria-hidden /> {badge}
           </p>
         )}
+        {link && (
+          <Link href={link.href} className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 pt-3 text-sm font-bold text-forest-700 hover:underline">
+            {link.label} <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        )}
       </div>
     </article>
+  );
+}
+
+function CategoryPanel({ exam, title, body }: { exam: "HAT" | "USAT"; title: string; body: string }) {
+  return (
+    <div className="rounded-3xl border border-forest-100 bg-linear-to-b from-forest-100 to-white p-5 shadow-card sm:p-7">
+      <h2 className="text-2xl font-extrabold text-[#0b1a3a] sm:text-3xl">{title}</h2>
+      <p className="mt-2 text-ink-soft">{body}</p>
+      <CategoryCards exam={exam} className="mt-5" />
+      <Link
+        href={exam === "HAT" ? "/hat-test" : "/usat-test"}
+        className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-bold text-forest-700 hover:underline"
+      >
+        Read the full {exam} test guide <ArrowRight className="h-4 w-4" aria-hidden />
+      </Link>
+    </div>
   );
 }
 
