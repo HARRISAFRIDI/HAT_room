@@ -103,3 +103,42 @@ async def test_overview_chart_data(admin):
     assert len(s["activity"]) == 14 and all("day" in d and "n" in d for d in s["activity"])
     assert isinstance(s["modes"], list) and isinstance(s["students_by_exam"], list)
     assert sum(e["n"] for e in s["students_by_exam"]) == s["students"]
+
+
+async def test_overview_bank_status(admin, student, question_bank):
+    """Published, draft and archived MCQs are counted separately for each test and subject."""
+    tree = (await admin.get("/admin/taxonomy")).json()
+    exam = next(e["id"] for e in tree["exams"] if e["code"] == "USAT")
+    subject = next(s["id"] for s in tree["subjects"] if s["name"] == "Physics")
+
+    async def physics() -> dict:
+        s = (await admin.get("/admin/stats")).json()
+        assert sum(r["published"] for r in s["bank_status"]) == s["published"]
+        assert sum(r["draft"] for r in s["bank_status"]) == s["drafts"]
+        return next(
+            r for r in s["bank_status"] if (r["exam_id"], r["subject_id"]) == (exam, subject)
+        )
+
+    before = await physics()
+    assert before["published"] > 0
+    for status in ("draft", "archived"):
+        r = await admin.post(
+            "/admin/questions",
+            json={
+                "exam_id": exam,
+                "subject_id": subject,
+                "stem": f"Bank status check ({status})?",
+                "option_a": "1",
+                "option_b": "2",
+                "option_c": "3",
+                "option_d": "4",
+                "correct_option": "A",
+                "status": status,
+            },
+        )
+        assert r.status_code == 201, r.text
+    after = await physics()
+    assert after["published"] == before["published"]
+    assert after["draft"] == before["draft"] + 1
+    assert after["archived"] == before["archived"] + 1
+    assert (await student.get("/admin/stats")).status_code == 403

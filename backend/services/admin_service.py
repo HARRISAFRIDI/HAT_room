@@ -84,13 +84,21 @@ async def stats(db: AsyncSession) -> dict:
     )
     row = (await db.execute(q)).one()
     t = await get_taxonomy(db)
-    by_subject = (
+    by_status = (
         await db.execute(
-            select(Question.exam_id, Question.subject_id, func.count())
-            .where(Question.status == "published")
-            .group_by(Question.exam_id, Question.subject_id)
+            select(Question.exam_id, Question.subject_id, Question.status, func.count()).group_by(
+                Question.exam_id, Question.subject_id, Question.status
+            )
         )
     ).all()
+    by_subject = [(e, s, n) for e, s, status, n in by_status if status == "published"]
+    # Every status per test and subject, for the "MCQs by test type" charts.
+    bank_status: dict[tuple[int, int], dict] = {}
+    for e, s, status, n in by_status:
+        counts = bank_status.setdefault(
+            (e, s), {"exam_id": e, "subject_id": s, "published": 0, "draft": 0, "archived": 0}
+        )
+        counts[status] = n
     # Overview charts: attempts per day (last 14 days, Pakistan time), the mode mix of the
     # last 30 days, and how many students picked each test.
     days = await db.execute(
@@ -134,6 +142,7 @@ async def stats(db: AsyncSession) -> dict:
             {"exam": t.exams[e]["code"], "subject": t.subjects[s]["name"], "count": n}
             for e, s, n in sorted(by_subject, key=lambda x: (x[0], -x[2]))
         ],
+        "bank_status": [bank_status[k] for k in sorted(bank_status)],
     }
 
 

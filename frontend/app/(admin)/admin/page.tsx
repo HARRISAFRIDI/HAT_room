@@ -17,6 +17,7 @@ import {
 
 import { LinkButton } from "@/components/ui/button";
 import { Columns, Donut, HBars } from "@/features/admin/charts";
+import { McqBreakdown, type BankStatusRow } from "@/features/admin/mcq-breakdown";
 import { FEATURE, OTHER, examColor, foldSlices, shortDay, type FeatureKey } from "@/features/admin/student-meta";
 import type { Taxonomy } from "@/features/admin/types";
 import { subjectsForExam } from "@/features/admin/types";
@@ -37,6 +38,7 @@ interface Stats {
   lesson_drafts: number;
   decks: number;
   bank: { exam: string; subject: string; count: number }[];
+  bank_status?: BankStatusRow[];
   activity?: { day: string; n: number }[];
   modes?: { feature: string; n: number }[];
   students_by_exam?: { exam: string | null; n: number }[];
@@ -208,6 +210,16 @@ export default async function AdminHome() {
           </div>
         </div>
       </section>
+
+      {s.bank_status && (
+        <McqBreakdown
+          exams={tax.exams}
+          categories={tax.categories}
+          subjects={tax.subjects}
+          blueprints={tax.blueprints}
+          rows={s.bank_status}
+        />
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
         {/* Needs attention */}
