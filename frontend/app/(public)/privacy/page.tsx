@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         <li>To sign you in and keep your progress, results and study plan.</li>
         <li>To show your dashboard, weak areas and recommendations.</li>
         <li>
-          To show the top three scorers on our home page: first name, first letter of the last name, and score. If you do
+          To show the top three scorers on our home page: first name, first letter of the last name, test category and score. If you do
           not want to appear there, email us and we will leave you out.
         </li>
         <li>To keep the service secure and working.</li>

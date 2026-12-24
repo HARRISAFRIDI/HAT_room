@@ -8,6 +8,8 @@ import { categoryPath, examPath } from "./category-links";
 
 export interface TopScorer {
   name: string;
+  /** Category of the paper they scored on, e.g. HAT-I. */
+  category?: string;
   percent: number;
 }
 
@@ -136,7 +138,10 @@ function TopScorers({ scorers }: { scorers: TopScorer[] }) {
               <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-full bg-linear-to-br text-lg font-extrabold text-[#0b1a3a]", p.medal)}>
                 {i + 1}
               </span>
-              <span className="min-w-0 flex-1 break-words font-bold text-white sm:w-full">{s.name}</span>
+              <span className="min-w-0 flex-1 break-words font-bold text-white sm:w-full">
+                {s.name}
+                {s.category && <span className="block text-sm font-semibold text-blue-50/90">{s.category}</span>}
+              </span>
               <span className={cn("tabular text-2xl font-extrabold sm:text-3xl", p.score)}>{s.percent}%</span>
             </li>
           );

@@ -92,9 +92,9 @@ async def test_top_scorers(app, student, monkeypatch):
     r = await student.get("/top-scorers")
     assert r.status_code == 200
     assert r.json() == [
-        {"name": "Ayesha K.", "percent": 97},
-        {"name": "Bilal A.", "percent": 94},
-        {"name": "Sana", "percent": 93},
+        {"name": "Ayesha K.", "category": "HAT-I", "percent": 97},
+        {"name": "Bilal A.", "category": "HAT-I", "percent": 94},
+        {"name": "Sana", "category": "HAT-I", "percent": 93},
     ]
     assert "public" in r.headers["cache-control"]
 
