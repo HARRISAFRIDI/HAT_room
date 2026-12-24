@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="7 December 2026">
+    <LegalPage title="Privacy policy" updated="25 December 2026">
       <p>
         HATroom is a free preparation platform for the HAT and USAT tests in Pakistan. This page explains what
         information we keep about you, why, and what you can ask us to do with it.
@@ -35,6 +35,10 @@ export default function PrivacyPage() {
       <ul>
         <li>To sign you in and keep your progress, results and study plan.</li>
         <li>To show your dashboard, weak areas and recommendations.</li>
+        <li>
+          To show the top three scorers on our home page: first name, first letter of the last name, and score. If you do
+          not want to appear there, email us and we will leave you out.
+        </li>
         <li>To keep the service secure and working.</li>
       </ul>
       <p>We do not sell your information, show you advertising based on it, or share it with other companies for marketing.</p>

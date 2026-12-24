@@ -1,10 +1,10 @@
-"""Public, cacheable catalog endpoints (no student data)."""
+"""Public, cacheable catalog endpoints (no student data, except the top scorers' short names)."""
 
 from fastapi import APIRouter, Response
 
 from api.dependencies import DB
-from schemas.catalog import CategoryOverview, ExamOut
-from services import catalog_service
+from schemas.catalog import CategoryOverview, ExamOut, TopScorer
+from services import catalog_service, leaderboard_service
 
 router = APIRouter(tags=["catalog"])
 
@@ -15,6 +15,12 @@ PUBLIC_CACHE = "public, max-age=60, s-maxage=60, stale-while-revalidate=300"
 async def list_exams(db: DB, response: Response):
     response.headers["Cache-Control"] = PUBLIC_CACHE
     return await catalog_service.list_exams(db)
+
+
+@router.get("/top-scorers", response_model=list[TopScorer])
+async def top_scorers(db: DB, response: Response):
+    response.headers["Cache-Control"] = PUBLIC_CACHE
+    return await leaderboard_service.top_scorers(db)
 
 
 @router.get("/categories/{code}/overview", response_model=CategoryOverview)

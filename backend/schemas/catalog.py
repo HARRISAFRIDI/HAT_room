@@ -63,3 +63,8 @@ class CategoryOverview(BaseModel):
     sections: list[SectionOut]
     mocks: list[MockBrief]
     essays: dict | None  # {argument: n, narrative: n, duration_min} for USAT
+
+
+class TopScorer(BaseModel):
+    name: str  # first name and last initial
+    percent: int

@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     # Comma-separated emails. Only these admins can make or remove other admins.
     super_admin_emails: str = ""
 
+    # Comma-separated emails of students who asked not to appear in the landing page's top scorers.
+    hidden_scorer_emails: str = ""
+
     # --- http ---
     cors_allowed_origins: str = ""  # comma separated; empty when frontend proxies same-origin
 
@@ -74,6 +77,10 @@ class Settings(BaseSettings):
     @property
     def super_admins(self) -> set[str]:
         return {e.strip().lower() for e in self.super_admin_emails.split(",") if e.strip()}
+
+    @property
+    def hidden_scorers(self) -> set[str]:
+        return {e.strip().lower() for e in self.hidden_scorer_emails.split(",") if e.strip()}
 
     def is_super_admin(self, role: str, email: str) -> bool:
         return role == "admin" and email.lower() in self.super_admins
