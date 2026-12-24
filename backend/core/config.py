@@ -41,6 +41,8 @@ class Settings(BaseSettings):
 
     # Comma-separated emails of students who asked not to appear in the landing page's top scorers.
     hidden_scorer_emails: str = ""
+    # Names to show there instead of the account name: "email=Name, email=Name".
+    scorer_display_names: str = ""
 
     # --- http ---
     cors_allowed_origins: str = ""  # comma separated; empty when frontend proxies same-origin
@@ -81,6 +83,11 @@ class Settings(BaseSettings):
     @property
     def hidden_scorers(self) -> set[str]:
         return {e.strip().lower() for e in self.hidden_scorer_emails.split(",") if e.strip()}
+
+    @property
+    def scorer_names(self) -> dict[str, str]:
+        pairs = (p.split("=", 1) for p in self.scorer_display_names.split(",") if "=" in p)
+        return {email.strip().lower(): name.strip() for email, name in pairs if name.strip()}
 
     def is_super_admin(self, role: str, email: str) -> bool:
         return role == "admin" and email.lower() in self.super_admins

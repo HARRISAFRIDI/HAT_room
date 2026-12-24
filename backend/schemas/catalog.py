@@ -66,6 +66,6 @@ class CategoryOverview(BaseModel):
 
 
 class TopScorer(BaseModel):
-    name: str  # first name and last initial
+    name: str  # first name, or last name if that is taken
     category: str  # of the paper they scored on, e.g. HAT-I
     percent: int

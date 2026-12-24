@@ -8,22 +8,22 @@ from sqlalchemy import text
 
 from core.config import get_settings
 from db.session import build_engine
-from services.leaderboard_service import public_name
+from services.leaderboard_service import single_names
 from tests.conftest import TEST_DB
 
 
 @pytest.mark.parametrize(
-    ("full", "shown"),
+    ("full", "names"),
     [
-        ("Ayesha Noor Khan", "Ayesha K."),
-        ("  Bilal  ahmed ", "Bilal A."),
-        ("Sana", "Sana"),
-        ("a@b.pk", "Student"),
-        ("", "Student"),
+        ("Ayesha Noor Khan", ["Ayesha", "Khan"]),
+        ("  Bilal  Ahmed ", ["Bilal", "Ahmed"]),
+        ("M. Irshad A.", ["Irshad", "Irshad"]),
+        ("a@b.pk", []),
+        ("", []),
     ],
 )
-def test_public_name(full, shown):
-    assert public_name(full) == shown
+def test_single_names(full, names):
+    assert single_names(full) == names
 
 
 async def test_top_scorers(app, student, monkeypatch):
@@ -44,14 +44,14 @@ async def test_top_scorers(app, student, monkeypatch):
             {"c": category},
         )
 
-        async def person(name: str, role: str = "student", active: bool = True):
+        async def person(name: str, role="student", active=True, email: str | None = None):
             uid = uuid.uuid4()
             await conn.execute(
                 text(
                     "INSERT INTO users (id, email, full_name, role, is_active)"
                     " VALUES (:i, :e, :n, :r, :a)"
                 ),
-                {"i": uid, "e": f"{name.split()[0].lower()}-{tag}@test.pk", "n": name, "r": role, "a": active},
+                {"i": uid, "e": f"{email or name.split()[0].lower()}-{tag}@test.pk", "n": name, "r": role, "a": active},
             )
             return uid
 
@@ -81,7 +81,9 @@ async def test_top_scorers(app, student, monkeypatch):
         bilal = await person("Bilal Ahmed")
         await sat(bilal, 94, mode="past_paper", mock=paper)
         await sat(bilal, 100, mode="past_paper", mock=paper, day=1)  # retake: ignored
-        await sat(await person("Sana"), 93)
+        # Same name on another account (emails differ): only the better score is listed.
+        await sat(await person("bilal  AHMED", email="other-bilal"), 93)
+        await sat(await person("Ayesha Siddiqui", email="sana"), 93)
         await sat(await person("Fourth Place"), 92)
         await sat(await person("Quiz Only"), 20, mode="quiz", count=20)
         await sat(await person("Short Paper"), 10, count=10)
@@ -92,14 +94,20 @@ async def test_top_scorers(app, student, monkeypatch):
     r = await student.get("/top-scorers")
     assert r.status_code == 200
     assert r.json() == [
-        {"name": "Ayesha K.", "category": "HAT-I", "percent": 97},
-        {"name": "Bilal A.", "category": "HAT-I", "percent": 94},
-        {"name": "Sana", "category": "HAT-I", "percent": 93},
+        {"name": "Ayesha", "category": "HAT-I", "percent": 97},
+        {"name": "Bilal", "category": "HAT-I", "percent": 94},
+        {"name": "Siddiqui", "category": "HAT-I", "percent": 93},
     ]
     assert "public" in r.headers["cache-control"]
 
     # A student who asks to be left out is skipped.
     monkeypatch.setattr(get_settings(), "hidden_scorer_emails", f"{others}, Sana-{tag}@test.pk ")
     assert [p["name"] for p in (await student.get("/top-scorers")).json()] == [
-        "Ayesha K.", "Bilal A.", "Fourth P.",
+        "Ayesha", "Bilal", "Fourth",
     ]
+
+    # A display name replaces the account name.
+    monkeypatch.setattr(
+        get_settings(), "scorer_display_names", f"bilal-{tag}@test.pk = Irshad, bad"
+    )
+    assert (await student.get("/top-scorers")).json()[1]["name"] == "Irshad"

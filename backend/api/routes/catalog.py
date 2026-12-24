@@ -1,4 +1,4 @@
-"""Public, cacheable catalog endpoints (no student data, except the top scorers' short names)."""
+"""Public, cacheable catalog endpoints (no student data, except the top scorers' names and scores)."""
 
 from fastapi import APIRouter, Response
 

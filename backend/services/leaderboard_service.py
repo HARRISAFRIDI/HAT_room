@@ -1,4 +1,4 @@
-"""Top scorers for the public landing page: a short name, category and score, nothing else."""
+"""Top scorers for the public landing page: a single name, category and score, nothing else."""
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from core.config import get_settings
 
 TOP = 3
+CANDIDATES = 50  # read a few more than needed: repeated names are skipped
 MIN_QUESTIONS = 50  # full-length papers only: a short paper is too easy to top
 
 # Each student's best full mock or past paper. A fixed paper counts on the first try only,
@@ -25,36 +26,53 @@ _TOP_SCORERS = text(
                 AND p.status = 'submitted' AND p.submitted_at < a.submitted_at)
         ORDER BY a.user_id, pct DESC, a.submitted_at
     )
-    SELECT u.full_name, c.code AS category, b.pct
+    SELECT lower(u.email) AS email, u.full_name, c.code AS category, b.pct
     FROM best b
     JOIN users u ON u.id = b.user_id
     JOIN categories c ON c.id = b.category_id
     WHERE u.is_active AND u.role = 'student' AND lower(u.email) <> ALL(:hidden)
     ORDER BY b.pct DESC, b.submitted_at
-    LIMIT :top
+    LIMIT :candidates
     """
 )
 
 
-def public_name(full_name: str) -> str:
-    """ "Ayesha Noor Khan" -> "Ayesha K.": enough for the student, not a full identity."""
-    parts = full_name.split()
-    if not parts or "@" in full_name:
-        return "Student"
-    first = parts[0][:20]
-    return f"{first} {parts[-1][0].upper()}." if len(parts) > 1 else first
+def single_names(full_name: str) -> list[str]:
+    """Names to try, in order: first name, then last name. Skips initials and emails."""
+    if "@" in full_name:
+        return []
+    parts = [p for p in full_name.split() if len(p.strip(".")) > 1]
+    return [parts[0], parts[-1]] if parts else []
 
 
 async def top_scorers(db: AsyncSession) -> list[dict]:
+    """Best first, one single name each and never the same name twice.
+
+    A second Muhammad is listed by last name; an account with the same full name as one
+    already listed is skipped, and the next student moves up.
+    """
+    settings = get_settings()
     rows = await db.execute(
         _TOP_SCORERS,
         {
-            "top": TOP,
+            "candidates": CANDIDATES,
             "min_questions": MIN_QUESTIONS,
-            "hidden": sorted(get_settings().hidden_scorers),
+            "hidden": sorted(settings.hidden_scorers),
         },
     )
-    return [
-        {"name": public_name(r.full_name), "category": r.category, "percent": round(r.pct)}
-        for r in rows
-    ]
+    top: list[dict] = []
+    people: set[str] = set()
+    shown: set[str] = set()
+    for r in rows:
+        person = " ".join(r.full_name.split()).casefold()
+        custom = settings.scorer_names.get(r.email)
+        options = [custom] if custom else single_names(r.full_name)
+        name = next((n for n in options if n.casefold() not in shown), None)
+        if name is None or person in people:
+            continue
+        people.add(person)
+        shown.add(name.casefold())
+        top.append({"name": name, "category": r.category, "percent": round(r.pct)})
+        if len(top) == TOP:
+            break
+    return top
