@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { LegalPage, contactLine } from "../legal";
+import { LegalPage } from "../legal";
 
 export const metadata: Metadata = { title: "Terms of service", description: "The terms for using HATroom, the HAT and USAT preparation website, including your account and the content on the site.", alternates: { canonical: "/terms" } };
 export const dynamic = "force-static";
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of service" updated="7 December 2026">
+    <LegalPage title="Terms of service" updated="25 December 2026">
       <p>
         These terms apply when you use HATroom, a free preparation platform for the HAT and USAT tests. By creating an
         account you agree to them.
@@ -40,7 +40,7 @@ export default function TermsPage() {
 
       <h2>Ending your account</h2>
       <p>
-        You can ask us to delete your account at any time. {contactLine()} We may suspend accounts that break these
+        You can delete your profile at any time from your Account page. We may suspend accounts that break these
         terms.
       </p>
 

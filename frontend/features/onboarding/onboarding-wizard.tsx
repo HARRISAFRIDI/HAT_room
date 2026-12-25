@@ -16,33 +16,23 @@ const EXAM_LOOK = {
   USAT: { icon: School, hue: HUES.orange },
 } as const;
 
-const GOALS = [
-  { n: 10, label: "Light", hint: "About 15 minutes a day" },
-  { n: 20, label: "Steady", hint: "About 30 minutes a day" },
-  { n: 40, label: "Serious", hint: "About 1 hour a day" },
-  { n: 60, label: "Intense", hint: "About 1.5 hours a day" },
-];
-
-const STEPS = ["Your test", "Your category", "Daily goal"];
+const STEPS = ["Your test", "Your category"];
 
 export function OnboardingWizard({
   firstName,
   exams,
   initialExam,
   initialCategory,
-  initialGoal,
 }: {
   firstName: string;
   exams: Exam[];
   initialExam: string | null;
   initialCategory: string | null;
-  initialGoal: number;
 }) {
   const router = useRouter();
   const [step, setStep] = useState(initialExam ? 1 : 0);
   const [examCode, setExamCode] = useState<string | null>(initialExam);
   const [category, setCategory] = useState<string | null>(initialCategory);
-  const [goal, setGoal] = useState(GOALS.some((g) => g.n === initialGoal) ? initialGoal : 20);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,7 +44,7 @@ export function OnboardingWizard({
     setSaving(true);
     setError(null);
     try {
-      await api("/me", { method: "PATCH", body: { preferred_category: category, daily_goal: goal } });
+      await api("/me", { method: "PATCH", body: { preferred_category: category } });
       router.replace("/dashboard");
       router.refresh();
     } catch (e) {
@@ -183,44 +173,14 @@ export function OnboardingWizard({
           </>
         )}
 
-        {step === 2 && (
-          <>
-            <h2 className="text-xl font-bold">How many questions a day?</h2>
-            <p className="mt-1 text-sm text-muted">Your dashboard tracks this goal and your study streak.</p>
-            <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4" role="radiogroup" aria-label="Daily goal">
-              {GOALS.map((g, i) => {
-                const hue = hueAt(i + 2);
-                const selected = goal === g.n;
-                return (
-                  <button
-                    key={g.n}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    onClick={() => setGoal(g.n)}
-                    className={cn(
-                      "rounded-2xl border-2 p-4 text-left transition-colors",
-                      selected ? cn("border-blue-500", hue.soft) : "border-line hover:border-blue-200",
-                    )}
-                  >
-                    <span className={cn("tabular block text-3xl font-extrabold", hue.text)}>{g.n}</span>
-                    <span className="block text-sm font-bold text-forest-950">{g.label}</span>
-                    <span className="mt-0.5 block text-xs text-muted">{g.hint}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </>
-        )}
-
         {error && <Alert className="mt-5">{error}</Alert>}
 
         <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-5">
           <Button variant="secondary" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0 || saving}>
             <ArrowLeft className="h-4 w-4" aria-hidden /> Back
           </Button>
-          {step < 2 ? (
-            <Button onClick={() => setStep((s) => s + 1)} disabled={step === 0 ? !exam : !categoryOk}>
+          {step === 0 ? (
+            <Button onClick={() => setStep((s) => s + 1)} disabled={!exam}>
               Continue <ArrowRight className="h-4 w-4" aria-hidden />
             </Button>
           ) : (

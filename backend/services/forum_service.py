@@ -246,13 +246,13 @@ async def ban(db: AsyncSession, admin: User, user_id: uuid.UUID, reason: str | N
         db.add(ForumBan(user_id=user_id, reason=(reason or "").strip()[:300] or None, banned_by=admin.id))
     removed = {"threads": 0, "posts": 0}
     if wipe:
-        removed = await _wipe(db, user_id)
+        removed = await wipe_user(db, user_id)
     audit(db, admin, "forum.ban", "user", user_id, {"reason": reason, **removed})
     await db.commit()
     return {"banned": True, **removed}
 
 
-async def _wipe(db: AsyncSession, user_id: uuid.UUID) -> dict:
+async def wipe_user(db: AsyncSession, user_id: uuid.UUID) -> dict:
     """Delete everything a user posted, keeping reply counts right."""
     per_thread = (
         await db.execute(

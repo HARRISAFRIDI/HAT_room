@@ -18,8 +18,8 @@ export default async function MorePage() {
     { href: "/past-papers", label: "Past papers", body: "Solve real papers for your category, timed like the test.", icon: FileText },
     { href: "/learn", label: "Learn", body: "Lessons with tips, tricks and worked examples.", icon: BookMarked },
     { label: "Test syllabus", body: "Topic-by-topic syllabus for your category.", icon: BookMarked, soon: true },
-    { label: "Test dates", body: "Upcoming test dates and registration deadlines.", icon: CalendarDays, soon: true },
-    { label: "Announcements", body: "News and updates from the HATroom team.", icon: Megaphone, soon: true },
+    { href: "/announcements#dates", label: "Test dates", body: "Upcoming test dates and registration deadlines.", icon: CalendarDays },
+    { href: "/announcements", label: "Announcements", body: "News and updates from the HATroom team.", icon: Megaphone },
     { label: "Guides & FAQs", body: "How the tests work, scoring, and preparation tips.", icon: HelpCircle, soon: true },
     { label: "Feedback", body: "Tell us what to improve or report a wrong question.", icon: MessageSquareHeart, soon: true },
   ];

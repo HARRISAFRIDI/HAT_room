@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { RegisterForm } from "@/features/auth/auth-forms";
+import { DeletedNotice, RegisterForm } from "@/features/auth/auth-forms";
 import { GoogleSignIn } from "@/features/auth/google-button";
 import { serverApi } from "@/lib/api/server";
 import type { Exam } from "@/lib/api/types";
@@ -20,6 +20,9 @@ export default async function RegisterPage() {
     .catch(() => undefined);
   return (
     <>
+      <Suspense>
+        <DeletedNotice />
+      </Suspense>
       <h1 className="text-3xl font-extrabold">Create your account</h1>
       <p className="mb-8 mt-2 text-muted">Free access to practice, mock tests and solutions.</p>
       <Suspense>

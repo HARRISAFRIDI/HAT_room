@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, EmailStr, Field, computed_field, field_validator
 
@@ -41,6 +42,11 @@ class ChangePasswordIn(BaseModel):
     @classmethod
     def _password(cls, v: str) -> str:
         return check_password(v)
+
+
+class DeleteAccountIn(BaseModel):
+    confirm: Literal["DELETE"]
+    password: str | None = Field(default=None, max_length=200)
 
 
 class ProfileUpdateIn(BaseModel):

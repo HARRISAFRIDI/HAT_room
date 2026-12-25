@@ -577,3 +577,26 @@ export interface ForumThreadPage {
 export interface ForumBans {
   bans: { user_id: string; name: string; email: string; reason: string | null; created_at: string }[];
 }
+
+export interface Announcement {
+  id: number;
+  kind: "news" | "test_date";
+  title: string;
+  body: string | null;
+  /** HAT or USAT; null when it is for everyone. */
+  exam: string | null;
+  test_date: string | null;
+  register_by: string | null;
+  /** Days from today in Pakistan; negative once the day has passed. */
+  days_left: number | null;
+  register_days_left: number | null;
+  link_url: string | null;
+  pinned: boolean;
+  published: boolean;
+  published_at: string | null;
+}
+
+export interface Announcements {
+  test_dates: Announcement[];
+  news: Announcement[];
+}

@@ -23,7 +23,6 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           exams={exams}
           initialExam={exams.some((e) => e.code === initialExam) ? initialExam : null}
           initialCategory={me.preferred_category}
-          initialGoal={me.daily_goal}
         />
       </div>
     </div>

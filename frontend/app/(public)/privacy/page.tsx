@@ -56,12 +56,13 @@ export default function PrivacyPage() {
       </p>
 
       <h2>How long we keep it</h2>
-      <p>We keep your account and progress while your account is open. When you ask us to delete your account, we delete it and your progress.</p>
+      <p>We keep your account and progress while your account is open. When you delete your profile, your account, progress, forum posts and payment records are deleted straight away.</p>
 
       <h2>Your choices</h2>
       <ul>
         <li>You can update your name, phone and city on your Account page at any time.</li>
-        <li>You can ask us for a copy of your data, or to delete your account. {contactLine()}</li>
+        <li>You can delete your profile and all its data yourself, at the bottom of your Account page.</li>
+        <li>You can ask us for a copy of your data. {contactLine()}</li>
         <li>You can remove HATroom&apos;s access to your Google account at any time in your Google Account settings.</li>
       </ul>
 

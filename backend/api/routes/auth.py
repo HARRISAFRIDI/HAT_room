@@ -8,13 +8,14 @@ from core.rate_limit import client_ip, enforce
 from schemas.auth import (
     AuthOut,
     ChangePasswordIn,
+    DeleteAccountIn,
     LoginIn,
     MeOut,
     ProfileUpdateIn,
     RegisterIn,
 )
 from schemas.common import OkResponse
-from services import auth_service, google_auth
+from services import account_service, auth_service, google_auth
 
 router = APIRouter(tags=["auth"])
 
@@ -115,6 +116,15 @@ async def me(user: CurrentUser, db: DB, response: Response):
 async def update_me(data: ProfileUpdateIn, user: CurrentUser, db: DB):
     user = await auth_service.update_profile(db, user, data)
     return await auth_service.me_payload(db, user)
+
+
+@router.post("/me/delete", response_model=OkResponse)
+async def delete_me(data: DeleteAccountIn, user: CurrentUser, db: DB, response: Response):
+    """Deletes the student's account and all their data. Cannot be undone."""
+    await enforce(db, f"account-delete:{user.id}", limit=10, window_sec=900)
+    await account_service.delete_account(db, user, data.password)
+    auth_service.clear_session_cookie(response)
+    return OkResponse()
 
 
 @router.post("/me/password", response_model=OkResponse)

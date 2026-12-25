@@ -1,3 +1,4 @@
+from models.announcement import Announcement
 from models.attempt import (
     Attempt,
     AttemptQuestion,
@@ -24,6 +25,7 @@ from models.taxonomy import Blueprint, Category, Exam, Section, Subject, Topic
 from models.user import User
 
 __all__ = [
+    "Announcement",
     "Card",
     "CardReview",
     "Deck",

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Award, Check, Crown, KeyRound, Lock, Repeat, Settings2, UserRound } from "lucide-react";
+import { Award, Check, Crown, KeyRound, Lock, LogOut, Repeat, Settings2, UserRound } from "lucide-react";
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card } from "@/components/ui/card";
 import { GoalForm, TrackSwitcher } from "@/features/account/account-forms";
+import { LeaveAccount } from "@/features/account/delete-account";
 import { PasswordForm, ProfileForm } from "@/features/auth/profile-forms";
 import { pageApi, requireUser, serverApi } from "@/lib/api/server";
 import type { Exam, Overview } from "@/lib/api/types";
@@ -84,6 +85,12 @@ export default async function AccountPage() {
         <Section id="password" icon={<KeyRound className="h-5 w-5" aria-hidden />} hue={HUES.rose} title={me.has_password === false ? "Set a password" : "Change password"} sub={me.has_password === false ? "Optional: log in with email too" : "Other devices will be signed out"}>
           <PasswordForm hasPassword={me.has_password !== false} />
         </Section>
+
+        {me.role !== "admin" && (
+          <Section id="leave" icon={<LogOut className="h-5 w-5" aria-hidden />} hue={HUES.rose} title="Log out or delete profile">
+            <LeaveAccount email={me.email} hasPassword={me.has_password !== false} premium={Boolean(me.is_premium)} />
+          </Section>
+        )}
       </div>
     </>
   );

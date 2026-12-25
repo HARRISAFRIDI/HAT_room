@@ -14,7 +14,7 @@ import {
   LayoutDashboard,
   LayoutGrid,
   LogOut,
-  Mail,
+  Megaphone,
   Menu,
   MessagesSquare,
   Network,
@@ -26,6 +26,7 @@ import {
   ScrollText,
   Target,
   Timer,
+  Trash2,
   Upload,
   UserRound,
   Users,
@@ -37,7 +38,6 @@ import {
 import { Logo, LogoMark } from "@/components/shared/logo";
 import { VisitTracker } from "@/features/admin/visit-tracker";
 import type { Me } from "@/lib/api/types";
-import { SUPPORT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const SIDEBAR_COOKIE = "hatroom_sidebar";
@@ -63,6 +63,7 @@ const STUDENT: Group[] = [
   {
     title: "Community",
     items: [
+      { href: "/announcements", label: "Announcements", icon: Megaphone },
       { href: "/forum", label: "Discussion Forum", icon: MessagesSquare },
       { href: "/more", label: "More", icon: LayoutGrid },
     ],
@@ -94,6 +95,7 @@ const ADMIN: Group[] = [
     title: "People",
     items: [
       { href: "/admin/students", label: "Students", icon: Users },
+      { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
       { href: "/admin/payments", label: "Payments", icon: Wallet },
       { href: "/admin/forum", label: "Forum", icon: MessagesSquare },
     ],
@@ -245,9 +247,6 @@ export function AppShell({
               collapsed={collapsed}
             />
           )}
-          {!admin && (
-            <NavItem item={{ href: `mailto:${SUPPORT_EMAIL}`, label: "Contact us", icon: Mail }} active={false} collapsed={collapsed} />
-          )}
           {me.role === "admin" && (
             <NavItem
               item={{ href: admin ? "/dashboard" : "/admin", label: admin ? "Student view" : "Admin panel", icon: admin ? UserRound : LayoutGrid }}
@@ -276,6 +275,14 @@ export function AppShell({
               <LogOut className="h-4 w-4" aria-hidden />
             </a>
           </div>
+          {me.role !== "admin" && (
+            <Link
+              href="/account#leave"
+              className={cn("flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-slate-400 hover:text-rose-300", collapsed && "md:hidden")}
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden /> Delete profile
+            </Link>
+          )}
           </div>
         </nav>
 

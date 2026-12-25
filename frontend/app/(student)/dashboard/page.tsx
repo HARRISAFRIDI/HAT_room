@@ -28,10 +28,11 @@ import {
 import { Card, CardHeader, EmptyState } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
 import { Ring } from "@/components/ui/ring";
+import { DashboardNotice } from "@/features/announcements/dashboard-notice";
 import { TaskRow } from "@/features/plans/plan-client";
 import { StartButton } from "@/features/prepare/start-button";
-import { pageApi, requireUser } from "@/lib/api/server";
-import type { HistoryItem, Overview, Page } from "@/lib/api/types";
+import { pageApi, requireUser, serverApi } from "@/lib/api/server";
+import type { Announcements, HistoryItem, Overview, Page } from "@/lib/api/types";
 import { HUES, scoreTone, type Hue } from "@/lib/palette";
 import { MODE_LABEL, cn, formatDate } from "@/lib/utils";
 
@@ -65,10 +66,12 @@ function pct(h: HistoryItem): number | null {
 }
 
 export default async function DashboardPage() {
-  const [me, ov, history] = await Promise.all([
+  const [me, ov, history, notices] = await Promise.all([
     requireUser(),
     pageApi<Overview>("/me/overview"),
     pageApi<Page<HistoryItem>>("/me/history?page_size=5"),
+    // Extra, not essential: the dashboard still opens without it.
+    serverApi<Announcements>("/me/announcements").catch((): Announcements => ({ test_dates: [], news: [] })),
   ]);
   const firstName = me.full_name.split(" ")[0] ?? "";
   const cat = ov.category;
@@ -113,11 +116,18 @@ export default async function DashboardPage() {
                 {daily.current}
                 <span className="text-base font-semibold text-blue-100"> / {daily.target}</span>
               </p>
-              <p className="text-sm text-blue-50/90">questions answered</p>
+              <p className="text-sm text-blue-50/90">
+                questions answered ·{" "}
+                <Link href="/account#preferences" className="font-semibold text-white underline underline-offset-2">
+                  Change
+                </Link>
+              </p>
             </div>
           </div>
         </div>
       </section>
+
+      <DashboardNotice data={notices} now={new Date().getTime()} />
 
       {inProgress && (
         <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-2xl border border-amber-100 bg-amber-50 p-4 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-5">

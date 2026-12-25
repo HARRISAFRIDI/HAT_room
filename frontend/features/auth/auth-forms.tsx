@@ -57,6 +57,16 @@ export function LoginForm() {
   );
 }
 
+/** Shown once, after a student deleted their profile. */
+export function DeletedNotice() {
+  if (!useSearchParams().get("deleted")) return null;
+  return (
+    <Alert tone="success" className="mb-6">
+      Your profile and all its data are deleted. You can sign up again any time as a new student.
+    </Alert>
+  );
+}
+
 export function RegisterForm({ exams = ["HAT", "USAT"] }: { exams?: string[] }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
