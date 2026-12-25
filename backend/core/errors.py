@@ -31,8 +31,8 @@ def bad_request(message: str, code: str = "bad_request", details: object | None 
     return AppError(400, code, message, details)
 
 
-def conflict(message: str, code: str = "conflict") -> AppError:
-    return AppError(409, code, message)
+def conflict(message: str, code: str = "conflict", details: object | None = None) -> AppError:
+    return AppError(409, code, message, details)
 
 
 def _body(code: str, message: str, details: object | None = None) -> dict:

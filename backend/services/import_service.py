@@ -235,6 +235,12 @@ async def _find_on_site(db: AsyncSession, valid: list[dict]) -> dict[tuple, list
     return found
 
 
+async def find_repeat(db: AsyncSession, question: dict):
+    """The question already on the site (same test and subject) that this one repeats, or None."""
+    row = {**question, "_auto": False}
+    return next(iter((await _find_on_site(db, [row])).get(_repeat_key(row), [])), None)
+
+
 async def _drop_repeats(
     db: AsyncSession, valid: list[dict], *, is_paper: bool
 ) -> tuple[list[dict], list[dict]]:

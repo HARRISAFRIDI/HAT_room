@@ -270,6 +270,37 @@ async def test_curated_mock(admin, student, question_bank):
     assert r.status_code == 201
 
 
+async def test_adding_a_question_by_hand_refuses_a_repeat(admin):
+    tax = (await admin.get("/admin/taxonomy")).json()
+    body = {
+        "exam_id": tax["exams"][0]["id"],
+        "subject_id": tax["subjects"][0]["id"],
+        "stem": "Added by hand twice?",
+        "option_a": "one",
+        "option_b": "two",
+        "option_c": "three",
+        "option_d": "four",
+        "correct_option": "A",
+    }
+    first = await admin.post("/admin/questions", json=body)
+    assert first.status_code == 201
+    qid = first.json()["id"]
+    # Same question with other capitals, spaces, option order and wrong options.
+    again = {**body, "stem": " added by  HAND twice?", "option_a": "nine", "option_b": "One", "correct_option": "B"}
+    r = await admin.post("/admin/questions", json=again)
+    assert r.status_code == 409
+    assert r.json()["error"]["code"] == "question_exists"
+    assert r.json()["error"]["details"] == {"id": qid}
+    # Another right answer or another subject is a different question; editing still works.
+    assert (await admin.post("/admin/questions", json={**body, "correct_option": "B"})).status_code == 201
+    other = {**body, "subject_id": tax["subjects"][1]["id"]}
+    assert (await admin.post("/admin/questions", json=other)).status_code == 201
+    assert (await admin.patch(f"/admin/questions/{qid}", json=body)).status_code == 200
+    # Once the first is deleted, it can be added again.
+    assert (await admin.delete(f"/admin/questions/{qid}")).json()["deleted"] is True
+    assert (await admin.post("/admin/questions", json=body)).status_code == 201
+
+
 async def test_admin_delete_question(admin):
     tax = (await admin.get("/admin/taxonomy")).json()
     body = {

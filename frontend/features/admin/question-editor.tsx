@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Alert, Card, CardHeader } from "@/components/ui/card";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
-import { api, errorMessage } from "@/lib/api/client";
+import { ApiError, api, errorMessage } from "@/lib/api/client";
 import { OPTIONS, type Option } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +40,8 @@ export function QuestionEditor({ taxonomy, question }: { taxonomy: Taxonomy; que
     question ? { ...question } : { ...EMPTY, exam_id: taxonomy.exams[0]?.id ?? 0 },
   );
   const [error, setError] = useState<string | null>(null);
+  /** The question already on the site that this new one repeats. */
+  const [repeatOf, setRepeatOf] = useState<number | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -53,10 +56,12 @@ export function QuestionEditor({ taxonomy, question }: { taxonomy: Taxonomy; que
     e.preventDefault();
     if (!q.subject_id) {
       setError("Please choose a subject.");
+      setRepeatOf(null);
       return;
     }
     setSaving(true);
     setError(null);
+    setRepeatOf(null);
     setSaved(null);
     const body = {
       ...q,
@@ -79,6 +84,7 @@ export function QuestionEditor({ taxonomy, question }: { taxonomy: Taxonomy; que
       }
     } catch (err) {
       setError(errorMessage(err));
+      if (err instanceof ApiError && err.code === "question_exists") setRepeatOf((err.details as { id: number }).id);
     } finally {
       setSaving(false);
     }
@@ -228,7 +234,19 @@ export function QuestionEditor({ taxonomy, question }: { taxonomy: Taxonomy; que
               <option value="archived">Archived</option>
             </Select>
           </div>
-          {error && <Alert>{error}</Alert>}
+          {error && (
+            <Alert>
+              {error}
+              {repeatOf && (
+                <>
+                  {" "}
+                  <Link href={`/admin/questions/${repeatOf}`} target="_blank" className="font-semibold underline">
+                    Open question {repeatOf}
+                  </Link>
+                </>
+              )}
+            </Alert>
+          )}
           {saved && <Alert tone="success">{saved}</Alert>}
           <div className="flex flex-wrap gap-2">
             <Button type="submit" loading={saving}>

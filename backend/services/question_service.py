@@ -3,9 +3,10 @@ from datetime import UTC, datetime
 from sqlalchemy import delete, exists, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from core.errors import bad_request, not_found
+from core.errors import bad_request, conflict, not_found
 from models import Bookmark, MockTest, MockTestQuestion, Question, User
 from schemas.admin import BulkStatusIn, PublishDraftsIn, QuestionIn, QuestionPatch
+from services import import_service
 from services.audit import audit
 from services.taxonomy import get_taxonomy
 
@@ -102,6 +103,13 @@ async def get_question(db: AsyncSession, question_id: int) -> Question:
 
 async def create_question(db: AsyncSession, admin: User, data: QuestionIn) -> Question:
     await _validate_refs(db, data.exam_id, data.subject_id, data.topic_id)
+    same = await import_service.find_repeat(db, data.model_dump())
+    if same:
+        raise conflict(
+            f"This question is already on the site (question {same['id']}, {same['status']}), so it was not added.",
+            "question_exists",
+            {"id": same["id"]},
+        )
     q = Question(**data.model_dump(), created_by=admin.id)
     if q.status == "published":
         q.published_at, q.verified_by = datetime.now(UTC), admin.id
