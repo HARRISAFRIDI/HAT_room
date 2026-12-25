@@ -1,9 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ChevronDown } from "lucide-react";
 
 import { LinkButton } from "@/components/ui/button";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+import { PageBackdrop } from "./glass";
 
 export interface Faq {
   q: string;
@@ -46,6 +49,7 @@ export function GuidePage({
   faqs,
   other,
   crumbs = [],
+  glass = false,
   children,
 }: {
   path: string;
@@ -57,12 +61,15 @@ export function GuidePage({
   other: { href: string; label: string };
   /** Pages between the home page and this one, for the breadcrumb. */
   crumbs?: Crumb[];
+  /** Navy page with glass cards, like the home page, instead of the light background. */
+  glass?: boolean;
   children: ReactNode;
 }) {
   return (
-    <>
+    <div data-glass={glass || undefined} className={cn("group/page", glass && "relative isolate overflow-hidden bg-[#0b1a3a]")}>
+      {glass && <PageBackdrop />}
       <JsonLd path={path} title={title} faqs={faqs} crumbs={crumbs} />
-      <section className="bg-[#0b1a3a] text-white">
+      <section className={cn("text-white", !glass && "bg-[#0b1a3a]")}>
         <div className="container-page py-14 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-blue-100/80">
             <Link href="/" className="hover:text-white">
@@ -102,20 +109,21 @@ export function GuidePage({
         </div>
       </section>
 
-      <div className="container-page max-w-4xl space-y-12 py-14">
+      <div className={cn("container-page space-y-12 py-14", glass ? "pt-4 md:space-y-16" : "max-w-4xl")}>
         {children}
 
         <section aria-labelledby="faq">
-          <h2 id="faq" className="text-2xl font-extrabold text-[#0b1a3a] sm:text-3xl">
+          <h2 id="faq" className="text-2xl font-extrabold text-[#0b1a3a] group-data-glass/page:text-white sm:text-3xl">
             Questions students ask
           </h2>
-          <div className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          <div className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white group-data-glass/page:divide-white/15 group-data-glass/page:border-white/20 group-data-glass/page:bg-white/10">
             {faqs.map((f) => (
               <details key={f.q} className="group px-5 py-4">
-                <summary className="cursor-pointer list-none font-bold text-[#0b1a3a] marker:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#0b1a3a] marker:hidden group-data-glass/page:text-white [&::-webkit-details-marker]:hidden">
                   {f.q}
+                  <ChevronDown className="h-5 w-5 shrink-0 opacity-70 transition-transform group-open:rotate-180" aria-hidden />
                 </summary>
-                <p className="mt-2 leading-relaxed text-slate-600">{f.a}</p>
+                <p className="mt-2 max-w-3xl leading-relaxed text-slate-600 group-data-glass/page:text-blue-50/90">{f.a}</p>
               </details>
             ))}
           </div>
@@ -134,7 +142,7 @@ export function GuidePage({
           </Link>
         </section>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -142,10 +150,10 @@ export function GuidePage({
 export function GuideSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id}>
-      <h2 id={id} className="text-2xl font-extrabold text-[#0b1a3a] sm:text-3xl">
+      <h2 id={id} className="text-2xl font-extrabold text-[#0b1a3a] group-data-glass/page:text-white sm:text-3xl">
         {title}
       </h2>
-      <div className="mt-4 space-y-4 leading-relaxed text-slate-700">{children}</div>
+      <div className="mt-4 space-y-4 leading-relaxed text-slate-700 group-data-glass/page:text-blue-50/90">{children}</div>
     </section>
   );
 }

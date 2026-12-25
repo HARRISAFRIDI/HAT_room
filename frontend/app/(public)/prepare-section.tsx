@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Trophy } from "lucide-react";
 
-import { guidesFor } from "@/lib/category-guides";
 import { cn } from "@/lib/utils";
 
-import { categoryPath, examPath } from "./category-links";
+import { examPath } from "./category-links";
+import { EXAM_TONE, GLASS, GLASS_CARD, GlassCategories } from "./glass";
 
 export interface TopScorer {
   name: string;
@@ -13,27 +13,19 @@ export interface TopScorer {
   percent: number;
 }
 
-// Frosted panel: see-through white, a bright top edge and a soft shadow. Only the big
-// panels blur what is behind them; blurring every card would make phones stutter.
-const GLASS =
-  "relative rounded-[2rem] bg-linear-to-br from-white/[0.16] to-white/[0.05] ring-1 ring-inset ring-white/20 backdrop-blur-xl shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_30px_60px_-30px_rgb(0_0_0/0.8)]";
+// Only the big panels blur what is behind them; blurring every card would make phones stutter.
+const PANEL = cn(GLASS, "backdrop-blur-xl");
 
 const EXAMS = [
   {
     exam: "HAT",
     title: "HAT Preparation",
     body: "For MS, MPhil and PhD admission. Pick your category for its syllabus, weightage and tips.",
-    accent: "text-amber-300",
-    hover: "hover:ring-amber-300/70",
-    bars: ["bg-amber-300", "bg-orange-400", "bg-rose-400"],
   },
   {
     exam: "USAT",
     title: "USAT Preparation",
     body: "For BS admission. Pick the category that matches your FSc, ICS, ICom or FA subjects.",
-    accent: "text-cyan-300",
-    hover: "hover:ring-cyan-300/70",
-    bars: ["bg-cyan-300", "bg-sky-400", "bg-indigo-400"],
   },
 ] as const;
 
@@ -45,46 +37,12 @@ export function PrepareSection({ scorers }: { scorers: TopScorer[] }) {
       <div className="container-page space-y-6">
         <div className="grid gap-6 lg:grid-cols-2">
           {EXAMS.map((e) => (
-            <div key={e.exam} className={cn(GLASS, "flex flex-col p-4 sm:p-7")}>
+            <div key={e.exam} className={cn(PANEL, "flex flex-col p-4 sm:p-7")}>
               <h2 className="px-1 text-2xl font-extrabold text-white sm:text-3xl">{e.title}</h2>
               <p className="mt-2 px-1 text-blue-50/90">{e.body}</p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {guidesFor(e.exam).map((g, i, all) => {
-                  const sections = g.exam === "HAT" ? g.sections : g.sections.slice(2);
-                  return (
-                    <li key={g.slug} className={cn(all.length % 2 === 1 && i === all.length - 1 && "sm:col-span-2")}>
-                      <Link
-                        href={categoryPath(g)}
-                        className={cn(
-                          "group flex h-full flex-col rounded-2xl bg-white/10 p-4 ring-1 ring-inset ring-white/15 transition-[background-color,box-shadow] duration-200 hover:bg-white/[0.17]",
-                          e.hover,
-                        )}
-                      >
-                        <span className="flex items-center justify-between gap-2">
-                          <span className={cn("text-xl font-extrabold tracking-tight", e.accent)}>{g.code}</span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-white/70 transition-transform group-hover:translate-x-1" aria-hidden />
-                        </span>{" "}
-                        <span className="mb-3 font-semibold text-white">{g.name.replace(/^.*\((.*)\)$/, "$1")}</span>{" "}
-                        {/* How the marks split, drawn to scale */}
-                        <span className="mt-auto flex h-1.5 gap-1" aria-hidden>
-                          {sections.map((s, n) => (
-                            <span key={s.name} className={cn("rounded-full", e.bars[n])} style={{ flexGrow: s.mcqs }} />
-                          ))}
-                        </span>
-                        <span className="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-blue-50/90">
-                          {sections.map((s) => (
-                            <span key={s.name} className="tabular whitespace-nowrap">
-                              {s.name.replace(/ Reasoning.*/, "")} <b className="text-white">{s.mcqs}</b>{" "}
-                            </span>
-                          ))}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+              <GlassCategories exam={e.exam} className="mt-6" />
               <div className="mt-auto px-1 pt-4">
-                <Link href={examPath(e.exam)} className={cn("inline-flex min-h-11 items-center gap-1.5 font-bold hover:underline", e.accent)}>
+                <Link href={examPath(e.exam)} className={cn("inline-flex min-h-11 items-center gap-1.5 font-bold hover:underline", EXAM_TONE[e.exam].accent)}>
                   Read the full {e.exam} test guide <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
@@ -116,7 +74,7 @@ const PLACES = [
 
 function TopScorers({ scorers }: { scorers: TopScorer[] }) {
   return (
-    <div className={cn(GLASS, "grid gap-6 p-5 sm:p-7 lg:grid-cols-[0.8fr_1.6fr] lg:items-center")}>
+    <div className={cn(PANEL, "grid gap-6 p-5 sm:p-7 lg:grid-cols-[0.8fr_1.6fr] lg:items-center")}>
       <div className="px-1">
         <h2 className="flex items-center gap-3 text-2xl font-extrabold text-white sm:text-3xl">
           <Trophy className="h-7 w-7 shrink-0 text-amber-300" aria-hidden /> Top 3 scorers
@@ -130,7 +88,8 @@ function TopScorers({ scorers }: { scorers: TopScorer[] }) {
             <li
               key={i}
               className={cn(
-                "flex items-center gap-4 rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-inset ring-white/15 sm:flex-col sm:gap-2 sm:text-center",
+                "flex items-center gap-4 px-4 py-3 sm:flex-col sm:gap-2 sm:text-center",
+                GLASS_CARD,
                 p.order,
                 p.height,
               )}

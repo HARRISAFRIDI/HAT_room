@@ -3,11 +3,12 @@ import Link from "next/link";
 import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 
 import { LinkButton } from "@/components/ui/button";
-import { guidesFor } from "@/lib/category-guides";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL, SUPPORT_PHONE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 import { examPath } from "../category-links";
 import { FEATURES } from "../feature-parts";
+import { EXAM_TONE, GLASS, GLASS_CARD, GLASS_LINK, GlassCategories, GlassLink, PageBackdrop } from "../glass";
 
 export const dynamic = "force-static";
 
@@ -57,14 +58,15 @@ const TESTS = [
 
 const PHONE_LABEL = SUPPORT_PHONE.replace(/^(\+92)(\d{3})(\d+)$/, "$1 $2 $3");
 
-const h2 = "text-2xl font-extrabold text-[#0b1a3a] sm:text-3xl";
+const h2 = "text-2xl font-extrabold text-white sm:text-3xl";
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="relative isolate overflow-hidden bg-[#0b1a3a] text-white">
+      <PageBackdrop />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
 
-      <section className="bg-[#0b1a3a] text-white">
+      <section>
         <div className="container-page py-14 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-blue-100/80">
             <Link href="/" className="hover:text-white">
@@ -93,12 +95,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="container-page space-y-16 py-14 md:space-y-20 md:py-20">
-        <section aria-labelledby="why" className="grid gap-5 md:grid-cols-[1fr_1.6fr] md:gap-12">
+      <div className="container-page space-y-14 pb-16 pt-4 md:space-y-20 md:pb-24">
+        <section aria-labelledby="why" className={cn(GLASS, "grid gap-5 p-6 sm:p-10 md:grid-cols-[1fr_1.6fr] md:gap-12")}>
           <h2 id="why" className={h2}>
             Why we started HATroom
           </h2>
-          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-slate-700">
+          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-blue-50/90">
             <p>
               Many students struggle to pass HAT and USAT because good practice material is hard to find or costs too much. We
               started HATroom to give them free resources to prepare with, in one organised place.
@@ -106,7 +108,7 @@ export default function AboutPage() {
             <p>
               You can begin with a free account. An optional Premium plan opens every past paper and lesson.
             </p>
-            <p className="font-semibold text-[#0b1a3a]">The HATroom team</p>
+            <p className="font-semibold text-amber-300">The HATroom team</p>
           </div>
         </section>
 
@@ -114,21 +116,21 @@ export default function AboutPage() {
           <h2 id="checks" className={h2}>
             How we check our questions
           </h2>
-          <div className="mt-6 grid overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid-cols-2">
+          <div className={cn(GLASS, "mt-6 grid overflow-hidden md:grid-cols-2")}>
             <div className="p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-[#0b1a3a]">USAT questions</h3>
-              <p className="mt-2 leading-relaxed text-slate-700">
+              <h3 className="text-xl font-bold text-cyan-300">USAT questions</h3>
+              <p className="mt-2 leading-relaxed text-blue-50/90">
                 Checked against Class 10 to 12 textbooks and well-known preparation books.
               </p>
             </div>
-            <div className="border-t border-slate-200 p-6 sm:p-8 md:border-l md:border-t-0">
-              <h3 className="text-xl font-bold text-[#0b1a3a]">HAT questions</h3>
-              <p className="mt-2 leading-relaxed text-slate-700">
+            <div className="border-t border-white/15 p-6 sm:p-8 md:border-l md:border-t-0">
+              <h3 className="text-xl font-bold text-amber-300">HAT questions</h3>
+              <p className="mt-2 leading-relaxed text-blue-50/90">
                 Checked against several preparation books and online sources.
               </p>
             </div>
-            <p className="border-t border-slate-200 bg-forest-50 px-6 py-4 leading-relaxed text-slate-700 sm:px-8 md:col-span-2">
-              Found a mistake? <a href="#contact" className="font-semibold text-blue-700 underline">Tell us</a> and we will
+            <p className="border-t border-white/15 bg-white/10 px-6 py-4 leading-relaxed text-blue-50 sm:px-8 md:col-span-2">
+              Found a mistake? <a href="#contact" className="font-semibold text-white underline underline-offset-4">Tell us</a> and we will
               correct it.
             </p>
           </div>
@@ -138,16 +140,10 @@ export default function AboutPage() {
           <h2 id="offer" className={h2}>
             What you can do here
           </h2>
-          <ul className="mt-6 grid gap-x-10 border-t border-slate-200 md:grid-cols-2">
+          <ul className="mt-6 grid gap-3 md:grid-cols-2">
             {FEATURES.map((f) => (
-              <li key={f.href} className="border-b border-slate-200">
-                <Link href={f.href} className="group flex items-center justify-between gap-4 py-5">
-                  <span>
-                    <span className="block text-lg font-bold text-[#0b1a3a] group-hover:text-blue-700">{f.label}</span>
-                    <span className="mt-1 block text-slate-600">{f.body}</span>
-                  </span>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-forest-700 transition-transform group-hover:translate-x-1" aria-hidden />
-                </Link>
+              <li key={f.href}>
+                <GlassLink href={f.href} title={f.label} body={f.body} />
               </li>
             ))}
           </ul>
@@ -157,23 +153,19 @@ export default function AboutPage() {
           <h2 id="tests" className={h2}>
             The tests we cover
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="mt-6 grid gap-5 lg:grid-cols-2">
             {TESTS.map((t) => (
-              <div key={t.exam} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-                <h3 className="text-xl font-bold text-[#0b1a3a]">{t.exam}</h3>
-                <p className="mt-2 text-slate-700">{t.body}</p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
-                  {guidesFor(t.exam)
-                    .map((g) => g.code)
-                    .join(", ")}
-                </p>
-                <Link href={examPath(t.exam)} className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-bold text-blue-700 hover:underline">
+              <div key={t.exam} className={cn(GLASS, "p-5 sm:p-7")}>
+                <h3 className={cn("text-2xl font-extrabold", EXAM_TONE[t.exam].accent)}>{t.exam}</h3>
+                <p className="mt-1 text-blue-50/90">{t.body}</p>
+                <GlassCategories exam={t.exam} className="mt-5" />
+                <Link href={examPath(t.exam)} className={cn("mt-4 inline-flex min-h-11 items-center gap-1.5 font-bold hover:underline", EXAM_TONE[t.exam].accent)}>
                   Read the {t.exam} test guide <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
             ))}
           </div>
-          <p className="mt-5 max-w-3xl leading-relaxed text-slate-700">
+          <p className="mt-5 max-w-3xl leading-relaxed text-blue-50/90">
             HATroom is independent. We are not affiliated with or endorsed by HEC, and we do not register students for the
             tests. For official dates, results and registration, always use HEC&apos;s own website.
           </p>
@@ -183,7 +175,7 @@ export default function AboutPage() {
           <h2 id="contact-title" className={h2}>
             Contact us
           </h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-slate-700">
+          <p className="mt-3 max-w-2xl leading-relaxed text-blue-50/90">
             Ask about your account or a payment, report a wrong answer, or suggest what we should add next.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -193,7 +185,7 @@ export default function AboutPage() {
           </div>
         </section>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -201,12 +193,12 @@ function ContactLink({ href, icon: Icon, label, value }: { href: string; icon: t
   return (
     <a
       href={href}
-      className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-forest-600 hover:bg-forest-50"
+      className={cn("flex items-center gap-4 p-5", GLASS_CARD, GLASS_LINK, EXAM_TONE.HAT.hover)}
     >
-      <Icon className="h-6 w-6 shrink-0 text-forest-700" aria-hidden />
+      <Icon className="h-6 w-6 shrink-0 text-amber-300" aria-hidden />
       <span className="min-w-0">
-        <span className="block text-sm text-slate-600">{label}</span>
-        <span className="block break-words font-bold text-[#0b1a3a]">{value}</span>
+        <span className="block text-sm text-blue-50/90">{label}</span>
+        <span className="block break-words font-bold text-white">{value}</span>
       </span>
     </a>
   );

@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Atom, BookOpenText, Calculator, GraduationCap, PenLine, ScrollText, Target, Timer } from "lucide-react";
 
-import { CATEGORY_GUIDES } from "@/lib/category-guides";
-
-import { USAT } from "@/lib/exam-data";
-
+import { EXAM_TONE, GlassCategories, GlassInfo, GlassLink, InlineLink } from "../glass";
 import { GuidePage, GuideSection, type Faq } from "../guide";
 
 export const dynamic = "force-static";
 
-const guideFor = (code: string) => CATEGORY_GUIDES.find((g) => g.code === code)?.slug ?? "";
+const { accent, hover } = EXAM_TONE.USAT;
 
 const TITLE = "USAT Test 2027: Pattern, Categories, Past Papers and Mock Tests";
 const DESCRIPTION =
@@ -44,6 +41,7 @@ const FAQS: Faq[] = [
 export default function UsatTestPage() {
   return (
     <GuidePage
+      glass
       path="/usat-test"
       eyebrow="USAT test"
       title="USAT test preparation: pattern, categories and free mock tests"
@@ -54,63 +52,55 @@ export default function UsatTestPage() {
     >
       <GuideSection id="pattern" title="USAT paper pattern">
         <p>
-          The USAT has <b>75 MCQs in 100 minutes</b>, then <b>2 essays in 40 minutes</b>. The MCQs test Verbal
-          Reasoning (English), Quantitative Reasoning (maths) and the subjects of your category, from your
-          intermediate or A-level syllabus. The essays check how clearly you write in English.
+          The USAT has <b className="text-white">75 MCQs in 100 minutes</b>, then <b className="text-white">2 essays in 40 minutes</b>.
         </p>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <GlassInfo icon={BookOpenText} title="Verbal Reasoning" accent={accent}>
+            English: 20 MCQs in every category.
+          </GlassInfo>
+          <GlassInfo icon={Calculator} title="Quantitative Reasoning" accent={accent}>
+            Maths: 25 MCQs in every category.
+          </GlassInfo>
+          <GlassInfo icon={Atom} title="Your subjects" accent={accent}>
+            30 MCQs from your intermediate or A-level syllabus.
+          </GlassInfo>
+          <GlassInfo icon={PenLine} title="Two essays" accent={accent}>
+            They check how clearly you write in English.
+          </GlassInfo>
+        </ul>
       </GuideSection>
 
       <GuideSection id="categories" title="USAT categories and subjects">
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-          <table className="w-full min-w-[30rem] text-left text-sm">
-            <thead className="bg-slate-50 text-slate-600">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Category
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Subject MCQs
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {USAT.categories.map((c) => (
-                <tr key={c.code} className="border-t border-slate-100">
-                  <th scope="row" className="px-4 py-3 font-bold text-[#0b1a3a]">
-                    <Link href={`/usat-test/${guideFor(c.code)}`} className="text-blue-700 underline-offset-2 hover:underline">
-                      {c.code}
-                    </Link>
-                  </th>
-                  <td className="px-4 py-3">{c.subjects}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <p>These are the 30 subject MCQs of each category.</p>
+        <GlassCategories exam="USAT" className="lg:grid-cols-3" />
       </GuideSection>
 
       <GuideSection id="prepare" title="How to prepare for USAT on HATroom">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>
-            <Link href="/past-papers" className="font-semibold text-blue-700 underline">Solve USAT past papers</Link> for your category to learn the level of the questions.
-          </li>
-          <li>
-            <b>Practise subject by subject</b>, for example Physics or Biology, and read the solution after each answer.
-          </li>
-          <li>
-            <Link href="/mock-tests" className="font-semibold text-blue-700 underline">Sit full USAT mock tests</Link> with the real timer, including the essay part.
-          </li>
-          <li>
-            <b>Learn with short lessons</b> and flashcards, then revise your wrong answers in the Mistake Notebook.
-          </li>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          <GlassInfo icon={ScrollText} title="Solve USAT past papers" accent={accent}>
+            Do the papers for your category to learn the level of the questions.{" "}
+            <InlineLink href="/past-papers">About past papers</InlineLink>
+          </GlassInfo>
+          <GlassInfo icon={Timer} title="Sit full USAT mock tests" accent={accent}>
+            Use the real timer, including the essay part.{" "}
+            <InlineLink href="/mock-tests">How mock tests work</InlineLink>
+          </GlassInfo>
+          <GlassInfo icon={Target} title="Practise subject by subject" accent={accent}>
+            For example Physics or Biology, and read the solution after each answer.
+          </GlassInfo>
+          <GlassInfo icon={GraduationCap} title="Learn with short lessons" accent={accent}>
+            Add flashcards, then revise your wrong answers in the Mistake Notebook.
+          </GlassInfo>
         </ul>
       </GuideSection>
+
       <GuideSection id="more" title="More guides">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="grid gap-3 sm:grid-cols-2">
           <li>
-            <Link href="/usat-registration" className="font-semibold text-blue-700 underline">
-              How to register for USAT
-            </Link>
+            <GlassLink href="/usat-registration" title="How to register for USAT" body="Apply on the HEC portal, pay the fee and get your slip." hover={hover} />
+          </li>
+          <li>
+            <GlassLink href="/hat-test" title="HAT test guide" body="For MS, MPhil and PhD admission." hover={hover} />
           </li>
         </ul>
       </GuideSection>

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-
-import { CATEGORY_GUIDES } from "@/lib/category-guides";
+import { BookOpenText, Brain, Calculator, CalendarCheck, CheckCheck, ScrollText, Target, Timer } from "lucide-react";
 
 import { HAT } from "@/lib/exam-data";
 
+import { EXAM_TONE, GlassCategories, GlassInfo, GlassLink, InlineLink } from "../glass";
 import { GuidePage, GuideSection, type Faq } from "../guide";
 
 export const dynamic = "force-static";
 
-const guideFor = (code: string) => CATEGORY_GUIDES.find((g) => g.code === code)?.slug ?? "";
+const { accent, hover } = EXAM_TONE.HAT;
+const DISCIPLINES = Object.fromEntries(HAT.categories.map((c) => [c.code, c.disciplines]));
 
 const TITLE = "HAT Test 2027: Pattern, Categories, Past Papers and Mock Tests";
 const DESCRIPTION =
@@ -48,6 +48,7 @@ const FAQS: Faq[] = [
 export default function HatTestPage() {
   return (
     <GuidePage
+      glass
       path="/hat-test"
       eyebrow="HAT test"
       title="HAT test preparation: pattern, categories and free mock tests"
@@ -58,77 +59,55 @@ export default function HatTestPage() {
     >
       <GuideSection id="pattern" title="HAT paper pattern">
         <p>
-          Every HAT paper has <b>100 MCQs</b> and lasts <b>120 minutes</b>. It tests three skills:{" "}
-          <b>Verbal Reasoning</b> (English vocabulary, analogies, sentence completion and reading comprehension),{" "}
-          <b>Analytical Reasoning</b> (arguments, logic puzzles and seating or ordering problems) and{" "}
-          <b>Quantitative Reasoning</b> (arithmetic, algebra, geometry and data). How many questions come from each
-          section depends on your category.
+          Every HAT paper has <b className="text-white">100 MCQs</b> and lasts <b className="text-white">120 minutes</b>. It tests three skills:
         </p>
+        <ul className="grid gap-3 md:grid-cols-3">
+          <GlassInfo icon={BookOpenText} title="Verbal Reasoning" accent={accent}>
+            English vocabulary, analogies, sentence completion and reading comprehension.
+          </GlassInfo>
+          <GlassInfo icon={Brain} title="Analytical Reasoning" accent={accent}>
+            Arguments, logic puzzles and seating or ordering problems.
+          </GlassInfo>
+          <GlassInfo icon={Calculator} title="Quantitative Reasoning" accent={accent}>
+            Arithmetic, algebra, geometry and data.
+          </GlassInfo>
+        </ul>
+        <p>How many questions come from each section depends on your category.</p>
       </GuideSection>
 
       <GuideSection id="categories" title="HAT categories and section weightage">
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-          <table className="w-full min-w-[36rem] text-left text-sm">
-            <thead className="bg-slate-50 text-slate-600">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Category
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Disciplines
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Verbal / Analytical / Quantitative
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {HAT.categories.map((c) => (
-                <tr key={c.code} className="border-t border-slate-100">
-                  <th scope="row" className="px-4 py-3 font-bold text-[#0b1a3a]">
-                    <Link href={`/hat-test/${guideFor(c.code)}`} className="text-blue-700 underline-offset-2 hover:underline">
-                      {c.code}
-                    </Link>
-                  </th>
-                  <td className="px-4 py-3">{c.disciplines}</td>
-                  <td className="tabular px-4 py-3 font-semibold">{c.split.map((n) => `${n}%`).join(" / ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <GlassCategories exam="HAT" details={DISCIPLINES} className="lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3" />
       </GuideSection>
 
       <GuideSection id="prepare" title="How to prepare for HAT on HATroom">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>
-            <Link href="/past-papers" className="font-semibold text-blue-700 underline">Solve HAT past papers</Link> to see the real style of questions in Verbal, Analytical and Quantitative.
-          </li>
-          <li>
-            <b>Practise one section at a time</b>, for example only Analytical Reasoning, until your accuracy improves.
-          </li>
-          <li>
-            <Link href="/mock-tests" className="font-semibold text-blue-700 underline">Sit full HAT mock tests</Link> with the 120-minute timer and the weightage of your category.
-          </li>
-          <li>
-            <b>Read the worked solution</b> for every question, and revise your wrong answers in the Mistake Notebook.
-          </li>
-          <li>
-            <b>Follow a study plan</b> up to your test date, with lessons and flashcards for vocabulary and formulas.
-          </li>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <GlassInfo icon={ScrollText} title="Solve HAT past papers" accent={accent} className="lg:col-span-3">
+            See the real style of questions in Verbal, Analytical and Quantitative.{" "}
+            <InlineLink href="/past-papers">About past papers</InlineLink>
+          </GlassInfo>
+          <GlassInfo icon={Timer} title="Sit full HAT mock tests" accent={accent} className="lg:col-span-3">
+            Use the 120-minute timer and the weightage of your category.{" "}
+            <InlineLink href="/mock-tests">How mock tests work</InlineLink>
+          </GlassInfo>
+          <GlassInfo icon={Target} title="Practise one section at a time" accent={accent} className="lg:col-span-2">
+            For example only Analytical Reasoning, until your accuracy improves.
+          </GlassInfo>
+          <GlassInfo icon={CheckCheck} title="Read the worked solution" accent={accent} className="lg:col-span-2">
+            Do this for every question, and revise your wrong answers in the Mistake Notebook.
+          </GlassInfo>
+          <GlassInfo icon={CalendarCheck} title="Follow a study plan" accent={accent} className="sm:col-span-2">
+            Work up to your test date, with lessons and flashcards for vocabulary and formulas.
+          </GlassInfo>
         </ul>
       </GuideSection>
+
       <GuideSection id="more" title="More guides">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="grid gap-3 sm:grid-cols-2">
           <li>
-            <Link href="/hat-passing-marks" className="font-semibold text-blue-700 underline">
-              HAT passing marks
-            </Link>
+            <GlassLink href="/hat-passing-marks" title="HAT passing marks" body="The minimum score and how long it stays valid." hover={hover} />
           </li>
           <li>
-            <Link href="/hat-vs-gat" className="font-semibold text-blue-700 underline">
-              HAT vs GAT
-            </Link>
+            <GlassLink href="/hat-vs-gat" title="HAT vs GAT" body="How the HEC and NTS tests compare." hover={hover} />
           </li>
         </ul>
       </GuideSection>
