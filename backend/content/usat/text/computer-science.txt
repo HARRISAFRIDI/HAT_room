@@ -1,0 +1,175 @@
+= Computer fundamentals: parts, memory and software | Hardware, memory types, generations and the difference between kinds of software.
++ The CPU and its helpers
+c The CPU fetches an instruction, decodes it and then executes it.
+- **Control unit**: directs all parts
+- **ALU**: calculates and compares
+- **Registers**: smallest and fastest storage
+- **Cache**: fast memory between CPU and RAM
+q Which part decides whether 7 is greater than 5? => The ALU, because comparing is a logical operation.
+r Speed order: registers, cache, RAM, disk.
++ Memory and storage units
+c RAM is temporary; ROM keeps its contents when the power is off.
+f 1 KB = 1,024 bytes      1 MB = 1,024 KB      1 GB = 1,024 MB      1 byte = 8 bits
+- **EPROM** is erased by ultraviolet light, **EEPROM** and **flash** electrically
+- **Virtual memory** uses disk space as extra main memory
+q How many bytes are there in 4 KB? => 4 × 1,024 = 4,096 bytes.
+x Calling ROM "volatile". RAM is volatile; ROM is not.
+a RAM is like your study table and the hard disk is like the cupboard. Things on the table are quick to reach, but the table is cleared when the power goes.
+t RAM loses its data without power, ROM does not. || بجلی جانے پر ریم کا ڈیٹا ختم ہو جاتا ہے، روم کا نہیں۔
++ Generations of computers
+c Each generation is known by its main electronic part.
+- **First**: vacuum tubes
+- **Second**: transistors
+- **Third**: integrated circuits
+- **Fourth**: microprocessors
+q A computer uses transistors but no integrated circuits. Which generation is it? => Second.
++ Software and translators
+c System software runs the computer; application software does the user's work.
+- **Compiler**: translates the whole program at once
+- **Interpreter**: translates and runs line by line
+- **Assembler**: translates assembly language
+q A program stops at line 5 after running the first four lines. Was it compiled or interpreted? => Most likely interpreted, because the earlier lines had already run.
++ Harmful programs
+c Viruses need a host file, while worms spread alone through networks.
+- **Trojan**: pretends to be useful
+- **Spyware**: secretly collects information
+- **Ransomware**: locks files and asks for money
+- **Phishing**: fake messages that steal passwords
+q A fake bank e-mail asks for your PIN. What is this called? => Phishing.
+
+= Number systems and conversions | Binary, octal, decimal and hexadecimal, with binary addition and two's complement.
++ Decimal to binary
+c Divide by 2 repeatedly and read the remainders from last to first.
+q Change 13 to binary. => 13 ÷ 2 = 6 r 1, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1. Reading upwards: 1101.
+x Reading the remainders from first to last.
+a Place values are like coins of 1, 2, 4, 8 and 16 rupees: you make a number by choosing which coins to use, each only once.
+r Read the remainders from the last to the first. || باقی بچنے والے ہندسے نیچے سے اوپر پڑھیں۔
++ Binary to decimal
+c Add the place values that have a 1 above them.
+f Place values: 128  64  32  16  8  4  2  1
+q Change 11010 to decimal. => 16 + 8 + 2 = 26.
++ Octal and hexadecimal
+c One octal digit is three bits, and one hexadecimal digit is four bits.
+- In hexadecimal A = 10, B = 11, C = 12, D = 13, E = 14, F = 15
+q Change binary 10111001 to hexadecimal. => 1011 = B and 1001 = 9, so it is B9.
+t Make groups of four bits from the right, never from the left.
++ Binary addition
+c 1 + 1 = 10, so write 0 and carry 1.
+q Add 1011 and 110. => 11 + 6 = 17, which is 10001.
++ Largest number and two's complement
+c With n bits there are 2ⁿ patterns.
+f Largest unsigned number = 2ⁿ − 1      Two's complement = invert all bits, then add 1
+q Write −5 in 8-bit two's complement. => 5 = 00000101, inverted 11111010, plus 1 = 11111011.
+
+= Digital logic: gates and circuits | Truth of each gate and the common circuits made from them.
++ Logic gates
+c A gate gives one output, 0 or 1, that depends on its inputs.
+- **AND**: 1 only if all inputs are 1
+- **OR**: 1 if any input is 1
+- **NAND** and **NOR**: opposites of AND and OR
+- **XOR**: 1 if the two inputs differ. **XNOR**: 1 if they are equal
+q What is the output of XOR for inputs 1 and 1? => 0, because the inputs are equal.
+r NAND and NOR are universal gates.
+a An AND gate is like two switches in one line: both must be on. An OR gate is like two doors to a room: one open door is enough.
+t NAND and NOR are AND and OR with the answer turned over. || نینڈ اور نار دراصل اینڈ اور آر کا الٹ جواب ہیں۔
++ Boolean expressions
+c A dot means AND, a plus means OR; brackets are solved first.
+f Rows in a truth table = 2ⁿ for n inputs
+q A = 1, B = 0, C = 1. Find A.B + C. => 1.0 = 0, and 0 + 1 = 1.
++ Useful circuits
+c Combinational circuits have no memory; sequential circuits use flip-flops to remember.
+- **Half adder**: two bits. **Full adder**: three bits
+- **Multiplexer**: many inputs, one output
+- **Decoder**: a code to one active line
+- **Flip-flop**: stores one bit
+q How many flip-flops does a counter with 10 states need? => 3 give only 8 states, so 4 are needed.
+
+= Programming, data structures and algorithms | Errors, loops, stacks, queues, trees, searching and sorting.
++ Building blocks of programs
+c A program stores data in variables, makes decisions and repeats steps in loops.
+- **Syntax error**: grammar mistake, found by the compiler
+- **Logical error**: runs but gives a wrong result
+- **Run-time error**: fails while running, such as division by zero
+q How many times does for (i = 0; i <= 10; i = i + 2) run? => i = 0, 2, 4, 6, 8, 10, so 6 times.
+f a % b = remainder of a ÷ b
++ Flowchart symbols
+c Each shape has one meaning.
+- **Oval**: start or end
+- **Rectangle**: process
+- **Diamond**: decision
+- **Parallelogram**: input or output
+q Which symbol is used for "Is marks > 50?" => The diamond, because it is a decision.
++ Object-oriented programming
+c A class is a plan, and an object is something made from that plan.
+- **Inheritance**: takes features from another class
+- **Encapsulation**: hides data inside the class
+- **Polymorphism**: one name, many forms
+q A class Bird is made from a class Animal. What is this called? => Inheritance.
++ Stack, queue and tree
+c A stack is last in, first out; a queue is first in, first out.
+f Largest number of nodes in a binary tree with k levels = 2ᵏ − 1
+q Push 5, push 8, pop, push 3. What is on top? => 8 is removed, so 3 is on top of 5.
+a A stack is a pile of plates; a queue is a line at a ticket window.
+r Stack: last in, first out. Queue: first in, first out.
++ Searching and sorting
+c Binary search is much faster than linear search, but the list must be sorted.
+- **Bubble sort**: swaps neighbours
+- **Selection sort**: finds the smallest each time
+- **Merge sort** and **quick sort**: divide and conquer
+q At most how many comparisons does binary search need for 1,000 items? => 10, because 2¹⁰ = 1,024 is more than 1,000.
+t Binary search works only on a sorted list. || بائنری سرچ صرف ترتیب شدہ فہرست پر چلتی ہے۔
+
+= Databases and SQL | Tables, keys, normalisation and the main SQL commands.
++ Tables and keys
+c A table has rows (records) and columns (fields).
+- **Primary key**: identifies each record; never empty or repeated
+- **Foreign key**: refers to the primary key of another table
+q Can "city" be the primary key of a student table? => No, because many students live in the same city.
+a A primary key is like a roll number: names can repeat in a class, but a roll number cannot.
+r A primary key is never empty and never repeated.
++ Normalisation
+c Data should be stored once, so that it cannot disagree with itself.
+p Large tables are divided into smaller related tables. This reduces redundancy, which means needless repetition.
+q A teacher's phone number is written in 200 student rows. What is the problem? => Redundancy: a change must be made in 200 places.
++ SQL commands
+c SQL is the language used to ask for data and change it.
+- **SELECT** reads, **INSERT** adds, **UPDATE** changes, **DELETE** removes rows
+- **CREATE TABLE** makes a table, **DROP TABLE** removes it completely
+- **ORDER BY** sorts, **GROUP BY** makes groups
+q What is the difference between DELETE and DROP TABLE? => DELETE removes rows and keeps the table; DROP TABLE removes the table too.
+x Using UPDATE or DELETE without WHERE: every row is affected.
+t WHERE chooses rows before grouping, HAVING chooses groups afterwards. || ویئر گروپ بننے سے پہلے اور ہیونگ بعد میں چھانٹتا ہے۔
+
+= Networking and operating systems | Devices, protocols, OSI layers, processes, memory and scheduling.
++ Network devices
+c A switch works inside one network; a router joins different networks.
+- **Hub**: repeats data to all. **Switch**: sends it only to the right device
+- **Gateway**: joins networks with different protocols
+- **Firewall**: blocks unwanted traffic
+q Which device chooses the path between networks? => The router, by using IP addresses.
+a A switch is like a postman inside one street, and a router is like the post office that sends letters to other cities.
++ Protocols
+c A protocol is a set of rules that both sides follow.
+- **HTTP**: web pages. **FTP**: files
+- **SMTP**: sends e-mail. **IMAP** and **POP3**: receive it
+- **DNS**: names to IP addresses. **DHCP**: gives addresses automatically
+q You type a website name. Which protocol finds its IP address? => DNS.
++ OSI model and speed
+c The seven layers from the bottom are physical, data link, network, transport, session, presentation and application.
+f Time to download = File size in bits ÷ Speed in bits per second      Cables in a full mesh = n(n − 1) ÷ 2
+q How long does a 60 MB file take at 8 Mbps? => 60 × 8 = 480 megabits; 480 ÷ 8 = 60 seconds.
+x Forgetting to change bytes to bits.
+r The OSI model has 7 layers, from physical at the bottom to application at the top.
+t Speed is given in bits and files in bytes, so multiply bytes by 8 first. || فائل بائٹ میں اور رفتار بٹ میں ہوتی ہے، پہلے آٹھ سے ضرب دیں۔
++ Processes and scheduling
+c A process is a program in execution, and the system shares the CPU among them.
+- **First come first served**: in order of arrival
+- **Shortest job first**: lowest average waiting time
+- **Round robin**: equal time slices
+- **Deadlock**: processes wait for each other for ever
+q Jobs of 5, 3 and 8 ms run in this order. Find the total waiting time. => 0 + 5 + 8 = 13 ms.
++ Memory management
+c Paging divides a process into equal pages that fit into frames of memory.
+f Number of pages = Process size ÷ Page size
+q A 64 KB process has 4 KB pages. How many pages? => 64 ÷ 4 = 16.
+n Thrashing means too much swapping of pages because RAM is too small.

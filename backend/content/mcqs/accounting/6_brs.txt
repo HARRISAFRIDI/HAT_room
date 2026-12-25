@@ -1,0 +1,163 @@
+# Bank Reconciliation
+
+e|A bank reconciliation statement is prepared to:
+=explain the difference between the cash book and pass book balances|find the profit of the bank|record all cash sales|calculate the interest on capital
+The business keeps a bank column in its cash book, and the bank keeps its own record of the same account.
+The two balances often differ because some items are entered in one record before the other.
+The statement lists these items and shows that the balances agree once they are considered.
+
+e|A bank reconciliation statement is prepared by the:
+=customer (account holder)|bank manager|State Bank|tax department
+The business holding the account compares its cash book with the bank statement.
+It then prepares the reconciliation to find delays and mistakes on either side.
+The bank only supplies the statement; it does not have the customer's cash book.
+
+e|A pass book (bank statement) is a copy of:
+=the customer's account in the bank's books|the customer's cash book|the bank's balance sheet|the customer's sales ledger
+The bank keeps a ledger account for every customer.
+The pass book or statement is a copy of that account given to the customer.
+The cash book is a separate record, written by the customer.
+
+m|A debit balance in the bank column of the cash book means:
+=the business has money in the bank|the business owes the bank|the bank has made an error|the account is closed
+Bank is an asset of the business, and assets have debit balances.
+So a debit balance in the cash book is a favourable balance.
+In the pass book the same money appears as a credit balance, since the bank owes it to the customer.
+
+m|A credit balance in the pass book means:
+=the customer has money in the bank|the customer has an overdraft|the bank has charged interest|the customer's cheques were dishonoured
+The pass book is written from the bank's point of view.
+Money of the customer kept with the bank is a liability of the bank, so it is a credit balance.
+An overdraft would appear in the pass book as a debit balance.
+
+m|An overdraft appears in the cash book as a:
+=credit balance|debit balance|nil balance|contra balance
+An overdraft means the business has drawn more than it had in the bank.
+It now owes money to the bank, and liabilities have credit balances.
+In the pass book the same overdraft is a debit balance, because the customer owes the bank.
+
+m|Cheques issued but not yet presented for payment make the pass book balance:
+=higher than the cash book balance|lower than the cash book balance|equal to the cash book balance|always zero
+The business reduces its cash book balance on the day it writes the cheque.
+The bank reduces the account only when the cheque is presented.
+Until then the bank shows more money than the cash book does.
+
+m|Cheques deposited but not yet collected by the bank make the pass book balance:
+=lower than the cash book balance|higher than the cash book balance|equal to the cash book balance|negative in every case
+The business increases its cash book balance when it deposits the cheque.
+The bank adds the amount only after collecting it from the other bank.
+Until then the pass book balance is lower than the cash book balance.
+
+e|Bank charges are first recorded in the:
+=pass book|cash book|sales day book|trial balance
+The bank deducts its charges directly from the customer's account.
+So they appear in the bank's record first.
+The customer learns of them from the statement and then enters them on the credit side of the cash book.
+
+m|Starting with the cash book balance (favourable), unpresented cheques are:
+=added|deducted|ignored|divided equally
+We want to reach the pass book balance.
+The cash book has already deducted these cheques, but the bank has not yet done so.
+Adding them back cancels the deduction and brings us to the bank's figure.
+
+m|Starting with the cash book balance (favourable), uncollected cheques are:
+=deducted|added|ignored|doubled
+The cash book has already added these cheques, but the bank has not credited them yet.
+The bank's balance is therefore lower by this amount.
+So we deduct them from the cash book balance to reach the pass book balance.
+
+h|Starting with the pass book balance (favourable), unpresented cheques are:
+=deducted|added|ignored|treated as bank charges
+Now we want to move from the pass book balance to the cash book balance.
+The cash book has already deducted these cheques, but the pass book has not.
+So we deduct them. The direction is opposite to the one used when starting from the cash book.
+
+m|Interest allowed by the bank but not entered in the cash book makes the:
+=pass book balance higher|cash book balance higher|two balances equal|overdraft larger
+The bank has added the interest to the account, so the pass book balance is higher.
+The business has not yet recorded it, so its cash book balance is lower by this amount.
+It should be entered on the debit side of the cash book as interest income.
+
+m|A customer of the business deposits money directly into the firm's bank account. Until the firm is informed:
+=the pass book balance is higher|the cash book balance is higher|both balances are equal|the pass book shows an overdraft
+The bank credits the account at once, so the pass book balance rises.
+The firm does not know of the deposit, so it is missing from the cash book.
+When informed, the firm debits Bank and credits the customer.
+
+m|A cheque deposited by the business is dishonoured, but this is not yet recorded in the cash book. As a result:
+=the cash book balance is higher than the pass book balance|the pass book balance is higher than the cash book balance|both balances are equal|the drawer has no liability
+The cash book was increased when the cheque was deposited.
+The bank did not receive the money, so its balance does not include the amount.
+The cash book stays higher until the firm credits Bank and debits the customer again.
+
+m|A standing instruction to the bank to pay the firm's insurance premium was carried out, but not entered in the cash book. This makes the:
+=pass book balance lower|pass book balance higher|cash book balance lower|difference zero
+The bank paid the premium and reduced the account, so the pass book balance is lower.
+The cash book has not been reduced yet, so it is higher by the premium.
+The firm should enter the payment on the credit side of its cash book.
+
+h|Which item requires an entry in the cash book after comparing it with the bank statement?
+=Bank charges|Unpresented cheques|Uncollected cheques|An error made by the bank
+Bank charges are a real expense that the firm has not yet recorded, so an entry is needed.
+Unpresented and uncollected cheques are already in the cash book; the bank will catch up in a few days.
+A mistake made by the bank must be corrected by the bank in its own books.
+
+h|Which item is a timing difference that will correct itself?
+=Unpresented cheques|Bank charges not recorded in the cash book|Interest on overdraft not recorded in the cash book|A cheque entered twice in the cash book
+A cheque sent to a supplier will be presented within some days, and the bank will then record it.
+Nothing has to be done by the firm, so it is only a difference of timing.
+Bank charges, interest and double entries need a correcting entry in the cash book.
+
+m|The bank debits a customer's account when:
+=the customer withdraws money|the customer deposits cash|interest is allowed to the customer|a cheque is collected for the customer
+The customer's account is a liability of the bank, and a debit reduces it.
+A withdrawal reduces what the bank owes to the customer, so the account is debited.
+Deposits, interest allowed and collected cheques increase it, so they are credited.
+
+e|A cheque that has been written and given to a supplier but not yet taken to the bank is called:
+=an unpresented cheque|a dishonoured cheque|a bank draft|a cancelled cheque
+"Presented" means handed to the bank for payment.
+Until the supplier does this, the bank does not know about the cheque.
+A dishonoured cheque is one that was presented, but the bank refused to pay it.
+
+m|A cheque is usually dishonoured because of:
+=insufficient funds in the drawer's account|a high balance in the drawer's account|the payee having an account|the cheque being crossed
+The bank pays a cheque only if the drawer has enough money or an agreed overdraft.
+Otherwise it returns the cheque unpaid, that is, dishonoured.
+A wrong signature or date may also cause dishonour, but crossing a cheque only makes it safer.
+
+m|A crossed cheque (two parallel lines on it) can be paid:
+=only through a bank account|in cash at any shop|only to the drawer|only after one year
+The two lines tell the bank not to pay cash over the counter.
+The amount must be credited to the payee's bank account.
+This makes the cheque safer, because the person who received the money can be traced.
+
+h|Cash book balance (Dr.) is Rs. 20,000. Bank charges of Rs. 300 and a direct deposit of Rs. 2,000 are only in the pass book. The corrected cash book balance is:
+=Rs. 21,700|Rs. 22,300|Rs. 18,300|Rs. 17,700
+The direct deposit is money received, so add it: 20,000 + 2,000 = Rs. 22,000.
+Bank charges are an expense paid, so deduct them: 22,000 - 300 = Rs. 21,700.
+Both items must now be entered in the cash book, as they are genuine transactions.
+
+h|The cash book shows an overdraft of Rs. 5,000 and there are unpresented cheques of Rs. 1,200. The pass book will show an overdraft of:
+=Rs. 3,800|Rs. 6,200|Rs. 5,000|Rs. 1,200
+The cash book has already recorded the cheques of Rs. 1,200 as paid.
+The bank has not paid them yet, so its overdraft is smaller by this amount.
+5,000 - 1,200 = Rs. 3,800 overdraft in the pass book.
+
+m|Which of these causes the two balances to differ?
+=The bank credits interest that the firm has not recorded|The firm sells goods on credit|The firm buys furniture on credit|The firm charges depreciation
+Balances differ only when a bank item is in one record and not in the other.
+Interest credited by the bank is in the pass book but not yet in the cash book.
+Credit sales, credit purchases and depreciation do not pass through the bank at all.
+
+e|How often should a business normally prepare a bank reconciliation statement?
+=Regularly, for example every month|Only when it closes down|Once in ten years|Only when it takes a loan
+Regular checking finds mistakes and missing entries while they are still fresh.
+It also discourages fraud, because false entries are likely to be noticed.
+Most firms do it every month, when the bank statement arrives.
+
+h|A cheque of Rs. 450 issued by the firm was entered in its cash book as Rs. 540. The cash book balance should be:
+=increased by Rs. 90|decreased by Rs. 90|increased by Rs. 450|left unchanged
+The firm reduced its bank balance by Rs. 540, but only Rs. 450 was paid.
+It has deducted 540 - 450 = Rs. 90 too much.
+So Rs. 90 is added back, by a debit in the bank column. The mistake is the firm's, so the firm corrects it.

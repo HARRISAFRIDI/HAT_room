@@ -1,0 +1,241 @@
+# Financial Statements
+
+e|The trading account is prepared to find:
+=gross profit or gross loss|net profit or net loss|total assets|the bank balance
+The trading account compares net sales with the cost of the goods that were sold.
+The difference is gross profit, or gross loss if the cost is higher.
+Office and selling expenses are not included here; they are deducted later to find net profit.
+
+e|The statement that shows assets, liabilities and capital on a certain date is the:
+=balance sheet|trading account|profit and loss account|cash book
+The balance sheet shows what the business owns and what it owes on one particular date.
+Its two sides agree because Assets = Liabilities + Capital.
+The profit and loss account is different: it covers a period, such as a full year.
+
+e|Gross profit is calculated as:
+=net sales minus cost of goods sold|net sales minus all expenses|purchases minus closing stock|capital minus drawings
+Gross profit is the margin earned on goods before paying running expenses.
+If net sales are Rs. 80,000 and the goods sold cost Rs. 50,000, gross profit is Rs. 30,000.
+When rent, salaries and other expenses are also deducted, the result is net profit.
+
+m|Cost of goods sold is equal to:
+=opening stock + net purchases + direct expenses - closing stock|opening stock + net sales - closing stock|closing stock + net purchases - opening stock|net purchases + indirect expenses
+Goods available for sale are the opening stock, the purchases and the direct costs of buying them.
+The closing stock was not sold, so it is taken away.
+What remains is the cost of the goods that were actually sold.
+
+e|Which of these is a direct expense shown in the trading account?
+=Carriage inward|Office rent|Advertising|Salaries of clerks
+Direct expenses are costs of bringing goods in and making them ready for sale.
+Carriage inward is the cost of transporting goods bought, so it is a direct expense.
+Office rent, advertising and clerks' salaries are indirect and go to the profit and loss account.
+
+e|Which item is shown in the profit and loss account and not in the trading account?
+=Advertising|Opening stock|Purchases|Carriage inward
+Advertising helps to sell goods; it is not part of the cost of buying them.
+It is therefore an indirect expense, charged in the profit and loss account.
+Opening stock, purchases and carriage inward are all needed to find the cost of goods sold.
+
+m|Rent of Rs. 5,000 for December is unpaid at the end of the year. In the final accounts it is:
+=added to rent expense and shown as a liability|deducted from rent expense and shown as an asset|added to capital|ignored until paid
+The building was used in December, so the rent belongs to this year and is added to rent expense.
+The business still owes the money, so Rs. 5,000 appears as a current liability in the balance sheet.
+Ignoring it would make profit too high and liabilities too low.
+
+m|Insurance paid in advance for next year is:
+=deducted from insurance expense and shown as an asset|added to insurance expense and shown as a liability|added to sales|deducted from capital
+The part that covers next year is not an expense of this year, so it is deducted.
+The business will enjoy the insurance cover next year, so the prepaid amount is a current asset.
+Next year it will become an expense of that year.
+
+m|Rent received in advance by the business is shown in the balance sheet as:
+=a current liability|a current asset|an addition to capital|a fixed asset
+The money has come in, but the tenant has not yet used the building for that period.
+The business owes him the use of the building, so the amount is a liability.
+It is deducted from this year's rent income and becomes income of the next year.
+
+m|Commission earned but not yet received is:
+=added to income and shown as an asset|deducted from income and shown as a liability|recorded only when received|added to drawings
+The commission was earned this year, so it is added to this year's income.
+The money is still to come, so it is an amount receivable, a current asset.
+Waiting for the cash would break the accrual basis and understate this year's profit.
+
+m|Closing stock given outside the trial balance is shown:
+=in the trading account and in the balance sheet|only in the trading account|only in the balance sheet|only in the cash book
+An adjustment outside the trial balance has two effects, because the double entry is not yet complete.
+It is credited in the trading account, which reduces the cost of goods sold.
+It is also shown as a current asset in the balance sheet.
+
+h|Closing stock is given inside the trial balance. It should be shown:
+=only in the balance sheet|only in the trading account|in both the trading account and the balance sheet|nowhere
+If it is inside the trial balance, it has already been adjusted against purchases.
+The cost of goods sold has therefore been reduced already, so it is not used again in the trading account.
+Only the asset remains to be shown, so it goes to the balance sheet.
+
+h|If closing stock is overstated, the profit of that year will be:
+=overstated|understated|unchanged|zero
+Closing stock is deducted when finding the cost of goods sold.
+If it is too high, the cost of goods sold is too low, so gross and net profit are too high.
+Next year the same stock is the opening stock, so the next year's profit will be too low.
+
+h|If opening stock is understated, the profit of that year will be:
+=overstated|understated|unchanged|equal to sales
+Opening stock is added when finding the cost of goods sold.
+If it is too low, the cost of goods sold is also too low.
+A lower cost gives a higher profit, so the profit is overstated by the same amount.
+
+m|Net profit in the balance sheet is:
+=added to capital|deducted from capital|shown as a fixed asset|shown as a creditor
+Profit belongs to the owner, so it increases his claim on the business.
+It is therefore added to capital in the balance sheet.
+Drawings and net loss work the other way and are deducted from capital.
+
+e|Drawings are shown in the balance sheet as:
+=a deduction from capital|an addition to capital|a current asset|an expense
+Drawings are cash or goods taken by the owner for private use.
+They reduce the amount the business owes to the owner, so they are deducted from capital.
+They are not an expense, so they never appear in the profit and loss account.
+
+e|Sales returns are deducted from:
+=sales|purchases|opening stock|salaries
+Sales returns are goods that customers sent back, so those sales did not last.
+Sales minus sales returns gives net sales, which is used to find gross profit.
+Purchases returns are treated in the same way, but they are deducted from purchases.
+
+m|Carriage outward is charged to the:
+=profit and loss account|trading account|balance sheet|purchases account
+Carriage outward is the cost of sending goods to customers after they are sold.
+It is a selling expense, so it goes to the profit and loss account.
+Carriage inward belongs to the trading account, because it is a cost of buying goods.
+
+e|Working capital is equal to:
+=current assets minus current liabilities|fixed assets minus long-term loans|total assets minus capital|sales minus purchases
+Working capital is the money available for the day-to-day running of the business.
+It is what remains of cash, stock and debtors after short-term debts are covered.
+If current assets are Rs. 70,000 and current liabilities Rs. 30,000, working capital is Rs. 40,000.
+
+m|A current ratio of 2 : 1 means that:
+=current assets are twice the current liabilities|profit is twice the sales|fixed assets are twice the capital|creditors are twice the debtors
+Current ratio = Current assets / Current liabilities.
+With 2 : 1 the business has Rs. 2 of short-term assets for every Rs. 1 of short-term debt.
+It is a test of the ability to pay debts on time; it says nothing about profit.
+
+m|Which item is left out when calculating the quick (acid test) ratio?
+=Stock|Cash|Debtors|Bank balance
+The quick ratio uses only assets that can be turned into cash very soon.
+Stock must first be sold, and often on credit, so it takes longer to become cash.
+Cash, bank balance and debtors are therefore included, while stock is left out.
+
+h|A business pays a creditor in cash when its current ratio is 2 : 1. The current ratio will:
+=increase|decrease|stay the same|become zero
+Take current assets of Rs. 200 and current liabilities of Rs. 100, a ratio of 2 : 1.
+Paying Rs. 50 leaves Rs. 150 and Rs. 50, a ratio of 3 : 1.
+When the ratio is above 1, taking an equal amount from both sides makes it larger.
+
+m|Arranging assets starting with cash and ending with land is the order of:
+=liquidity|permanence|profitability|age
+Liquidity means how quickly an asset can be turned into cash.
+In this order cash comes first, then debtors and stock, and fixed assets such as land come last.
+The order of permanence is the opposite: it begins with land and ends with cash.
+
+e|Which of these appears in the balance sheet?
+=Outstanding wages|Wages of the year|Discount allowed|Sales
+Outstanding wages are still to be paid on the balance sheet date, so they are a liability.
+Wages of the year, discount allowed and sales belong to a period, not to a date.
+They are closed by transfer to the trading or profit and loss account.
+
+m|Interest on capital is, for the business:
+=an expense|an income|a fixed asset|a loan taken
+The business pays interest to the owner for the use of his money.
+It is therefore debited to the profit and loss account as an expense.
+It is also added to capital, since it is due to the owner.
+
+m|Interest on drawings is, for the business:
+=an income|an expense|an asset lost|a selling cost
+The owner is charged interest for taking money out of the business during the year.
+This is a gain of the business, so it is credited to the profit and loss account.
+It is also deducted from capital along with the drawings.
+
+h|Debtors are Rs. 50,000. A further Rs. 2,000 is to be written off as bad and then a provision of 5% created. The provision is:
+=Rs. 2,400|Rs. 2,500|Rs. 2,600|Rs. 2,000
+First remove the debts that are certainly lost: 50,000 - 2,000 = Rs. 48,000.
+The provision is for the debtors who remain and may not pay: 5% of 48,000 = Rs. 2,400.
+Taking 5% of Rs. 50,000 is the common mistake, because it includes debts already written off.
+
+m|The provision for doubtful debts is shown in the balance sheet:
+=as a deduction from debtors|as an addition to debtors|as a deduction from capital|under fixed assets
+Debtors must be shown at the amount the business really expects to collect.
+So the provision is deducted from the total debtors.
+With debtors of Rs. 40,000 and a provision of Rs. 2,000, the balance sheet shows Rs. 38,000.
+
+e|Sales less sales returns is called:
+=net sales|gross profit|net profit|cost of sales
+Goods that came back from customers are not final sales, so they are deducted.
+The result is net sales, also called net turnover.
+Gross profit is found only after the cost of goods sold is deducted from net sales.
+
+m|A business has gross profit but still shows a net loss. The reason is that:
+=indirect expenses are more than gross profit and other incomes|sales are less than purchases|closing stock is zero|capital is too small
+Gross profit is only the margin between sales and the cost of goods sold.
+Rent, salaries, advertising and other indirect expenses must be paid from it.
+If they are greater than the gross profit and other incomes together, the result is a net loss.
+
+m|Which of the following does NOT affect gross profit?
+=Office salaries|Closing stock|Purchases returns|Carriage inward
+Gross profit depends on sales and the cost of goods sold.
+Closing stock, purchases returns and carriage inward all change the cost of goods sold.
+Office salaries are an indirect expense, so they affect only the net profit.
+
+h|Goods of Rs. 10,000 were bought on 30 December and included in closing stock, but the purchase was not recorded. The profit is:
+=overstated by Rs. 10,000|understated by Rs. 10,000|correct|overstated by Rs. 20,000
+Closing stock includes the goods, which reduces the cost of goods sold by Rs. 10,000.
+The purchase was not recorded, so the matching cost of Rs. 10,000 is missing.
+The cost of goods sold is too low by Rs. 10,000, so profit is too high by the same amount.
+
+m|Income tax paid by a sole trader on his personal income from business money is treated as:
+=drawings|a business expense|a prepaid expense|a direct expense
+In a sole trader's business, income tax is charged on the owner as a person.
+It is a private payment, so it is debited to drawings and deducted from capital.
+It is not charged in the profit and loss account like rent or salaries.
+
+e|The profit and loss account is prepared:
+=for a period|on a single moment only|for each customer|for each asset
+Profit is earned over time, so the account covers a period such as a year.
+Its heading reads "for the year ended 31 December".
+A balance sheet is different. It shows the position "as on" one date, like a photograph.
+
+m|Net profit ratio is calculated on:
+=net sales|total assets|opening stock|creditors
+Net profit ratio = Net profit / Net sales x 100.
+It shows how many rupees of profit are left from every Rs. 100 of sales.
+A profit of Rs. 12,000 on sales of Rs. 100,000 gives a ratio of 12%.
+
+m|Which adjustment reduces the net profit of the current year?
+=Outstanding wages|Prepaid rent|Accrued commission receivable|Interest on drawings
+Outstanding wages are an extra expense of the year, so they reduce profit.
+Prepaid rent lowers the rent expense, which raises profit.
+Accrued commission and interest on drawings are incomes, so they also raise profit.
+
+h|A loan taken by the business is repayable in eight years, but one instalment is due within six months. That instalment is shown as:
+=a current liability|a long-term liability|a current asset|an expense
+Liabilities are classified by the time left before payment.
+Any amount due within one year from the balance sheet date is a current liability.
+The rest of the loan stays under long-term liabilities. Repaying a loan is never an expense.
+
+m|The balance of the trading account (gross profit) is transferred to the:
+=profit and loss account|balance sheet as an asset|cash book|purchases account
+Gross profit is only the first step in finding the final result.
+It is carried to the credit side of the profit and loss account.
+Indirect expenses are then deducted and other incomes added to arrive at net profit.
+
+h|A sole trader's capital at the end of the year is higher than at the start, although there was a net loss. This is possible if:
+=he brought in fresh capital|he withdrew more cash|he paid his creditors|his debtors paid him
+Closing capital = Opening capital + Fresh capital + Net profit - Drawings.
+A net loss lowers capital, so something else must have raised it by more: fresh capital.
+Drawings would lower it further. Paying creditors or receiving cash from debtors does not change capital.
+
+m|Which is the best measure of how fast a business sells its goods?
+=Stock turnover ratio|Current ratio|Net profit ratio|Capital ratio
+Stock turnover = Cost of goods sold / Average stock.
+A turnover of 6 times means the average stock was sold and replaced six times in the year.
+Current ratio measures the ability to pay debts, and net profit ratio measures profitability.

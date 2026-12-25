@@ -1,0 +1,182 @@
+= Data, averages and graphs | Types of data, mean, median, mode, other averages and the right graph for each job.
++ Data and variables
+c Statistics turns many separate facts into a few clear figures.
+d **Population**: the whole group we want to know about. **Sample**: the part we actually study.
+- **Quantitative** variable: expressed in numbers. **Qualitative**: expressed in categories, such as blood group
+- **Discrete**: counted, such as number of cars. **Continuous**: measured, such as height
+- **Primary data**: collected first-hand. **Secondary data**: already collected by someone else
+q Is the number of children in a family discrete or continuous? => Discrete, because it is counted and cannot be 2.4.
+t Counted = discrete, measured = continuous. || گنا جائے تو ڈسکریٹ، ناپا جائے تو کنٹینیوس۔
++ Mean, median and mode
+c An average is one value that represents the whole data set.
+- **Mean**: uses every value, so extreme values pull it
+- **Median**: the middle value after arranging the data in order
+- **Mode**: the value that occurs most often; also works for categories
+f Mean = Sum of values ÷ Number of values      Mode ≈ 3 Median − 2 Mean
+q Find the median of 9, 3, 14, 7, 11. => In order: 3, 7, 9, 11, 14. The middle value is 9.
+x Taking the middle value without first arranging the data in order.
+r For incomes use the median: a few very rich people make the mean too high.
+a The mean is like sharing all the sweets equally among the children, even if some had many and others had few.
++ Other averages
+c Some questions need a different average from the ordinary mean.
+- **Geometric mean**: for growth rates and ratios
+- **Harmonic mean**: for average speed over equal distances
+- **Weighted mean**: when some values matter more than others
+f GM of a and b = √(ab)      HM of a and b = 2ab ÷ (a + b)      Combined mean = (n₁x̄₁ + n₂x̄₂) ÷ (n₁ + n₂)
+q A car covers equal distances at 40 km/h and 60 km/h. Find its average speed. => 2 × 40 × 60 ÷ 100 = 48 km/h, not 50 km/h.
+r For unequal positive values: AM > GM > HM.
++ Choosing a graph
+c Each graph answers a different question.
+- **Histogram**: frequency distribution, bars touch each other
+- **Pie chart**: parts of a whole; angle = part ÷ total × 360°
+- **Ogive**: cumulative frequency; used to read the median
+- **Scatter diagram**: relationship between two variables
+- **Historigram**: a time series
+q A family spends Rs. 15,000 of its Rs. 60,000 income on rent. What angle shows rent on a pie chart? => 15,000 ÷ 60,000 × 360° = 90°.
+x Confusing a histogram (frequencies) with a historigram (time series).
+
+= Dispersion, skewness and index numbers | How spread is measured, how shape is described, and how price changes are compared.
++ Measures of spread
+c Two classes can have the same average but very different marks; spread shows the difference.
+- **Range** = largest − smallest
+- **Quartile deviation** = (Q3 − Q1) ÷ 2, not affected by extreme values
+- **Variance**: average of the squared deviations from the mean
+- **Standard deviation**: square root of the variance, in the same unit as the data
+f Variance = Σ(x − x̄)² ÷ n      C.V. = (S.D. ÷ Mean) × 100
+q Find the variance of 1, 5, 9. => Mean = 5. Deviations −4, 0, 4. Squares add to 32. Variance = 32 ÷ 3 = 10.67.
+t Smaller coefficient of variation = more consistent. || جس کا سی وی کم ہو وہ زیادہ مستقل ہے۔
++ Effect of changing the data
+c Adding a constant moves the data; multiplying stretches it.
+- Add 5 to every value: the mean rises by 5, the standard deviation does not change
+- Multiply every value by 3: the mean and standard deviation become 3 times, the variance 9 times
+q The variance of a data set is 4. Every value is doubled. What is the new variance? => 4 × 2² = 16.
+r Adding a constant does not change the spread, but multiplying by a constant does.
++ Skewness
+c Skewness tells on which side the long tail lies.
+- Symmetrical: mean = median = mode
+- Positive skew (tail on the right): mean > median > mode
+- Negative skew (tail on the left): mean < median < mode
+q Mean 30, median 28. Estimate the mode. => 3 × 28 − 2 × 30 = 24. The mean is the largest, so the skew is positive.
+a Think of the mean as a kite pulled by the tail: it always moves towards the long side.
++ Index numbers
+c An index number compares prices with a normal base year, whose index is 100.
+- **Laspeyres**: base year quantities as weights
+- **Paasche**: current year quantities as weights
+- **Fisher** (ideal index): geometric mean of the two
+f Price relative = (Current price ÷ Base price) × 100
+q A price rises from Rs. 40 to Rs. 50. Find the price relative. => 50 ÷ 40 × 100 = 125, a rise of 25%.
+t Laspeyres = Last (base) year; Paasche = Present year. || لاسپیرز بنیادی سال، پاشے موجودہ سال۔
+
+= Probability | Basic rules, addition and multiplication laws, cards, dice and coins.
++ The basic idea
+c Probability compares favourable results with all equally likely results.
+f P(A) = Favourable outcomes ÷ Total outcomes      P(not A) = 1 − P(A)
+- It always lies from 0 (impossible) to 1 (certain)
+- Coins: 2ⁿ outcomes for n tosses. Two dice: 36 outcomes
+- Cards: 52 in all, 13 of each suit, 26 red, 12 face cards, 4 aces
+q Two dice are thrown. Find the probability of a sum of 5. => (1,4), (2,3), (3,2), (4,1): 4 ÷ 36 = 1/9.
+a Probability is like slicing a cake into equal pieces: it says what share of the pieces belongs to you.
++ Addition law
+c Use addition when the question says "or".
+f P(A or B) = P(A) + P(B) − P(A and B)
+- **Mutually exclusive** events cannot happen together, so the last term is 0
+q One card is drawn. Find the probability of a king or a heart. => 4/52 + 13/52 − 1/52 = 16/52 = 4/13.
+x Forgetting to subtract the king of hearts, which is counted twice.
++ Multiplication law
+c Use multiplication when the question says "and".
+f P(A and B) = P(A) × P(B), if independent      P(A and B) = P(A) × P(B | A), if dependent
+- With replacement: independent. Without replacement: dependent
+q A box has 4 red and 6 black pens. Two are taken without replacement. Find P(both red). => 4/10 × 3/9 = 12/90 = 2/15.
+r Mutually exclusive is NOT the same as independent. If one event stops the other, they are dependent.
++ "At least one" questions
+c Find the probability of none, then subtract from 1.
+q A coin is tossed 3 times. Find P(at least one head). => P(no head) = 1/8, so the answer is 1 − 1/8 = 7/8.
+t "At least one" = 1 − none. || کم از کم ایک کا مطلب: ایک منفی کوئی نہیں۔
+
+= Probability distributions | Expected value, the binomial distribution and the normal curve.
++ Random variables
+c A random variable takes its values by chance, and its probabilities add up to 1.
+f E(X) = Σ x · P(x)
+q X is 0, 1 or 2 with probabilities 0.2, 0.5 and 0.3. Find E(X). => 0 + 0.5 + 0.6 = 1.1.
++ Binomial distribution
+c It counts the successes in a fixed number of independent trials.
+- The number of trials n is fixed
+- Each trial ends in success or failure
+- p stays the same and the trials are independent
+f P(x) = nCx pˣ qⁿ⁻ˣ      Mean = np      Variance = npq
+q Mean 12 and variance 3. Find p. => q = 3 ÷ 12 = 1/4, so p = 3/4.
+r The binomial variance is always less than its mean, because q is less than 1.
+t For a binomial distribution, mean = np and variance = npq, so the variance is always smaller. || بائی نومیل میں اوسط این پی اور ویرینس این پی کیو ہے۔
++ Normal distribution
+c Many natural measurements form a symmetrical bell-shaped curve.
+- Mean = median = mode, and the total area is 1
+- 68% of values lie within 1 S.D., 95% within 2 S.D., 99.7% within 3 S.D.
+- The standard normal curve has mean 0 and variance 1
+f z = (x − mean) ÷ S.D.
+q Mean 50, S.D. 10. Find z for x = 65. => (65 − 50) ÷ 10 = 1.5, so 65 is 1.5 S.D. above the mean.
+a A normal curve is like a heap of sand poured from one point: high in the middle and equally low on both sides.
++ Other distributions
+c Choose the distribution from the way the experiment is done.
+- **Hypergeometric**: drawing without replacement
+- **Poisson**: rare events in an interval; mean = variance
+- **Uniform**: all values equally likely
+q Accidents per day on a road: which distribution? => Poisson, because they are rare events counted over an interval.
+
+= Sampling and estimation | Methods of choosing a sample, standard error and confidence intervals.
++ Why and how we sample
+c A small, well-chosen sample can describe a large population.
+- **Simple random**: every unit has an equal chance
+- **Stratified**: divide into groups, then sample from each group
+- **Systematic**: every kth unit after a random start; k = N ÷ n
+- **Cluster**: choose whole groups
+- **Quota** and **judgement** sampling are not based on probability
+q A sample of 50 is taken from 1,000 names. Find k. => 1,000 ÷ 50 = 20, so every 20th name is taken.
+t Strata: some from every group. Clusters: everyone from some groups. || سٹریٹا میں ہر گروہ سے کچھ، کلسٹر میں کچھ گروہوں کے سب۔
+a Sampling is like tasting one spoon of a pot of curry: if it is stirred well, one spoon tells you about the whole pot.
++ Parameters, statistics and errors
+c A parameter belongs to the population and a statistic belongs to the sample.
+- **Sampling error**: arises because only a part is studied; becomes smaller in larger samples
+- **Non-sampling error**: wrong measurement or no reply; a larger sample does not remove it
+- **Unbiased estimator**: its average over all samples equals the parameter
+r Parameter–Population, Statistic–Sample: the first letters match.
+q The mean of all students is 60 and the mean of a sample is 58. Which is the statistic? => 58, because it comes from the sample.
++ Standard error and confidence
+c The standard error shows how much sample means vary.
+f S.E. = σ ÷ √n      95% interval = x̄ ± 1.96 × S.E.
+q x̄ = 50, σ = 10, n = 100. Find the 95% interval. => S.E. = 1. Interval = 50 ± 1.96 = 48.04 to 51.96.
+x Dividing by n instead of √n.
+r To halve the standard error you need a sample four times as large.
+
+= Correlation, regression and testing | Measuring relationships, predicting values and testing claims.
++ Correlation
+c Correlation measures how closely two variables move together in a straight line.
+- r lies from −1 to +1; the sign shows direction, the size shows strength
+- r has no unit and does not change if the units change
+- r² is the share of variation explained
+f r = Covariance ÷ (S.D. of x × S.D. of y)
+q Covariance 12, standard deviations 4 and 5. Find r. => 12 ÷ 20 = 0.6.
+r Correlation does not prove cause: ice cream sales and drowning both rise in summer.
+t Correlation is always between −1 and +1, and it does not prove a cause. || کوریلیشن منفی ایک اور مثبت ایک کے درمیان رہتا ہے اور وجہ ثابت نہیں کرتا۔
++ Regression
+c Regression gives a line for predicting one variable from another.
+f y = a + bx      r = √(byx × bxy)
+- b is the change in y when x increases by 1
+- Both regression lines pass through the point of means
+- The two regression coefficients always have the same sign
+q Regression coefficients are 0.8 and 0.45. Find r. => √0.36 = 0.6.
++ Steps of a hypothesis test
+c We assume H0 is true and ask whether the sample makes that hard to believe.
+- State H0 (no difference) and H1
+- Choose α, usually 5%
+- Calculate the test statistic
+- Reject H0 if it falls in the critical region, or if p-value < α
+f z = (x̄ − μ) ÷ (σ ÷ √n)
+q μ = 50, x̄ = 52, σ = 10, n = 100. Test at 5%, two-tailed. => z = 2 ÷ 1 = 2, more than 1.96, so H0 is rejected.
++ Errors in testing
+c Any decision based on a sample can be wrong in two ways.
+- **Type I error** (α): rejecting a true H0
+- **Type II error** (β): not rejecting a false H0
+- **Power** = 1 − β
+- Chi-square degrees of freedom = (rows − 1)(columns − 1)
+q A test has β = 0.2. What is its power? => 1 − 0.2 = 0.8.
+a Type I is punishing an innocent person; type II is letting a guilty one go.

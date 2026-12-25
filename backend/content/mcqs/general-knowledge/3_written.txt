@@ -1,0 +1,209 @@
+# International Organizations
+
+e|How many permanent members does the UN Security Council have?
+=5|10|15|7
+They are China, France, Russia, the United Kingdom and the United States.
+Each of them has the power of veto, which can stop a decision.
+There are also ten non-permanent members, elected for two years, so the total is 15.
+
+m|What is the term of a Secretary-General of the United Nations?
+=Five years|Four years|Six years|Two years
+The General Assembly appoints the Secretary-General on the advice of the Security Council.
+The term is five years and can be renewed.
+The first holder of the office was Trygve Lie of Norway.
+
+m|How many official languages does the United Nations have?
+=6|5|4|10
+They are Arabic, Chinese, English, French, Russian and Spanish.
+Arabic was the last to be added, in 1973.
+English and French are the main working languages of the Secretariat.
+
+m|Which body was replaced by the United Nations after the Second World War?
+=The League of Nations|The Warsaw Pact|The Commonwealth|The European Union
+The League of Nations was formed in 1920, after the First World War.
+It failed to prevent the Second World War.
+The United Nations took its place in 1945.
+
+h|Which organ of the United Nations has a seat and one equal vote for every member state?
+=The General Assembly|The Security Council|The International Court of Justice|The Secretariat
+All 193 members sit in the General Assembly, and each has one vote.
+Important questions need a two-thirds majority.
+The Security Council has only 15 members and five of them have a veto.
+
+# World Geography
+
+e|Which is the largest continent by area?
+=Asia|Africa|North America|Europe
+Asia covers about 30% of the land of the earth.
+It also has the largest population of all the continents.
+Africa is second in both area and population.
+
+e|How many continents are there in the usual count?
+=7|5|6|8
+They are Asia, Africa, North America, South America, Antarctica, Europe and Australia (Oceania).
+Asia is the largest, and Australia is the smallest.
+Some countries teach a different count by joining Europe with Asia.
+
+m|Which imaginary line divides the earth into the northern and southern halves?
+=The Equator|The Prime Meridian|The Tropic of Cancer|The International Date Line
+The Equator is at 0 degrees latitude.
+Countries on it, such as Kenya, Ecuador and Indonesia, are generally warm all the year.
+The Prime Meridian, at 0 degrees longitude, divides the earth into east and west.
+
+m|If it is 12 noon at Greenwich, what is the time in Pakistan?
+=5 p.m.|7 a.m.|3 p.m.|6 p.m.
+Pakistan Standard Time is five hours ahead of Greenwich Mean Time.
+The earth turns 15 degrees in one hour, and Pakistan's time is based on 75 degrees east.
+75 / 15 = 5 hours.
+
+m|What causes the change of seasons on the earth?
+=The tilt of the earth's axis as it goes round the sun|The distance of the moon|The rotation of the earth in 24 hours|The speed of the wind
+The axis is tilted by about 23.5 degrees.
+The half that leans towards the sun has summer, and the other half has winter.
+Rotation in 24 hours causes day and night, not seasons.
+
+# Science and Technology
+
+e|Which is the largest organ of the human body?
+=The skin|The liver|The heart|The lungs
+The skin of an adult covers nearly two square metres.
+It protects the body from germs and keeps its temperature steady.
+The liver is the largest organ inside the body.
+
+m|Why does the sky look blue?
+=Air scatters blue light more than red light|The sea is reflected in it|The sun gives only blue light|Clouds are blue inside
+Sunlight is made of all colours.
+Tiny molecules of air scatter light of short wavelength, such as blue, much more.
+At sunset the light travels through more air, so mostly red light reaches us.
+
+m|What does the ozone layer do?
+=It absorbs harmful ultraviolet rays of the sun|It produces rain|It holds the air near the earth|It gives light at night
+The ozone layer is in the stratosphere, roughly 15 to 35 km above the ground.
+Ultraviolet rays can cause skin cancer and damage to the eyes.
+Gases called CFCs harmed it, and the Montreal Protocol of 1987 limited them.
+
+m|What does a light year measure?
+=Distance|Time|Speed|Brightness
+A light year is the distance that light travels in one year.
+It is about 9.46 million million kilometres.
+The nearest star after the sun is a little more than four light years away.
+
+m|Which blood group is called the universal donor for red cells?
+=O negative|AB positive|A positive|B negative
+O negative red cells have no A, B or Rh antigens.
+They can therefore be given to almost anyone in an emergency.
+AB positive is called the universal recipient.
+
+# Current Affairs
+
+m|What is meant by global warming?
+=A long-term rise in the average temperature of the earth|A hot day in summer|The heat inside a volcano|The warming of a single city
+Gases such as carbon dioxide and methane trap heat in the air.
+Burning coal, oil and gas is the main human cause.
+Its results include melting ice, rising seas, and stronger floods and heatwaves.
+
+m|What was the main aim of the Paris Agreement of 2015?
+=To limit the rise in global temperature|To end a war|To set oil prices|To share river water
+Countries agreed to keep the rise well below 2 degrees Celsius and to try for 1.5 degrees.
+Each country sets its own targets to cut greenhouse gases.
+Pakistan has signed it and is among the countries most affected by climate change.
+
+m|How many Sustainable Development Goals did the United Nations set for 2030?
+=17|8|10|21
+The 17 goals were adopted in 2015.
+They include ending poverty and hunger, good health, education and clean water.
+They replaced the eight Millennium Development Goals of 2000.
+
+m|What does "inflation" in the news mean?
+=A general rise in prices|A fall in unemployment|A rise in exports|A cut in taxes
+Inflation reduces what the same amount of money can buy.
+It is usually measured by the Consumer Price Index.
+A central bank often raises its interest rate to control it.
+
+m|What is a pandemic?
+=A disease that spreads over many countries or the whole world|A disease of one village|A disease passed only by parents|An illness caused by lack of food
+COVID-19 was declared a pandemic in March 2020.
+An epidemic, in contrast, affects a large number of people in one region.
+Vaccines, clean hands and distance help to slow such diseases.
+
+m|What does the "veto" of a permanent member of the Security Council do?
+=It blocks a decision even if the others agree|It doubles the vote of a country|It ends the membership of a state|It chooses a new president
+Any one of the five permanent members can stop an important resolution by voting against it.
+An abstention does not count as a veto.
+Many countries have asked for this rule to be reformed.
+
+m|What does the term "brain drain" mean?
+=Skilled people leaving their country for work abroad|A disease of the brain|The closing of universities|Loss of memory with age
+Doctors, engineers and teachers often leave for better pay and facilities.
+Their home country loses the money spent on their training.
+Better jobs, research facilities and security at home can reduce it.
+
+m|What is meant by "renewable energy"?
+=Energy from sources that do not run out, such as sun and wind|Energy from coal and oil|Energy stored in a battery only|Energy bought from another country
+Sun, wind, running water and heat from inside the earth are renewable sources.
+Coal, oil and gas took millions of years to form and will run out.
+Renewable sources also give off much less carbon dioxide.
+
+m|What does "fake news" mean?
+=False information presented as real news|News about sports|News read by a machine|News printed in the evening
+It spreads quickly on social media because people share it without checking.
+Before sharing, look for the original source, the date and reports by reliable news bodies.
+It can cause fear, hatred and wrong decisions.
+
+# Sports
+
+e|How often are the Summer Olympic Games held?
+=Every four years|Every two years|Every five years|Every year
+The first modern Games were held at Athens in 1896.
+The 2020 Games were held a year late, in 2021, because of COVID-19.
+The Winter Games are also held every four years, but in different years.
+
+m|What do the five rings of the Olympic flag represent?
+=The five inhabited parts of the world joined together|Five types of medals|Five great athletes|Five rules of sport
+The rings stand for Africa, the Americas, Asia, Europe and Oceania.
+They are joined to show that athletes of the whole world meet at the Games.
+Pierre de Coubertin designed the symbol in 1913.
+
+m|Which country has won the football World Cup the most times?
+=Brazil|Germany|Italy|Argentina
+Brazil has won it five times: 1958, 1962, 1970, 1994 and 2002.
+Germany and Italy have won it four times each.
+Argentina won its third title in Qatar in 2022.
+
+m|How long is a full marathon race?
+=42.195 km|21.1 km|40 km|50 km
+The race recalls the run of a Greek soldier from Marathon to Athens.
+The present length was first used at the London Olympics of 1908.
+A half marathon is about 21.1 km.
+
+m|Where is the 'home of cricket', Lord's, located?
+=London|Manchester|Melbourne|Kolkata
+Lord's is in north London and is owned by the Marylebone Cricket Club (MCC).
+The MCC looks after the laws of the game.
+Pakistan won the T20 World Cup final there in 2009.
+
+# Pakistan
+
+e|What is the national language of Pakistan?
+=Urdu|Punjabi|English|Sindhi
+Article 251 of the Constitution names Urdu as the national language.
+English is widely used in courts and offices.
+Punjabi has the largest number of native speakers.
+
+e|Which is the largest city of Pakistan by population?
+=Karachi|Lahore|Faisalabad|Rawalpindi
+Karachi had more than 20 million people in the census of 2023.
+It was the capital until 1959.
+It is the main seaport and business centre of the country.
+
+m|Which highway links Pakistan with China?
+=The Karakoram Highway|The Indus Highway|The Makran Coastal Highway|The Grand Trunk Road
+It is about 1,300 km long and passes through the Khunjerab Pass.
+It was built by engineers of Pakistan and China and opened to the public in 1986.
+It follows parts of the old Silk Road.
+
+m|Which is the highest civil award of Pakistan?
+=Nishan-e-Pakistan|Nishan-e-Haider|Sitara-e-Imtiaz|Hilal-e-Jurat
+Nishan-e-Pakistan is given for the highest services to the country.
+Nishan-e-Haider is the highest military award, for exceptional bravery.
+Sitara-e-Imtiaz is a lower civil award.

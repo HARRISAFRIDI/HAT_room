@@ -1,0 +1,539 @@
+# Descriptive Statistics
+
+e|The sum of deviations of values from their arithmetic mean is always:
+=zero|one|equal to the mean|equal to the variance
+Some values lie above the mean and give positive deviations, while others give negative ones.
+These cancel exactly, because the mean is the balancing point of the data.
+Example: for 2, 4, 9 the mean is 5 and the deviations -3, -1, +4 add up to 0.
+
+m|The sum of squared deviations is least when deviations are taken from the:
+=mean|median|mode|smallest value
+This is a special property of the arithmetic mean.
+For 1, 2, 6 the mean is 3 and the sum of squares is 4 + 1 + 9 = 14; from the median 2 it is 1 + 0 + 16 = 17.
+The sum of absolute deviations, however, is least when taken from the median.
+
+m|If 5 is added to every value of a data set, the standard deviation will:
+=remain the same|increase by 5|be multiplied by 5|become zero
+Adding a constant moves all values by the same distance.
+The mean also moves by 5, so every deviation from the mean stays the same.
+The spread is not changed, so the standard deviation is not changed.
+
+m|If every value of a data set is multiplied by 3, the variance is multiplied by:
+=9|3|6|1
+Multiplying by 3 makes every deviation from the mean three times as large.
+Variance uses squared deviations, so it becomes 3 x 3 = 9 times as large.
+The standard deviation, being the square root of the variance, becomes only 3 times as large.
+
+e|Which measure of central tendency is affected most by extreme values?
+=Mean|Median|Mode|All equally
+The mean uses the size of every value, so one very large value pulls it up.
+For 10, 11, 12 the mean is 11, but for 10, 11, 90 it is 37.
+The median is 11 in both cases, because only the middle position matters.
+
+m|In a symmetrical distribution:
+=mean = median = mode|mean > median > mode|mean < median < mode|mean = 2 x median
+In a symmetrical distribution the two sides are mirror images of each other.
+The centre of balance, the middle value and the peak (if there is one) all fall at the same point.
+If the three averages differ, the distribution is skewed.
+
+m|In a positively skewed distribution, usually:
+=mean > median > mode|mean < median < mode|mean = median = mode|mode > mean > median
+Positive skew means a long tail on the right, caused by a few very large values.
+These large values pull the mean up the most and the median less, while the mode stays at the peak.
+Incomes are a typical example: a few very rich people raise the mean.
+
+h|The empirical relation between mean, median and mode for a moderately skewed distribution is:
+=Mode = 3 Median - 2 Mean|Mode = 2 Median - 3 Mean|Mode = 3 Mean - 2 Median|Mode = Mean + Median
+In moderately skewed data, Mean - Mode is about 3 times (Mean - Median).
+Rearranging gives Mode = 3 Median - 2 Mean.
+It is only an approximate rule, used to estimate one average when the other two are known.
+
+e|Which of these is a qualitative variable?
+=Blood group|Height|Number of children|Temperature
+A qualitative variable places each unit in a category and is not a numerical measurement.
+Blood group takes the categories A, B, AB and O.
+Height, number of children and temperature are all expressed in numbers, so they are quantitative.
+
+e|Which of these is a discrete variable?
+=Number of cars passing a gate|Weight of a baby|Time taken to run a race|Height of a tree
+A discrete variable takes separate values, usually found by counting.
+The number of cars can be 5 or 6, but not 5.4.
+Weight, time and height can take any value within a range, so they are continuous.
+
+m|Which average is most suitable for finding the most popular shoe size?
+=Mode|Mean|Median|Harmonic mean
+A shopkeeper wants to know the size that is asked for most often.
+The mode is the most frequent value, so it answers this directly.
+The mean might be 7.38, a size that does not even exist.
+
+m|Which average should be used to find the average speed when equal distances are covered at different speeds?
+=Harmonic mean|Arithmetic mean|Mode|Median
+More time is spent at the lower speed, so the simple mean gives an answer that is too high.
+For 40 km/h and 60 km/h over equal distances: 2 / (1/40 + 1/60) = 48 km/h.
+The arithmetic mean would be right only if equal times were spent at each speed.
+
+m|For positive values that are not all equal, the correct order is:
+=AM > GM > HM|HM > GM > AM|GM > AM > HM|AM = GM = HM
+AM, GM and HM are the arithmetic, geometric and harmonic means.
+For 4 and 9: AM = 6.5, GM = 6 and HM = 72/13 = 5.54.
+They become equal only when all the values are the same.
+
+e|Variance can never be:
+=negative|zero|greater than the mean|a fraction
+Variance is the average of squared deviations, and a square is never negative.
+It is zero when all values are equal, because then there is no spread.
+It may be a fraction, and it may be larger or smaller than the mean.
+
+m|Two batsmen have the same average, but A has a smaller standard deviation. This means that A is:
+=more consistent|less consistent|a higher scorer|a better fielder
+The standard deviation measures how much the scores vary around the average.
+A smaller value means A's scores stay close to his average in most innings.
+As both averages are equal, neither of them is the higher scorer on the whole.
+
+m|To compare the variability of heights in centimetres and weights in kilograms, we use the:
+=coefficient of variation|variance|range|mean deviation
+Heights and weights have different units, so their standard deviations cannot be compared directly.
+The coefficient of variation divides the standard deviation by the mean, so the units cancel.
+The result is a percentage that can be compared for any two sets of data.
+
+m|Quartile deviation is equal to:
+=(Q3 - Q1) / 2|(Q3 + Q1) / 2|Q3 - Q1|Q3 / Q1
+Q3 - Q1 is the interquartile range, which covers the middle 50% of the data.
+Half of this distance is the quartile deviation, also called the semi-interquartile range.
+It ignores the lowest and highest quarters, so extreme values do not affect it.
+
+e|The class boundaries of the class 20-29 (whole numbers) are:
+=19.5 and 29.5|20 and 29|20.5 and 28.5|19 and 30
+The next classes would be 10-19 and 30-39, which leaves gaps of one unit.
+To close the gaps, half a unit is taken from the lower limit and added to the upper limit.
+So the boundaries are 20 - 0.5 = 19.5 and 29 + 0.5 = 29.5.
+
+m|In a histogram with unequal class widths, the heights of the bars should be proportional to:
+=frequency divided by class width|frequency only|class width only|cumulative frequency
+In a histogram the area of a bar, not its height, represents the frequency.
+A wide class would look too important if its bar were drawn at full frequency.
+Dividing by the width (frequency density) makes the areas correct.
+
+m|The base year in an index number should be:
+=a normal year without unusual events|a year of war|the year with the highest prices|any future year
+Other years are compared with the base year, so it must be typical.
+A year of war, flood or very high prices would make later years look wrongly good or bad.
+Its index is always taken as 100.
+
+m|A price index of 125 means that, compared with the base year, prices have:
+=risen by 25%|risen by 125%|fallen by 25%|not changed
+The base year always has an index of 100.
+The change is 125 - 100 = 25 points, which is 25% of the base.
+An index of 100 would mean no change, and one below 100 would mean a fall.
+
+m|The consumer price index is mainly used to measure:
+=changes in the cost of living|the growth of population|the level of exports|the rate of interest
+It follows the prices of goods and services bought by ordinary households, such as food, rent and transport.
+A rise shows that the same way of living costs more than before.
+It is therefore widely used to measure inflation and to adjust wages.
+
+m|A long-term general movement in a time series is called:
+=secular trend|seasonal variation|cyclical variation|irregular movement
+The secular trend shows the general direction over many years, such as the growth of population.
+Seasonal variation repeats within a year, and cyclical variation covers several years of boom and slump.
+Irregular movements come from unexpected events such as floods.
+
+m|The rise in sales of warm clothes every winter is an example of:
+=seasonal variation|secular trend|cyclical variation|irregular variation
+The change comes back regularly at the same time each year, because of the weather.
+Movements that repeat within one year are called seasonal.
+Cyclical movements take more than one year, and irregular ones follow no pattern.
+
+h|For the data 3, 3, 3, 3 the standard deviation and range are:
+=both zero|3 and 0|0 and 3|both 3
+All values are equal, so the mean is 3 and every deviation is 0.
+The standard deviation is therefore 0.
+The range is 3 - 3 = 0, too. No measure of spread can be positive when there is no variation.
+
+h|The mean of 10 values is 20. One value, 18, was wrongly read as 28. The correct mean is:
+=19|21|20|18
+Wrong total = 10 x 20 = 200.
+Correct total = 200 - 28 + 18 = 190.
+Correct mean = 190 / 10 = 19. The total was 10 too high, so the mean was 1 too high.
+
+m|The lower quartile of a data set is 20 and the upper quartile is 44. What percentage of values lies between 20 and 44?
+=50%|25%|75%|100%
+25% of the values lie below Q1 and 25% lie above Q3.
+What remains is 100% - 25% - 25% = 50%.
+This middle half is measured by the interquartile range, here 44 - 20 = 24.
+
+# Probability
+
+e|The probability of any event always lies between:
+=0 and 1, both included|-1 and +1|1 and 100|0 and infinity
+Probability = Favourable outcomes / Total outcomes.
+The favourable outcomes can never be fewer than none or more than all of them.
+So the value is 0 for an impossible event, 1 for a sure event, and between them for the rest.
+
+e|Which of these cannot be a probability?
+=1.2|0|0.35|1
+A probability cannot be larger than 1, because an event cannot have more outcomes than there are in total.
+1.2 would mean 120%, which is impossible.
+0 is allowed for impossible events and 1 for sure events.
+
+m|If A and B are mutually exclusive, P(A or B) is:
+=P(A) + P(B)|P(A) x P(B)|P(A) - P(B)|P(A) + P(B) - P(A) x P(B)
+The general rule is P(A or B) = P(A) + P(B) - P(A and B).
+Mutually exclusive events cannot happen together, so P(A and B) = 0.
+That leaves only the sum of the two probabilities.
+
+m|If A and B are independent, P(A and B) is:
+=P(A) x P(B)|P(A) + P(B)|P(A) / P(B)|zero
+Independent events do not influence each other.
+So the chance of both is the product of their separate chances.
+For two coins, P(head and head) = 1/2 x 1/2 = 1/4.
+
+h|Two events with non-zero probabilities are mutually exclusive. They are:
+=not independent|always independent|sure events|equally likely
+If one of them happens, the other cannot, so its probability changes to zero.
+This means one event does affect the other, so they are dependent.
+For independence we would need P(A) x P(B) = P(A and B) = 0, which is impossible when both are non-zero.
+
+m|A card is drawn from a pack and not replaced before a second is drawn. The two draws are:
+=dependent|independent|mutually exclusive|impossible
+After the first draw only 51 cards are left, and the number of some type of card has changed.
+So the second probability depends on what was drawn first.
+If the first card were put back, the draws would be independent.
+
+e|The number of outcomes when two dice are thrown is:
+=36|12|6|18
+Each die has 6 possible faces.
+By the multiplication rule there are 6 x 6 = 36 ordered results, from (1, 1) to (6, 6).
+Adding 6 + 6 = 12 is a common mistake; the outcomes of two dice are combined by multiplying.
+
+m|The number of outcomes when a coin is tossed 5 times is:
+=32|10|25|16
+Each toss has 2 results, head or tail.
+For 5 tosses we multiply: 2 x 2 x 2 x 2 x 2 = 32.
+The general rule is 2 to the power n for n tosses.
+
+h|If P(A) = 0.5, P(B) = 0.4 and P(A or B) = 0.7, then A and B are:
+=independent|mutually exclusive|complementary|impossible together
+First find P(A and B) = 0.5 + 0.4 - 0.7 = 0.2.
+Now P(A) x P(B) = 0.5 x 0.4 = 0.2, which is the same value, so the events are independent.
+They are not mutually exclusive, because P(A and B) is not zero.
+
+e|An ordinary pack of playing cards has how many face cards (king, queen and jack)?
+=12|4|16|13
+There are 4 suits: hearts, diamonds, clubs and spades.
+Each suit has 3 face cards: king, queen and jack.
+So there are 4 x 3 = 12 face cards in a pack of 52. The aces are not counted as face cards.
+
+m|The classical definition of probability can be used only when the outcomes are:
+=equally likely|unlimited in number|unknown|dependent
+It defines P(A) as favourable outcomes divided by total outcomes.
+This counts every outcome equally, so all of them must have the same chance.
+For a loaded die it fails, and the relative frequency from many throws is used.
+
+m|A coin has shown heads five times in a row. If the coin is fair, the probability of a head on the next toss is:
+=1/2|1/32|1/64|5/6
+The coin has no memory, so earlier results do not change the next one.
+Each toss is independent, and P(head) stays 1/2.
+1/64 is the chance of six heads in a row before starting, which is a different question.
+
+# Probability Distributions
+
+e|The sum of all probabilities in a probability distribution is:
+=1|0|100|the number of values
+The distribution lists every possible value of the random variable.
+One of these values must occur, so their total probability is 1.
+This rule is often used to find a missing probability in a table.
+
+e|The number of heads in three tosses of a coin is a:
+=discrete random variable|continuous random variable|constant|parameter
+Its value depends on chance, so it is a random variable.
+It can only be 0, 1, 2 or 3, so it is discrete.
+A continuous random variable, such as time, can take every value in an interval.
+
+m|The variance of a binomial distribution is:
+=npq|np|nq|square root of npq
+Here n is the number of trials, p the probability of success and q = 1 - p.
+The mean is np and the variance is npq.
+The square root of npq is the standard deviation, not the variance.
+
+h|In a binomial distribution the mean is always:
+=greater than the variance|less than the variance|equal to the variance|equal to 1
+The mean is np and the variance is np x q.
+As q is less than 1 (when p is greater than 0), npq is smaller than np.
+The mean and variance are equal in a Poisson distribution, not in a binomial one.
+
+m|A binomial distribution is symmetrical when p equals:
+=0.5|0.1|1|0.9
+When p = q = 0.5, successes and failures are equally likely.
+So P(x) and P(n - x) are the same, and the two halves match.
+If p is less than 0.5 the distribution is skewed to the right, and if it is more, to the left.
+
+m|Which is NOT a condition of a binomial experiment?
+=The probability of success changes in each trial|The number of trials is fixed|The trials are independent|Each trial has two possible outcomes
+In a binomial experiment the probability of success must stay the same in all trials.
+The other three statements are its real conditions.
+If the probability changes because items are not replaced, the hypergeometric distribution is used.
+
+e|The total area under a normal curve is:
+=1|0.5|100|equal to the mean
+For a continuous distribution, area represents probability.
+The whole area covers all possible values, so it is 1.
+Because of symmetry, 0.5 lies on each side of the mean.
+
+m|The standard normal distribution has:
+=mean 0 and variance 1|mean 1 and variance 0|mean 1 and variance 1|mean 0 and variance 0
+Any normal variable is standardised by z = (x - mean) / standard deviation.
+Subtracting the mean makes the new mean 0, and dividing by the standard deviation makes the new spread 1.
+One table of areas can then be used for every normal distribution.
+
+m|In a normal distribution, about what percentage of values lies within two standard deviations of the mean?
+=95%|68%|99.7%|50%
+The usual rule is 68%, 95% and 99.7% for one, two and three standard deviations.
+With a mean of 50 and a standard deviation of 5, about 95% of values lie between 40 and 60.
+Values more than three standard deviations away are very rare.
+
+m|In a normal distribution, a larger standard deviation makes the curve:
+=flatter and wider|taller and narrower|skewed to the right|move to the left
+A larger standard deviation means that the values are more spread out.
+As the total area must stay equal to 1, a wider curve must also be lower.
+The position of the curve depends on the mean, and it always stays symmetrical.
+
+m|The skewness of a normal distribution is:
+=0|1|3|-1
+Skewness measures the lack of symmetry.
+A normal curve is perfectly symmetrical about its mean, so its skewness is 0.
+The value 3 belongs to its kurtosis (beta-2), which measures how peaked the curve is.
+
+h|For a continuous random variable X, the probability P(X = 5) is:
+=0|1|0.5|equal to the mean
+For a continuous variable, probability is the area under the curve over an interval.
+A single point has no width, so its area is zero.
+That is why P(X < 5) and P(X less than or equal to 5) are equal for a continuous variable.
+
+m|The Bernoulli distribution is a binomial distribution with n equal to:
+=1|2|0|10
+A Bernoulli trial is a single trial with two results, success or failure.
+It is a binomial experiment with only one trial.
+Its mean is p and its variance is pq.
+
+# Sampling
+
+m|As the sample size increases, the standard error of the mean:
+=decreases|increases|stays the same|becomes negative
+Standard error = sigma / square root of n.
+A larger n makes the denominator larger, so the result is smaller.
+To halve the standard error, the sample must be made 4 times as large.
+
+m|The mean of the sampling distribution of the sample mean is equal to the:
+=population mean|population variance|sample size|standard error
+Some samples give a mean that is too high and some too low.
+Taken over all possible samples, these differences balance out.
+So the sample mean is an unbiased estimator of the population mean.
+
+h|The central limit theorem says that, for large samples, the distribution of the sample mean is approximately:
+=normal, whatever the shape of the population|normal, only if the population is normal|always skewed|uniform
+As n becomes large (usually 30 or more), the sample means form a bell-shaped curve.
+This happens even if the population itself is skewed, provided its variance is finite.
+It is the reason the normal distribution is used so widely in testing and estimation.
+
+e|Testing the life of electric bulbs should be done by sampling because:
+=the test destroys the bulbs|bulbs are cheap|bulbs are all identical|a census is more exact
+To measure a bulb's life it must be left on until it fails.
+Testing every bulb would leave nothing to sell.
+So only a sample is tested and the result is applied to the whole lot.
+
+m|The number of possible samples of size 2 with replacement from a population of 5 units is:
+=25|10|20|7
+With replacement, the first unit is put back before the second is chosen.
+So there are 5 choices each time: 5 x 5 = 25 samples.
+Without replacement, ignoring order, there would be 5C2 = 10 samples.
+
+m|The number of possible samples of size 3 without replacement from 6 units is:
+=20|216|18|120
+The order of selection does not matter, so we count combinations.
+6C3 = (6 x 5 x 4) / (3 x 2 x 1) = 120 / 6 = 20.
+With replacement the number would be 6 x 6 x 6 = 216.
+
+m|Which is a non-probability sampling method?
+=Judgement sampling|Simple random sampling|Stratified random sampling|Systematic sampling with a random start
+In judgement (purposive) sampling the investigator chooses units that seem suitable.
+The chance of a unit being chosen is not known, so it is a non-probability method.
+In the other three methods chance decides the selection, so probabilities are known.
+
+m|An estimator is called unbiased if:
+=its expected value equals the parameter|its variance is zero|it is always equal to the parameter|it is found from a census
+An estimator gives different values for different samples.
+If these values average out to the true parameter, there is no systematic error, and it is unbiased.
+It does not have to equal the parameter in every single sample.
+
+h|The sample variance is divided by n - 1 instead of n in order to:
+=make it an unbiased estimator|make the calculation easier|make it smaller|remove the units
+Deviations are taken from the sample mean, which lies closer to the sample values than the population mean does.
+So dividing by n gives an answer that is too small on average.
+Dividing by n - 1 makes it a little larger and removes this bias.
+
+m|A confidence interval of 95% for a mean is made wider by:
+=taking a smaller sample|taking a larger sample|a smaller standard deviation|using 90% confidence
+The width depends on the standard error, sigma / square root of n.
+A smaller sample gives a larger standard error, so the interval is wider.
+A larger sample, a smaller standard deviation or lower confidence would all make it narrower.
+
+m|Which confidence level gives the widest interval from the same data?
+=99%|95%|90%|68%
+To be more certain of including the true value, we must allow a wider range.
+The z values are about 1.645 for 90%, 1.96 for 95% and 2.58 for 99%.
+As the margin is z times the standard error, 99% gives the widest interval.
+
+e|A single value used to estimate a parameter is called:
+=a point estimate|an interval estimate|a hypothesis|a sampling frame
+If a sample mean of 52 is used as the estimate of the population mean, 52 is a point estimate.
+An interval estimate gives a range, such as 49 to 55, with a stated confidence.
+A single value is simple, but it does not show how large the error may be.
+
+# Correlation and Regression
+
+e|The correlation coefficient r always lies between:
+=-1 and +1|0 and 1|0 and 100|-infinity and +infinity
+The value +1 shows perfect positive correlation and -1 shows perfect negative correlation.
+0 shows no linear correlation.
+If a calculation gives r = 1.3, there is certainly a mistake in the working.
+
+m|If r = -0.9, the relationship between two variables is:
+=strong and negative|weak and negative|strong and positive|absent
+The sign shows the direction: a minus sign means that one variable falls as the other rises.
+The size shows the strength: 0.9 is close to 1, so the relationship is strong.
+So r = -0.9 is stronger than r = +0.5.
+
+m|If the values of x are changed from metres to centimetres, the correlation coefficient:
+=does not change|is multiplied by 100|is divided by 100|becomes zero
+r has no unit and does not depend on the origin or the scale.
+Multiplying all x values by 100 changes the covariance and the standard deviation of x by the same factor, so they cancel.
+Regression coefficients, however, do change with the scale.
+
+h|The correlation coefficient is related to the two regression coefficients as their:
+=geometric mean|arithmetic mean|sum|difference
+r = square root of (byx x bxy), with the same sign as the regression coefficients.
+If byx = 0.8 and bxy = 0.45, then r = square root of 0.36 = 0.6.
+Both coefficients always have the same sign, so their product is not negative.
+
+h|If one regression coefficient is greater than 1, the other must be:
+=less than 1|greater than 1|equal to 1|negative
+The product byx x bxy equals r squared, which cannot be more than 1.
+If one is, say, 1.6, the other can be at most 1 / 1.6 = 0.625.
+Their signs are always the same, so the other need not be negative.
+
+m|Both regression lines pass through the point:
+=(mean of x, mean of y)|(0, 0)|(1, 1)|(median of x, mode of y)
+The line of y on x is y - mean y = byx (x - mean x).
+Putting x = mean x gives y = mean y, so the point of means lies on the line.
+The same is true for the line of x on y, so the two lines cross at the means.
+
+m|In the regression line y = a + bx, the value b shows the:
+=change in y for a unit change in x|value of y when x is zero|value of x when y is zero|correlation between x and y
+b is the slope, also called the regression coefficient.
+If b = 3, y increases by 3 units on average when x increases by 1.
+The value of y when x = 0 is the intercept a.
+
+m|The method of least squares fits a line by making the sum of squares of which quantity a minimum?
+=Vertical deviations of points from the line|Values of x|Values of y|Slopes of all possible lines
+Each observed y differs from the y given by the line, and this difference is called a residual.
+The method chooses a and b so that the sum of the squared residuals is as small as possible.
+Squaring stops positive and negative differences from cancelling.
+
+m|The variable whose value is predicted in regression is called the:
+=dependent variable|independent variable|constant|parameter
+In predicting marks from hours of study, marks depend on hours, so marks are the dependent variable.
+Hours of study are the independent variable, or regressor.
+The dependent variable is usually plotted on the vertical axis.
+
+h|If r = 0.8, the percentage of variation in y explained by x is:
+=64%|80%|36%|20%
+The coefficient of determination is r squared.
+0.8 x 0.8 = 0.64, which is 64%.
+The remaining 36% is due to other factors that are not in the regression.
+
+m|If two variables are independent, their correlation coefficient is:
+=0|1|-1|undefined in every case
+Independent variables have no relationship of any kind, so they have no linear relationship either.
+So their covariance is zero and r = 0.
+The reverse is not always true: r = 0 only rules out a linear relationship.
+
+m|If r = +1, the two regression lines:
+=coincide|are perpendicular|are parallel|do not exist
+With perfect correlation all points lie on one straight line.
+Both regression lines must then be that same line.
+When r = 0 the two lines are perpendicular, one horizontal and the other vertical.
+
+# Hypothesis Testing
+
+e|The null hypothesis is usually denoted by:
+=H0|H1|alpha|beta
+H0 stands for the null hypothesis, the statement being tested.
+H1 or HA stands for the alternative hypothesis.
+Alpha and beta are the probabilities of type I and type II errors.
+
+m|A test with the alternative hypothesis "mean is not equal to 60" is:
+=two-tailed|right-tailed|left-tailed|not possible
+"Not equal" means that the mean may be larger or smaller than 60.
+So the rejection region is divided between both ends of the distribution.
+"Greater than 60" would be right-tailed, and "less than 60" would be left-tailed.
+
+m|At the 5% level of significance, the critical value of z for a two-tailed test is:
+=1.96|1.645|2.58|1.28
+In a two-tailed test, 2.5% is placed in each tail.
+The z value that leaves 2.5% above it is 1.96.
+1.645 is for a one-tailed test at 5%, and 2.58 is for a two-tailed test at 1%.
+
+m|The null hypothesis is rejected when the p-value is:
+=less than the level of significance|greater than the level of significance|equal to 1|equal to the sample mean
+The p-value is the probability of a result at least as extreme as ours if H0 is true.
+A small p-value means that such a result would be very unusual under H0.
+With alpha = 0.05, a p-value of 0.02 leads to rejection and 0.30 does not.
+
+m|The t-distribution is used for testing a mean when the:
+=population variance is unknown and the sample is small|population variance is known|sample is larger than the population|data are qualitative
+When the variance is unknown it must be estimated from the sample, which adds uncertainty.
+For a small sample from a normal population this is allowed for by the wider t-distribution.
+If the variance is known, the z-test is used.
+
+m|For testing one mean with a sample of size n, the degrees of freedom of t are:
+=n - 1|n|n - 2|n + 1
+One degree of freedom is lost because the sample mean is used to calculate the variance.
+So a sample of 10 values has 9 degrees of freedom.
+For comparing two independent means, n1 + n2 - 2 is used.
+
+m|The chi-square test is commonly used to test:
+=the association between two attributes|the equality of two means|the value of a median|the slope of a line
+Attributes are qualities such as gender and choice of subject, arranged in a contingency table.
+The test compares the observed frequencies with those expected if there were no association.
+Means are compared by z, t or F tests.
+
+m|In a contingency table with 3 rows and 4 columns, the degrees of freedom are:
+=6|12|7|11
+Degrees of freedom = (rows - 1) x (columns - 1).
+= (3 - 1) x (4 - 1) = 2 x 3 = 6.
+Once these 6 cells are filled, the others are fixed by the totals.
+
+h|A court treats "the accused is innocent" as the null hypothesis. Convicting an innocent person is:
+=a type I error|a type II error|a correct decision|the power of the test
+Convicting means rejecting the null hypothesis.
+As the person is really innocent, a true null hypothesis has been rejected, which is a type I error.
+Letting a guilty person go free would be a type II error.
+
+h|If the level of significance is reduced from 5% to 1% with the same sample, the probability of a type II error:
+=increases|decreases|stays the same|becomes zero
+A smaller alpha makes the rejection region smaller, so H0 is rejected less often.
+This also makes it harder to reject a false H0, so the type II error becomes more likely.
+Only a larger sample can reduce both errors together.
+
+m|If the calculated value of the test statistic falls in the acceptance region, we:
+=do not reject the null hypothesis|reject the null hypothesis|accept the alternative hypothesis|change the level of significance
+The acceptance region contains values that are not unusual when H0 is true.
+So the sample does not give enough evidence against H0.
+This does not prove that H0 is true; it only means that we could not reject it.
+
+m|The sampling distribution used to compare two variances is the:
+=F-distribution|t-distribution|binomial distribution|Poisson distribution
+The test statistic is the ratio of two sample variances.
+For normal populations with equal variances, this ratio follows the F-distribution.
+F is never negative, because variances cannot be negative.

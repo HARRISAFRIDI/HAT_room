@@ -6,11 +6,13 @@ that has the subject sees them and HAT students never do.
 
 from content.builder import build
 from content.usat import (
+    accounting,
     arts,
     biology,
     business,
     chemistry,
     english,
+    from_text,
     maths,
     physics,
     quant,
@@ -20,7 +22,7 @@ from content.usat import (
 EXAM = "USAT"
 SOURCE = "HATroom USAT lessons"
 
-_MODULES = (english, quant, maths, physics, chemistry, biology, sciences_more, business, arts)
+_MODULES = (english, quant, maths, physics, chemistry, biology, sciences_more, business, arts, accounting, from_text)
 
 
 def all_lessons() -> list[dict]:

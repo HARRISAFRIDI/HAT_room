@@ -1,0 +1,169 @@
+# Depreciation
+
+e|Depreciation is:
+=the gradual fall in value of a fixed asset through use and time|the rise in value of land|the cost of repairing an asset|the cash kept to buy an asset
+Machines, vehicles and furniture lose value as they are used and grow old.
+Depreciation spreads this loss over the years in which the asset is used.
+Repairs only keep the asset working, and depreciation by itself does not put any cash aside.
+
+e|Which asset is normally NOT depreciated?
+=Land|Machinery|Furniture|Computers
+Depreciation is charged on assets that have a limited useful life.
+Land does not wear out and can be used for ever, so it is not depreciated.
+Machinery, furniture and computers wear out or become outdated, so they are depreciated.
+
+m|Depreciation is a non-cash expense because:
+=no money is paid when it is recorded|it is paid by cheque|it is paid in the next year|it is paid by the government
+Cash was paid when the asset was bought.
+Depreciation only shares that cost over the years of use, so no payment happens each year.
+It still reduces profit, because part of the asset has been used up.
+
+e|The estimated amount for which an asset can be sold at the end of its life is its:
+=residual (scrap) value|book value|original cost|market price today
+Residual value is what the business expects to receive when the asset is finally disposed of.
+It is deducted from cost to find the amount to be depreciated.
+Book value is different: it is cost less the depreciation charged so far.
+
+e|Under the straight line method, the depreciation each year is:
+=the same|higher each year|lower each year|zero after the first year
+The straight line method divides the depreciable amount equally over the useful life.
+On a graph the value falls in a straight line, which gives the method its name.
+Under the reducing balance method the charge becomes smaller every year.
+
+e|The formula for straight line depreciation is:
+=(Cost - Residual value) / Useful life|(Cost + Residual value) / Useful life|Cost x Useful life|Residual value / Useful life
+The business loses the cost of the asset, except what it gets back as scrap.
+This net loss is shared equally among the years of use.
+A machine of Rs. 50,000 with scrap of Rs. 5,000 and a life of 5 years: 45,000 / 5 = Rs. 9,000 a year.
+
+m|Under the reducing balance method, depreciation is calculated on the:
+=book value at the start of the year|original cost every year|scrap value|market value each month
+A fixed percentage is applied to the book value left after earlier depreciation.
+As the book value falls each year, the depreciation also falls.
+In the straight line method the charge is worked out on the original cost, so it stays the same.
+
+m|Which method gives a depreciation charge that becomes smaller every year?
+=Reducing balance method|Straight line method|Units of output method when output rises|Any method with no scrap value
+At the same rate, both methods give the same charge in the first year, as the book value then equals cost.
+After that, the reducing balance charge falls because the book value falls.
+Straight line keeps the same charge every year, so only the reducing balance pattern starts high and then falls.
+
+m|Which is NOT a cause of depreciation?
+=Rise in the price of the asset|Wear and tear|Passage of time|Obsolescence
+Depreciation is caused by things that reduce the usefulness of an asset.
+Wear and tear comes from use, time affects assets such as leases, and obsolescence comes from new inventions.
+A rise in market price does not reduce usefulness, so it is not a cause of depreciation.
+
+m|A computer loses value because a faster model has come to the market. This cause is called:
+=obsolescence|depletion|wear and tear|appreciation
+Obsolescence means an asset becomes out of date although it may still work.
+New inventions and changes in demand are its usual reasons.
+Wear and tear comes from physical use, and depletion is used for mines and oil wells.
+
+m|The term "depletion" is used for:
+=mines and oil wells|patents|furniture|motor vehicles
+Mines, quarries and oil wells lose value as their contents are taken out.
+This using up of natural resources is called depletion.
+For patents the word is amortisation, and for furniture and vehicles it is depreciation.
+
+m|The gradual writing off of an intangible asset such as a patent is called:
+=amortisation|depletion|appreciation|liquidation
+A patent gives a right for a limited number of years.
+Its cost is therefore spread over those years, and this process is called amortisation.
+Depletion is for natural resources such as mines, while depreciation is for tangible assets.
+
+e|Book value of an asset is:
+=cost minus accumulated depreciation|cost plus accumulated depreciation|scrap value minus cost|market price plus repairs
+Accumulated depreciation is all the depreciation charged since the asset was bought.
+Taking it away from cost gives the book value, the figure used in the balance sheet.
+It is not always equal to the market price, which depends on buyers.
+
+m|Accumulated depreciation is shown in the balance sheet as:
+=a deduction from the asset|an addition to capital|a current asset|an income
+The asset is shown at cost, and the depreciation charged so far is deducted from it.
+The reader can then see both the original cost and the present book value.
+It has a credit balance, the opposite of the asset's debit balance.
+
+h|If depreciation is not charged, the final accounts will show:
+=profit overstated and assets overstated|profit understated and assets overstated|profit overstated and assets understated|profit and assets both correct
+Depreciation is an expense, so leaving it out makes profit too high.
+The asset is not reduced, so it is shown above its proper value.
+As profit is added to capital, capital is also overstated by the same amount.
+
+h|A machine is bought on 1 July and accounts are closed on 31 December. If depreciation is charged by time, the first year's charge is for:
+=six months|twelve months|three months|no months
+The machine was used only from July to December, which is six months.
+Depreciation should match the time of use, so half of the yearly amount is charged.
+If the yearly depreciation is Rs. 12,000, the first charge is 12,000 x 6/12 = Rs. 6,000.
+
+m|An asset is sold for more than its book value. The difference is:
+=profit on sale of the asset|loss on sale of the asset|depreciation of the year|sales revenue
+Book value is the amount at which the asset stands in the books.
+Getting more than this amount means a gain, credited to the profit and loss account.
+It is not put in the Sales account, because the asset was not bought for resale.
+
+h|A machine with a book value of Rs. 40,000 is sold for Rs. 34,000. The business has:
+=a loss of Rs. 6,000|a profit of Rs. 6,000|a loss of Rs. 34,000|neither profit nor loss
+Compare the selling price with the book value, not with the original cost.
+34,000 - 40,000 = -6,000, so the business received Rs. 6,000 less than the book value.
+This loss is charged to the profit and loss account of the year.
+
+m|Straight line depreciation is most suitable for an asset that:
+=gives equal service every year|loses most of its value in the first year|has no limit to its life|is held for resale
+The method charges the same amount every year, so it fits assets that are used evenly.
+Furniture and leases are common examples.
+Assets such as vehicles, which lose more value in early years, suit the reducing balance method.
+
+h|One reason for using the reducing balance method for machinery is that:
+=falling depreciation is balanced by rising repair costs|the book value becomes zero quickly|no record of cost is needed|profit is always higher in the first year
+When a machine is new, repairs are low, but they increase as it becomes old.
+Reducing balance charges high depreciation at first and less later.
+Depreciation and repairs together therefore stay fairly even from year to year.
+
+h|Under the reducing balance method, the book value of an asset:
+=never becomes exactly zero|becomes zero after five years|is always equal to cost|rises each year
+Each year only a percentage of the remaining value is written off, so something always remains.
+At 20%, a value of Rs. 100 becomes 80, then 64, then 51.20, and so on.
+Under the straight line method with no scrap value, the book value does reach zero.
+
+m|Depreciation is charged mainly to follow which concept?
+=Matching concept|Money measurement concept|Realisation concept|Business entity concept
+An asset helps to earn revenue for several years.
+Matching requires a part of its cost to be set against the revenue of each of those years.
+Charging the whole cost in the first year would make that year's profit wrongly low.
+
+m|The cost of a machine for depreciation includes:
+=its price, freight and installation|its price only|its price and yearly repairs|its price and the owner's salary
+The cost of an asset is everything spent to bring it into working condition.
+Freight and installation are needed before the machine can be used, so they are included.
+Yearly repairs and salaries are running expenses and are charged to the income statement.
+
+h|Two firms buy identical machines. Firm A uses straight line and Firm B uses reducing balance at the same rate on cost and book value. In the second year:
+=Firm A charges more depreciation|Firm B charges more depreciation|both charge the same|neither charges any
+At 10% on Rs. 100,000, both firms charge Rs. 10,000 in the first year.
+In the second year Firm A again charges 10% of 100,000 = Rs. 10,000.
+Firm B charges 10% of the book value 90,000 = Rs. 9,000, which is less.
+
+e|Useful life of an asset means:
+=the period for which it is expected to be used|the time taken to build it|the age of its owner|the time allowed to pay for it
+Useful life is an estimate of how many years the business will benefit from the asset.
+It depends on use, care and the chance of the asset becoming outdated.
+In the straight line method the depreciable amount is divided by this number of years.
+
+m|A provision for depreciation account normally has a:
+=credit balance|debit balance|nil balance|cash balance
+Every year depreciation is credited to this account instead of to the asset.
+So its credit balance grows year after year and shows the total depreciation to date.
+The asset account stays at its original cost, on the debit side.
+
+h|The useful life of an asset was estimated too long. As a result, the yearly depreciation is:
+=too low and profit is too high|too high and profit is too low|correct|too low and profit is too low
+Depreciation = (Cost - Residual value) / Useful life.
+Dividing by too many years gives an amount that is too small.
+The expense is therefore too low, so the profit reported each year is too high.
+
+m|Depreciation differs from ordinary repairs because depreciation:
+=shares the cost of the asset over its life|is paid in cash each month|increases the asset's value|is an income of the business
+Depreciation spreads the cost already paid for the asset over the years it is used.
+Repairs are new payments made to keep the asset in working order.
+Both are expenses, but only repairs involve a cash payment at that time.

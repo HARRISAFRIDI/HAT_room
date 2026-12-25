@@ -1,0 +1,153 @@
+= Measurements, units and dimensions | SI units, prefixes, significant figures, vernier and vectors.
++ Units and prefixes
+c Every quantity is written as a number with a unit.
+- **kilo** 10³, **mega** 10⁶, **giga** 10⁹, **milli** 10⁻³, **micro** 10⁻⁶, **nano** 10⁻⁹
+f km/h to m/s: × 5/18      m/s to km/h: × 18/5
+q Change 72 km/h into m/s. => 72 × 5 ÷ 18 = 20 m/s.
+a Changing a unit is like changing a 100-rupee note into coins: the number changes, but the value stays the same.
+t From km/h to m/s multiply by 5/18, so the number becomes smaller. || کلومیٹر فی گھنٹہ کو پانچ بٹا اٹھارہ سے ضرب دیں، عدد چھوٹا ہو جائے گا۔
++ Dimensions
+c Write each quantity with M, L and T.
+f Force [M L T⁻²]      Work [M L² T⁻²]      Power [M L² T⁻³]      Pressure [M L⁻¹ T⁻²]
+q Find the dimensions of momentum. => Mass × velocity = [M L T⁻¹].
+r Two quantities can be added only if they have the same dimensions.
++ Significant figures and vernier
+c Zeros at the beginning do not count.
+f Reading = Main scale + Matching division × Least count
+q How many significant figures has 0.00450? => Three: 4, 5 and the last 0.
++ Scalars and vectors
+c A vector needs a direction, so vectors are not simply added.
+q Forces of 3 N and 4 N act at right angles. Find the resultant. => √(9 + 16) = 5 N.
+
+= Equations of motion, gravity and projectiles | Three equations, free fall, average speed and range.
++ Three equations
+c Choose the equation by looking at which quantity is missing.
+f v = u + at      s = ut + ½at²      2as = v² − u²
+q A car starts from rest with 4 m/s². How far does it go in 8 s? => ½ × 4 × 64 = 128 m.
+x Forgetting the ½, or not squaring the time.
+a Acceleration is like a monthly rise in pay: with 4 m/s², the speed grows by 4 m/s in every second.
+t Write down u, v, a, s and t first, and see which one is missing. || پہلے دی گئی مقداریں لکھیں، پھر مساوات چنیں۔
++ Motion under gravity
+c Mass does not matter if there is no air resistance.
+f h = ½gt² (from rest)      Greatest height = u²/2g
+q A ball is thrown up at 20 m/s (g = 10). How high does it go? => 400 ÷ 20 = 20 m.
+n At the highest point the velocity is zero, but the acceleration is still g.
+r At the top of its path a ball has zero velocity, but not zero acceleration.
++ Average speed
+c Divide the total distance by the total time.
+q 60 km at 30 km/h and 60 km at 60 km/h. Find the average speed. => 120 ÷ 3 = 40 km/h, not 45.
++ Projectiles
+c The horizontal velocity stays the same, and gravity acts only downwards.
+f Range = u² sin 2θ / g
+q Which angle gives the greatest range? => 45°.
+
+= Force, momentum and energy | Newton's laws, collisions, work, power and efficiency.
++ Newton's laws
+c Find the net force first, and then use F = ma.
+q A 6 kg block is pulled by 50 N against 20 N of friction. Find the acceleration. => 30 ÷ 6 = 5 m/s².
+r Action and reaction act on different bodies, so they do not cancel.
++ Momentum
+c Total momentum stays the same in every collision.
+f p = mv      F = Change of momentum ÷ Time
+q 2 kg at 6 m/s hits 1 kg at rest and they stick. Find the velocity. => 12 ÷ 3 = 4 m/s.
+a Momentum is like money passed between two friends: one may lose and the other gain, but the total stays the same.
+n If two bodies stick together, momentum is conserved but some kinetic energy is lost. || جڑ جانے والے ٹکراؤ میں مومینٹم برقرار رہتا ہے مگر حرکی توانائی کم ہو جاتی ہے۔
++ Work and energy
+c Only the force along the motion does work.
+f W = Fs cos θ      KE = ½mv²      PE = mgh
+q A 2 kg body moves at 6 m/s. Find its kinetic energy. => ½ × 2 × 36 = 36 J.
+t Double speed means four times the kinetic energy.
++ Power and efficiency
+c Power is the rate of doing work.
+f P = W/t      Efficiency = Output ÷ Input × 100
+q A machine takes 500 J and gives 400 J. Find its efficiency. => 80%.
+
+= Circular motion, satellites and rotation | Centripetal force, angular velocity and orbits.
++ Centripetal force
+c A body in a circle always needs a force towards the centre.
+f F = mv²/r      a = v²/r      v = rω
+q 2 kg moves at 4 m/s in a circle of 8 m. Find the force. => 2 × 16 ÷ 8 = 4 N.
+x Thinking that constant speed means zero acceleration.
+a A stone on a string is like a dog on a lead: the lead always pulls inwards. If it breaks, the stone goes off in a straight line.
+r The centripetal force does no work, because it is at right angles to the motion.
+t Double speed needs four times the force. || رفتار دوگنی ہو تو چار گنا قوت چاہیے۔
++ Rotation
+c Moment of inertia plays the part of mass in rotation.
+f L = Iω      KE = ½Iω²
+q I = 4 kg m² and ω = 3 rad/s. Find the angular momentum. => 12 kg m²/s.
++ Satellites
+c Gravity gives the centripetal force for a satellite.
+- **Orbital speed** near the earth: 7.9 km/s. **Escape velocity**: 11.2 km/s
+- **Geostationary satellite**: 24 hours, about 36,000 km high
+q Why does a geostationary satellite look fixed? => It turns with the earth.
+
+= Waves, sound and heat | Wave speed, pendulum, beats, echo, gas laws and thermodynamics.
++ Waves
+c Frequency does not change when a wave enters another medium.
+f v = fλ      f = 1/T
+q f = 50 Hz and wavelength 2 m. Find the speed. => 100 m/s.
+a A wave is like a rumour in a crowd: the news travels, but the people stay in their places.
++ Pendulum, echo and beats
+c The period depends on length and g, not on mass.
+f T = 2π√(l/g)      Distance of cliff = vt/2      Beats = f₁ − f₂
+q An echo is heard after 2 s (340 m/s). How far is the cliff? => 340 × 2 ÷ 2 = 340 m.
+r The period of a pendulum does not depend on the mass of the bob.
+t In an echo question the sound goes and comes back, so divide by 2. || گونج میں آواز جا کر واپس آتی ہے، اس لیے دو پر تقسیم کریں۔
++ Temperature and gas laws
+c Use kelvin in all gas laws.
+f K = °C + 273      °F = 1.8 × °C + 32      P₁V₁/T₁ = P₂V₂/T₂
+q Change 35 °C to Fahrenheit. => 63 + 32 = 95 °F.
++ Thermodynamics
+c Heat given to a gas raises its energy or does work.
+f Q = ΔU + W      Carnot efficiency = 1 − T(cold)/T(hot)
+- **Isothermal**: constant temperature. **Isobaric**: pressure. **Isochoric**: volume. **Adiabatic**: no heat exchange
+q A Carnot engine works between 400 K and 300 K. Find its efficiency. => 1 − 300/400 = 25%.
+
+= Electric charge, circuits and magnetism | Coulomb's law, capacitors, Ohm's law, power, transformer and induction.
++ Charge and field
+c The force falls with the square of the distance.
+f F = kq₁q₂/r²      E = F/q      V = W/q      Q = CV
+q The distance is doubled. What happens to the force? => It becomes one fourth.
+r The electric field inside a charged hollow conductor is zero.
++ Resistors and capacitors
+c Their rules are opposite to each other.
+f Resistors: series R₁ + R₂, parallel R₁R₂/(R₁ + R₂)      Capacitors: series C₁C₂/(C₁ + C₂), parallel C₁ + C₂
+q Find 6 Ω and 3 Ω in parallel. => 18 ÷ 9 = 2 Ω.
+t Total resistance in parallel is always smaller than the smallest resistor. || متوازی جوڑ کی کل مزاحمت سب سے چھوٹی مزاحمت سے بھی کم ہوتی ہے۔
++ Ohm's law, power and bills
+c One unit of electricity is one kilowatt-hour.
+f V = IR      P = VI = I²R      Units = Watts × Hours ÷ 1,000
+q A 100 W bulb is used 5 hours a day for 30 days. How many units? => 15.
+a Electricity is like water in a pipe: voltage is the pressure, current is the flow, and resistance is the narrowness of the pipe.
++ Magnetic force and induction
+c A changing magnetic flux makes an EMF.
+f F = BIL      F = qvB      EMF = N × ΔΦ/t      Vs/Vp = Ns/Np
+q 1,000 primary and 100 secondary turns with 220 V. Find the output. => 22 V.
+x Using a transformer with DC. It needs a changing current.
+
+= Optics and modern physics | Lenses, mirrors, eye defects, radioactivity and photons.
++ Mirrors
+c Angles are measured from the normal.
+f f = R/2      Number of images = 360/θ − 1
+q A ray makes 30° with a mirror surface. Find the angle of reflection. => 90 − 30 = 60°.
++ Lenses
+c For a real image the object is beyond the focus of a convex lens.
+f 1/f = 1/u + 1/v      Magnification = v/u      Power = 1/f (in metres)
+q u = 30 cm and f = 10 cm. Find v. => 300 ÷ 20 = 15 cm.
+- **Myopia**: concave lens. **Hypermetropia**: convex lens
++ Refraction
+c Light is slower in a denser material.
+f n = c/v
+q n = 1.5. Find the speed of light in glass. => 3 × 10⁸ ÷ 1.5 = 2 × 10⁸ m/s.
++ Radioactivity
+c After each half-life, half of the sample is left.
+f Amount left = Starting amount ÷ 2ⁿ
+- **Alpha**: Z − 2, A − 4. **Beta**: Z + 1, A same. **Gamma**: no change
+q 80 g has a half-life of 5 days. How much is left after 15 days? => 80 ÷ 8 = 10 g.
+a Half-life is like eating half of the remaining cake every day: it becomes smaller and smaller but takes long to finish.
+t Count the half-lives first, and then halve the amount that many times. || پہلے نصف عمریں گنیں، پھر اتنی بار آدھا کریں۔
++ Photons
+c Light energy comes in packets.
+f Greatest KE = Photon energy − Work function      E(n) = −13.6/n² eV for hydrogen
+q Photon 5 eV, work function 2 eV. Find the greatest KE. => 3 eV.
+r Brighter light gives more electrons, and higher frequency gives faster electrons.

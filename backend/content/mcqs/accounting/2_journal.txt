@@ -1,0 +1,295 @@
+# Journal and Ledger
+
+e|The journal is called the book of:
+=original entry|final entry|secondary entry|closing balances
+Transactions are recorded in the journal first, on the date they happen and with an explanation.
+From there they are posted to the accounts in the ledger.
+That is why the journal is the book of original entry and the ledger is the book of final entry.
+
+e|The process of transferring entries from the journal to the ledger is called:
+=posting|balancing|casting|journalising
+Posting means carrying each debit and credit from the journal to its own account in the ledger.
+Journalising is the earlier step of writing the transaction in the journal.
+Balancing comes later, when the difference between the two sides of an account is found.
+
+e|The short explanation written below a journal entry is called the:
+=narration|folio|voucher|balance
+The narration explains in a few words why the entry was made.
+For example: "Being furniture purchased for cash."
+Folio is only the page number used for reference, and a voucher is the document that supports the entry.
+
+e|The rule for a personal account is:
+=debit the receiver, credit the giver|debit what comes in, credit what goes out|debit expenses, credit incomes|debit the giver, credit the receiver
+Personal accounts are accounts of persons, firms and banks.
+The person who receives a benefit from the business is debited, and the one who gives is credited.
+If Ali is paid Rs. 5,000, Ali is the receiver, so his account is debited.
+
+e|"Debit what comes in, credit what goes out" is the rule for:
+=real accounts|personal accounts|nominal accounts|capital accounts
+Real accounts are accounts of assets such as cash, furniture and machinery.
+When an asset comes into the business its account is debited; when it leaves, it is credited.
+Buying furniture for cash therefore means debit furniture and credit cash.
+
+e|"Debit all expenses and losses, credit all incomes and gains" is the rule for:
+=nominal accounts|real accounts|personal accounts|asset accounts
+Nominal accounts record expenses, losses, incomes and gains, such as rent, wages and commission.
+Expenses and losses are debited, while incomes and gains are credited.
+These accounts are closed at the end of the year by transfer to the income statement.
+
+m|Rent account is a:
+=nominal account|real account|personal account|valuation account
+Rent is an expense, and accounts of expenses and incomes are nominal accounts.
+Building account would be a real account, as a building is an asset.
+The landlord's account, or outstanding rent, would be personal, since it shows an amount owed to a person.
+
+h|Outstanding salaries account is a:
+=representative personal account|nominal account|real account|contra account
+Salaries account is nominal, but outstanding salaries shows an amount owed to the employees.
+It represents the persons to whom money is due, so it is called a representative personal account.
+In the balance sheet it appears as a current liability.
+
+m|Goods are bought for cash. The journal entry is:
+=Debit Purchases, credit Cash|Debit Cash, credit Purchases|Debit Purchases, credit Supplier|Debit Stock, credit Sales
+Goods bought for resale are debited to the Purchases account.
+Cash goes out of the business, so the Cash account is credited.
+The supplier's account is not needed, because he was paid at once and nothing is owed to him.
+
+m|Goods are sold on credit to Bilal. The journal entry is:
+=Debit Bilal, credit Sales|Debit Sales, credit Bilal|Debit Cash, credit Sales|Debit Bilal, credit Purchases
+Bilal receives goods and has not paid, so he becomes a debtor and is debited.
+Sales are income, and income is credited, so the Sales account is credited.
+Cash is not affected today; it will be debited when Bilal pays.
+
+m|Cash received from Bilal, a debtor, is recorded as:
+=Debit Cash, credit Bilal|Debit Bilal, credit Cash|Debit Cash, credit Sales|Debit Sales, credit Bilal
+Cash comes into the business, so the Cash account is debited.
+Bilal is the giver and his debt is reduced, so his account is credited.
+Sales is not credited again, because the sale was already recorded when the goods were sold.
+
+m|The owner starts a business with cash. The entry is:
+=Debit Cash, credit Capital|Debit Capital, credit Cash|Debit Cash, credit Sales|Debit Drawings, credit Cash
+Cash comes into the business, so Cash is debited.
+The business now owes this amount to its owner, so the Capital account is credited.
+It is not sales income, because nothing has been sold.
+
+m|The owner withdraws cash for private use. The entry is:
+=Debit Drawings, credit Cash|Debit Cash, credit Drawings|Debit Expenses, credit Cash|Debit Cash, credit Capital
+Money leaves the business, so Cash is credited.
+It was taken by the owner for private use, so Drawings is debited.
+It is not a business expense. At the end of the year drawings are deducted from capital.
+
+h|The owner takes goods from the business for personal use. The entry is:
+=Debit Drawings, credit Purchases|Debit Drawings, credit Cash|Debit Purchases, credit Drawings|Debit Sales, credit Drawings
+The owner receives the benefit, so Drawings is debited with the cost of the goods.
+The goods are no longer available for sale, so Purchases is credited to reduce it.
+Cash is not involved, and it is not a sale because the goods were not sold to a customer.
+
+m|Machinery is purchased on credit from Atlas Company. The entry is:
+=Debit Machinery, credit Atlas Company|Debit Purchases, credit Atlas Company|Debit Machinery, credit Cash|Debit Atlas Company, credit Machinery
+Machinery is an asset coming into the business, so the Machinery account is debited.
+Atlas Company has given the asset and has not been paid, so it is credited as a creditor.
+Purchases account is used only for goods bought for resale, not for fixed assets.
+
+m|Salaries paid by cheque are recorded as:
+=Debit Salaries, credit Bank|Debit Bank, credit Salaries|Debit Salaries, credit Cash|Debit Employees, credit Salaries
+Salary is an expense, and expenses are debited.
+Payment by cheque reduces the bank balance, so Bank is credited, not Cash.
+The names of the employees are not used, because the salary is an expense and nothing is owed to them.
+
+m|Cash deposited into the bank by the business is recorded as:
+=Debit Bank, credit Cash|Debit Cash, credit Bank|Debit Bank, credit Capital|Debit Bank, credit Sales
+The bank receives the money, so the Bank account is debited.
+Cash goes out of the cash box, so the Cash account is credited.
+Both are assets of the same business, so total assets, sales and capital do not change.
+
+h|A debtor is declared bankrupt and his debt cannot be recovered. The entry is:
+=Debit Bad Debts, credit Debtor|Debit Debtor, credit Bad Debts|Debit Cash, credit Debtor|Debit Bad Debts, credit Sales
+The amount is now a loss, and losses are debited, so Bad Debts is debited.
+The debtor will not pay, so his account is credited to remove the balance from the books.
+Sales is not changed. The sale really took place; it is only the collection that failed.
+
+h|A debt written off as bad last year is now recovered in cash. The credit goes to:
+=Bad Debts Recovered account|the debtor's personal account|Sales account|Capital account
+Last year the debtor's account was closed when the debt was written off.
+The money now received is a gain, so it is credited to Bad Debts Recovered.
+Crediting the debtor would be wrong, because it would show him as a creditor although nothing is owed to him.
+
+m|Commission received in cash is recorded as:
+=Debit Cash, credit Commission|Debit Commission, credit Cash|Debit Cash, credit Capital|Debit Cash, credit Debtors
+Cash comes in, so it is debited.
+Commission received is an income of the business, and incomes are credited.
+If commission had been paid, the entry would be the opposite: debit Commission, credit Cash.
+
+h|A debtor owing Rs. 10,000 pays Rs. 9,800 in full settlement. The remaining Rs. 200 is:
+=debited to Discount Allowed|credited to Discount Received|debited to Bad Debts Recovered|credited to Sales
+The customer has been excused Rs. 200 for paying, so this is a discount allowed by the business.
+It is an expense, so Discount Allowed is debited, along with Cash Rs. 9,800.
+The debtor is credited with the full Rs. 10,000, because nothing more is due from him.
+
+m|An entry with more than one debit or more than one credit is called a:
+=compound entry|contra entry|closing entry|reversing entry
+A simple entry has one debit and one credit.
+A compound entry joins several related debits or credits, for example cash and discount against one debtor.
+The total of the debits must still equal the total of the credits.
+
+m|An entry that appears on both sides of a two-column cash book is called a:
+=contra entry|compound entry|opening entry|transfer voucher
+When cash is deposited into the bank, the bank column is debited and the cash column is credited.
+Both sides are completed inside the same cash book, so no posting to the ledger is needed.
+The letter "C" is written in the folio column to show that it is a contra entry.
+
+e|Credit purchases of goods are recorded in the:
+=purchases day book|cash book|sales day book|general journal
+The purchases day book records only goods bought on credit for resale.
+Cash purchases go to the cash book, because cash is paid at once.
+Credit purchases of fixed assets, such as furniture, are recorded in the general journal.
+
+m|Goods returned to a supplier are recorded in the:
+=purchases returns book|sales returns book|sales day book|cash book
+Goods bought by the business and sent back are purchases returns, or returns outward.
+The supplier's account is debited, because the business now owes him less.
+Sales returns, or returns inward, are goods that customers send back to the business.
+
+m|Returns inward means:
+=goods returned by customers|goods returned to suppliers|goods taken by the owner|goods lost in transit
+"Inward" shows that the goods are coming back into the business.
+They were sold earlier, so they are also called sales returns and are deducted from sales.
+Returns outward are goods the business sends back to its suppliers.
+
+m|Which book is both a journal and a ledger account?
+=Cash book|Purchases day book|Sales returns book|Bills payable book
+Cash transactions are entered in the cash book first, so it is a book of original entry.
+It also has debit and credit sides and is balanced, so it serves as the cash account of the ledger.
+The other books are only journals, whose totals must still be posted to the ledger.
+
+e|The two sides of a ledger account are called:
+=debit and credit|asset and liability|income and expense|cash and bank
+Every ledger account is divided into two sides, in the shape of the letter T.
+The left side is the debit side (Dr.) and the right side is the credit side (Cr.).
+An entry on either side may increase or decrease the account, depending on its type.
+
+e|An increase in an asset is recorded on the:
+=debit side of its account|credit side of its account|debit side of the capital account|credit side of the cash account
+Assets normally have debit balances, so an increase is recorded on the debit side.
+A decrease in an asset is recorded on the credit side.
+Liabilities, capital and income work the other way: increases are credited.
+
+m|Which account normally has a credit balance?
+=Capital|Cash|Rent paid|Debtors
+Capital is the owner's claim on the business, and claims are recorded on the credit side.
+Cash and debtors are assets, and rent paid is an expense, so all three have debit balances.
+Remember: assets, expenses and drawings are debit; liabilities, capital and income are credit.
+
+m|Which account normally has a debit balance?
+=Drawings|Creditors|Sales|Bank loan
+Drawings reduce the owner's capital, so they are recorded on the debit side.
+Creditors and a bank loan are liabilities, and sales are income.
+Liabilities and incomes normally have credit balances.
+
+h|The cash account can never show a:
+=credit balance|debit balance|nil balance|balance carried down
+A credit balance would mean that more cash was paid out than was ever received.
+That is impossible, because nobody can take from a cash box more than it contains.
+A bank account is different: it can have a credit balance when the bank allows an overdraft.
+
+m|If the debit side of an account is greater than the credit side, the account has a:
+=debit balance|credit balance|nil balance|contra balance
+The balance is named after the side that is bigger.
+If debits total Rs. 9,000 and credits Rs. 6,000, there is a debit balance of Rs. 3,000.
+The difference is written on the smaller side as "balance c/d" so that both sides agree.
+
+e|In a journal, L.F. stands for:
+=ledger folio|loan form|last figure|local fund
+The ledger folio column shows the page number of the ledger where the entry was posted.
+It helps anyone to trace an entry from the journal to the ledger quickly.
+An empty L.F. column is also a sign that the entry has not yet been posted.
+
+m|A petty cash book is kept to record:
+=small routine payments|all credit sales|purchases of machinery|loans from the bank
+Every business has many small payments, such as postage, tea and local transport.
+Recording them in a petty cash book keeps the main cash book short and clear.
+A petty cashier handles them, and only the totals are posted to the ledger.
+
+h|Under the imprest system, at the end of each period the petty cashier is given:
+=the amount spent in that period|double the opening amount|a fixed percentage of sales|nothing until the year ends
+The petty cashier starts with a fixed sum, called the float or imprest.
+At the end of the period the exact amount spent is refunded, so the float is full again.
+For example, with a float of Rs. 5,000 and spending of Rs. 3,200, the refund is Rs. 3,200.
+
+m|The entry made at the start of a new year to bring forward last year's balances is the:
+=opening entry|closing entry|adjusting entry|rectifying entry
+The opening entry records the assets, liabilities and capital carried from the previous year.
+Assets are debited, and liabilities and capital are credited.
+Closing entries are made at the end of the year to close the income and expense accounts.
+
+h|A business has cash, stock and furniture and some creditors at the start of the year, but its capital is unknown. In the opening entry capital is:
+=assets minus creditors|assets plus creditors|equal to cash only|equal to creditors
+The accounting equation gives Capital = Assets - Liabilities.
+All the assets are debited, and the creditors are credited.
+The amount needed to make both sides equal is the owner's capital, and it is credited.
+
+m|Interest charged by the bank on an overdraft is recorded as:
+=Debit Interest, credit Bank|Debit Bank, credit Interest|Debit Interest, credit Cash|Debit Drawings, credit Bank
+Interest on an overdraft is an expense, so the Interest account is debited.
+The bank takes it directly from the account, so the Bank account is credited.
+Cash is not used, since no notes or coins were handed over.
+
+m|Depreciation on machinery is recorded as:
+=Debit Depreciation, credit Machinery|Debit Machinery, credit Depreciation|Debit Depreciation, credit Cash|Debit Machinery, credit Cash
+Depreciation is a loss in the value of an asset, and losses are debited.
+The asset is worth less, so its account, or a provision account, is credited.
+Cash is not credited, because depreciation involves no payment.
+
+h|Goods costing Rs. 8,000 were given as charity by the business. Which account is credited?
+=Purchases|Sales|Charity|Drawings
+Charity is an expense, so the Charity account is debited with Rs. 8,000.
+The goods leave the business without being sold, so Purchases is credited at cost.
+Sales is not used, because nobody bought the goods. Drawings is used only for the owner's private use.
+
+m|Goods destroyed by fire are recorded as:
+=Debit Loss by Fire, credit Purchases|Debit Purchases, credit Loss by Fire|Debit Loss by Fire, credit Cash|Debit Drawings, credit Purchases
+The loss is debited, because losses are always debited.
+The goods are no longer in stock, so Purchases is reduced by a credit at cost.
+Cash is not credited, since the business lost goods, not money.
+
+e|A bill of exchange accepted by a debtor becomes, for the business that holds it, a:
+=bill receivable|bill payable|bank draft|debit note
+The holder of the bill will receive money on its due date, so it is a bill receivable, an asset.
+For the debtor who accepted it, the same bill is a bill payable, a liability.
+A bank draft is a payment order drawn by a bank on a bank; it is not a debtor's promise.
+
+h|A bill receivable is dishonoured on the due date. The business should debit the:
+=debtor who accepted the bill|Bills Payable account|Sales account|Bad Debts account at once
+When the bill was accepted the debtor's account was closed and Bills Receivable was opened.
+Dishonour means he has not paid, so his debt comes back and he is debited.
+It is not a bad debt yet, because the amount may still be recovered from him.
+
+m|A business discounts a bill with its bank. This means it:
+=gets cash before the due date for a charge|refuses to pay the bill|cancels the bill|sends the bill back to the debtor
+The bank pays the bill's value less a charge called discount, before the bill is due.
+The business gets money early, and the bank collects the full amount on the due date.
+The charge is an expense, debited to the Discount account.
+
+e|The main purpose of the ledger is to:
+=show all transactions of each account in one place|record transactions in order of date|list the staff of the firm|calculate income tax
+In the journal, transactions are in order of date, so entries for one account are scattered.
+The ledger collects all entries of one account together, so its balance is easy to find.
+For example, Bilal's account shows at once how much he owes.
+
+m|Freight paid on goods purchased is debited to:
+=Carriage Inward|Carriage Outward|the Supplier|Sales
+Freight on goods coming into the business is carriage inward, a cost of buying goods.
+It is part of the cost of goods sold and is charged in the trading account.
+Carriage outward is the cost of delivering goods to customers, which is a selling expense.
+
+h|A cheque received from a customer is dishonoured by the bank. In the books of the business:
+=Debit Customer, credit Bank|Debit Bank, credit Customer|Debit Bad Debts, credit Bank|Debit Sales, credit Customer
+When the cheque was deposited, Bank was debited and the customer credited.
+As the bank did not collect the money, that entry must be cancelled by reversing it.
+So the customer is debited again, as he still owes the money, and Bank is credited.
+
+m|Total of the sales day book is posted at the end of the month to the:
+=credit of Sales account|debit of Sales account|credit of Cash account|debit of Purchases account
+The sales day book records goods sold on credit to different customers.
+Each customer is debited individually, because he owes the amount.
+The monthly total is income, so it is posted to the credit side of the Sales account.

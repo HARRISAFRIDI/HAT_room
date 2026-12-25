@@ -1,0 +1,117 @@
+# Measurements
+@em|What is the SI unit of {k}?|Which physical quantity is measured in {v}?
+force|newton (N)|One such unit gives a mass of 1 kg an acceleration of 1 m/s².|In base units it is kg m/s².|It is named after Sir Isaac Newton.
+energy|joule (J)|One such unit is the work done by 1 N through 1 m.|Heat and work have the same unit.|It is named after an English scientist, James Joule.
+power|watt (W)|One such unit is one joule per second.|Bulbs and motors are marked with it.|One horsepower is about 746 of them.
+pressure|pascal (Pa)|One such unit is one newton per square metre.|The air at sea level gives about 101,000 of them.|It is named after a French scientist, Blaise Pascal.
+electric charge|coulomb (C)|It is the charge that passes in one second with a current of one ampere.|One electron has only about 1.6 x 10⁻¹⁹ of it.
+capacitance|farad (F)|It is a very large unit, so micro and pico units are used.|It means one coulomb per volt.|It is named after Michael Faraday.
+magnetic flux density|tesla (T)|A field of this strength is quite strong; that of the earth is far weaker.|It means one weber per square metre.
+inductance|henry (H)|It is named after an American scientist, Joseph Henry.|It is used for coils.|It means one volt for a current change of one ampere per second.
+frequency|hertz (Hz)|It means one vibration per second.|Radio stations are known by it.|It is named after a German scientist who first produced radio waves.
+luminous intensity|candela (cd)|It is one of the seven base units.|It is used for the brightness of light sources.|A common candle gives about one of them.
+
+# Dynamics
+@em|Which law or principle says that {v}?|What does {k} say?
+Newton's first law|a body stays at rest or in uniform motion unless a net force acts on it|It is also called the law of inertia.|Passengers fall forward when a bus stops suddenly because of it.
+Newton's second law|force is equal to the rate of change of momentum|For constant mass it becomes F = ma.|The acceleration is in the direction of the force.
+Newton's third law|for every action there is an equal and opposite reaction|The two forces act on different bodies.|A rocket moves up by pushing gases down.
+Archimedes' principle|the upthrust on a body in a fluid equals the weight of the fluid pushed aside|It explains why ships float.|It was discovered by a Greek scientist of Syracuse.
+Pascal's principle|pressure applied to an enclosed liquid passes equally in all directions|Hydraulic brakes and lifts work on it.|A small force on a small piston gives a large force on a large one.
+Bernoulli's principle|where a fluid moves faster its pressure is lower|It helps to explain the lift of an aeroplane wing.|It follows from the conservation of energy.
+
+# Work, Energy and Power
+@em|Which change of energy takes place in {k}?|In which device does this change of energy take place: {v}?
+an electric motor|electrical to mechanical|A coil carrying current turns in a magnetic field.|Fans and washing machines have one.
+a generator|mechanical to electrical|A coil is turned in a magnetic field.|Water, steam or wind may turn it.|It works by electromagnetic induction.
+a solar cell|light to electrical|It is made of a semiconductor such as silicon.|It has no moving parts.|Many of them are joined to make a panel.
+a battery in use|chemical to electrical|Reactions inside it push electrons through the circuit.|Charging reverses the change.
+an electric heater|electrical to heat|Its wire has high resistance, usually made of nichrome.|The heat produced is I²Rt.
+a loudspeaker|electrical to sound|A coil moves a paper cone to and fro.|A microphone does the opposite.|A magnet around the coil makes it move.
+a steam engine|heat to mechanical|Steam under pressure pushes a piston.|It started the Industrial Revolution.|James Watt greatly improved it.
+
+# Waves and Oscillations
+@mm|In the study of waves and vibrations, what is the name for {v}?|In the study of waves and vibrations, what is meant by {k}?
+amplitude|the greatest displacement from the mean position|It decides the loudness of a sound.|The energy of a wave is proportional to its square.
+wavelength|the distance between two neighbouring crests|Its symbol is the Greek letter lambda.|It is equal to speed divided by frequency.
+resonance|vibration with a large size when the outside frequency equals the natural one|Soldiers break step on a bridge to avoid it.|Tuning a radio also uses it.
+the Doppler effect|the change of frequency heard because of relative motion|The horn of a car sounds higher as it comes nearer.|Radar guns use it to measure speed.
+interference|the joining of two waves to give a larger or smaller one|Waves in step make a larger one.|It proves the wave nature of light.
+diffraction|the bending of waves around corners or through narrow gaps|It is large when the gap is about the size of the wavelength.|Sound shows it more clearly than light.
+polarisation|the limiting of vibrations of a transverse wave to one plane|It shows that light is a transverse wave.|Sound waves in air cannot show it.
+
+# Thermodynamics
+@mm|Which thermodynamic process takes place {v}?|How does a gas change in an {k} process?
+isothermal|at constant temperature|The internal energy of an ideal gas does not change.|All the heat given is used to do work.
+isobaric|at constant pressure|The volume is proportional to the kelvin temperature.|Heating a gas under a free piston is an example.
+isochoric|at constant volume|No work is done by the gas.|All the heat given raises its internal energy.|Heating a gas in a closed strong vessel is an example.
+adiabatic|without any exchange of heat|A gas becomes cooler when it expands in this way.|The quick bursting of a tyre is nearly an example.
+
+@em|By which method does heat travel {v}?|How does heat travel in {k}?
+conduction|from particle to particle without the material moving as a whole|It is the main way in solids.|Metals are good at it because of their free electrons.
+convection|by the movement of a heated liquid or gas itself|Warm fluid rises and cool fluid sinks.|Sea breezes are caused by it.
+radiation|by electromagnetic waves, even through empty space|The heat of the sun reaches us in this way.|Black and rough surfaces are the best at it.
+evaporation|by fast molecules leaving the surface of a liquid|The liquid that is left becomes cooler.|Sweat cools the body in this way.
+
+# Current Electricity
+@em|Which electrical device {v}?|What is the use of a {k}?
+fuse|melts and breaks the circuit when the current is too large|It is a thin wire joined in series.|It protects appliances and prevents fire.
+rheostat|changes the current by changing the resistance|It has a long wire and a sliding contact.|Fan regulators once used the same idea.
+ammeter|measures current and is joined in series|Its resistance is very small.|If joined in parallel by mistake, it may burn.
+voltmeter|measures potential difference and is joined in parallel|Its resistance is very large.|It takes almost no current from the circuit.
+galvanometer|detects very small currents|A small resistance in parallel changes it into an instrument for large currents.|A needle turns to either side in it.
+capacitor|stores electric charge|It has two plates with an insulator between them.|It is used in fans, radios and camera flashes.
+diode|lets current pass in one direction only|It is made by joining p-type and n-type material.|It changes AC into DC.|This change is called rectification.
+transistor|amplifies signals or works as a switch|It has an emitter, a base and a collector.|Millions of them are in a computer chip.
+
+# Magnetism
+@mm|What kind of magnetic material {v}?|Which statement about {k} materials is correct?
+ferromagnetic|is attracted very strongly and can be made into a permanent magnet|Iron, cobalt and nickel are examples.|It has small regions called domains.
+paramagnetic|is attracted only weakly|Aluminium and platinum are examples.|The effect disappears when the magnet is taken away.
+diamagnetic|is weakly pushed away by a magnet|Bismuth, copper and water are examples.|It has no unpaired electrons.|The effect is so small that we do not notice it in daily life.
+superconducting|has zero electrical resistance at very low temperature and pushes out magnetic field|Mercury shows this below about 4 K.|It is used in the strong magnets of MRI machines.
+
+# Optics
+@em|Which defect of the eye is described as {v}?|What is meant by {k}?
+myopia|difficulty in seeing distant objects clearly|The image is formed in front of the retina.|A concave lens corrects it.
+hypermetropia|difficulty in seeing near objects clearly|The image would form behind the retina.|A convex lens corrects it.
+astigmatism|unequal bending of light in different directions by the cornea|Lines in one direction look less clear than others.|A cylindrical lens corrects it.
+cataract|clouding of the lens of the eye|It is common in old age.|The lens is removed and an artificial one is put in.|The world looks cloudy or misty to the patient.
+
+@mm|Which effect of light causes {v}?|Which common example is caused by the {k} of light?
+total internal reflection|the shining of a cut diamond and the working of optical fibres|Light goes from a dense to a rarer medium at more than the critical angle.|No light is lost at the surface.
+refraction|a pencil in water to look bent|Light changes its speed when it goes from water to air.|A swimming pool also looks less deep than it is.
+dispersion|a rainbow after rain|White light separates into seven colours in drops of water.|Violet bends the most and red the least.
+scattering|the blue colour of the sky|Small particles of air turn blue light in all directions more than red.|At sunset mostly red light reaches us.
+thin film interference|the colours of soap bubbles and oil on water|Waves reflected from the two surfaces join together.|The colour depends on the thickness of the layer.
+
+@em|Which optical instrument or mirror is used {v}?|What is a {k} used for?
+convex mirror|as a side mirror of vehicles|It gives a small upright image and a wide view.|Objects look farther away than they are.
+concave mirror|by dentists and for shaving|It gives a large upright image of a near object.|It is also used behind the bulb of a torch.
+periscope|to see over a wall or from a submarine|It has two plane mirrors or prisms at 45 degrees.|Light turns through a right angle twice in it.
+compound microscope|to see very small objects such as cells|It has two convex lenses.|The objective has a short focal length.
+astronomical telescope|to see distant stars and planets|Its objective has a long focal length.|The final image is upside down in the simple form.
+spectrometer|to study the colours present in light|A prism or grating separates the light.|It shows which elements are in a star.
+
+# Modern Physics
+@mm|Which type of radiation is {v}?|Which description fits {k}?
+alpha rays|helium nuclei that are stopped by a sheet of paper|They have a double positive charge.|They ionise air the most.
+beta rays|fast electrons from the nucleus that are stopped by a few mm of aluminium|They are bent strongly by magnetic fields.|A neutron changes into a proton when one is given out.
+gamma rays|electromagnetic waves from the nucleus that need thick lead to stop them|They have no charge and no mass.|They are used against cancer.
+X-rays|electromagnetic waves made when fast electrons hit a metal target|Roentgen discovered them in 1895.|They pass through flesh but less through bone.
+
+@mm|Who {v}?|What did {k} do in modern physics?
+Max Planck|proposed that energy comes in small packets called quanta|He did this in 1900 to explain the radiation of hot bodies.|The constant h is named after him.
+Albert Einstein|explained the photoelectric effect and gave the theory of relativity|He won the Nobel Prize for the first of these.|His famous equation is E = mc².
+Henri Becquerel|discovered radioactivity|He noticed in 1896 that uranium salts darkened a photographic plate.|A unit of activity is named after him.
+Wilhelm Roentgen|discovered X-rays|He received the first Nobel Prize in Physics in 1901.|He took a picture of the bones of his wife's hand.
+Enrico Fermi|built the first nuclear reactor|It started at Chicago in 1942.|Element number 100 is named after him.|He received the Nobel Prize in 1938.
+Abdus Salam|helped to unify the weak and electromagnetic forces|He shared the Nobel Prize in 1979.|He was the first Pakistani to win a Nobel Prize.
+Arthur Compton|showed that X-rays lose energy when they hit electrons|The wavelength becomes longer after the collision.|It proves that light has the nature of particles.
+
+@em|What is {k}?|Which nuclear term means {v}?
+fission|the splitting of a heavy nucleus into lighter ones|Uranium-235 splits when it takes in a slow neutron.|Nuclear power stations use it.
+fusion|the joining of light nuclei into a heavier one|It gives the sun its energy.|It needs a temperature of millions of degrees.
+half-life|the time in which half of the radioactive nuclei decay|It is not changed by heat or pressure.|For carbon-14 it is about 5,730 years.
+critical mass|the least amount of material that keeps a chain reaction going|Below it too many neutrons escape.|For a bomb two smaller pieces are brought together quickly.
+mass defect|the difference between the mass of separate nucleons and that of the nucleus|This missing mass has become binding energy.|It is calculated with E = mc².

@@ -1,0 +1,130 @@
+= Forms of business organisation | Sole trader, partnership, company and cooperative, with share capital and company documents.
++ Comparing the forms
+c The form of business decides who owns it, who takes the risk and how much money can be raised.
+- **Sole proprietorship**: one owner, quick decisions, unlimited liability
+- **Partnership**: two or more owners, shared work and risk, usually unlimited liability
+- **Company**: separate legal person, limited liability, continues even if members change
+- **Cooperative society**: works for its members; one member, one vote
+q Which form continues even if all its original members die? => A joint stock company, because it has perpetual succession.
+t Limited liability = you can lose only what you invested. || محدود ذمہ داری: نقصان صرف لگائے گئے سرمائے تک۔
+a A sole trader is like a person riding a bicycle alone, a partnership is a shared car, and a company is a bus with many owners and a hired driver.
++ Company documents
+c A company is created by law, so documents define what it is and how it works.
+- **Memorandum**: name, objects and capital; relations with outsiders
+- **Articles**: internal rules
+- **Prospectus**: invitation to the public to buy shares
+- **Certificate of incorporation**: proof that the company exists
+q Which document gives the rules for holding meetings? => The Articles of Association.
+r Memorandum = outside, Articles = inside.
++ Shares and debentures
+c Shareholders own the company; debenture holders only lend to it.
+- Capital: **authorised** → **issued** → **subscribed** → **paid-up**, each equal to or smaller than the one before
+- **Ordinary shares**: vote and variable dividend. **Preference shares**: dividend paid first
+- **Debentures**: fixed interest, no vote
+f Dividend = Face value of shares × Rate ÷ 100      Yield = Dividend per share ÷ Market price × 100
+q You hold 500 shares of Rs. 10 and the dividend is 20%. How much do you receive? => 5,000 × 20% = Rs. 1,000.
+x Calculating dividend on the market price. It is always on the face value.
+
+= Home and foreign trade | Wholesale and retail, import and export, price terms, documents and duties.
++ Kinds of trade
+c Trade moves goods from the people who make them to the people who need them.
+- **Home trade**: wholesale and retail inside one country
+- **Import**, **export** and **entrepot** (import to export again)
+- Aids to trade: transport (place utility), storage (time utility), banking, insurance, advertising
+q Goods enter Dubai and are sent on to other countries. What is this called? => Entrepot trade.
+r Entrepot trade means to import goods in order to export them again.
++ Price terms
+c A price term tells which expenses the seller's price already includes.
+- **Ex-works**: price at the factory only
+- **FOB**: all costs until loaded on the ship
+- **C and F**: FOB + freight
+- **CIF**: FOB + freight + insurance
+- **Franco**: all costs to the buyer's door
+q FOB Rs. 500,000, freight Rs. 40,000, insurance Rs. 10,000. Find the CIF price. => Rs. 550,000.
+t Order from lowest to highest: Ex-works, FOB, C and F, CIF, Franco. || ایکس ورکس سب سے کم، فرینکو سب سے زیادہ قیمت۔
+a Price terms are like asking a delivery boy, "Is delivery included?" Each term says how far the seller pays.
++ Documents and restrictions
+c Each document in foreign trade proves one thing.
+- **Bill of lading**: receipt from the shipping company and proof of title
+- **Letter of credit**: bank's promise to pay the exporter
+- **Bill of entry**: form for customs
+- **Tariff**: tax on imports. **Quota**: limit on quantity. **Embargo**: complete ban
+f Balance of trade = Exports of goods − Imports of goods
+q Exports Rs. 850 billion, imports Rs. 620 billion. What is the balance? => Favourable by Rs. 230 billion.
+
+= Banking | Accounts, cheques, bills, the State Bank and Islamic banking.
++ Accounts and cheques
+c A cheque is a written order to the bank to pay from your account.
+- **Current account**: many withdrawals. **Savings**: small savers. **Fixed deposit**: higher return for a fixed time
+- **Drawer** writes it, **drawee** is the bank, **payee** receives the money
+- **Crossed** cheque: paid only through an account. **Bearer**: paid in cash to the holder
+q Two parallel lines are drawn on a cheque. What is the effect? => It is crossed, so it can be paid only through a bank account.
+t A crossed cheque is paid only through a bank account. || کراس چیک کی رقم صرف بینک کھاتے کے ذریعے ملتی ہے۔
++ Bills and notes
+c A bill of exchange orders payment; a promissory note promises payment.
+- A bill has three parties and needs acceptance
+- A note has two parties and needs no acceptance
+- **Discounting**: getting cash before the due date for a charge
+- **Endorsement**: signing on the back to transfer it
+r Bill = order by the creditor. Note = promise by the debtor.
++ Central bank and credit
+c The State Bank controls money so that prices and banks stay stable.
+- It issues notes, is banker to the government and the lender of last resort
+- To fight inflation it raises the policy rate, raises the reserve ratio or sells securities
+f Largest total deposits = First deposit ÷ Reserve ratio
+q Deposit Rs. 10,000, reserve ratio 20%. Find the largest total deposits. => 10,000 ÷ 0.20 = Rs. 50,000.
+a The central bank is like the elder of a family of banks: it helps them, keeps their reserves and sets the rules.
++ Islamic banking
+c Return comes from trade, leasing or shared profit, not from interest.
+- **Mudarabah**: one gives capital, the other works
+- **Musharakah**: both give capital and share the result
+- **Murabaha**: sale at cost plus a known profit
+- **Ijarah**: leasing. **Takaful**: Islamic insurance
+q A bank buys a machine and sells it to you at cost plus a stated profit. Name the contract. => Murabaha.
+
+= Insurance | Principles of insurance, its kinds, and how claims are calculated.
++ How insurance works
+c Many people pay small amounts so that the few who suffer a loss can be helped.
+- **Premium**: the price paid. **Policy**: the contract. **Claim**: demand for payment
+- **Insurable interest**: you must lose if the thing is damaged
+- **Utmost good faith**: tell all important facts
+q Can you insure a neighbour's house in your own name? => No. You have no insurable interest in it.
+a Insurance is like a village fund: everybody puts in a little, and the one whose house burns is helped.
++ Indemnity and its results
+c Insurance puts you back where you were; it must not make you richer.
+- **Indemnity**: only the actual loss is paid. It does not apply to life insurance
+- **Contribution**: several insurers share one loss
+- **Subrogation**: after paying, the insurer takes over your rights against others
+q A car worth Rs. 900,000 is insured with two companies and is destroyed. How much can the owner get in all? => Rs. 900,000, shared by the two companies.
+r Indemnity means to be put back in the old position, not to make a profit. Life insurance is different.
++ Calculating a claim
+c If property is insured for less than its value, the owner bears part of the loss.
+f Claim = Loss × Sum insured ÷ Value of property
+q Value Rs. 1,000,000, insured Rs. 600,000, loss Rs. 200,000. Find the claim. => 200,000 × 0.6 = Rs. 120,000.
+x Claiming the whole loss although the property is under-insured.
+t If the property is insured for less than its value, the claim is reduced in the same ratio. || بیمہ کم رقم کا ہو تو دعویٰ بھی اسی نسبت سے کم ملتا ہے۔
+
+= Marketing and business communication | The four Ps, product life cycle, pricing, letters and the seven Cs.
++ The marketing mix
+c Marketing begins with what the customer needs, not with what the factory makes.
+- **Product, Price, Place, Promotion**: the four Ps
+- Life cycle: introduction → growth → maturity → decline
+- **Skimming**: high price first. **Penetration**: low price first
+- **Break-even**: the sales at which there is no profit and no loss
+f Break-even units = Fixed cost ÷ (Selling price − Variable cost)
+q Fixed cost Rs. 60,000, price Rs. 50, variable cost Rs. 30. Find the break-even units. => 60,000 ÷ 20 = 3,000 units.
+t Remember the four Ps: product, price, place and promotion. || چار پی یاد رکھیں: پروڈکٹ، پرائس، پلیس، پروموشن۔
++ Communication process
+c A message is complete only when the receiver understands it.
+- Sender → encoding → medium → receiver → decoding → **feedback**
+- **Noise** is anything that disturbs the message
+- **Downward**: orders. **Upward**: reports. **Horizontal**: same level. **Grapevine**: informal
+q A clerk sends a monthly report to the manager. Which direction is it? => Upward communication.
+a Communication is like throwing a ball: it is complete only when the other person catches it and throws it back.
++ Business letters
+c A good letter is complete, clear, short and polite.
+- Seven Cs: completeness, conciseness, consideration, concreteness, clarity, courtesy, correctness
+- "Dear Sir" ends with "Yours faithfully"; "Dear Mr. Khan" ends with "Yours sincerely"
+- **Memo**: inside an office. **Circular**: same message to many. **Agenda**: list for a meeting. **Minutes**: record of a meeting
+q Which is written before a meeting, the agenda or the minutes? => The agenda. The minutes are written after the discussion.
+r Name used → sincerely. No name → faithfully.

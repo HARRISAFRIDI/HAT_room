@@ -1,0 +1,170 @@
+= Algebra: equations, logs, sets and complex numbers | Roots of quadratics, remainder theorem, logarithms, sets and i.
++ Quadratic equations
+c Much can be known about the roots without solving the equation.
+f Sum of roots = −b/a      Product of roots = c/a      Discriminant D = b² − 4ac
+- **D > 0**: two real roots. **D = 0**: equal roots. **D < 0**: complex roots
+q Find the sum and product of the roots of 2x² − 10x + 7 = 0. => Sum = 10/2 = 5 and product = 7/2.
+x Forgetting the minus sign in −b/a.
+a The discriminant is like a signal light: positive means two real roots, zero means equal roots, and negative means no real root.
+t Sum of the roots is −b/a and their product is c/a, so you often need not solve the equation. || جڑوں کا مجموعہ منفی بی بٹا اے اور حاصل ضرب سی بٹا اے ہے۔
++ Remainder theorem
+c The remainder on dividing f(x) by x − a is f(a).
+q Divide x² + 2x + 5 by x − 3. What is the remainder? => f(3) = 9 + 6 + 5 = 20.
+r If the remainder is 0, then x − a is a factor.
++ Powers and logarithms
+c A logarithm is a power.
+f If bⁿ = N, then log N to the base b = n
+q Find log 32 to the base 2. => 2⁵ = 32, so the answer is 5.
++ Complex numbers
+c i² = −1, and the powers of i repeat after four.
+f |a + bi| = √(a² + b²)      i, −1, −i, 1, then again
+q Find i³³. => 33 ÷ 4 leaves 1, so i³³ = i.
++ Sets
+c Elements in both sets must not be counted twice.
+f n(A ∪ B) = n(A) + n(B) − n(A ∩ B)      Number of subsets = 2ⁿ
+q A has 25 elements, B has 18, and 7 are common. Find n(A ∪ B). => 25 + 18 − 7 = 36.
+
+= Functions and graphs | Domain, inverse, composition, even and odd functions, and the parabola.
++ Value, composition and inverse
+c Work from the inside when functions are joined.
+q f(x) = 2x + 3 and g(x) = x + 5. Find f(g(4)). => g(4) = 9 and f(9) = 21.
+q If f(x) = 3x + 4, find f⁻¹(19). => 3x + 4 = 19, so x = 5.
+x Taking f⁻¹(x) as 1/f(x).
+a A function is like a machine: put in one number and exactly one number comes out. The inverse runs the machine backwards.
+r In f(g(x)) work out the inside function g first. || پہلے اندر والا فنکشن حل کریں، پھر باہر والا۔
++ Domain
+c Never divide by zero, and never take the square root of a negative number.
+q Find the domain of √(2x − 14). => 2x − 14 ≥ 0, so x ≥ 7.
++ Even and odd functions
+c Replace x by −x and compare.
+f f(−x) = f(x): even      f(−x) = −f(x): odd
+q Is x³ − 5x even or odd? => Odd, because every sign changes.
++ The parabola y = ax² + bx + c
+c The turning point is at x = −b/(2a).
+q Find the least value of x² − 6x + 11. => x = 3, and 9 − 18 + 11 = 2.
+t (x − 3)² moves the graph 3 units right, not left.
+
+= Trigonometry in detail | Exact values, radians, identities, period and heights.
++ Exact values and signs
+c Learn the values for 30°, 45° and 60°, then use the sign of the quadrant.
+f sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2      tan 30° = 1/√3, tan 45° = 1, tan 60° = √3
+- **First** quadrant: all positive. **Second**: sine. **Third**: tangent. **Fourth**: cosine
+q Find cos 120°. => It is related to 60° in the second quadrant, so −1/2.
+t All positive in the first quadrant, then sin, then tan, then cos. || پہلے ربع میں سب مثبت، پھر سائن، پھر ٹین، پھر کوس۔
++ Radians
+c π radians are equal to 180°.
+f Radians = Degrees × π/180      Arc length s = rθ      Sector area = ½r²θ
+q Change 150° to radians. => 150π/180 = 5π/6.
+r π radians = 180°.
++ Identities
+c One identity can replace a long calculation.
+f sin²θ + cos²θ = 1      1 + tan²θ = sec²θ      sin 2θ = 2 sin θ cos θ      sin(90° − θ) = cos θ
+q Find sin 50° cos 40° + cos 50° sin 40°. => It is sin(50° + 40°) = sin 90° = 1.
++ Period and greatest value
+c In y = a sin kx, a gives the height and k gives the period.
+f Period = 2π/k      Greatest value of a sin x + b cos x = √(a² + b²)
+q Find the greatest value of 3 sin x + 4 cos x. => √(9 + 16) = 5.
+a A sine curve is like the height of a seat on a turning wheel: it goes up and down and then repeats itself.
++ Heights and distances
+c Draw a right triangle first.
+q A 10 m ladder makes 30° with the ground. How high does it reach? => 10 × sin 30° = 5 m.
+
+= Coordinate geometry in detail | Distance, slope, lines, circles, parabola and ellipse.
++ Points
+c Distance uses the differences, and the midpoint uses the average.
+f d = √[(x₂ − x₁)² + (y₂ − y₁)²]      Midpoint = ((x₁ + x₂)/2, (y₁ + y₂)/2)
+q Find the distance between (1, 2) and (4, 6). => √(9 + 16) = 5.
++ Lines
+c Slope is the change in y divided by the change in x.
+f Slope of ax + by = c is −a/b      Parallel: equal slopes      Perpendicular: product = −1
+q Find the slope of a line perpendicular to 3x + 4y = 12. => Slope is −3/4, so the answer is 4/3.
+a Slope is like the steepness of a hill road: how much you climb for each step forward.
+r Parallel lines have equal slopes. The slopes of perpendicular lines multiply to −1.
++ Distance from a line
+c The distance is measured along the perpendicular.
+f |ax₁ + by₁ + c| ÷ √(a² + b²)
+q Find the distance of (2, 1) from 3x + 4y + 10 = 0. => 20 ÷ 5 = 4.
++ Circle
+c Compare with the general form to find centre and radius.
+f x² + y² + 2gx + 2fy + c = 0: centre (−g, −f), radius √(g² + f² − c)
+q Find the centre of (x − 7)² + (y + 1)² = 26. => (7, −1).
+x Copying the signs from inside the brackets.
+t Change the sign of the numbers in the brackets to get the centre of a circle. || دائرے کا مرکز لکھتے وقت بریکٹ کے عدد کی علامت بدل دیں۔
++ Parabola and ellipse
+c Each curve has a focus and an eccentricity.
+f y² = 4ax: focus (a, 0)      Ellipse: c² = a² − b², e = c/a
+q Find the focus of y² = 12x. => 4a = 12, so the focus is (3, 0).
+
+= Calculus: limits, derivatives and integrals | Standard limits, rules, tangents, motion and areas.
++ Limits
+c If direct substitution gives 0/0, simplify first.
+f sin θ/θ → 1 as θ → 0
+q Find the limit of (x² − 9)/(x − 3) as x → 3. => x + 3 → 6.
+t As x → ∞ with equal highest powers, take the ratio of their coefficients.
++ Derivatives
+c The derivative is the slope of the tangent.
+f d/dx xⁿ = nxⁿ⁻¹      d/dx sin x = cos x      d/dx cos x = −sin x      d/dx ln x = 1/x      d/dx eˣ = eˣ
+q Find the slope of y = x² + 3x + 2 at x = 4. => 2x + 3 = 11.
+a A derivative is like the speedometer of a car: it shows how fast things are changing at this moment.
++ Greatest and least values
+c Set the derivative equal to zero.
+q Find the maximum of −x² + 6x. => −2x + 6 = 0, x = 3, and the value is 9.
+x Giving x = 3 as the maximum value. It is only the place.
++ Motion
+c Velocity is the first derivative of distance, and acceleration is the second.
+q s = 2t² + 3t. Find the velocity at t = 4. => 4t + 3 = 19 m/s.
++ Integrals
+c Integration is the reverse of differentiation.
+f ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C      ∫cos x dx = sin x + C      ∫sin x dx = −cos x + C
+q Find the integral of 3x² from 0 to 2. => x³ gives 8 − 0 = 8.
+r An indefinite integral needs + C. || غیر معین انٹیگرل کے ساتھ جمع سی لکھنا نہ بھولیں۔
+
+= Matrices and determinants in detail | Order, product, determinant, inverse and rules.
++ Product of matrices
+c The columns of the first must equal the rows of the second.
+f (m × n)(n × r) gives m × r
+q A is 2 × 3 and B is 3 × 4. Find the order of AB. => 2 × 4.
+r AB is generally not equal to BA.
+a Multiplying matrices is like a bill: the row holds the quantities and the column holds the prices. Multiply the pairs and add.
+t The columns of the first must equal the rows of the second. || پہلے میٹرکس کے کالم دوسرے کی قطاروں کے برابر ہونے چاہییں۔
++ Determinant
+c For a 2 × 2 matrix it is ad − bc.
+f |AB| = |A||B|      |kA| = kⁿ|A| for order n
+q A has order 2 and |A| = 5. Find |2A|. => 2² × 5 = 20.
+x Writing |2A| = 2|A|.
++ Singular matrices and inverse
+c A matrix has an inverse only if its determinant is not zero.
+q For which x is [3 6; 4 x] singular? => 3x − 24 = 0, so x = 8.
+q Find the inverse of [3 5; 1 2]. => Determinant 1, so [2 −5; −1 3].
++ Special matrices
+c Learn the names with one property each.
+- **Symmetric**: equal to its transpose. **Skew-symmetric**: transpose is −A, diagonal zero
+- Two identical rows make a determinant 0; exchanging two rows changes its sign
+q What is the transpose of AB? => BᵗAᵗ, in reverse order.
+
+= Sequences, counting and probability | AP, GP, means, permutations, combinations and dice.
++ Arithmetic sequences
+c The difference between neighbours is constant.
+f aₙ = a + (n − 1)d      Sₙ = n/2 [2a + (n − 1)d]
+q Find the 10th term of 3, 7, 11, ... => 3 + 9 × 4 = 39.
+x Using n in place of n − 1.
+a An arithmetic sequence is like a staircase with equal steps. A geometric one is like a story that each person tells to two more people.
++ Geometric sequences
+c The ratio between neighbours is constant.
+f aₙ = arⁿ⁻¹      Sₙ = a(rⁿ − 1)/(r − 1)      S∞ = a/(1 − r) for −1 < r < 1
+q Find 8 + 4 + 2 + ... without end. => 8 ÷ (1 − 1/2) = 16.
++ Means and useful sums
+c AM is never less than GM, and GM is never less than HM, for positive numbers.
+f AM = (a + b)/2      GM = √(ab)      HM = 2ab/(a + b)
+f 1 + 2 + ... + n = n(n + 1)/2      Sum of first n odd numbers = n²
+q Find the GM of 4 and 9. => √36 = 6.
++ Permutations and combinations
+c Use permutations if order matters, and combinations if it does not.
+f nPr = n!/(n − r)!      nCr = n!/[r!(n − r)!]      Round table: (n − 1)!
+q How many handshakes are there among 10 people? => 10C2 = 45.
+q How many arrangements does BANANA have? => 6! ÷ (3! × 2!) = 60.
+r Order matters: permutation. Order does not matter: combination.
+t Ask yourself: if I change the order, is it a new answer? || خود سے پوچھیں: ترتیب بدلنے سے نیا جواب بنتا ہے یا نہیں؟
++ Probability with counting
+c Count all results first, then the wanted ones.
+q Two dice are thrown. Find the chance of a total of 7. => 6 of 36 results, so 1/6.

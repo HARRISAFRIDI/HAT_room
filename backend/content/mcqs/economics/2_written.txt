@@ -1,0 +1,447 @@
+# Basic Concepts
+
+e|The central problem of every economy is:
+=scarcity of resources|shortage of money|lack of workers|too many factories
+Human wants have no limit, but land, labour and capital are limited.
+So every society must decide what to produce, how to produce and for whom.
+Printing more money does not solve this, because it does not create more resources.
+
+m|Robbins's definition of economics stresses:
+=ends and scarce means that have alternative uses|wealth only|material welfare only|the history of trade
+Lionel Robbins said that people have many ends but limited means, and the means can be used in different ways.
+This forces them to choose, and economics studies these choices.
+Wealth was stressed by Adam Smith and material welfare by Marshall.
+
+m|When marginal utility is zero, total utility is:
+=maximum|zero|minimum|negative
+Marginal utility is the addition made by the last unit.
+As long as it is positive, total utility keeps rising; when it becomes zero, the rise stops at the highest point.
+Consuming more after this makes marginal utility negative, and total utility falls.
+
+m|A production possibility curve slopes downward because:
+=more of one good means less of the other|resources are unlimited|prices always rise|workers are lazy
+Resources are fixed, so producing more of one good takes them away from the other.
+The amount given up is the opportunity cost.
+A point inside the curve shows that some resources are idle or badly used.
+
+m|A production possibility curve is usually concave to the origin because of:
+=increasing opportunity cost|constant opportunity cost|falling population|free goods
+Resources are not equally suited to every use.
+As more and more of one good is produced, less suitable resources must be used for it.
+So larger and larger amounts of the other good have to be given up.
+
+m|The diamond-water paradox is explained by the difference between:
+=marginal utility and total utility|rich and poor buyers|demand and desire|fixed and variable cost
+Water has a very high total utility, but it is plentiful, so the last glass has a low marginal utility.
+Diamonds are rare, so their marginal utility is high.
+Price depends on marginal utility and scarcity, not on total usefulness.
+
+e|The reward of land as a factor of production is:
+=rent|wages|interest|profit
+Each factor receives its own type of income.
+Land earns rent, labour earns wages, capital earns interest and enterprise earns profit.
+In Islamic economics capital earns a share in profit instead of fixed interest.
+
+m|Positive economics deals with:
+=what is|what ought to be|what is morally right|what governments promise
+Positive statements describe facts and can be tested, such as "a higher price reduces demand".
+Normative statements give opinions about what should be, such as "taxes on the poor should be cut".
+Economists try to keep the two apart.
+
+h|A person leaves a job of Rs. 80,000 a month to run his own shop, which earns Rs. 100,000 after all paid expenses. His economic profit is:
+=Rs. 20,000|Rs. 100,000|Rs. 180,000|Rs. 80,000
+The accounting profit is Rs. 100,000.
+The salary he gave up, Rs. 80,000, is an opportunity cost and must also be deducted.
+100,000 - 80,000 = Rs. 20,000 is the economic profit.
+
+m|An indifference curve shows combinations of two goods that give:
+=equal satisfaction|equal prices|equal costs|maximum profit
+The consumer likes every combination on the curve equally, so he is indifferent between them.
+A curve further from the origin shows higher satisfaction.
+Two indifference curves can never cross each other.
+
+m|An indifference curve is normally convex to the origin because of:
+=a diminishing marginal rate of substitution|increasing prices|constant income|a rise in population
+As a person gets more of good X, he is willing to give up less and less of good Y for another unit of X.
+This falling rate of exchange makes the curve bend towards the origin.
+If the two goods were perfect substitutes it would be a straight line.
+
+m|A budget line shows all combinations of two goods that:
+=can be bought with a given income|give equal satisfaction|cost nothing|are produced by a firm
+Its position depends on the consumer's income and the prices of the two goods.
+A rise in income shifts it outward in parallel.
+The consumer is in equilibrium where the line just touches the highest indifference curve.
+
+# Demand and Supply
+
+e|The law of demand states that, other things being equal, when price falls:
+=quantity demanded rises|quantity demanded falls|demand stays the same|supply rises
+Price and quantity demanded move in opposite directions.
+A lower price attracts new buyers and lets old buyers buy more.
+"Other things being equal" means that income, tastes and other prices do not change.
+
+m|A change in the price of a good causes:
+=a movement along its demand curve|a shift of its demand curve|a change in tastes|a change in population
+The demand curve already shows the quantity at each price, so a price change moves us along it.
+The curve shifts only when something else changes, such as income, tastes or the price of other goods.
+This is the difference between a change in quantity demanded and a change in demand.
+
+m|If the price of tea rises, the demand for coffee will probably:
+=increase|decrease|stay the same|become zero
+Tea and coffee are substitutes, as either can satisfy the same want.
+When tea becomes dearer, some people change to coffee.
+So the demand curve for coffee shifts to the right.
+
+m|If the price of petrol rises sharply, the demand for large cars will probably:
+=decrease|increase|stay the same|become unlimited
+Petrol and cars are complements, because they are used together.
+Dearer petrol makes a large car more costly to run.
+So people buy fewer large cars and may choose smaller ones.
+
+m|Demand increases while supply does not change. The equilibrium price and quantity will:
+=both rise|both fall|rise and fall respectively|fall and rise respectively
+The demand curve shifts to the right along a supply curve that has not moved.
+Buyers compete for the goods, so the price goes up, and sellers offer more at the higher price.
+So both price and quantity increase.
+
+m|Supply increases while demand does not change. The equilibrium:
+=price falls and quantity rises|price rises and quantity falls|price and quantity both rise|price and quantity both fall
+At the old price there are now more goods than buyers want.
+Sellers lower the price to sell their stock, and people buy more at the lower price.
+A good harvest lowering the price of wheat is a common example.
+
+h|Demand and supply both increase by the same amount. The equilibrium:
+=quantity rises and price stays the same|price rises and quantity stays the same|price and quantity both fall|price falls and quantity stays the same
+Higher demand pushes the price up, while higher supply pushes it down.
+If both shifts are equal, the two effects on price cancel.
+Both changes increase quantity, so quantity certainly rises.
+
+m|If demand is inelastic, a rise in price will:
+=increase total revenue|decrease total revenue|leave total revenue unchanged|make revenue zero
+With inelastic demand the quantity falls by a smaller percentage than the price rises.
+So the gain from the higher price is larger than the loss from lower sales.
+This is why taxes are often put on goods such as cigarettes.
+
+m|Which good is likely to have the most inelastic demand?
+=Salt|Cinema tickets|Gold jewellery|Foreign holidays
+Salt is a necessity, has no close substitute and takes a very small part of income.
+So people buy almost the same amount even if its price changes.
+The others are luxuries that can be given up or postponed, so their demand is elastic.
+
+h|When the price of a good falls from Rs. 10 to Rs. 8 and the seller's total revenue also falls, demand in this range is:
+=inelastic|elastic|unitary elastic|perfectly elastic
+Total revenue = Price x Quantity.
+Revenue fell, so the rise in quantity was not enough to make up for the lower price.
+This means the percentage change in quantity was smaller than that of price: inelastic demand.
+
+m|The supply curve normally slopes:
+=upward from left to right|downward from left to right|parallel to the price axis at all times|backward from the start
+Price and quantity supplied move in the same direction.
+A higher price brings more profit, so firms produce more and new firms enter.
+A vertical curve would mean that supply cannot change at all.
+
+m|A maximum price fixed by the government below the equilibrium price usually leads to:
+=a shortage|a surplus|higher supply|lower demand
+At the lower price buyers want more, but sellers offer less.
+The gap between the two is a shortage, seen in long lines and black markets.
+Ration cards are often used to share the limited goods.
+
+m|A minimum price fixed above the equilibrium price usually leads to:
+=a surplus|a shortage|a fall in supply|a rise in demand
+At the higher price producers offer more, while buyers want less.
+The extra goods remain unsold, so the government may have to buy them.
+Support prices for wheat work in this way.
+
+m|Which of these shifts the supply curve of wheat to the right?
+=A better and cheaper seed|A rise in the wages of farm workers|A flood in the wheat areas|A new tax on wheat growers
+A better and cheaper seed reduces the cost of growing each tonne.
+Farmers can then offer more wheat at every price, so the curve shifts right.
+Higher wages, floods and taxes all reduce supply and shift it to the left.
+
+m|Cross elasticity of demand between two substitutes is:
+=positive|negative|zero|always equal to 1
+If the price of one substitute rises, the demand for the other also rises.
+Both changes have the same sign, so the elasticity is positive.
+For complements it is negative, and for unrelated goods it is zero.
+
+m|Income elasticity of demand is negative for:
+=inferior goods|luxury goods|normal goods|necessities
+Income elasticity is the percentage change in quantity divided by the percentage change in income.
+For inferior goods demand falls as income rises, so the sign is negative.
+For normal goods it is positive; for luxuries it is greater than 1.
+
+# Market Structures
+
+m|A firm makes maximum profit at the output where:
+=marginal cost equals marginal revenue|average cost is highest|total revenue is zero|marginal cost is greater than marginal revenue
+As long as one more unit adds more to revenue than to cost, producing it adds to profit.
+When it adds more to cost, producing it lowers profit.
+So profit is greatest where MC = MR, with MC rising at that point.
+
+m|Under perfect competition a firm is a:
+=price taker|price maker|price leader|price fixer
+There are so many sellers of the same product that one firm cannot affect the price.
+If it asks for more, buyers simply go to others.
+So it accepts the market price and only decides how much to produce.
+
+m|In the long run, firms in perfect competition earn:
+=normal profit only|very high profit|permanent losses|monopoly profit
+If there is extra profit, new firms enter, supply rises and the price falls.
+If there are losses, some firms leave and the price rises.
+This goes on until each firm just covers all its costs, including normal profit.
+
+m|In perfect competition the demand curve of a single firm is:
+=horizontal|vertical|upward sloping|U-shaped
+The firm can sell any quantity at the market price but nothing at a higher price.
+So its demand is perfectly elastic and price = average revenue = marginal revenue.
+The demand curve of the whole market still slopes downward.
+
+m|A monopolist charging different prices to different buyers for the same product is practising:
+=price discrimination|dumping only|price leadership|perfect competition
+It is possible when buyers can be separated and their elasticities differ.
+Electricity rates for homes and factories are an example.
+The product must be such that buyers in the cheap market cannot resell it in the other.
+
+m|Average cost falls when:
+=marginal cost is less than average cost|marginal cost is greater than average cost|marginal cost is rising|fixed cost is zero
+If the next unit costs less than the average so far, it pulls the average down.
+If it costs more, it pulls the average up.
+So the marginal cost curve cuts the average cost curve at its lowest point.
+
+h|A firm in perfect competition should shut down in the short run if price is less than:
+=average variable cost|average total cost|average fixed cost|marginal revenue
+Fixed costs must be paid even if the firm closes, so they do not affect this decision.
+If price covers average variable cost, producing helps to pay part of the fixed cost.
+If it does not, every unit adds to the loss, so it is better to stop.
+
+m|Economies of scale mean that, as a firm grows larger:
+=average cost falls|average cost rises|total cost becomes zero|price must rise
+Large firms buy in bulk, use better machines and divide work among specialists.
+So each unit costs less to make.
+If a firm becomes too large to manage well, average cost may rise again; these are diseconomies of scale.
+
+m|Average fixed cost, as output increases:
+=keeps falling|keeps rising|stays constant|first falls and then rises
+Total fixed cost does not change, so it is divided over more and more units.
+A rent of Rs. 1,000 is Rs. 100 each for 10 units, but only Rs. 10 each for 100 units.
+It gets closer to zero but never reaches it.
+
+m|A cartel is:
+=an agreement among sellers to fix price or output|a law against monopoly|a type of cooperative shop|a tax on large firms
+Members act together like one monopolist to keep prices high.
+It is most common in oligopoly, where sellers are few.
+It is often unstable, because each member gains by secretly selling more.
+
+# National Income
+
+e|National income can be measured by the product, income and:
+=expenditure methods|population methods|taxation methods|import methods
+Whatever is produced gives an income to somebody and is bought by somebody.
+So adding output, incomes or expenditures should give the same total.
+The expenditure method uses C + I + G + (X - M).
+
+m|To avoid double counting in GDP, we add only:
+=the value of final goods or the value added at each stage|the value of all goods sold|the value of raw materials|the value of second-hand goods
+The price of bread already includes the price of flour and wheat.
+Adding all three would count the wheat three times.
+So we count only the final product, or only the value added at each stage.
+
+m|Which of these is included in GDP?
+=The fee of a private doctor|The sale of a ten-year-old car|A mother's cooking at home|A pension paid to a retired clerk
+The doctor's service is produced this year and sold in the market, so it is included.
+The old car was counted when it was new.
+Unpaid housework has no market price, and a pension is a transfer payment.
+
+m|GDP adjusted for changes in prices is called:
+=real GDP|nominal GDP|net GDP|personal GDP
+Nominal GDP may rise only because prices have gone up.
+Real GDP uses the prices of a base year, so it shows the change in actual output.
+Economic growth is therefore measured by real GDP.
+
+h|Nominal GDP rises by 12% and prices rise by 9%. Real GDP has:
+=risen by about 3%|risen by about 21%|fallen by about 3%|not changed
+Part of the increase in nominal GDP is only due to higher prices.
+Growth of real GDP is roughly the growth of nominal GDP minus inflation: 12 - 9 = 3%.
+The exact figure is 1.12 / 1.09 = 1.0275, a rise of about 2.8%.
+
+m|Inflation is most harmful to people who have:
+=fixed incomes|large debts|houses and land|their own business
+A pensioner receives the same rupees but can buy less with them.
+Debtors gain, because they repay in money of lower value.
+Owners of property and business also gain, as the prices of their assets and goods rise.
+
+m|Inflation caused by higher wages and raw material prices is called:
+=cost-push inflation|demand-pull inflation|deflation|creeping deflation
+Higher costs of production push prices up, even if demand has not changed.
+A rise in the world price of oil is a common reason.
+Demand-pull inflation comes from too much money chasing too few goods.
+
+m|If the marginal propensity to consume rises, the multiplier:
+=increases|decreases|becomes zero|does not change
+Multiplier = 1 / (1 - MPC).
+With MPC 0.5 it is 2, and with MPC 0.8 it is 5.
+When people spend more of each extra rupee, income is passed on to others more times.
+
+m|The sum of the marginal propensity to consume and the marginal propensity to save is:
+=1|0|100|2
+Every extra rupee of income is either spent or saved.
+If 75 paisa is spent, 25 paisa must be saved: 0.75 + 0.25 = 1.
+So if one of them is known, the other can be found by subtracting from 1.
+
+m|A Lorenz curve is used to show:
+=inequality in the distribution of income|the growth of population|the demand for money|the cost of production
+It plots the cumulative share of income against the cumulative share of people.
+The straight diagonal line shows perfect equality.
+The further the curve is from this line, the greater the inequality; the Gini coefficient measures this gap.
+
+# Money and Banking
+
+e|The main difficulty of barter was the lack of:
+=double coincidence of wants|goods to exchange|human wants|markets
+A farmer with wheat who wants shoes must find a shoemaker who wants wheat.
+This was slow and often impossible.
+Money solved the problem, because everybody accepts it.
+
+m|According to the quantity theory of money (MV = PT), if V and T are constant, doubling the money supply will:
+=double the price level|halve the price level|leave prices unchanged|double output
+M is money, V its velocity, P the price level and T the volume of transactions.
+If V and T do not change, P must rise in the same proportion as M.
+So the value of money falls to half.
+
+m|The value of money and the general price level are:
+=inversely related|directly related|always equal|not related
+The value of money is what it can buy.
+When prices double, one rupee buys only half as much.
+So a rise in prices means a fall in the value of money.
+
+m|Which of these is NOT a function of commercial banks?
+=Issuing currency notes|Accepting deposits|Making advances|Transferring funds
+The central bank alone has the right to issue currency.
+Commercial banks collect savings, lend money and move funds for customers.
+They do create credit, but not notes and coins.
+
+m|Raising the cash reserve ratio will usually:
+=reduce the lending power of banks|increase the lending power of banks|lower interest rates|increase inflation
+Banks must keep a larger part of deposits idle.
+Less money is left for loans, so credit creation falls.
+This tool is used when the central bank wants to control inflation.
+
+m|During a recession the central bank would normally:
+=lower the policy rate|raise the policy rate|sell more securities|raise the reserve ratio
+Cheaper loans encourage firms to invest and people to spend.
+This raises demand and creates jobs.
+The other three actions reduce money and credit, which would deepen the recession.
+
+# Public Finance
+
+e|Income tax is an example of a:
+=direct tax|indirect tax|regressive tax|sales tax
+It is paid straight to the government by the person who earns the income.
+He cannot pass the burden on to somebody else.
+In most countries it is also progressive, as higher incomes pay higher rates.
+
+m|General sales tax is called an indirect tax because:
+=the seller pays it but consumers bear it|it is paid only by the rich|it is hidden from the government|it is collected once in ten years
+The shopkeeper deposits the tax with the government.
+But he adds it to the price, so the final buyer really pays.
+Rich and poor pay the same rate, so it falls more heavily on the poor.
+
+m|Which is NOT one of Adam Smith's canons of taxation?
+=Canon of secrecy|Canon of equality|Canon of certainty|Canon of convenience
+Adam Smith gave four canons: equality, certainty, convenience and economy.
+Taxpayers should know how much to pay, when and how.
+Secrecy is the opposite of certainty.
+
+m|In a time of high inflation, suitable fiscal policy is to:
+=raise taxes and cut government spending|cut taxes and raise government spending|print more money|give more subsidies on everything
+Inflation is often caused by too much total demand.
+Higher taxes leave people with less to spend, and lower government spending reduces demand directly.
+Cutting taxes or printing money would push prices up further.
+
+m|Public goods, such as street lights and national defence, are:
+=non-rival and non-excludable|rival and excludable|sold only by private firms|always free to produce
+One person's use does not reduce what is left for others (non-rival).
+Nobody can easily be prevented from benefiting (non-excludable).
+Private firms cannot collect payment for them, so the government provides them from taxes.
+
+# International Trade
+
+m|If a country can produce both goods more cheaply than another, trade can still benefit both because of:
+=comparative advantage|absolute disadvantage|equal costs|higher tariffs
+What matters is the opportunity cost, not only the absolute cost.
+Each country should produce the good in which it gives up least of the other good.
+By exchanging these goods both can consume more than before.
+
+m|A devaluation of the rupee makes Pakistani exports:
+=cheaper for foreign buyers|dearer for foreign buyers|illegal|equal to imports
+A foreigner now gets more rupees for each dollar.
+So he can buy the same Pakistani goods with fewer dollars, and exports may increase.
+At the same time imports become dearer for people in Pakistan.
+
+m|Remittances sent home by Pakistani workers abroad are recorded in the:
+=current account of the balance of payments|balance of trade|government budget|capital goods account
+The current account includes goods, services, income and transfers.
+Remittances are transfers of money without goods in return.
+They are not in the balance of trade, which counts only goods.
+
+m|A tariff on imported cloth will most directly help:
+=local cloth producers|local buyers of cloth|foreign cloth producers|foreign workers
+The tariff raises the price of foreign cloth in the home market.
+Local producers can sell more and at a better price.
+Buyers lose, because they have to pay more for cloth.
+
+# Economy of Pakistan
+
+e|The financial year of Pakistan begins on:
+=1 July|1 January|1 April|14 August
+The government's year runs from 1 July to 30 June.
+The federal budget is presented in June, before the new year starts.
+So "fiscal year 2024" means July 2023 to June 2024.
+
+m|Which sector contributes the largest share to Pakistan's GDP?
+=Services|Agriculture|Manufacturing|Mining
+Trade, transport, banking, education and government services together make more than half of GDP.
+Agriculture gives about a fifth to a quarter, and industry a little less than that.
+As economies develop, the share of services usually grows.
+
+m|Which sector employs the largest single share of workers in Pakistan's three main sectors in most official surveys of past decades?
+=Agriculture|Mining|Electricity|Banking
+Farming has long given work to well over a third of Pakistan's workers.
+Its share of employment is much larger than its share of GDP, which shows low output per worker.
+Mining, electricity and banking each employ only a small part of the labour force.
+
+e|Which is the main cash crop of Pakistan and the base of its textile industry?
+=Cotton|Barley|Maize|Gram
+Cotton supplies raw material to spinning and weaving mills.
+Textiles are the largest group of Pakistan's exports.
+It is grown mainly in southern Punjab and Sindh.
+
+e|Which is the staple food crop of Pakistan?
+=Wheat|Cotton|Tobacco|Sugarcane
+Wheat flour is eaten daily in most homes, and wheat covers more land than any other crop.
+It is a rabi crop, sown in winter and harvested in spring.
+Cotton, tobacco and sugarcane are grown mainly to be sold to industry.
+
+m|The rabi crops of Pakistan are:
+=wheat, gram and barley|cotton, rice and maize|sugarcane and cotton|rice and jute
+Rabi crops are sown around October to December and harvested in April and May.
+Kharif crops, such as rice, cotton and maize, are sown in summer and harvested in autumn.
+So the two groups depend on the season of sowing.
+
+m|A mixed economy like Pakistan's means that:
+=both private and public sectors take part in production|all factories belong to the state|the government has no role|only foreign firms may invest
+Private people own most farms, shops and factories.
+The state runs or controls some services, such as railways and parts of the energy sector.
+It also makes laws, collects taxes and helps the poor.
+
+m|The first five-year plan of Pakistan covered the years:
+=1955-60|1947-52|1965-70|1970-75
+It was prepared by the National Planning Board, set up in 1953.
+The plan was published late, so its results were limited.
+The second plan, 1960-65, is regarded as much more successful.
+
+h|A constant deficit in Pakistan's balance of trade means that:
+=the value of imported goods is more than that of exported goods|the government spends more than its revenue|exports are zero|remittances are not received
+Pakistan imports fuel, machinery and chemicals, and it exports mainly textiles and rice.
+The gap is partly covered by workers' remittances and by loans.
+Spending more than revenue is a budget deficit, which is a different problem.

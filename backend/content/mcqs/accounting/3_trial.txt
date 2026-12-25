@@ -1,0 +1,181 @@
+# Trial Balance
+
+e|A trial balance is prepared mainly to:
+=check the arithmetical accuracy of the ledger|find the net profit|show the financial position|record credit sales
+A trial balance lists the balances of all ledger accounts in debit and credit columns.
+Every debit has an equal credit, so the two totals should agree.
+Profit is found from the income statement and financial position from the balance sheet, not from this list.
+
+e|A trial balance is:
+=a statement of ledger balances|a ledger account|a journal entry|a source document
+It is a list, prepared on a separate sheet, of all ledger balances on a certain date.
+It is not an account, because nothing is posted to it from the journal.
+It is used as the starting point for preparing the final accounts.
+
+m|If a trial balance agrees, it proves that:
+=total debits equal total credits|there are no errors at all|the profit is correct|all transactions were recorded
+Agreement only shows that the debit and credit totals are equal.
+Some errors do not disturb this equality, such as leaving out a transaction completely.
+So an agreed trial balance is a good sign, but it is not full proof of correct books.
+
+m|A credit sale was not recorded anywhere in the books. This is an error of:
+=omission|principle|commission|compensation
+A transaction completely left out of the books is an error of omission.
+Neither the debtor nor sales was entered, so both sides are short by the same amount.
+The trial balance will still agree, which makes this error hard to find.
+
+m|Purchase of furniture was debited to the Purchases account. This is an error of:
+=principle|omission|original entry|compensation
+Furniture is a fixed asset, but it was treated as goods bought for resale.
+Confusing capital expenditure with revenue expenditure breaks an accounting principle.
+The amount and the side are right, so the trial balance still agrees.
+
+m|Rs. 500 received from Asad was credited to Asif's account. This is an error of:
+=commission|principle|complete omission|compensation
+The entry was made on the right side and for the right amount, but in the wrong person's account.
+Both are personal accounts of the same class, so no accounting principle is broken.
+The trial balance agrees, but Asad's and Asif's balances are both wrong.
+
+h|Rent was overdebited by Rs. 100 and, by chance, Salaries was underdebited by Rs. 100. These are:
+=compensating errors|errors of principle|errors of omission|errors of original entry
+One mistake makes the debit total Rs. 100 too high and the other makes it Rs. 100 too low.
+They cancel each other, so the trial balance agrees although two accounts are wrong.
+They are called compensating errors because one makes up for the other.
+
+h|A sale of Rs. 540 was entered in the sales day book as Rs. 450 and posted from there. This is an error of:
+=original entry|principle|compensation|one-sided posting
+The wrong amount was written in the first book, the sales day book.
+Both the debit and the credit were then posted with the same wrong figure of Rs. 450.
+The trial balance agrees, but debtors and sales are both Rs. 90 too low.
+
+h|Which error will cause a trial balance to disagree?
+=Posting only the debit side of an entry|Omitting a transaction completely|Debiting repairs to Machinery|Crediting the wrong customer's account
+If only the debit is posted, the debit total is higher than the credit total.
+The other three errors keep equal debits and credits, so the totals still match.
+Trial balance disagreement always points to an error that affects one side only, or both sides unequally.
+
+m|When a trial balance does not agree, the difference is temporarily placed in a:
+=suspense account|capital account|drawings account|cash account
+The suspense account holds the difference until the errors are found.
+If the debit side is short, the suspense account is debited, and the opposite if the credit side is short.
+When all one-sided errors are corrected, the suspense account is left with no balance.
+
+h|The debit total of a trial balance is less than the credit total. The Suspense account is opened with a:
+=debit balance|credit balance|nil balance|balance on both sides
+The suspense account must make the smaller side equal to the bigger one.
+Here the debit side is smaller, so the difference is put on the debit side.
+It stays there until the errors that caused the difference are corrected.
+
+m|Which item appears in the debit column of a trial balance?
+=Carriage inward|Discount received|Creditors|Capital
+Carriage inward is an expense of buying goods, and expenses have debit balances.
+Discount received is an income, creditors are a liability and capital is the owner's claim.
+All three of those normally have credit balances.
+
+m|Which item appears in the credit column of a trial balance?
+=Purchases returns|Sales returns|Drawings|Prepaid insurance
+Purchases returns reduce purchases, which is a debit item, so they are shown on the credit side.
+Sales returns reduce sales, so they have a debit balance.
+Drawings and prepaid insurance also have debit balances.
+
+e|Bad debts appear in the trial balance as a:
+=debit balance|credit balance|balance on both sides|balancing figure
+Bad debts are a loss, because the money cannot be collected from the debtor.
+Losses and expenses always have debit balances.
+A provision for doubtful debts is different: it has a credit balance.
+
+m|Provision for doubtful debts appears in the trial balance as a:
+=credit balance|debit balance|debit or credit by choice|note only
+The provision is an amount set aside from profit to meet possible bad debts.
+It reduces the value of debtors, which is a debit balance, so the provision itself is a credit balance.
+In the balance sheet it is deducted from debtors.
+
+m|Closing stock usually does NOT appear in the trial balance because:
+=it is valued after the ledger balances are taken out|it is a liability|it belongs to the owner|it is always zero
+Stock is counted and valued at the end of the year, after the accounts are balanced.
+Its cost is already included in opening stock and purchases, so listing it would count it twice.
+It appears in the trial balance only if it has already been adjusted against purchases.
+
+m|Errors that do not affect the agreement of a trial balance are often called:
+=two-sided errors|one-sided errors|casting errors only|suspense errors
+In a two-sided error the debits and credits are wrong by equal amounts, or are on the right sides in wrong accounts.
+The totals stay equal, so the trial balance agrees.
+Examples are complete omission, errors of principle and compensating errors.
+
+h|The purchases day book was undercast by Rs. 1,000. The effect on the trial balance is that the:
+=debit side is short by Rs. 1,000|credit side is short by Rs. 1,000|both sides are short by Rs. 1,000|trial balance still agrees
+The total of the purchases day book is posted to the debit of Purchases, so that account is Rs. 1,000 too low.
+Suppliers are credited one by one, not from the total, so their accounts are correct.
+Only the debit side is affected, so the trial balance does not agree.
+
+h|Repairs to a machine were debited to the Machinery account. The correcting entry is:
+=Debit Repairs, credit Machinery|Debit Machinery, credit Repairs|Debit Repairs, credit Cash|Debit Suspense, credit Machinery
+Repairs are a revenue expense, so the Repairs account should have been debited.
+Debiting Repairs now records the expense, and crediting Machinery removes the wrong amount.
+Suspense is not used, because the original error did not affect the agreement of the trial balance.
+
+h|A payment of Rs. 700 for wages was correctly entered in the cash book but not posted to Wages. The correction is:
+=Debit Wages, credit Suspense|Debit Suspense, credit Wages|Debit Wages, credit Cash|Debit Cash, credit Wages
+Cash was credited correctly, but Wages was never debited, so the debit side is Rs. 700 short.
+The error is one-sided, so the difference was placed in the Suspense account.
+Debiting Wages completes the entry, and crediting Suspense removes the difference.
+
+m|A trial balance is normally prepared:
+=before the final accounts|after the balance sheet|before the journal|after the auditor's report
+The final accounts are prepared from the balances listed in the trial balance.
+So it must come after the ledger is balanced and before the income statement and balance sheet.
+The journal comes much earlier, at the time each transaction takes place.
+
+e|Which side of the trial balance shows sales?
+=Credit side|Debit side|Both sides|Neither side
+Sales are an income of the business, and incomes have credit balances.
+So sales are listed in the credit column of the trial balance.
+Purchases are a cost of the business, so they are listed in the debit column.
+
+m|Which of the following would be found on the same side of a trial balance as Rent Paid?
+=Machinery|Commission received|Bank loan|Capital
+Rent paid is an expense and has a debit balance.
+Machinery is an asset, and assets also have debit balances.
+Commission received, a bank loan and capital all have credit balances.
+
+h|Discount allowed Rs. 60 was posted to the credit of Discount Received. By how much will the trial balance differ?
+=Rs. 120|Rs. 60|Rs. 30|It will not differ
+Discount allowed is an expense and should have been on the debit side, so debits are Rs. 60 too low.
+It was put on the credit side instead, so credits are Rs. 60 too high.
+The total difference is 60 + 60 = Rs. 120, twice the amount, as happens whenever an entry is put on the wrong side.
+
+h|The difference in a trial balance is exactly divisible by 9. This often suggests:
+=two digits were interchanged|a balance was entered twice|an account was closed|the wrong year was used
+Writing 54 as 45, or 720 as 270, always gives a difference divisible by 9.
+For example 54 - 45 = 9 and 720 - 270 = 450, which is 9 x 50.
+So a difference divisible by 9 is a useful clue to look for a transposition of figures.
+
+m|A trial balance prepared after closing entries have been passed contains only:
+=assets, liabilities and capital|incomes and expenses|sales and purchases|drawings and incomes
+Closing entries transfer all incomes and expenses to the income statement, so those accounts become nil.
+Drawings are closed into capital.
+Only the balance sheet items, that is assets, liabilities and capital, still have balances.
+
+m|A credit purchase was recorded twice in full, both debit and credit. The trial balance will:
+=still agree|show higher debits only|show higher credits only|need a suspense account
+The second recording added the same amount to purchases (debit) and to the supplier (credit).
+Both totals are too high by an equal amount, so they still agree.
+The error may be found when the supplier's statement is compared with his account.
+
+e|Total debits of a trial balance are Rs. 90,000. If there is no one-sided error, total credits will be:
+=Rs. 90,000|Rs. 45,000|Rs. 180,000|zero
+Double entry records an equal debit and credit for every transaction.
+So the total of all debit balances must be the same as the total of all credit balances.
+If debits are Rs. 90,000, the credits must also be Rs. 90,000.
+
+h|Correcting which error requires an entry in the Suspense account?
+=Sales account overcast by Rs. 200|Sale to Ali posted to Aslam's account|Goods bought on credit not recorded at all|Wages for building a room debited to Wages
+An overcast Sales account is Rs. 200 too high on the credit side only, so it is a one-sided error.
+One-sided errors create the difference held in Suspense, so their correction passes through it.
+The other three errors have equal debits and credits, so they are corrected without Suspense.
+
+m|Which statement about a trial balance is correct?
+=It is prepared on a particular date|It is prepared for a customer|It must be sent to the bank|It replaces the balance sheet
+Ledger balances change with every transaction, so the list is true only for the date on which it is taken.
+That is why its heading reads "Trial Balance as on 31 December", for example.
+It is an internal working paper. It does not replace the balance sheet, which classifies assets and liabilities.

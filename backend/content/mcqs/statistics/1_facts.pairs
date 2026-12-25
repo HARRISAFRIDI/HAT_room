@@ -1,0 +1,92 @@
+# Descriptive Statistics
+@em|In statistics, what is the name for {v}?|What does the term "{k}" mean in statistics?
+Population|the complete group about which information is wanted|A population includes every unit under study, for example all students of a university.|It may be people, animals, products or measurements.|Its numerical values, such as its mean, are called parameters.
+Variable|a characteristic that changes from one unit to another|Height, marks and blood group are variables, because they differ from person to person.|If the values are numbers it is quantitative; if they are categories it is qualitative.|A quantity that never changes, such as the number of days in a week, is a constant.
+Primary data|information collected first-hand by the investigator|The investigator gathers it directly, for example by interviews or experiments.|It is original and fits the purpose of the study, but takes time and money.|Once it is published and used by somebody else, it becomes secondary data for that person.
+Secondary data|information already collected by someone else|Examples are figures taken from census reports, books and official websites.|It is cheap and quick to obtain, but it was collected for another purpose.|So its source and accuracy should be checked before it is used.
+Class mark|the midpoint of a class interval|Class mark = (Lower limit + Upper limit) / 2.|For the class 10-20 it is (10 + 20) / 2 = 15.|It stands for all the values of the class when the mean of grouped data is calculated.
+Frequency|the number of times a value occurs|If 7 students out of 30 scored 60 marks, the frequency of 60 is 7.|The sum of all frequencies equals the total number of observations.|A table listing values with their frequencies is a frequency distribution.
+Range|the difference between the largest and smallest values|Range = Largest value - Smallest value.|It is the simplest measure of spread, because it needs only two values.|One extreme value can change it greatly, so it is not a very reliable measure.
+Quartiles|the three values that divide ordered data into four equal parts|Q1 has 25% of the data below it, Q2 has 50% and Q3 has 75%.|Q2 is the same as the median.|The data must be arranged in order before quartiles are found.
+Percentiles|the ninety-nine values that divide ordered data into 100 equal parts|The 30th percentile, for example, has 30% of the observations below it.|The 50th percentile is equal to the median and to the fifth decile.|Test results are often reported as percentiles to show a student's standing.
+Outlier|a value far away from the rest of the data|In 12, 14, 13, 15, 90 the value 90 is an outlier.|It pulls the mean towards itself but hardly affects the median.|It may be a genuine unusual case or a mistake in recording, so it should be checked.
+
+@em|Which graph is used {v}?|What is the main use of a graph called "{k}"?
+Histogram|to show a frequency distribution by adjacent bars without gaps|The bars touch because the class intervals are continuous.|The area of each bar is proportional to the frequency of its class.|A bar chart is different: its bars are separated, because it shows separate categories.
+Pie chart|to show parts of a whole as sectors of a circle|The full circle of 360 degrees stands for the total.|Angle of a sector = (Part / Total) x 360 degrees.|It works well for a few categories, such as heads of a family budget.
+Ogive|to show cumulative frequencies|It is drawn by plotting cumulative frequencies against class boundaries.|The curve never goes down, because each point adds the earlier frequencies.|The median and quartiles can be read from it.
+Scatter diagram|to show the relationship between two variables|Each pair of values (x, y) is plotted as one point.|Points rising to the right suggest positive correlation, and falling points suggest negative correlation.|If the points show no pattern, there is little or no linear correlation.
+Historigram|to show a time series|Time is placed on the horizontal axis and the values on the vertical axis.|Successive points are joined, so rises and falls over time can be seen.|Do not confuse it with a histogram, which shows a frequency distribution.
+Frequency polygon|to join the midpoints of the classes at the height of their frequencies|Class marks are placed on the horizontal axis and frequencies on the vertical axis.|The points are joined by straight lines and the figure is closed on the axis at both ends.|It is useful for comparing two distributions on one graph.
+
+@em|Which average or measure is best described as "{v}"?|Which description fits the {k}?
+Arithmetic mean|the sum of all values divided by their number|Mean = Sum of values / Number of values.|It uses every value, so it changes if any single value changes.|This also makes it sensitive to extreme values.
+Median|the middle value of data arranged in order|Half of the observations lie below it and half above it.|If the number of observations is even, it is the average of the two middle values.|It is not much affected by extreme values, so it suits data such as incomes.
+Mode|the most frequent value|It is the value that occurs the largest number of times.|Data may have one mode, several modes, or no mode at all.|It is the only average that can be used for qualitative data such as favourite colour.
+Geometric mean|the nth root of the product of n positive values|For 4 and 9 it is the square root of 36, which is 6.|It is suitable for ratios, rates of growth and index numbers.|It cannot be used if any value is zero or negative.
+Harmonic mean|the reciprocal of the mean of the reciprocals|For n values it is n divided by the sum of their reciprocals.|It is suitable for averaging speeds over equal distances.|It cannot be calculated if any value is zero.
+Standard deviation|the positive square root of the variance|It measures how far the values typically lie from the mean.|It has the same unit as the data, while variance is in squared units.|If all values are equal, it is zero.
+Mean deviation|the average of the absolute deviations from the mean or median|Absolute means that the signs of the deviations are ignored.|If signs were kept, the deviations from the mean would add up to zero.|It is least when the deviations are taken from the median.
+Coefficient of variation|the standard deviation expressed as a percentage of the mean|C.V. = (Standard deviation / Mean) x 100.|It has no unit, so it can compare data measured in different units.|The group with the smaller C.V. is more consistent.
+
+@mm|Which index number uses {v}?|The {k} uses:
+Laspeyres index|base year quantities as weights|Laspeyres price index = (Sum of p1 q0 / Sum of p0 q0) x 100.|Here q0 is the quantity in the base year, so the same weights can be used every year.|It tends to overstate rising prices, because people buy less of what becomes dearer.
+Paasche index|current year quantities as weights|Paasche price index = (Sum of p1 q1 / Sum of p0 q1) x 100.|Here q1 is the quantity in the current year, so new quantities are needed every year.|It tends to understate the rise in prices.
+Fisher index|the geometric mean of the Laspeyres and Paasche indices|Fisher index = square root of (Laspeyres x Paasche).|It uses both base year and current year quantities.|It is called the ideal index, because it satisfies the time reversal and factor reversal tests.
+Simple aggregative index|total prices without any weights|Index = (Sum of current prices / Sum of base prices) x 100.|Every item is treated as equally important.|Its weakness is that it depends on the units in which prices are quoted.
+
+# Probability
+@em|In probability, what is the name for {v}?|In probability, what is meant by {k}?
+a sample space|the set of all possible outcomes of an experiment|For one throw of a die the sample space is {1, 2, 3, 4, 5, 6}.|It is usually written as S, and its probability is 1.|Any part of it is called an event.
+a sure event|an event that must happen|Its probability is 1, because it contains every outcome of the sample space.|Getting a number less than 7 on an ordinary die is an example.|An event that can never happen has probability 0.
+an impossible event|an event that can never happen|It contains no outcome of the sample space, so its probability is 0.|Getting 8 on an ordinary die is an example.|All other events have a probability between 0 and 1.
+mutually exclusive events|events that cannot happen together|If one happens the other cannot, such as a head and a tail on one toss.|So P(A and B) = 0 and P(A or B) = P(A) + P(B).|Do not confuse them with independent events, which can happen together.
+independent events|events where one does not change the probability of the other|The result of one coin does not affect the result of another coin.|For such events P(A and B) = P(A) x P(B).|Drawing cards with replacement also gives such events.
+equally likely events|events that have the same chance of happening|With a fair die each face has probability 1/6.|The classical definition of probability is based on this idea.|If a die is loaded, its faces no longer have the same chance.
+the complement of an event|all outcomes that are not in the event|If A is getting an even number on a die, its complement is getting an odd number.|P(not A) = 1 - P(A).|It is often easier to find "at least one" by first finding the probability of "none".
+conditional probability|the probability of an event given that another has happened|It is written P(A | B) and equals P(A and B) / P(B), where P(B) is not zero.|The known event B becomes the new, smaller sample space.|If A and B are independent, P(A | B) is simply P(A).
+
+# Probability Distributions
+@mm|Which distribution is described as "{v}"?|Which statement describes the {k}?
+binomial distribution|the number of successes in a fixed number of independent trials|Each trial has only two results, success or failure, with the same probability p.|Its mean is np and its variance is npq, where q = 1 - p.|The number of heads in 10 tosses of a coin is an example.
+hypergeometric distribution|the number of successes when drawing without replacement|Items are not put back, so the probability of success changes from draw to draw.|The trials are therefore dependent, unlike in the binomial distribution.|Choosing a committee from men and women is a common example.
+Poisson distribution|the number of rare events in a fixed interval|It is used for events such as accidents per day or misprints per page.|Its mean and variance are equal.|It is also used in place of the binomial when n is large and p is small.
+normal distribution|a continuous, symmetrical, bell-shaped curve|Its mean, median and mode are equal and lie at the centre.|About 68% of the values lie within one standard deviation of the mean.|Heights and measurement errors often follow it closely.
+uniform distribution|every value has the same probability|One throw of a fair die is an example, since each face has probability 1/6.|Its graph is flat, because no value is more likely than another.|In a continuous case, equal intervals have equal probabilities.
+
+# Sampling
+@em|In sampling, {v} is called:|In sampling, what is meant by {k}?
+a sample|a part of the population chosen for study|It is studied to draw conclusions about the whole population.|It saves time and money when the population is large.|To be useful it must represent the population fairly.
+a census|a complete count of every unit of the population|In Pakistan the population census counts all the people of the country.|It gives full information but needs much time, staff and money.|It cannot be used where testing destroys the item, such as testing the life of bulbs.
+a parameter|a numerical value that describes a population|The population mean and population variance are examples.|It is a fixed value, usually unknown, and is often written with Greek letters.|A value calculated from a sample is called a statistic.
+a statistic|a numerical value calculated from a sample|The sample mean and sample proportion are examples.|It changes from sample to sample, so it is a random variable.|It is used to estimate the unknown parameter of the population.
+a sampling frame|a complete list of all units of the population|A list of all registered voters is an example.|Units are selected from this list, so missing names lead to bias.|It must be up to date before the sample is drawn.
+a sampling error|the difference between a statistic and the parameter due to studying only a part|It arises by chance because not every unit is observed.|It becomes smaller as the sample size increases.|A census has no such error, although it can still have other mistakes.
+a non-sampling error|a mistake from faulty measurement, recording or non-response|It can occur in a census as well as in a sample survey.|Badly worded questions and wrong answers are common sources.|It does not become smaller just by taking a larger sample.
+bias|a systematic tendency to give results on one side of the true value|It does not cancel out, because it always pushes in the same direction.|Asking only rich families about average income is an example.|Random selection is the usual way to avoid it.
+standard error|the standard deviation of the sampling distribution of a statistic|For the sample mean it is sigma / square root of n.|It shows how much the statistic varies from sample to sample.|It becomes smaller when the sample size is larger.
+
+@mm|Which sampling method involves {v}?|{k} sampling involves:
+Simple random|giving every unit an equal chance of selection|Units are chosen by lottery or by a random number table.|No personal choice is involved, so the method is free from selection bias.|It needs a complete list of the population.
+Stratified random|dividing the population into similar groups and sampling from each|The groups, called strata, are alike inside but differ from each other.|Every group is represented, so the results are more precise.|Taking students separately from each class of a school is an example.
+Systematic|selecting every kth unit after a random start|If k = 10 and the start is 4, the units are 4, 14, 24 and so on.|Here k = Population size / Sample size.|It is quick, but it can mislead if the list has a hidden pattern.
+Cluster|choosing whole groups at random and studying all their units|The groups are often areas, such as villages or city blocks.|It saves travel cost when the population is spread over a large area.|In stratified sampling, by contrast, some units are taken from every group.
+Quota|interviewers filling fixed numbers from each group by their own choice|For example, an interviewer may be told to question 20 men and 20 women.|The units are not selected at random, so it is a non-probability method.|It is cheap and quick, but its sampling error cannot be measured.
+
+# Correlation and Regression
+@mm|Which type of correlation means {v}?|Which description fits {k}?
+Positive correlation|both variables moving in the same direction|When one rises the other also tends to rise, as with height and weight.|The coefficient r lies between 0 and +1.|On a scatter diagram the points go upward from left to right.
+Negative correlation|one variable rising while the other falls|Price and quantity demanded are a common example.|The coefficient r lies between -1 and 0.|On a scatter diagram the points go downward from left to right.
+Zero correlation|no linear relationship between two variables|The coefficient r is 0 and the points show no straight-line pattern.|Shoe size and examination marks are an example.|There may still be a curved relationship, which r does not measure.
+Perfect correlation|all points lying exactly on a straight sloping line|The coefficient r is +1 or -1.|Then one variable can be found exactly from the other.|In real data this is rare, because other factors also have an effect.
+Spurious correlation|a relationship in figures without any real cause|Two variables may rise together by chance or because of a third factor.|Ice cream sales and drowning both increase in summer because of the heat.|So a high correlation alone does not prove that one causes the other.
+
+# Hypothesis Testing
+@mm|In hypothesis testing, {v} is called:|In hypothesis testing, what is meant by {k}?
+the null hypothesis|the statement of no difference that is tested|It is written H0 and is assumed true until the data show otherwise.|It always contains equality, for example mean = 50.|We either reject it or fail to reject it; we never prove it.
+the alternative hypothesis|the statement accepted when the null hypothesis is rejected|It is written H1 and states the difference we suspect.|It may be one-sided, such as mean > 50, or two-sided, such as mean not equal to 50.|Its form decides whether the test is one-tailed or two-tailed.
+a type I error|rejecting a true null hypothesis|Its probability is alpha, the level of significance.|It is like punishing an innocent person.|Making alpha smaller reduces this error but increases the chance of a type II error.
+a type II error|failing to reject a false null hypothesis|Its probability is written as beta.|It is like letting a guilty person go free.|A larger sample reduces it without raising alpha.
+the level of significance|the chosen probability of rejecting a true null hypothesis|It is written alpha and is usually 5% or 1%.|It is fixed before the data are examined.|It is equal to the size of the rejection region.
+the power of a test|the probability of rejecting a false null hypothesis|Power = 1 - beta, where beta is the chance of a type II error.|A good test has high power, because it finds real differences.|Taking a larger sample increases it.
+the critical region|the values of the test statistic that lead to rejection|If the calculated statistic falls here, the null hypothesis is rejected.|Its size is equal to alpha.|The boundary between it and the acceptance region is the critical value.

@@ -1,0 +1,109 @@
+# Cell Biology
+
+e|Which structure is present in plant cells but not in animal cells?
+=Cell wall|Mitochondrion|Nucleus|Ribosome
+The cell wall is outside the cell membrane and is made mainly of cellulose.
+It gives the plant cell a fixed shape and support.
+Mitochondria, a nucleus and ribosomes are found in both kinds of cells.
+
+m|What is the main difference between prokaryotic and eukaryotic cells?
+=Prokaryotic cells have no membrane-bound nucleus|Prokaryotic cells have no DNA|Eukaryotic cells have no ribosomes|Prokaryotic cells are always larger
+In bacteria the DNA lies free in the cytoplasm in a region called the nucleoid.
+Eukaryotic cells keep their DNA in a nucleus and have organelles such as mitochondria.
+Both types have DNA and ribosomes.
+
+h|How does meiosis differ from mitosis?
+=It gives four cells with half the number of chromosomes|It gives two identical cells|It takes place in all body cells|It has only one division
+Meiosis has two divisions and forms gametes or spores.
+Crossing over in its first prophase mixes the genes, so the four cells are different.
+Mitosis gives two identical cells and serves growth and repair.
+
+# Enzymes
+
+m|Why does an enzyme act only on a particular substrate?
+=Its active site has a specific shape|It is always very large|It is used up in the reaction|It changes the energy of the products
+The substrate must fit the active site, as a key fits its lock.
+A molecule of another shape cannot fit properly.
+The enzyme itself is not used up and can work again and again.
+
+m|What happens to most human enzymes at 80 °C?
+=They are denatured and stop working|They work twice as fast|They change into sugars|They are not affected
+High heat breaks the weak bonds that keep the shape of the protein.
+The active site is lost, so the substrate no longer fits.
+Cooling does not usually bring the activity back. At low temperature, in contrast, enzymes are only slow.
+
+# Biomolecules
+
+e|Which food gives the most energy per gram?
+=Fats|Carbohydrates|Proteins|Vitamins
+One gram of fat gives about 9 kilocalories.
+One gram of carbohydrate or protein gives about 4 kilocalories.
+Vitamins are needed in tiny amounts and do not give energy.
+
+m|How does RNA differ from DNA?
+=It has ribose sugar and uracil|It is always double-stranded|It has thymine but no uracil|It contains no phosphate
+RNA has the sugar ribose, while DNA has deoxyribose.
+RNA has uracil in place of thymine and is usually a single strand.
+Both are made of nucleotides with a phosphate group.
+
+# Plant Biology
+
+e|What are the raw materials of photosynthesis?
+=Carbon dioxide and water|Oxygen and glucose|Oxygen and water|Glucose and nitrogen
+Plants take carbon dioxide from the air and water from the soil.
+With light and chlorophyll they make glucose and give out oxygen.
+Respiration is roughly the opposite: it uses glucose and oxygen.
+
+m|Where does the light-independent (dark) reaction of photosynthesis take place?
+=In the stroma of the chloroplast|In the thylakoid membrane|In the mitochondrion|In the cell wall
+The light reaction takes place in the thylakoids and gives ATP and NADPH.
+The dark reaction, or Calvin cycle, uses them in the stroma to make sugar from carbon dioxide.
+It does not need light directly, but it depends on the products of the light reaction.
+
+# Human Physiology
+
+m|What is the difference between arteries and veins?
+=Arteries carry blood away from the heart and veins carry it back|Arteries always carry impure blood|Veins have thicker walls|Veins have a pulse
+Arteries have thick elastic walls because the blood in them is under high pressure.
+Veins have thinner walls, and valves that stop the blood from flowing back.
+Arteries usually carry blood rich in oxygen, but the pulmonary artery does not.
+
+m|Which part of the nephron forms the filtrate from the blood?
+=Glomerulus|Loop of Henle|Collecting duct|Ureter
+Blood enters the glomerulus under high pressure, and small molecules pass into Bowman's capsule.
+Most of the water, glucose and salts are then taken back in the tubules.
+Blood cells and large proteins stay in the blood.
+
+m|Which condition results from lack of insulin?
+=Diabetes mellitus|Goitre|Anaemia|Asthma
+Without enough insulin, cells cannot take in glucose properly.
+The sugar in the blood rises, and some of it passes into the urine.
+Goitre is linked with iodine, and anaemia often with iron.
+
+# Ecology
+
+m|Which gas do nitrogen-fixing bacteria change into useful compounds?
+=Nitrogen|Oxygen|Carbon dioxide|Methane
+Nitrogen makes up about 78% of the air, but most plants cannot use it directly.
+Rhizobium in the root nodules of pea, gram and beans changes it into ammonia compounds.
+Farmers therefore grow such crops to enrich the soil.
+
+m|Why is a food web more stable than a single food chain?
+=Animals have more than one source of food|It has no producers|It has no loss of energy|It contains only plants
+If one kind of food becomes scarce, an animal can eat another.
+In a single chain, the loss of one species would affect all those above it.
+Energy is lost at each step in both of them.
+
+# Microbiology
+
+m|Why are antibiotics not given for the common cold?
+=The cold is caused by viruses|The cold is caused by fungi|They act too slowly|They increase the fever
+Antibiotics act on parts of bacteria, such as the cell wall.
+Viruses do not have these parts, so antibiotics have no effect on them.
+Needless use of these medicines makes bacteria resistant.
+
+m|How does a vaccine protect a person?
+=It prepares the immune system to fight a germ quickly|It kills all germs in the body|It gives permanent antibiotics|It increases the red blood cells
+A vaccine contains a weak, dead or partial form of a germ, or the instructions to make a part of it.
+The body forms antibodies and memory cells without suffering the full disease.
+When the real germ enters later, the response is fast and strong.

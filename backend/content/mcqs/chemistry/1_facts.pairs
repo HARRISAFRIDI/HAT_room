@@ -1,0 +1,108 @@
+# Atomic Structure
+@mm|Which scientist {v}?|What is {k} known for in the study of the atom?
+J. J. Thomson|discovered the electron|He studied cathode rays in 1897.|He proposed the plum pudding model of the atom.|He received the Nobel Prize in Physics in 1906.
+Ernest Rutherford|discovered the nucleus|His team fired alpha particles at a thin gold foil.|A few of them bounced back from a tiny dense centre.
+James Chadwick|discovered the neutron|He bombarded beryllium with alpha particles in 1932.|The particle has no charge, so it is not turned by an electric field.
+Niels Bohr|said that electrons move in fixed orbits with fixed energy|He explained the line spectrum of hydrogen in 1913.|Energy is given out when an electron falls to a lower orbit.
+Robert Millikan|measured the charge of the electron|He used tiny drops of oil between charged plates.|The value is about 1.6 x 10⁻¹⁹ coulomb.
+Werner Heisenberg|gave the uncertainty principle|Position and momentum of an electron cannot both be known exactly.|It means that fixed circular orbits are not correct.
+Louis de Broglie|said that moving particles also behave as waves|The wavelength is h divided by momentum.|It can be observed for electrons but not for large objects.
+Eugen Goldstein|discovered canal rays, the positive rays|He used a cathode with holes in 1886.|Their study led to the proton.
+
+@mm|In atomic structure, what is the name for {v}?|In atomic structure, what is meant by {k}?
+atomic number|the number of protons in the nucleus|It decides which element the atom belongs to.|In a neutral atom it is equal to the number of electrons.
+mass number|the total number of protons and neutrons|Electrons are not counted, because their mass is very small.|It is always a whole number.
+isotopes|atoms of the same element with different numbers of neutrons|Protium, deuterium and tritium are examples.|Their chemical properties are nearly the same.
+isobars|atoms of different elements with the same mass number|Argon-40 and calcium-40 are examples.|Their chemical properties are different.
+an orbital|the region around the nucleus where an electron is most likely to be found|It can hold two electrons with opposite spins.|The s type is round and the p type is like a dumbbell.
+a quantum|a small packet of energy|Max Planck introduced the idea in 1900.|For light, such a packet is called a photon.|Its energy is Planck's constant times the frequency.
+
+@mm|Which quantum number describes {v}?|What does the {k} quantum number describe?
+principal|the main energy level and size of the shell|Its symbol is n, with values 1, 2, 3 and so on.|The larger it is, the farther the electron is from the nucleus.
+azimuthal|the shape of the orbital|Its symbol is l, with values from 0 to n - 1.|The values 0, 1, 2 and 3 stand for s, p, d and f.
+magnetic|the direction of the orbital in space|Its symbol is m, with values from -l to +l.|A p subshell therefore has three directions.
+spin|the direction in which the electron turns on its axis|It has only two values, +1/2 and -1/2.|Two electrons in one orbital must have opposite values.
+
+@mm|Which rule or principle says that {v}?|What does {k} say?
+Hund's rule|electrons occupy equal-energy orbitals singly before pairing|Electrons repel each other, so they stay apart when possible.|Nitrogen therefore has three unpaired electrons.
+Pauli's exclusion principle|no two electrons in an atom can have all four quantum numbers the same|Two electrons of one orbital differ in spin.|So an orbital can hold two electrons at most.
+the Aufbau principle|electrons fill orbitals of lower energy first|The order is 1s, 2s, 2p, 3s, 3p, 4s, 3d and so on.|The word is German for building up.
+the octet rule|atoms tend to get eight electrons in the outer shell|Noble gases already have such a stable arrangement.|Hydrogen is an exception because it needs only two.
+
+# Chemical Bonding
+@em|Which type of bond or force is {v}?|What is meant by {k}?
+an ionic bond|the attraction between positive and negative ions formed by transfer of electrons|It usually forms between a metal and a non-metal.|Sodium chloride is a common example.
+a covalent bond|the sharing of one or more electron pairs between two atoms|It usually forms between non-metals.|Water and methane have this type of bond.
+a coordinate covalent bond|the sharing of a pair in which both electrons come from one atom|The ammonium ion has one such bond.|The atom giving the pair is called the donor.
+a metallic bond|the attraction between metal ions and a sea of free electrons|The free electrons carry heat and electricity.|It explains why metals can be bent without breaking.
+hydrogen bonding|the attraction of H joined to F, O or N with a lone pair of another such atom|It gives water its high boiling point.|It is weaker than a covalent bond.
+London dispersion forces|the weak attraction between temporary dipoles in all molecules|It is the only force between noble gas atoms.|It becomes stronger as the size of the molecule increases.
+
+@mm|What is the shape of a molecule of {k}?|Which of these molecules has this shape: {v}?
+methane (CH4)|tetrahedral|It has four bond pairs and no lone pair on the central atom.|The angle between the bonds is 109.5 degrees.
+ammonia (NH3)|trigonal pyramidal|It has three bond pairs and one lone pair on the central atom.|The lone pair pushes the bonds to about 107 degrees.
+water (H2O)|bent (V-shaped)|It has two bond pairs and two lone pairs on the central atom.|The angle between the bonds is about 104.5 degrees.
+carbon dioxide (CO2)|linear|It has two double bonds and no lone pair on the central atom.|The angle is 180 degrees, so the molecule is non-polar.
+boron trifluoride (BF3)|trigonal planar|It has three bond pairs and no lone pair on the central atom.|The angle between the bonds is 120 degrees.
+sulphur hexafluoride (SF6)|octahedral|It has six bond pairs around the central atom.|The angle between neighbouring bonds is 90 degrees.
+phosphorus pentachloride (PCl5)|trigonal bipyramidal|It has five bond pairs around the central atom.|Its angles are 90 and 120 degrees.
+
+@mm|Which hybridisation {v}?|What is true of {k} hybridisation?
+sp3|mixes one s and three p orbitals and gives an angle of 109.5 degrees|Methane and ethane are examples.|It forms four equal hybrid orbitals.
+sp2|mixes one s and two p orbitals and gives an angle of 120 degrees|Ethene is an example.|One p orbital is left to form a pi bond.
+sp|mixes one s and one p orbital and gives an angle of 180 degrees|Ethyne is an example.|Two p orbitals are left to form two pi bonds.
+sp3d2|mixes one s, three p and two d orbitals and gives six equal bonds|Sulphur hexafluoride is an example.|The shape is octahedral.
+
+# States of Matter
+@em|In the study of gases, which law says that {v}?|In the study of gases, what does {k} law say?
+Boyle's|volume is inversely proportional to pressure at constant temperature|In symbols, P1V1 = P2V2.|If the pressure is doubled, the volume becomes half.
+Charles's|volume is directly proportional to absolute temperature at constant pressure|In symbols, V1/T1 = V2/T2.|The temperature must be in kelvin.
+Avogadro's|equal volumes of gases at the same temperature and pressure have equal numbers of molecules|One mole at STP takes up 22.4 dm³.|The kind of gas does not matter for an ideal gas.
+Dalton's|the total pressure of a mixture is the sum of the partial pressures|The gases must not react with each other.|It is used for gases collected over water.
+Graham's|the rate of diffusion is inversely proportional to the square root of molar mass|Light gases therefore spread faster.|Hydrogen spreads four times as fast as oxygen.
+
+@em|Which change of state is {v}?|What is {k}?
+sublimation|the change of a solid directly into a gas|Dry ice, iodine and naphthalene show it.|It is used to purify some solids.
+evaporation|the change of a liquid into vapour at the surface below the boiling point|It takes heat from the body, so sweat cools us.|It is faster at higher temperature and in moving air.
+condensation|the change of a gas into a liquid|Heat is given out in it.|Dew and water drops on a cold glass are examples.
+melting|the change of a solid into a liquid|The temperature stays constant while it takes place.|For ice it happens at 0 °C at normal pressure.
+deposition|the change of a gas directly into a solid|Frost on cold winter nights is an example.|It is the opposite of sublimation.
+
+@em|Which type of crystalline solid {v}?|Which statement about {k} solids is correct?
+ionic|is hard and brittle and conducts electricity only when melted or dissolved|Common salt is an example.|Oppositely charged ions hold it together.
+covalent network|has a giant structure of shared electron pairs and a very high melting point|Diamond and quartz are examples.|Most of them do not conduct electricity; graphite is an exception.
+molecular|is soft, with a low melting point|Ice, iodine and sugar are examples.|Weak forces hold its particles together.
+metallic|conducts electricity in the solid state and can be beaten into sheets|Copper and iron are examples.|Free electrons move through it.
+
+# Periodic Table
+@em|What is the chemical symbol of {k}?|Which element has the symbol {v}?
+sodium|Na|The symbol comes from the Latin name natrium.|It is a soft metal that is kept under kerosene oil.|Its atomic number is 11.
+potassium|K|The symbol comes from the Latin name kalium.|It is an alkali metal needed by plants.|Its atomic number is 19, and its compounds are used as fertilisers.
+iron|Fe|The symbol comes from the Latin name ferrum.|It is the main metal in steel.|Its atomic number is 26. The blood pigment haemoglobin also contains it.
+gold|Au|The symbol comes from the Latin name aurum.|It does not rust, so it is used in jewellery.|Its atomic number is 79, and pure metal is called 24 carat.
+silver|Ag|The symbol comes from the Latin name argentum.|It is the best conductor of electricity.|Its atomic number is 47, and its salts were used in photography.
+lead|Pb|The symbol comes from the Latin name plumbum.|It is a heavy and poisonous metal used in batteries.|Its atomic number is 82.
+mercury|Hg|The symbol comes from the Latin name hydrargyrum.|It is the only metal that is liquid at room temperature.|It was used in thermometers.
+tin|Sn|The symbol comes from the Latin name stannum.|It is used to coat steel cans.|Its atomic number is 50. Mixed with copper it gives bronze.
+copper|Cu|The symbol comes from the Latin name cuprum.|It is used in electric wires.|Its atomic number is 29. Mixed with zinc it gives brass.
+antimony|Sb|The symbol comes from the Latin name stibium.|It is a metalloid used in some alloys.|Its atomic number is 51, and it lies in Group 15.
+
+@em|Which group of the periodic table is known as the {v}?|By what name are the elements of {k} known?
+Group 1|alkali metals|Lithium, sodium and potassium belong to it.|They have one outer electron and react strongly with water.
+Group 2|alkaline earth metals|Magnesium and calcium belong to it.|They have two electrons in the outer shell.|Their oxides are basic and were called earths in the past.
+Group 17|halogens|Fluorine, chlorine, bromine and iodine belong to it.|They need one electron to complete the octet.|They are coloured non-metals and form salts with metals.
+Group 18|noble gases|Helium, neon and argon belong to it.|Their outer shells are full, so they hardly react.|For this reason they are used in lamps and balloons.
+Groups 3 to 12|transition metals|Iron, copper and zinc are among them.|Many of them form coloured compounds and act as catalysts.
+
+@mm|In the periodic table, what is the name for {v}?|In the periodic table, what is meant by {k}?
+ionisation energy|the energy needed to remove an outer electron from a gaseous atom|It increases across a period and decreases down a group.|Helium has the highest value of all.
+electron affinity|the energy change when a gaseous atom gains an electron|Chlorine has the highest value of all.|It shows how easily a negative ion is formed.
+electronegativity|the power of an atom to attract a shared pair of electrons|Fluorine has the highest value, 4.0.|A large difference between two atoms makes the bond ionic.
+atomic radius|the size of an atom, half the distance between two joined nuclei of the same element|It decreases across a period and increases down a group.|A stronger nuclear charge pulls the electrons closer.
+the shielding effect|the reduction of nuclear pull on outer electrons by inner shells|It increases down a group as new shells are added.|It makes outer electrons easier to remove.
+
+@mm|What did {k} contribute to the periodic table?|Who {v}?
+Dmitri Mendeleev|arranged elements by atomic mass and left gaps for unknown ones|He published his table in 1869.|Gallium and germanium later filled two of the gaps.
+Henry Moseley|showed that atomic number is the right basis of the table|He studied X-rays of elements in 1913.|This removed the wrong places of argon and potassium.
+John Newlands|noticed that every eighth element was similar, the law of octaves|He compared it with musical notes in 1864.|It worked well only up to calcium.
+Johann Dobereiner|grouped similar elements in threes, called triads|The middle one had nearly the average mass of the others.|Calcium, strontium and barium are an example.

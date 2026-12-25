@@ -1,0 +1,181 @@
+# Partnership Accounts
+
+e|A partnership is an agreement between two or more persons to:
+=carry on a business and share its profits|share a house|work for a salary only|collect funds for charity
+Partners join together to run a business and divide its profits.
+Sharing profit from a business is an essential part of a partnership.
+Sharing a house, working for a salary or collecting charity does not make people partners.
+
+e|In Pakistan, partnerships are governed by the:
+=Partnership Act, 1932|Companies Act, 2017|Contract Act, 1872 only|Sale of Goods Act, 1930
+The Partnership Act, 1932 defines a partnership and the rights and duties of partners.
+It also gives the rules used when the partners have made no agreement on a point.
+The Companies Act, 2017 deals with companies, which are separate legal persons.
+
+e|The written agreement between partners is called the:
+=partnership deed|memorandum of association|prospectus|trial balance
+The deed records the terms agreed by the partners, such as capital and the profit-sharing ratio.
+A written deed prevents disputes later.
+A memorandum of association and a prospectus are documents of a company, not of a partnership.
+
+m|If the partners have no agreement about sharing profit, it is divided:
+=equally|in the ratio of capitals|in the ratio of ages|by the senior partner's decision
+The Partnership Act, 1932 gives a clear rule for this situation.
+Without an agreement, all partners share profits and losses equally.
+The amount of capital each partner invested makes no difference unless they have agreed that it should.
+
+m|In the absence of an agreement, interest on a partner's capital is:
+=not allowed|allowed at 6%|allowed at 10%|allowed at the bank rate
+Under the Partnership Act, 1932, interest on capital is given only if the partners have agreed to it.
+Without an agreement a partner's return is his share of profit.
+The 6% rule applies to a loan or advance given by a partner beyond his capital.
+
+m|In the absence of an agreement, a partner who gives a loan to the firm is entitled to interest at:
+=6% a year|10% a year|12% a year|no interest at all
+The Partnership Act, 1932 allows 6% a year on advances made by a partner beyond his agreed capital.
+The partner is acting here as a lender, so he receives interest.
+On capital, however, no interest is given unless the partners agreed to it.
+
+m|In the absence of an agreement, a partner who does more work than the others receives:
+=no salary|a salary fixed by the bank|6% of sales|double profit
+Under the Partnership Act, 1932, a partner has no right to salary for taking part in the business.
+A salary or commission can be paid only if the partners have agreed to it.
+Without an agreement, all partners simply share the profit equally.
+
+m|The profit and loss appropriation account shows:
+=how net profit is divided among partners|how gross profit is found|the assets of the firm|the daily sales
+Net profit is brought from the profit and loss account.
+It is then used for interest on capital, salaries and commission of partners, and shares of profit.
+It is an extension of the profit and loss account, used in partnerships.
+
+m|Salary paid to a partner under the agreement is recorded in the:
+=profit and loss appropriation account|trading account|sales day book|purchases account
+A partner is an owner, so his salary is a way of dividing profit.
+It is therefore debited to the appropriation account and credited to the partner.
+Salary paid to an employee is an ordinary expense and goes to the profit and loss account.
+
+m|Interest on a partner's loan to the firm is:
+=an expense charged to the profit and loss account|a division of profit in the appropriation account|an income of the firm|added to drawings
+For the loan, the partner is a creditor of the firm, just like an outside lender.
+So the interest is a charge against profit and is payable even if the firm makes a loss.
+Interest on capital is different: it is a division of profit and is shown in the appropriation account.
+
+m|Under the fixed capital method, a partner's share of profit is credited to his:
+=current account|capital account|loan account|cash account
+Under this method the capital account stays the same, except when capital is added or withdrawn permanently.
+All yearly items such as profit, salary, interest and drawings go to a separate current account.
+Under the fluctuating method there is one account only, and all items go to the capital account.
+
+m|Under the fluctuating capital method, drawings are:
+=debited to the capital account|credited to the capital account|debited to the current account|not recorded
+With fluctuating capitals each partner has only one account, the capital account.
+Drawings reduce what the firm owes to the partner, so the account is debited.
+A separate current account is used only under the fixed capital method.
+
+e|Interest charged on partners' drawings is, for the firm:
+=a gain|a loss|an asset purchased|a bank charge
+The partner pays for taking money out of the firm before the year's profit is divided.
+This increases the profit available to all partners, so it is a gain of the firm.
+It is credited to the appropriation account and debited to the partner.
+
+h|Goodwill of a firm means:
+=the value of its good reputation|its cash balance|the partners' friendship|the total of its debtors
+A firm with a good name earns more than a new firm of the same kind.
+The value of this extra earning power is goodwill, an intangible asset.
+It becomes important when a partner joins, retires or dies, because the right to future profits changes hands.
+
+m|A new partner who joins the firm usually pays goodwill to:
+=compensate the old partners for giving up part of their profit|pay the firm's creditors|meet the firm's rent|buy fixed assets
+The old partners built the reputation that brings in the profits.
+When a new partner takes a share, the old partners' share becomes smaller.
+Goodwill is the payment that compensates them for this sacrifice.
+
+h|Sacrificing ratio is found by:
+=old ratio minus new ratio|new ratio minus old ratio|old ratio plus new ratio|old ratio times new ratio
+On admission of a partner, the old partners give up a part of their share.
+What each one gives up is his old share less his new share.
+Goodwill brought by the new partner is divided among the old partners in this ratio.
+
+h|Gaining ratio is used at the time of:
+=retirement of a partner|admission of a partner|payment of creditors|opening of a bank account
+When a partner retires, the others take over his share of profit.
+Gain = New share - Old share for each remaining partner.
+They pay the retiring partner's goodwill in this ratio. The sacrificing ratio is used on admission.
+
+m|When a new partner is admitted, assets and liabilities are revalued so that:
+=old partners alone share past gains and losses|the new partner gets a free share|the firm pays less tax|creditors are paid early
+Asset values may have changed before the new partner joined.
+These gains or losses belong to the old partners, so they are shared in the old ratio.
+Without revaluation the new partner would wrongly share in changes that took place before he joined.
+
+m|Profit on revaluation of assets at the admission of a partner is credited to:
+=old partners in their old ratio|all partners in the new ratio|the new partner only|the creditors
+The rise in value took place while only the old partners owned the firm.
+So the gain is credited to their capital accounts in the old profit-sharing ratio.
+The new partner has no claim on it, because he was not a partner at that time.
+
+h|General reserve existing in the books at the admission of a new partner is:
+=distributed among old partners in the old ratio|distributed among all partners equally|given to the new partner|treated as a liability to creditors
+A general reserve is made from profits of past years that were not distributed.
+Those profits were earned by the old partners, so the reserve belongs to them.
+It is credited to their capital accounts in the old ratio before the new partner joins.
+
+m|The liability of partners in an ordinary partnership firm is:
+=unlimited|limited to capital|limited to profit|nil
+If the firm cannot pay its debts, the creditors can claim from the private property of the partners.
+So a partner may lose more than the capital he invested.
+Limited liability is a feature of a joint stock company, where a shareholder risks only his investment.
+
+m|A partner who invests money but takes no part in running the business is called a:
+=sleeping (dormant) partner|nominal partner|minor partner|working partner
+A sleeping partner provides capital and shares profits and losses, but does not manage the business.
+A nominal partner only lends his name and has no real interest in the firm.
+A working or active partner takes part in the daily running of the business.
+
+m|A minor may be admitted to a partnership:
+=for its benefits only, with the consent of all partners|with unlimited liability|without the consent of the partners|as a partner responsible for all debts
+A minor cannot make a binding contract, so he cannot be a full partner.
+The Partnership Act, 1932 allows him to receive the benefits of the firm if all partners agree.
+His share in the firm can be used for its debts, but he is not personally liable.
+
+h|Dissolution of a firm means:
+=the business relationship among all partners ends|one partner takes a holiday|a new partner joins|the firm changes its bank
+On dissolution of the firm the business is closed, assets are sold and debts are paid.
+What is left is returned to the partners.
+If only one partner leaves and the others continue, it is a change in the partnership, not dissolution of the firm.
+
+h|On dissolution, the money from selling the assets is used first to pay:
+=debts owed to outsiders|partners' loans|partners' capital|partners' share of profit
+Outside creditors have the first claim on the assets of the firm.
+After them, loans given by partners are repaid, and then the partners' capitals.
+Anything still left is divided among the partners in their profit-sharing ratio.
+
+m|On dissolution, the account opened to find the profit or loss on selling the assets is the:
+=realisation account|revaluation account|appropriation account|suspense account
+The assets are transferred to the realisation account at book value, and the money received is credited.
+The balance is the profit or loss on closing the business, shared by all partners.
+A revaluation account is used when the firm continues, for example when a partner is admitted.
+
+e|The minimum number of persons needed to form a partnership is:
+=2|1|7|20
+A partnership is based on an agreement, and an agreement needs at least two persons.
+A business owned by one person is a sole proprietorship.
+So the smallest possible partnership has two partners.
+
+h|A retiring partner's capital account shows Rs. 300,000 after all adjustments, but the firm cannot pay him now. The amount is transferred to his:
+=loan account|drawings account|revaluation account|current asset account
+After retirement he is no longer an owner, so the balance cannot stay as capital.
+The firm still owes him the money, so it becomes a loan, shown as a liability.
+It is then paid, usually in instalments with interest, as agreed.
+
+m|Drawings of a partner on different dates during the year are used to calculate:
+=interest on drawings|the scrap value of assets|the bad debts of the firm|the trade discount
+Interest on drawings depends on the amount, the rate and the time for which money was used.
+Money withdrawn in January carries interest for longer than money withdrawn in November.
+If equal amounts are drawn at the middle of every month, interest is charged for an average of six months.
+
+m|Which account is credited when a partner brings in cash as capital?
+=The partner's capital account|Cash account|Profit and loss account|Drawings account
+Cash comes into the firm, so the Cash account is debited.
+The firm now owes this amount to the partner, so his capital account is credited.
+It is not income, so the profit and loss account is not affected.

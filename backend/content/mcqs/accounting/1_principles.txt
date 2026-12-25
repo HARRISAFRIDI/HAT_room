@@ -1,0 +1,301 @@
+# Accounting Principles
+
+e|Which concept treats the business and its owner as two separate persons?
+=Business entity concept|Going concern concept|Matching concept|Cost concept
+The business entity concept says the business is separate from the person who owns it.
+Because of this, money brought in by the owner is recorded as capital, a claim of the owner on the business.
+Private expenses of the owner are kept out of the business books, or recorded as drawings if paid from business cash.
+
+e|The assumption that a business will continue for a long time in the future is called the:
+=going concern concept|accounting period concept|realisation concept|money measurement concept
+Going concern means there is no plan to close the business in the near future.
+This is why a machine is recorded as an asset and its cost is spread over its useful life.
+If the business were about to close, its assets would be shown at the amount they could be sold for instead.
+
+m|A loyal and skilled staff is not shown as an asset in the balance sheet. Which concept explains this?
+=Money measurement concept|Matching concept|Consistency concept|Dual aspect concept
+The money measurement concept allows only those facts that can be expressed in money to be recorded.
+Loyalty and skill are valuable, but no reliable money figure can be put on them.
+So they stay out of the books, while the salaries paid to the same staff are recorded.
+
+e|Which concept is the basis of the double entry system?
+=Dual aspect concept|Prudence concept|Materiality concept|Accounting period concept
+The dual aspect concept says every transaction has two sides: something is received and something is given.
+If furniture is bought for Rs. 10,000 cash, furniture increases and cash decreases by the same amount.
+Recording both sides keeps the equation Assets = Liabilities + Capital in balance.
+
+m|Recording a machine at the price paid for it, and not at its present market price, follows the:
+=cost concept|realisation concept|matching concept|full disclosure principle
+Under the cost concept an asset enters the books at the price actually paid to acquire it.
+This price is supported by an invoice, so it can be checked by anyone.
+Market price keeps changing and depends on opinion, so it is not used for the normal recording of a machine.
+
+m|Which concept requires expenses of a period to be set against the revenue of the same period?
+=Matching concept|Business entity concept|Cost concept|Money measurement concept
+The matching concept compares the revenue of a period with the expenses that helped to earn it.
+This is why unpaid salaries of the year are added to expenses, although the cash is paid later.
+Without matching, the profit of one year would be too high and that of the next year too low.
+
+m|"Anticipate no profits, but provide for all possible losses" describes the:
+=prudence (conservatism) principle|consistency principle|materiality principle|entity concept
+Prudence tells the accountant to be careful when the future is uncertain.
+Expected losses, such as debts that may not be collected, are provided for at once.
+Expected profits are ignored until they are actually earned, so profit is not overstated.
+
+e|Using the same method of depreciation year after year follows the principle of:
+=consistency|materiality|realisation|money measurement
+Consistency means the same accounting methods are used from one year to the next.
+It allows the results of different years to be compared fairly.
+A method can be changed for a good reason, but the change and its effect must be disclosed.
+
+m|Closing stock is valued at cost or net realisable value, whichever is lower. This is an example of:
+=prudence|going concern|business entity|accounting period
+If stock can only be sold for less than it cost, the expected loss is recorded now.
+If it can be sold for more, the gain is not recorded until the goods are sold.
+Recording expected losses but not expected gains is exactly what the prudence principle requires.
+
+e|Dividing the life of a business into equal parts, usually of one year, follows the:
+=accounting period concept|going concern concept|cost concept|dual aspect concept
+Owners cannot wait until the business closes to know its profit.
+So its life is divided into equal periods, normally of 12 months, and accounts are prepared for each.
+Each such period is called an accounting period or financial year.
+
+m|Revenue is normally recorded when goods are sold, even if cash has not yet been received. This follows the:
+=realisation concept|money measurement concept|entity concept|materiality concept
+Under the realisation concept revenue is earned when goods or services pass to the customer.
+For a credit sale this happens on the date of sale, and the customer becomes a debtor.
+The later receipt of cash only turns the debtor into cash; it is not new revenue.
+
+h|A stapler costing Rs. 300 will last five years but is written off as an expense at once. Which principle allows this?
+=Materiality|Matching|Dual aspect|Going concern
+Materiality means that very small items need not follow strict accounting treatment.
+Spreading Rs. 300 over five years would take effort and would not change any decision made from the accounts.
+Strict matching would require depreciation, but materiality permits the simple treatment.
+
+e|What is the first step in the accounting process?
+=Identifying business transactions|Preparing the trial balance|Posting to the ledger|Preparing the balance sheet
+Accounting begins by identifying events that have a money value and affect the business.
+They are then journalised, posted to the ledger, and checked with a trial balance.
+The financial statements come at the end, so a balance sheet cannot be the first step.
+
+e|The correct order of the accounting cycle is:
+=Journal, ledger, trial balance, final accounts|Ledger, journal, trial balance, final accounts|Trial balance, journal, ledger, final accounts|Journal, trial balance, ledger, final accounts
+A transaction is first written in the journal in order of date.
+It is then posted to the ledger, where each account collects its own entries.
+Ledger balances are listed in the trial balance, and the final accounts are prepared from it.
+
+e|Accounting is often called the:
+=language of business|law of business|science of money|art of selling
+Accounting communicates the results and position of a business to people who need them.
+Owners, banks and tax officers all read the same reports, just as people share a language.
+This role of communicating information is why it is called the language of business.
+
+m|Book-keeping is mainly concerned with:
+=recording transactions|interpreting results|auditing accounts|planning investments
+Book-keeping is the routine work of recording transactions in the books in a proper order.
+Accounting is wider: it also summarises, analyses and explains the results.
+So book-keeping is the base on which accounting is built, but it does not interpret the figures.
+
+m|Which of these users of accounts is an internal user?
+=The manager of the business|A supplier giving credit|The tax department|A bank considering a loan
+Internal users work inside the business and use accounts to plan and control it.
+A manager uses reports to set prices, reduce costs and prepare budgets.
+Suppliers, banks and the tax department are outside the business, so they are external users.
+
+m|A bank studying the accounts of a firm before giving it a short loan is mainly interested in its:
+=ability to repay|number of employees|office location|age of furniture
+A lender wants to know whether the loan and its interest will be paid on time.
+It therefore compares current assets, such as cash and debtors, with short-term debts.
+Staff numbers or office location may be interesting, but they do not show ability to repay.
+
+e|Which of the following is a liability?
+=Bank overdraft|Prepaid rent|Debtors|Closing stock
+A bank overdraft is money the business owes to the bank, so it is a liability.
+Prepaid rent, debtors and closing stock will all bring a benefit to the business, so they are assets.
+A quick test: if the business has to pay, it is a liability; if it will receive, it is an asset.
+
+e|Which of the following is a fixed (non-current) asset?
+=Delivery van|Cash in hand|Stock of goods|Bills receivable
+A fixed asset is kept for use in the business for more than one year, not for resale.
+A delivery van is used for years to carry goods, so it is a fixed asset.
+Cash, stock and bills receivable change or turn into cash within a year, so they are current assets.
+
+m|A car dealer buys ten cars to sell to customers. In the dealer's books these cars are:
+=stock (a current asset)|a fixed asset|an intangible asset|drawings
+The type of asset depends on why it is held, not on what it looks like.
+The dealer holds these cars for resale, so they are stock in trade, a current asset.
+A car kept by the same dealer for office use would be a fixed asset.
+
+e|Goodwill is an example of:
+=an intangible asset|a current asset|a fictitious liability|an operating expense
+Goodwill is the value of the good name and loyal customers of a business.
+It cannot be seen or touched, yet it helps the business to earn more, so it is an intangible asset.
+Patents, trademarks and copyrights belong to the same group.
+
+e|The amount invested in the business by its owner is called:
+=capital|revenue|drawings|a loan to customers
+Capital is what the owner puts into the business in cash, goods or other assets.
+As the business is separate from the owner, it is regarded as owing this amount to the owner.
+Drawings are the opposite: cash or goods the owner takes out for private use.
+
+e|Goods taken by the owner from the business for home use are called:
+=drawings|sales|discount|donations
+Anything the owner takes from the business for private use is drawings.
+It may be cash, goods or the private bills of the owner paid by the business.
+Drawings reduce capital. They are not a sale, because no customer has bought the goods.
+
+m|Which form of the accounting equation is correct?
+=Assets = Liabilities + Capital|Assets + Capital = Liabilities|Capital = Assets + Liabilities|Liabilities = Assets + Capital
+Everything the business owns was financed either by outsiders or by the owner.
+Outsiders' claims are liabilities and the owner's claim is capital, so together they equal assets.
+Rearranged, Capital = Assets - Liabilities and Liabilities = Assets - Capital.
+
+m|A business buys furniture for cash. What is the effect on the accounting equation?
+=One asset rises and another falls|Assets rise and liabilities rise|Assets fall and capital falls|Assets rise and capital rises
+Furniture, an asset, increases by the amount paid.
+Cash, also an asset, decreases by the same amount, so total assets do not change.
+Liabilities and capital are not touched, because nobody is owed money and no profit is made.
+
+m|A business buys goods on credit. What is the effect on the accounting equation?
+=Assets rise and liabilities rise|Assets rise and capital falls|Assets fall and liabilities fall|One asset rises and another falls
+Stock increases, so total assets rise.
+The supplier has not been paid, so creditors, a liability, rise by the same amount.
+Capital does not change, because buying goods does not create a profit or a loss.
+
+m|A business pays a creditor in cash. What is the effect on the accounting equation?
+=Assets fall and liabilities fall|Assets fall and capital falls|Assets rise and liabilities fall|Liabilities fall and capital rises
+Cash is paid out, so assets decrease.
+The debt to the creditor is settled, so liabilities decrease by the same amount.
+Capital stays the same, since paying a debt is neither an expense nor a gain.
+
+m|Paying salaries in cash has which effect on the accounting equation?
+=Assets fall and capital falls|Assets fall and liabilities rise|Assets fall and liabilities fall|One asset rises and another falls
+Cash decreases, so assets fall.
+Salary is an expense, and expenses reduce profit, which belongs to the owner.
+So capital falls by the same amount and the equation stays in balance.
+
+h|The owner pays a business creditor from private money. What happens in the books of the business?
+=Liabilities fall and capital rises|Assets fall and liabilities fall|Assets rise and capital rises|Nothing is recorded
+The debt to the creditor no longer exists, so liabilities decrease.
+No business cash was used. The owner paid it privately, which is the same as bringing in more capital.
+So capital increases by the same amount and total assets do not change.
+
+e|Under the cash basis of accounting, income is recorded when:
+=cash is received|goods are ordered|the invoice is prepared|the year ends
+The cash basis records income only when cash comes in and expenses only when cash goes out.
+Credit sales are therefore not recorded until the customer pays.
+The accrual basis is different: it records income when earned and expenses when they arise.
+
+m|Under the accrual basis, rent for December paid in January is an expense of:
+=December|January|both months equally|the month chosen by the owner
+The accrual basis records an expense in the period in which its benefit is used.
+The building was used in December, so the rent belongs to December, whatever the date of payment.
+At the end of December the unpaid rent is shown as an outstanding expense, a liability.
+
+e|Money spent to buy a new machine is:
+=capital expenditure|revenue expenditure|deferred income|a trading loss
+Capital expenditure buys or improves an asset that will be useful for several years.
+A machine helps production for many years, so its cost is shown as an asset in the balance sheet.
+Everyday costs such as repairs and wages are revenue expenditure and go to the income statement.
+
+m|Which of these is revenue expenditure?
+=Repairs of a delivery van|Purchase of land|Cost of building an extra room|Carriage paid on a new machine
+Revenue expenditure keeps the business running and its benefit is used up in a short time.
+Repairs only keep the van in working order; they do not create a new asset.
+Land, an extra room and carriage on a new machine all add to the cost of a long-term asset.
+
+h|Wages paid to workers for installing a new machine should be:
+=added to the cost of the machine|charged to the wages account|treated as drawings|shown as a liability
+All costs needed to bring an asset into working condition are part of its cost.
+The machine cannot be used until it is installed, so the installation wages are capital expenditure.
+Charging them to ordinary wages would understate both the asset and the profit of the year.
+
+h|Capital expenditure is wrongly recorded as revenue expenditure. The effect in that year is that:
+=profit is understated|profit is overstated|assets are overstated|liabilities are understated
+The whole cost is charged as an expense in one year instead of being shown as an asset.
+Expenses are therefore too high, so the profit of that year is too low.
+Assets are also understated, because the item is missing from the balance sheet.
+
+m|Carriage paid on a newly purchased machine is:
+=capital expenditure|revenue expenditure|a selling expense|a trade discount
+Carriage on a new machine is paid to bring the asset to the place where it will be used.
+Such costs are added to the cost of the asset, so they are capital expenditure.
+Carriage on goods bought for resale is different: it is revenue expenditure.
+
+e|A person who owes money to the business is called a:
+=debtor|creditor|proprietor|drawee bank
+A debtor has received goods or services from the business but has not yet paid.
+The business expects to receive the money, so debtors are a current asset.
+A creditor is the opposite: a person to whom the business owes money.
+
+e|Trade discount is allowed to:
+=reduce the list price for bulk buyers|encourage early payment|cover bad debts|reward the owner
+Trade discount is a deduction from the list price, given to traders or for large orders.
+It is taken off before the invoice total, so it is not recorded in the books.
+Cash discount is different: it is given for early payment and it is recorded.
+
+m|Cash discount is given to:
+=encourage prompt payment|increase the list price|pay for transport|record a credit sale
+Cash discount is offered so that customers pay before the due date.
+The seller records it as discount allowed, an expense; the buyer records it as discount received, an income.
+Trade discount is based on the order, not on the time of payment, and is not entered in the accounts.
+
+m|Accounting information should be free from personal bias. This quality is called:
+=neutrality|comparability|timeliness|materiality
+Neutral information is not slanted to please a particular person or group.
+It is supported by documents such as invoices and receipts, not by personal opinion.
+Comparability is about comparing years or firms, and timeliness is about reporting soon enough.
+
+e|Which document is the usual evidence of a credit sale?
+=Invoice|Cheque book|Pay-in slip|Bank statement
+The seller sends an invoice showing the goods, quantity, price and total amount due.
+It is the source document from which the credit sale is recorded in the sales day book.
+Pay-in slips and bank statements relate to dealings with the bank, not to a sale on credit.
+
+m|A credit note is sent by the seller to the buyer when:
+=the buyer returns goods|the buyer places an order|the seller buys goods|the buyer is undercharged
+A credit note tells the buyer that his account has been credited, so he owes less.
+It is issued when goods are returned or when the buyer was charged too much.
+If the buyer was undercharged, the seller would send a debit note to increase the amount owed.
+
+h|Which event would NOT be recorded in the books of a business?
+=Signing a contract to hire a manager next month|Loss of goods by fire|Goods withdrawn by the owner|Bank charges deducted by the bank
+Only events that change the financial position, and can be measured in money, are recorded.
+Signing the contract changes nothing yet; salary will be recorded when the manager has worked.
+Loss by fire, drawings of goods and bank charges all change assets or capital, so they are recorded.
+
+m|A contingent liability is one that:
+=may arise depending on a future event|must be paid within a month|is owed to the owner|has already been paid
+A contingent liability is only a possible debt today.
+A court case against the firm is an example: money is due only if the case is lost.
+As it is uncertain, it is normally disclosed in a note and not added to the liabilities.
+
+m|Which list contains only current liabilities?
+=Creditors, bank overdraft, outstanding wages|Creditors, debtors, stock|Capital, loan for ten years, creditors|Prepaid rent, cash, bills payable
+Current liabilities are debts to be paid within one year.
+Creditors, an overdraft and outstanding wages are all short-term amounts owed by the business.
+Debtors, stock, prepaid rent and cash are assets, and a ten-year loan is a long-term liability.
+
+h|Which principle would be broken if a firm hid a large pending court case from the readers of its accounts?
+=Full disclosure|Dual aspect|Cost concept|Accounting period
+Full disclosure requires all facts that could affect a reader's decision to be reported.
+A large court case may lead to a heavy payment, so an investor or lender needs to know of it.
+It can be explained in the notes even if no exact amount can be recorded.
+
+e|The main objective of accounting is to:
+=find the results and financial position of a business|increase the sales of a business|avoid paying suppliers|fix the salaries of workers
+Accounting shows whether the business made a profit or a loss during a period.
+It also shows what the business owns and owes on a certain date.
+These facts help owners and managers to take decisions, but accounting does not itself raise sales.
+
+m|Private household bills of the owner paid by the business were recorded as business expenses. Which concept is violated?
+=Business entity concept|Cost concept|Consistency principle|Accounting period concept
+The business and the owner are separate, so the owner's private costs are not business expenses.
+The payment should be recorded as drawings, which reduce capital.
+Treating it as an expense makes the profit of the business look lower than it really is.
+
+h|Advance money received from a customer for goods to be delivered next month is, at present:
+=a liability|sales revenue|an asset given to the customer|an expense
+The goods have not been delivered, so the revenue has not yet been earned.
+The business owes the customer either the goods or a refund, so the advance is a liability.
+It becomes sales revenue next month, when the goods are delivered.

@@ -1,0 +1,165 @@
+# Measurements
+
+e|Which of these is a vector quantity?
+=Displacement|Mass|Time|Temperature
+A vector has both size and direction.
+Displacement is the straight-line change of position in a certain direction.
+Mass, time and temperature have only size, so they are scalars.
+
+e|Which of these is a base quantity in the SI system?
+=Electric current|Force|Velocity|Pressure
+There are seven base quantities: length, mass, time, electric current, temperature, amount of substance and luminous intensity.
+Force, velocity and pressure are derived from them.
+The unit of electric current is the ampere.
+
+m|Which of these quantities has no unit?
+=Refractive index|Density|Acceleration|Work
+Refractive index is the ratio of two speeds, so the units cancel.
+Strain and relative density are also ratios without units.
+Density is in kg/m³, acceleration in m/s² and work in joules.
+
+m|Two forces of 3 N and 4 N act at right angles on a body. Their resultant is:
+=5 N|7 N|1 N|12 N
+At right angles the resultant is found by the theorem of Pythagoras.
+R = √(3² + 4²) = √25 = 5 N.
+It would be 7 N only if both forces acted in the same direction, and 1 N if they were opposite.
+
+# Kinematics
+
+m|What does the slope of a velocity-time graph show?
+=Acceleration|Distance|Speed|Force
+Slope = Change in velocity / Time, which is the definition of acceleration.
+The area under the same graph gives the distance covered.
+The slope of a distance-time graph gives the speed.
+
+m|A ball is thrown straight up. What is its acceleration at the highest point?
+=g downwards|Zero|g upwards|Twice g
+At the highest point the velocity is zero for a moment.
+Gravity still acts, so the acceleration is about 9.8 m/s² downwards all the time.
+Thinking that the acceleration is also zero is a very common mistake.
+
+m|At which angle is the range of a projectile greatest, if air resistance is ignored?
+=45°|30°|60°|90°
+Range = u² sin 2θ / g, and sin 2θ is greatest when 2θ = 90°.
+So θ = 45°.
+Angles of 30° and 60° give equal but smaller ranges. At 90° the ball falls back to the same place.
+
+# Dynamics
+
+m|Why does a gun kick backwards when it is fired?
+=Momentum is conserved|Energy is lost|Friction pushes it|The bullet pulls it
+Before firing, the total momentum is zero.
+The bullet gets momentum forwards, so the gun must get equal momentum backwards.
+The gun has a much larger mass, so its speed is much smaller.
+
+m|A person stands in a lift that is moving down with increasing speed. The person's apparent weight is:
+=less than the real weight|equal to the real weight|more than the real weight|always zero
+The floor pushes the person with a force N = m(g - a) when the lift accelerates downwards.
+This is less than mg, so the person feels lighter.
+If the lift fell freely, a would equal g and the apparent weight would be zero.
+
+# Circular Motion
+
+m|What provides the centripetal force for a satellite moving round the earth?
+=The gravitational pull of the earth|The engine of the satellite|Air pressure|The magnetic field of the earth
+A body moving in a circle always needs a force towards the centre.
+For a satellite this force is gravity.
+No engine is needed to keep it in orbit, because there is almost no air to slow it down.
+
+m|How long does a geostationary satellite take to go once round the earth?
+=24 hours|12 hours|1 hour|30 days
+It turns at the same rate as the earth, so it stays above the same place on the equator.
+Its height is about 36,000 km.
+Television and weather satellites use this orbit.
+
+m|Which speed is needed for a body to escape from the gravity of the earth?
+=About 11.2 km/s|About 7.9 km/s|About 340 m/s|About 300,000 km/s
+The escape velocity is √(2gR), where R is the radius of the earth.
+About 7.9 km/s is the speed for a low circular orbit.
+340 m/s is the speed of sound in air, and 300,000 km/s is the speed of light.
+
+# Waves and Oscillations
+
+e|Sound cannot travel through:
+=vacuum|water|steel|air
+Sound is a mechanical wave and needs particles to carry it.
+It travels fastest in solids, slower in liquids and slowest in gases.
+Light does not need a medium, so we can see the sun but cannot hear it.
+
+m|Which statement about simple harmonic motion is true?
+=Acceleration is directed towards the mean position and is proportional to displacement|Velocity is greatest at the ends|Acceleration is always zero|The motion never repeats
+In this motion a = -ω²x, where the minus sign shows the direction towards the centre.
+The velocity is greatest at the mean position and zero at the ends.
+A mass on a spring is an example.
+
+# Thermodynamics
+
+m|Why is heat not able to flow by itself from a cold body to a hot body?
+=It is against the second law of thermodynamics|It is against the law of gravitation|Cold bodies have no heat|Hot bodies cannot take in heat
+The second law says that heat flows naturally from hot to cold.
+A refrigerator moves heat the other way, but only by using electrical work.
+Even cold bodies have internal energy, so the third statement is false.
+
+# Electrostatics
+
+m|What is the electric field inside a hollow charged conductor?
+=Zero|Greatest at the centre|Equal to the field outside|Infinite
+The charges of a conductor stay on its outer surface.
+Their effects cancel at every point inside.
+This is why people inside a car are fairly safe during lightning.
+
+m|Electric field lines never cross each other because:
+=the field at a point has only one direction|they are very thin|they are real wires|charges stop them
+The tangent to a field line shows the direction of the field at that point.
+If two lines crossed, the field would have two directions there, which is impossible.
+The lines start from positive charges and end on negative ones.
+
+# Current Electricity
+
+m|How does the resistance of a wire change if its length is doubled and its area stays the same?
+=It is doubled|It becomes half|It does not change|It becomes four times
+R = ρL/A, so resistance is proportional to length.
+Doubling the area, in contrast, would make the resistance half.
+If a wire is stretched to double length, its area also becomes half, and then the resistance becomes four times.
+
+m|Why are household appliances joined in parallel?
+=Each one gets the full voltage and works independently|The total resistance becomes larger|The current becomes the same in all of them|It uses less copper wire
+In parallel, every appliance is directly across the 220 V supply.
+If one is switched off, the others continue to work.
+In series, one broken bulb would switch off everything.
+
+# Magnetism
+
+m|What is the purpose of the soft iron core in a transformer?
+=To pass the magnetic flux from one coil to the other|To carry the current|To cool the coils|To change AC into DC
+The changing current of the primary coil makes a changing flux in the core.
+The core guides this flux through the secondary coil, where an EMF is induced.
+It is made of thin insulated sheets to reduce the loss by eddy currents.
+
+m|Which law gives the direction of an induced current?
+=Lenz's law|Ohm's law|Coulomb's law|Hooke's law
+Lenz's law says that the induced current opposes the change that causes it.
+It is a result of the conservation of energy.
+Faraday's law gives the size of the induced EMF.
+
+# Optics
+
+m|Which colour of visible light has the longest wavelength?
+=Red|Violet|Green|Blue
+The order from long to short wavelength is red, orange, yellow, green, blue, indigo and violet.
+Red is about 700 nm and violet is about 400 nm.
+Violet has the highest frequency and bends the most in a prism.
+
+# Modern Physics
+
+m|Which particles are in the nucleus of an atom?
+=Protons and neutrons|Protons and electrons|Electrons and neutrons|Only electrons
+Protons are positive and neutrons have no charge.
+The strong nuclear force holds them together against the repulsion of the protons.
+Electrons move around the nucleus and are much lighter.
+
+m|In the photoelectric effect, what does brighter light of the same frequency change?
+=The number of electrons given out|The energy of each electron|The work function of the metal|The threshold frequency
+Brighter light has more photons, so more electrons come out in each second.
+The energy of an electron depends only on the frequency of the light.
+This could not be explained by the wave theory and supports the idea of photons.

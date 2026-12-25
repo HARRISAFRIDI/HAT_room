@@ -1,0 +1,118 @@
+= World geography: countries, capitals and records | Capitals that confuse students, rivers, canals and boundary lines.
++ Capitals that confuse
+c The largest city of a country is often not its capital.
+- **Australia**: Canberra, not Sydney. **Turkey**: Ankara, not Istanbul
+- **Canada**: Ottawa, not Toronto. **Brazil**: Brasilia, not Rio
+- **Switzerland**: Bern, not Zurich. **Morocco**: Rabat, not Casablanca
+q What is the capital of New Zealand? => Wellington. Auckland is only the largest city.
+r The most famous city is often not the capital: Canberra, not Sydney, and Ankara, not Istanbul.
++ World records
+c Learn the largest, longest and deepest as one list.
+- **Longest river**: Nile. **Most water**: Amazon
+- **Largest ocean**: Pacific. **Largest hot desert**: Sahara. **Largest island**: Greenland
+- **Smallest country**: Vatican City. **Largest country**: Russia. **Deepest lake**: Baikal
+q Which place on land is the lowest in the world? => The shore of the Dead Sea.
+t Read whether the question asks for largest by area or by population. || دیکھیں سوال رقبے کا ہے یا آبادی کا۔
++ Canals, straits and lines
+c A canal is made by people; a strait is natural.
+- **Suez Canal**: Mediterranean and Red Sea. **Panama Canal**: Atlantic and Pacific
+- **Hormuz**: Persian Gulf and Gulf of Oman. **Gibraltar**: Atlantic and Mediterranean
+- **Durand Line**: Pakistan and Afghanistan. **Radcliffe Line**: Pakistan and India
+q Which strait carries much of the world's oil? => The Strait of Hormuz.
++ Time and seasons
+c The earth turns 15 degrees in one hour.
+f Time difference = Difference of longitude ÷ 15
+q Pakistan's time is based on 75° East. How far ahead of Greenwich is it? => 75 ÷ 15 = 5 hours.
+a The earth is like a slowly turning ball in front of one lamp: when one side has day, the other side has night.
+
+= International organisations and world days | Headquarters, short forms, the UN and important dates.
++ The United Nations
+c The UN was founded on 24 October 1945 and has 193 members.
+- **Security Council**: 15 members, 5 permanent with veto
+- **General Assembly**: one vote for every member
+- **Official languages**: Arabic, Chinese, English, French, Russian, Spanish
+q Which five countries have the veto? => China, France, Russia, the United Kingdom and the USA.
+a The UN is like a large village council: all members speak in the General Assembly, while the Security Council handles danger.
+r The Security Council has 15 members: 5 permanent and 10 elected for two years.
++ Headquarters
+c Geneva, New York and Washington have many offices, so learn them in groups.
+- **Geneva**: WHO, ILO, WTO, UNHCR. **Washington, D.C.**: World Bank, IMF
+- **Paris**: UNESCO. **Rome**: FAO. **Vienna**: IAEA, OPEC. **The Hague**: ICJ
+- **Kathmandu**: SAARC. **Jeddah**: OIC. **Brussels**: NATO. **Manila**: ADB
+q Where is the head office of the OIC? => At Jeddah in Saudi Arabia.
+t Learn organisations by city: Geneva for WHO, ILO and WTO, and Paris for UNESCO. || اداروں کو شہر کے ساتھ یاد کریں، جیسے جنیوا اور پیرس۔
++ International days
+c Most days are linked with a real event.
+- **8 March** Women. **22 March** Water. **7 April** Health. **1 May** Workers
+- **5 June** Environment. **24 October** UN. **10 December** Human Rights
+q Why is World Health Day on 7 April? => The WHO was founded on that date in 1948.
+
+= Science, inventions and space for general knowledge | Inventors, instruments, vitamins and planets.
++ Inventors and discoverers
+c Learn each name with one invention or discovery.
+- **Fleming**: penicillin. **Jenner**: vaccine. **Marie Curie**: radium
+- **Bell**: telephone. **Marconi**: radio. **Wright brothers**: aeroplane
+q Who gave the laws of motion? => Isaac Newton.
++ Measuring instruments
+c The name of an instrument often ends in "meter".
+- **Barometer**: air pressure. **Hygrometer**: humidity. **Anemometer**: wind speed
+- **Seismograph**: earthquakes. **Odometer**: distance. **Altimeter**: height
+q Which instrument checks the purity of milk? => The lactometer.
+t The name of an instrument often tells its job: a thermometer measures heat, a barometer measures air pressure. || آلے کا نام اکثر اس کا کام بتا دیتا ہے۔
++ Planets
+c There are eight planets in the solar system.
+- **Smallest and nearest**: Mercury. **Hottest**: Venus. **Red**: Mars
+- **Largest**: Jupiter. **Rings**: Saturn. **Farthest**: Neptune
+q Why is Venus hotter than Mercury? => Its thick carbon dioxide air traps heat.
+a The solar system is like runners on a track: the planet on the inside lane finishes its round first.
++ Vitamins
+c Lack of a vitamin causes its own disease.
+- **A**: night blindness. **B1**: beriberi. **C**: scurvy. **D**: rickets
+q A child's legs are bent. Which vitamin may be missing? => Vitamin D.
+r Lack of vitamin C causes scurvy, and lack of vitamin D causes rickets.
+
+= Famous people, sports and Pakistan | Leaders, writers, sports facts and national days.
++ Leaders and explorers
+c Match every person with a country and one achievement.
+- **Nelson Mandela**: South Africa. **Ataturk**: Turkey. **Lincoln**: USA
+- **Columbus**: reached the Americas, 1492. **Vasco da Gama**: reached India by sea, 1498
+q Who first walked on the moon? => Neil Armstrong, on 20 July 1969.
++ Books and writers
+c Many papers ask for the author of a book.
+- **Gulistan**: Saadi. **Shahnameh**: Firdausi. **The Republic**: Plato
+- **Hamlet**: Shakespeare. **War and Peace**: Tolstoy
+q Who wrote Bang-e-Dra? => Allama Iqbal.
+a Learning a name alone is like a key without a label. Join each person with one work or one event.
+t Make pairs: one book with one writer, and repeat them aloud. || ایک کتاب کے ساتھ ایک مصنف کا جوڑا بنا کر یاد کریں۔
++ Sports
+c Learn trophies, numbers of players and Pakistan's victories.
+- **Ashes**: cricket. **Davis Cup**: tennis. **Ryder Cup**: golf. **Thomas Cup**: badminton
+- **Pakistan**: Cricket World Cup 1992, T20 World Cup 2009, Champions Trophy 2017
+- **Olympic hockey gold**: 1960, 1968, 1984. **Arshad Nadeem**: javelin gold, 2024
+q How many players does a volleyball team have on court? => Six.
++ National days of Pakistan
+c Each date recalls an important event.
+- **23 March** Pakistan Day. **28 May** Youm-e-Takbeer. **14 August** Independence Day
+- **6 September** Defence Day. **9 November** Iqbal Day. **25 December** Quaid-e-Azam Day
+q Which two events are linked with 23 March? => The Lahore Resolution (1940) and the first Constitution (1956).
+r 23 March 1940 is the Lahore Resolution, and 14 August 1947 is independence.
+
+= Understanding current affairs | Words used in the news: climate, inflation, veto, pandemic and energy.
++ Climate words
+c Greenhouse gases trap heat and warm the earth.
+- **Global warming**: long-term rise in temperature
+- **Paris Agreement (2015)**: keep the rise well below 2 °C
+- **Renewable energy**: sun, wind and water
+q Is natural gas renewable? => No. It took millions of years to form.
+a Greenhouse gases are like a blanket around the earth: a thin one keeps us warm, but a thick one makes us too hot.
++ Economy words
+c News about the economy uses a few common terms.
+- **Inflation**: general rise in prices
+- **Brain drain**: skilled people leaving the country
+q Prices rise by 10% but your income stays the same. What happens to you? => You can buy less, so your real income falls.
+t Learn the meaning of the word first, because office holders and numbers change. || پہلے لفظ کا مطلب سمجھیں، عہدے دار اور اعداد بدلتے رہتے ہیں۔
++ Reading news with care
+c Check the source, the date and a second report before you believe or share a story.
+q A message says "Share this before it is deleted" but names no source. What should you do? => Do not share it. Look for the same news from a reliable body.
+n Names of office holders change. Read a newspaper in the last month before your test.
+r Check the date and the source of a news item before you learn it.

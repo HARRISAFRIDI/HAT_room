@@ -1,0 +1,143 @@
+= Cell structure and cell division | Organelles, transport through membranes, mitosis, meiosis and magnification.
++ Organelles
+c Every organelle has its own job.
+- **Mitochondrion**: energy (ATP). **Ribosome**: proteins. **Lysosome**: digestion
+- **Golgi apparatus**: packing. **Chloroplast**: photosynthesis. **Nucleus**: control
+- Only plant cells have a cell wall, chloroplasts and a large central vacuole
+q Which organelle is most common in active muscle cells? => Mitochondria, because muscles need much energy.
+a A cell is like a factory: the nucleus is the office, mitochondria are the generators and ribosomes are the workers who make the product.
++ Movement through membranes
+c Diffusion and osmosis need no energy, but active transport uses ATP.
+- **Osmosis**: water moves from a dilute to a concentrated solution
+- **Active transport**: from low to high concentration
+q A plant cell is placed in strong salt solution. What happens? => Water leaves and the protoplast shrinks. This is plasmolysis.
++ Mitosis and meiosis
+c Mitosis gives two identical cells; meiosis gives four cells with half the chromosomes.
+- **Prophase**: chromosomes visible. **Metaphase**: at the equator. **Anaphase**: chromatids separate. **Telophase**: two nuclei
+f Cells after k divisions = 2ᵏ      Gamete number = 2n ÷ 2
+q An onion has 16 chromosomes. How many are in its gamete and in its endosperm? => Gamete 8; endosperm 3 × 8 = 24.
+r Mitosis gives 2 equal cells, meiosis gives 4 different cells with half the chromosomes.
+t Mitosis is for growth, meiosis is for gametes. || مائٹوسس نشوونما کے لیے، میوسس جنسی خلیات کے لیے۔
++ Magnification
+c Change both sizes to the same unit first.
+f Magnification = Image size ÷ Actual size      1 mm = 1,000 µm
+q A 10 µm cell looks 50 mm long. Find the magnification. => 50,000 ÷ 10 = 5,000 times.
+
+= Biomolecules and enzymes | Carbohydrates, proteins, DNA rules and how enzymes work.
++ Carbohydrates and lipids
+c Simple sugars join to form large carbohydrates.
+- **Starch**: store in plants. **Glycogen**: store in animals. **Cellulose**: plant cell wall. **Chitin**: fungi and insects
+- Fat gives about 9 kcal per gram; carbohydrate and protein give about 4
+q Which test shows starch? => Iodine solution turns blue-black.
++ DNA and RNA
+c In DNA, A pairs with T and G pairs with C.
+f A = T, G = C, A + G = 50%      Hydrogen bonds = 2(AT pairs) + 3(GC pairs)
+- RNA has uracil and ribose sugar
+q DNA has 30% adenine. How much guanine is there? => 50 − 30 = 20%.
+r DNA has thymine, RNA has uracil in its place.
+t A pairs with T and G pairs with C, so A = T and G = C in amount. || اے ہمیشہ ٹی کے ساتھ اور جی ہمیشہ سی کے ساتھ جڑتا ہے۔
++ Bonds
+c Each kind of molecule has its own bond.
+- **Peptide**: amino acids. **Glycosidic**: sugars. **Ester**: glycerol and fatty acids. **Phosphodiester**: nucleotides
+q What is lost when a peptide bond forms? => A molecule of water.
++ Enzymes
+c Enzymes lower the activation energy and are not used up.
+- **Competitive inhibitor**: blocks the active site. **Non-competitive**: changes the shape from another place
+- Heat denatures enzymes; cold only slows them
+q Can more substrate overcome a competitive inhibitor? => Yes, because both compete for the same site.
+a An enzyme and its substrate fit like a lock and its key. A wrong key does not open the lock.
+
+= Genetics: crosses and disorders | Ratios, blood groups, transcription and chromosome disorders.
++ Terms
+c Genotype is the letters; phenotype is what we see.
+- **Homozygous**: TT or tt. **Heterozygous**: Tt. **Allele**: a form of a gene
+q Two plants are tall, but one is TT and the other Tt. What is the same? => The phenotype.
++ Crosses
+c Write the gametes of both parents, then combine them.
+f Tt × Tt → 3 : 1      Tt × tt → 1 : 1      RrYy × RrYy → 9 : 3 : 3 : 1      Types of gametes = 2ⁿ
+q Tt × Tt gives 200 plants. How many are dwarf? => 200 ÷ 4 = 50.
+r Aa × Aa gives 3 : 1 in appearance and 1 : 2 : 1 in genotype.
+t Always draw the small square of the cross before choosing an answer. || جواب چننے سے پہلے کراس کا چھوٹا خانہ ضرور بنائیں۔
++ Blood groups
+c A and B are codominant, and O is recessive.
+q Parents are AB and O. Which groups can their children have? => A or B only.
+x Thinking that a child must have the group of one parent.
++ From gene to protein
+c DNA is copied into mRNA (transcription), and ribosomes read it to make protein (translation).
+f Amino acids = Coding bases ÷ 3
+q The template is TACGTA. Write the mRNA. => AUGCAU.
+a DNA is like a recipe book kept in the office. mRNA is a copy of one recipe that is taken to the kitchen, the ribosome.
++ Disorders
+c Some disorders come from chromosomes and some from single genes.
+- **Down**: extra 21. **Turner**: single X. **Klinefelter**: XXY
+- **Haemophilia** and **colour blindness**: on the X chromosome, so more common in males
+q Can a carrier mother and a normal father have a colour-blind daughter? => No. The daughter gets a normal X from her father.
+
+= Human physiology in detail | Glands, organs, brain, blood, heart and eye.
++ Glands and hormones
+c Hormones are chemical messengers carried by the blood.
+- **Pancreas**: insulin, glucagon. **Thyroid**: thyroxine. **Adrenal**: adrenaline
+- **Pituitary**: growth hormone; it also controls other glands
+q Which mineral is needed for thyroxine? => Iodine.
+t Insulin lowers blood sugar and glucagon raises it. || انسولین خون کی شکر کم کرتی ہے اور گلوکاگون بڑھاتی ہے۔
++ Heart and blood
+c The left side pumps to the body and the right side pumps to the lungs.
+f Cardiac output = Heart rate × Stroke volume
+- **Red cells**: oxygen. **White cells**: defence. **Platelets**: clotting
+q Rate 70 and stroke volume 80 mL. Find the output. => 70 × 80 = 5,600 mL = 5.6 L per minute.
+a The heart is like two pumps side by side: the right one sends blood to the lungs, and the left one sends it to the body.
+r Arteries carry blood away from the heart, and veins bring it back.
++ Brain and eye
+c Each part has its own control.
+- **Cerebrum**: thinking. **Cerebellum**: balance. **Medulla**: heartbeat and breathing
+- **Retina**: receives the image. **Iris**: controls light. **Lens**: focuses
+q Which part of the brain is most needed for walking on a narrow wall? => The cerebellum.
++ Digestion and excretion
+c Food is broken into small molecules, and wastes leave through the kidneys.
+- **Mouth**: amylase on starch. **Stomach**: pepsin on protein. **Small intestine**: trypsin, lipase
+- **Nephron**: the filtering unit of the kidney
+q Where is most food absorbed? => In the small intestine, through the villi.
+
+= Plants, ecology and evolution | Transport, hormones, food chains, relationships and natural selection.
++ Transport and hormones in plants
+c Xylem carries water up, and phloem carries food everywhere.
+- **Auxin**: bending to light. **Gibberellin**: long stems. **Ethylene**: ripening. **Abscisic acid**: closing stomata
+q Why do fruits in a closed box ripen together? => One ripe fruit gives off ethylene gas.
+a Xylem and phloem are like two pipes in a house: one brings water up, and the other delivers food to every room.
+t Xylem carries water, phloem carries food. || زائلم پانی اور فلوئم خوراک لے جاتا ہے۔
++ Energy in ecosystems
+c About 10% of the energy passes to the next level.
+f Energy at next level = 10% of the level below
+q Producers have 20,000 kJ. How much reaches secondary consumers? => 20,000 → 2,000 → 200 kJ.
+r Only about 10% of the energy passes to the next level of a food chain.
++ Relationships
+c Ask who gains and who is harmed.
+- **Mutualism**: both gain. **Parasitism**: one gains, one harmed. **Commensalism**: one gains, the other not affected
+q What is the relation of Rhizobium and pea roots? => Mutualism.
++ Evolution
+c Nature selects the individuals best suited to their surroundings.
+- **Homologous**: same structure. **Analogous**: same function. **Vestigial**: lost use
+f p + q = 1      p² + 2pq + q² = 1
+q 4% of people show a recessive feature. How many are carriers? => q = 0.2, p = 0.8, 2pq = 0.32 = 32%.
+
+= Microbes and diseases | Viruses, bacteria, fungi, common diseases and protection.
++ Kinds of microbes
+c Viruses live only inside cells; bacteria are complete single cells.
+- **Cocci**: round. **Bacilli**: rods. **Spirilla**: spiral
+- **Gram-positive**: purple. **Gram-negative**: pink
+q Why do antibiotics not cure a cold? => It is caused by viruses.
++ Diseases
+c Match each disease with its cause and carrier.
+- **Malaria**: Plasmodium, Anopheles. **Dengue**: virus, Aedes
+- **Typhoid** and **cholera**: bacteria in dirty food and water. **AIDS**: HIV
+q Is ringworm caused by a worm? => No, by a fungus.
+r Antibiotics work against bacteria, not against viruses.
+t First ask who causes the disease: a virus, a bacterium, a fungus or a parasite. || پہلے دیکھیں بیماری کس سے ہے: وائرس، بیکٹیریا، فنگس یا طفیلیہ۔
++ Growth of bacteria
+c Each division doubles the number.
+f Number = Starting number × 2ⁿ, where n = Time ÷ Time for one division
+q 10 bacteria divide every 20 minutes. How many after 1 hour? => n = 3; 10 × 8 = 80.
++ Protection
+c Vaccines train the body before the real germ comes.
+q What stays in the body after vaccination to give quick defence? => Memory cells.
+a A vaccine is like a practice drill: the body learns to know the enemy before the real attack.

@@ -1,0 +1,135 @@
+# Thermochemistry
+
+m|When ammonium chloride dissolves in water, the beaker becomes cold. What does this show?
+=The process is endothermic|The process is exothermic|No heat is exchanged|The salt has melted
+Heat is taken from the water and the beaker, so the temperature falls.
+A process that takes in heat is endothermic, and its enthalpy change is positive.
+Instant cold packs for sports injuries work on the same idea.
+
+m|Which of these processes is exothermic?
+=Burning of natural gas|Melting of ice|Evaporation of petrol|Photosynthesis
+Burning gives out heat and light, so its enthalpy change is negative.
+Melting and evaporation take in heat to separate particles.
+Photosynthesis takes in the energy of sunlight.
+
+h|Why is the heat of neutralisation nearly the same for all strong acids and strong bases?
+=The only reaction is H⁺ + OH⁻ forming water|All acids have the same molar mass|All salts formed are the same|No heat is given out by the reaction
+Strong acids and bases are completely ionised in water.
+The other ions stay unchanged in the solution, so the real reaction is always H⁺ + OH⁻ → H2O.
+Its value is about -57 kJ for each mole of water formed.
+
+# Chemical Equilibrium
+
+m|What happens to an exothermic reaction at equilibrium when the temperature is raised?
+=It shifts towards the reactants|It shifts towards the products|It does not change|It becomes faster only in the forward direction
+In an exothermic reaction heat can be treated as a product.
+Adding heat pushes the equilibrium in the direction that uses heat, which is the reverse one.
+The value of the equilibrium constant therefore becomes smaller.
+
+m|Which conditions are used for making ammonia by the Haber process?
+=High pressure, about 450 °C and an iron catalyst|Low pressure and 25 °C|High pressure and a platinum catalyst at 1,500 °C|Low pressure and no catalyst
+N2 + 3H2 ⇌ 2NH3 has fewer moles of gas on the right, so high pressure helps.
+The reaction is exothermic, but at low temperature it is too slow, so a middle temperature is chosen.
+Iron makes the reaction reach equilibrium faster.
+
+h|A very large value of Kc shows that:
+=the reaction goes nearly to completion|the reaction does not start|the reaction is very fast|a catalyst has been used
+Kc has the products on top, so a large value means mostly products at equilibrium.
+A very small value means mostly reactants.
+Kc says nothing about the speed of the reaction, and a catalyst does not change it.
+
+# Acids, Bases and Salts
+
+m|What is formed when an acid reacts with a carbonate?
+=A salt, water and carbon dioxide|A salt and hydrogen only|A salt and oxygen|A base and water
+For example, CaCO3 + 2HCl → CaCl2 + H2O + CO2.
+The gas turns lime water milky, which is the test for carbon dioxide.
+An acid with an active metal gives a salt and hydrogen instead.
+
+m|A solution of sodium carbonate in water is:
+=basic|acidic|neutral|a buffer
+Sodium carbonate is the salt of a strong base (NaOH) and a weak acid (H2CO3).
+The carbonate ion takes H⁺ from water and leaves OH⁻ ions.
+So the solution turns red litmus blue.
+
+e|What is the pH of pure water at 25 °C?
+=7|0|14|1
+In pure water the concentrations of H⁺ and OH⁻ are equal, each 10⁻⁷ mol/dm³.
+So pH = 7, which is called neutral.
+Values below 7 are acidic, and values above 7 are basic.
+
+# Electrochemistry
+
+m|What is given off at the anode when a concentrated solution of sodium chloride is electrolysed?
+=Chlorine|Hydrogen|Oxygen only|Sodium
+Chloride ions lose electrons at the anode and form chlorine gas.
+At the cathode, hydrogen is given off, because water is reduced more easily than sodium ions.
+Sodium hydroxide remains in the solution.
+
+m|Which two things are necessary for the rusting of iron?
+=Oxygen and water|Carbon dioxide and oil|Nitrogen and water|Heat and light
+Rust is hydrated iron(III) oxide.
+Iron stays bright in dry air and also in boiled water without air.
+Salt makes rusting faster, while paint, oil and zinc coating prevent it.
+
+m|In an electrolytic cell, which way do positive ions move?
+=Towards the cathode|Towards the anode|They do not move|Out of the solution
+The cathode is the negative electrode of an electrolytic cell.
+Opposite charges attract, so positive ions (cations) move to it and gain electrons.
+Negative ions (anions) move to the anode and lose electrons.
+
+# Chemical Bonding
+
+m|Why does ice float on water?
+=Hydrogen bonds hold its molecules in an open structure of lower density|Ice has no bonds|Ice is a metal|Ice contains only air
+In ice each molecule is joined to four others by hydrogen bonds.
+This leaves empty spaces, so ice is about 9% less dense than water.
+Fish can therefore live in the water under the ice in winter.
+
+m|Why is a molecule of CCl4 non-polar, although its bonds are polar?
+=Its bond dipoles cancel because of its symmetrical shape|Chlorine and carbon have equal electronegativity|It has no electrons|It has an ionic bond
+Each C-Cl bond is polar, because chlorine attracts electrons more strongly.
+The four bonds point to the corners of a regular tetrahedron.
+Their effects cancel, and the total dipole moment is zero.
+
+# Periodic Table
+
+m|How does the metallic character change in the periodic table?
+=It increases down a group and decreases across a period|It decreases down a group|It increases across a period|It is the same everywhere
+Metals lose electrons easily.
+Down a group the outer electron is farther from the nucleus, so it is lost more easily.
+Across a period the nuclear charge rises, and elements change from metals to non-metals.
+
+m|Which has the largest atomic radius?
+=Potassium|Sodium|Lithium|Hydrogen
+All four are in Group 1, and the size increases down the group.
+Potassium has four shells, sodium three, lithium two and hydrogen one.
+More shells mean that the outer electron is farther from the nucleus.
+
+# Organic Chemistry
+
+m|What are isomers?
+=Compounds with the same molecular formula but different structures|Atoms with different numbers of neutrons|Compounds with different molecular formulas|Forms of the same element
+Butane and 2-methylpropane both have the formula C4H10.
+Their atoms are joined in different ways, so their boiling points are different.
+Atoms with different numbers of neutrons are called isotopes.
+
+m|Which test shows that a hydrocarbon is unsaturated?
+=It turns bromine water colourless|It turns lime water milky|It turns blue litmus red|It gives a blue colour with iodine
+Bromine adds to a double or triple bond, so its red-brown colour disappears.
+Alkanes have only single bonds and do not react in this way in the dark.
+Lime water is a test for carbon dioxide and iodine is a test for starch.
+
+# States of Matter
+
+m|At what conditions do real gases behave most like an ideal gas?
+=High temperature and low pressure|Low temperature and high pressure|Low temperature and low pressure|High temperature and high pressure
+At high temperature the molecules move fast, so the attraction between them has little effect.
+At low pressure they are far apart, so their own volume can be ignored.
+At low temperature and high pressure, gases may even become liquids.
+
+m|Why does food cook faster in a pressure cooker?
+=The higher pressure raises the boiling point of water|The water boils at a lower temperature|The food becomes lighter|The steam is removed quickly
+Water boils when its vapour pressure is equal to the outside pressure.
+In the closed cooker the pressure is higher, so water boils at about 120 °C.
+On high mountains the opposite happens, and food takes longer to cook.

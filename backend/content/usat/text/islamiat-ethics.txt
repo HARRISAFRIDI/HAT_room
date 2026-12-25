@@ -1,0 +1,165 @@
+= The Holy Quran | Revelation, collection, divisions and the most asked Surahs.
++ Revelation of the Holy Quran
+c The Holy Quran was revealed over about 23 years, first in Makkah and then in Madinah.
+- **First revelation**: opening verses of Surah Al-Alaq, in the Cave of Hira
+- **Makki Surahs**: mainly faith, Tawhid and the Hereafter
+- **Madani Surahs**: laws for family, trade and the state
+q A Surah gives detailed rules of inheritance. Is it more likely Makki or Madani? => Madani, because detailed laws came after the Hijrah.
+r 114 Surahs, 30 Paras. Do not mix the two numbers.
+a A Hadith in Bukhari and Muslim compares a believer who recites the Quran to a citron, which has both a good smell and a good taste.
+t Learn Makki and Madni surahs by the Hijrah: before it is Makki, after it is Madni. || ہجرت سے پہلے نازل ہونے والی سورتیں مکی اور بعد والی مدنی ہیں۔
++ Collection of the Holy Quran
+c It was first collected in one volume under Hazrat Abu Bakr (RA), and standard copies were sent out under Hazrat Usman (RA).
+- Hazrat Umar (RA) advised the collection after the Battle of Yamamah
+- Hazrat Zaid bin Thabit (RA) did the work
+q Who is called Jami-ul-Quran? => Hazrat Usman (RA), for uniting the Muslims on standard copies.
++ Surahs that are often asked
+c Learn the special fact of each Surah with its name.
+- **Al-Baqarah**: longest, contains Ayat-ul-Kursi
+- **Al-Kausar**: shortest, 3 verses
+- **At-Tawbah**: does not begin with Bismillah
+- **An-Naml**: has Bismillah twice
+- **Yaseen**: called the heart of the Quran
+- **Al-Ikhlas**: equal to one third of the Quran in reward
+q How many times does Bismillah occur in the Holy Quran? => 114 times: missing once in At-Tawbah but extra once in An-Naml.
++ Meanings of names
+c Many Surahs are named after a person, animal or event in them.
+- Al-Baqarah: the cow. An-Nahl: the bee. An-Naml: the ants. Al-Ankabut: the spider. Al-Fil: the elephant
+- Ar-Rad: the thunder. Al-Hadid: the iron. Al-Qalam: the pen. Al-Kahf: the cave
+q Which Surah's name means "The Iron"? => Al-Hadid.
+
+= Hadith and the prophets | Terms of Hadith, the six books, prophets, revealed books and angels.
++ Terms of Hadith
+c Every Hadith has a chain of narrators and a text.
+- **Isnad**: the chain. **Matn**: the text
+- **Sahih**: sound. **Daif**: weak. **Maudu**: fabricated
+- **Mutawatir**: narrated by very many people at every stage
+- **Hadith Qudsi**: meaning from Allah, words of the Holy Prophet (PBUH)
+q A report is found to be invented. What is it called? => Maudu.
+a The narrators of a Hadith are like the links of a chain: scholars examined every link before they accepted the report.
+r Sanad is the chain of narrators, and matn is the text of the Hadith.
+t Sanad means who told it, matn means what was said. || سند راویوں کا سلسلہ ہے اور متن حدیث کے الفاظ۔
++ The six books
+c Sihah Sitta means the six authentic books.
+- Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasai and Ibn Majah
+q Is Al-Muwatta of Imam Malik one of the six? => No. It is an earlier collection.
++ Prophets
+c The Holy Quran names 25 prophets, and Muslims believe in all of them.
+- **Musa (AS)**: Kalimullah, Torah. **Dawud (AS)**: Zabur. **Isa (AS)**: Injil
+- **Hud (AS)**: people of Ad. **Salih (AS)**: Thamud. **Shuaib (AS)**: Madyan
+- **Ayyub (AS)**: patience. **Yunus (AS)**: the fish. **Yusuf (AS)**: dreams
+q Which prophet is named most often in the Holy Quran? => Hazrat Musa (AS).
++ Angels
+c Angels are made of light and always obey Allah.
+- **Jibril (AS)**: revelation. **Mikail (AS)**: rain and provision
+- **Israfil (AS)**: the Trumpet. **Angel of Death**: takes souls
+q Which angels write our deeds? => Kiraman Katibin.
+
+= Pillars of Islam in detail | Prayer, fasting, Zakat with sums, and Hajj step by step.
++ Prayer
+c Five daily prayers have 17 obligatory rakats in all.
+f Fajr 2 + Zuhr 4 + Asr 4 + Maghrib 3 + Isha 4 = 17
+- **Qasr**: four rakats become two on a journey
+- **Tayammum**: clean earth in place of water
+q How many obligatory rakats does a traveller offer at Zuhr? => Two.
+a A Hadith in Bukhari and Muslim compares the five daily prayers to a river at one's door: a person who bathes in it five times a day stays clean.
++ Fasting
+c Fasting in Ramadan became obligatory in 2 AH, and its aim is Taqwa.
+- **Itikaf**: staying in the mosque in the last ten days
+- **Fidyah**: feeding a poor person, for those who can never fast
+- **Kaffarah**: sixty fasts in a row for breaking a fast on purpose
+q A traveller misses three fasts. What should the traveller do? => Keep three fasts later (Qaza).
++ Zakat and Ushr
+c Zakat is 2.5% of wealth that is above Nisab and has been owned for a lunar year.
+f Zakat = Wealth ÷ 40      Ushr = Crop ÷ 10 (rain-fed)      Nisf Ushr = Crop ÷ 20 (watered at own cost)
+- **Nisab**: 7.5 tolas of gold or 52.5 tolas of silver
+- Eight kinds of people can receive Zakat (Surah At-Tawbah, verse 60)
+q Savings are Rs. 500,000 and a debt of Rs. 100,000 is due now. Find the Zakat. => 500,000 − 100,000 = 400,000; ÷ 40 = Rs. 10,000.
+x Forgetting to subtract a debt that is due now.
+r Zakat on money and trade goods is 2.5%, when the amount reaches nisab and a year has passed.
+t To find 2.5%, divide the amount by 40. || زکوٰۃ نکالنے کے لیے رقم کو چالیس پر تقسیم کریں۔
++ Hajj
+c Hajj is obligatory once in life for those who are able.
+- **Ihram** at the Miqat, then **Tawaf** (7 rounds) and **Sai** (7 walks)
+- **9 Zil-Hajj**: stay at Arafat, the most essential part. Night at Muzdalifah
+- **10 Zil-Hajj**: Rami at Mina and sacrifice
+q On which day do pilgrims stand at Arafat? => On 9 Zil-Hajj.
+
+= Seerah of the Holy Prophet (PBUH) | Family, life in Makkah, Hijrah, battles and the last sermon.
++ Early life
+c He was born in Makkah in the Year of the Elephant, and he lost his parents early.
+- Father: Hazrat Abdullah. Mother: Hazrat Amina. Foster mother: Hazrat Halima Sadia
+- Grandfather: Hazrat Abdul Muttalib. Uncle: Hazrat Abu Talib
+- Married Hazrat Khadija (RA) at 25; first revelation at 40
+q Why was he called Al-Amin? => Because people trusted him with their belongings.
++ Makkah to Madinah
+c Thirteen hard years in Makkah ended with the Hijrah in 622 CE.
+- First migration was to Abyssinia, whose king was the Negus
+- **Aam-ul-Huzn**: the year his wife and uncle died; the visit to Taif followed
+- He stayed in the Cave of Thaur with Hazrat Abu Bakr (RA)
+q Who slept in his bed on the night of Hijrah? => Hazrat Ali (RA).
+x Mixing the caves: Hira is for the first revelation, Thaur is for the Hijrah.
++ Battles and treaties
+c Learn the years in order.
+- **2 AH** Badr. **3 AH** Uhud. **5 AH** Trench. **6 AH** Hudaibiyah
+- **7 AH** Khyber. **8 AH** Makkah, Mutah, Hunain. **9 AH** Tabuk. **10 AH** Farewell Pilgrimage
+q Which came first, Khyber or Hudaibiyah? => Hudaibiyah (6 AH), then Khyber (7 AH).
+a Keep the events in your mind like milestones on one road: Badr, then Uhud, then the Trench, then Hudaibiya, and then the conquest of Makkah.
+r Badr 2 AH, Uhud 3 AH, the Trench 5 AH, Hudaibiya 6 AH and the conquest of Makkah 8 AH.
+t Learn the battles in order of year, and most questions become easy. || غزوات کو سن کی ترتیب سے یاد کریں۔
++ The state of Madinah and the last sermon
+c In Madinah he built a mosque, made brotherhood and signed a charter with all groups.
+p In the Farewell Sermon he taught that people are equal, and that only piety makes one better than another.
+q What was Muakhat? => The brotherhood between the Muhajireen and the Ansar.
+
+= Islamic history | The caliphs, dynasties, commanders and scholars.
++ The rightly guided caliphs
+c Their order is Abu Bakr, Umar, Usman and Ali (RA).
+- **Abu Bakr (RA)**: Ridda wars, first collection of the Quran
+- **Umar (RA)**: Hijri calendar, Bait-ul-Mal, conquest of Iran, Syria and Egypt
+- **Usman (RA)**: standard copies of the Quran, first navy, longest rule
+- **Ali (RA)**: capital at Kufa, battles of Jamal and Siffin
+q Who fought those who refused Zakat? => Hazrat Abu Bakr (RA).
+r The order is Hazrat Abu Bakr, Hazrat Umar, Hazrat Usman and Hazrat Ali (may Allah be pleased with them).
++ Dynasties
+c Each dynasty is known by its capital.
+- **Umayyad**: Damascus. **Abbasid**: Baghdad. **Fatimid**: Cairo. **Ottoman**: Istanbul
+q Which event ended Abbasid rule in Baghdad? => The attack of Hulagu Khan in 1258.
+a Think of a timeline as a bookshelf: first the rightly guided caliphs, then the Umayyads, and then the Abbasids.
+t Join each dynasty with its capital: the Umayyads with Damascus, the Abbasids with Baghdad. || ہر خاندان کو اس کے دارالحکومت کے ساتھ یاد کریں۔
++ Commanders and battles
+c Link each commander with one victory.
+- **Muhammad bin Qasim**: Sindh, 712. **Tariq bin Ziyad**: Spain, 711
+- **Salahuddin Ayyubi**: Jerusalem, 1187. **Sultan Muhammad II**: Constantinople, 1453
+q Which battle stopped the Mongols in 1260? => Ain Jalut.
++ Scholars
+c Muslim scholars led the world in science for centuries.
+- **Al-Khwarizmi**: algebra. **Ibn al-Haytham**: optics. **Jabir bin Hayyan**: chemistry
+- **Ibn Sina**: medicine. **Al-Zahrawi**: surgery. **Ibn Khaldun**: sociology and history
+q Who wrote Al-Qanun fi al-Tibb? => Ibn Sina.
+
+= Ethics and morality | Good and bad qualities, rights of people and other religions.
++ Good qualities
+c Good character is a part of faith.
+- **Sidq**: truth. **Amanah**: trust. **Sabr**: patience. **Shukr**: gratitude
+- **Adl**: justice. **Afw**: forgiveness. **Ithar**: putting others first
+q A person gives away the last piece of bread while hungry. Which quality is this? => Ithar.
+r Good character is shown in daily dealings, not only in words.
+t When two answers look right, choose the one that is honest and harms nobody. || دو جواب درست لگیں تو وہ چنیں جو سچا ہو اور کسی کو نقصان نہ دے۔
++ Moral evils
+c Many evils hurt other people as well as the person who does them.
+- **Ghibah**: speaking ill of an absent person, even if true
+- **Buhtan**: a false charge
+- **Hasad**: wishing that others lose a blessing. **Riya**: showing off
+q You tell others about a real fault of an absent friend. Is it Ghibah or Buhtan? => Ghibah, because the fault is real.
++ Rights of people
+c Huqooq-ul-Ibad are duties to other people, and a wrong must be put right with that person.
+- Parents, neighbours, workers, the poor and guests all have rights
+- Pay a worker "before the sweat dries"
+q Do non-Muslim neighbours have rights? => Yes, the same good treatment is due to them.
+a A Hadith compares the believers to one body: when one part is in pain, the whole body feels it.
++ Religions of the world
+c Knowing other religions helps us to respect other people.
+- **Christianity**: Bible, church. **Judaism**: Torah, synagogue
+- **Hinduism**: Vedas, mandir. **Buddhism**: Gautama Buddha. **Sikhism**: Guru Nanak, Guru Granth Sahib
+q Who founded Sikhism, and where was he born? => Guru Nanak, at Nankana Sahib in present-day Pakistan.

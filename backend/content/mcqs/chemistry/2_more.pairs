@@ -1,0 +1,103 @@
+# Acids, Bases and Salts
+@em|Which acid is {v}?|Where is {k} commonly found or used?
+citric acid|found in lemons and oranges|It is a weak organic acid.|It gives these fruits their sour taste.|It is added to many drinks and sweets.
+acetic acid|found in vinegar|Its formula is CH3COOH.|Vinegar has about 4 to 5% of it.|It is a weak acid used to preserve pickles and to flavour food.
+hydrochloric acid|found in the human stomach|It kills germs and helps the enzyme pepsin.|Too much of it causes a burning feeling.
+sulphuric acid|used in car batteries and fertiliser factories|It is called the king of chemicals.|The concentrated form removes water from many substances.
+lactic acid|found in sour milk and yogurt|Bacteria make it from milk sugar.|It also collects in tired muscles.|It is this substance that turns milk into curd.
+tartaric acid|found in grapes and tamarind|It is used in baking powder.|It is a weak organic acid.|With a carbonate it gives carbon dioxide, which makes dough rise.
+formic acid|found in the sting of ants|Its formula is HCOOH.|It is the simplest carboxylic acid.|Bees also have it in their sting, so a mild base gives relief.
+carbonic acid|found in soda water and other fizzy drinks|It forms when carbon dioxide dissolves in water.|It is weak and breaks up easily.
+
+@mm|Which compound is known as {v}?|What is the common name of {k}?
+sodium bicarbonate|baking soda|Its formula is NaHCO3.|It gives off carbon dioxide on heating, which makes cakes rise.|It is also used against acidity.
+sodium hydroxide|caustic soda|Its formula is NaOH.|It is a strong base used in making soap and paper.|It burns the skin, so it must be handled with care.
+calcium oxide|quicklime|Its formula is CaO.|It is made by heating limestone.|It reacts with water and gives out much heat. It is used in cement and in steel making.
+calcium hydroxide|slaked lime|Its formula is Ca(OH)2.|It is made by adding water to quicklime and is used for whitewash.
+sodium carbonate decahydrate|washing soda|Its formula is Na2CO3.10H2O.|It is used to soften hard water.|It removes calcium and magnesium ions.
+hydrated copper sulphate|blue vitriol|Its formula is CuSO4.5H2O.|It turns white on heating as it loses water.|A drop of water makes it blue again, so it is a test for water.
+calcium sulphate hemihydrate|plaster of Paris|Its formula is CaSO4.½H2O.|It sets hard with water and is used for broken bones.
+dinitrogen monoxide|laughing gas|Its formula is N2O.|It was one of the first anaesthetics.|Dentists still use it, because it reduces pain and makes people feel happy.
+potassium hydroxide|caustic potash|Its formula is KOH.|It is a strong base used in soft soap and alkaline batteries.|It is very corrosive.
+
+@mm|According to which theory or term is an acid or base described as {v}?|What does {k} mean in acid-base chemistry?
+Arrhenius acid|a substance that gives H⁺ ions in water|Hydrochloric acid is an example.|The idea is limited to solutions in water.
+Bronsted-Lowry acid|a proton donor|It works for reactions without water too.|After losing the proton it becomes a conjugate base.
+Bronsted-Lowry base|a proton acceptor|Ammonia is an example, because it becomes the ammonium ion.|After gaining the proton it becomes a conjugate acid.
+Lewis acid|an electron-pair acceptor|Boron trifluoride is an example.|It need not contain any hydrogen.|This theory covers more reactions than the older ones.
+Lewis base|an electron-pair donor|Ammonia is an example, because of its lone pair.|It forms a coordinate bond with the partner.
+amphoteric|able to act as an acid as well as a base|Aluminium oxide and zinc oxide are examples.|Water also shows this behaviour.
+buffer|a solution that resists change of pH|A weak acid with its salt is an example.|Blood is kept near pH 7.4 in this way.
+
+@em|What is the colour of {k}?|Which indicator or solution is {v}?
+litmus in an acid|red|Litmus comes from lichens.|It is the most common indicator in school laboratories.|Lemon juice gives this result.
+litmus in a base|blue|Litmus comes from lichens.|A basic solution also feels soapy.|Soap solution and lime water give this result.
+phenolphthalein in a base|pink|It is used in the titration of strong bases.|In an acid it has no colour.|The change takes place at a pH of about 8 to 10.
+phenolphthalein in an acid|colourless|It is used in the titration of strong bases.|In a base it becomes pink.|The change takes place at a pH of about 8 to 10.
+methyl orange in a base|yellow|In an acid this indicator is red.|It is used in the titration of weak bases with strong acids.
+
+# Electrochemistry
+@mm|In electrochemistry, what is the name for {v}?|In electrochemistry, what is meant by {k}?
+oxidation|loss of electrons|The oxidation number increases.|Rusting of iron is an example.|In older language it meant the addition of oxygen.
+reduction|gain of electrons|The oxidation number decreases.|Copper ions changing into copper metal is an example.|In older language it meant the removal of oxygen.
+the anode|the electrode where electrons are lost by a substance|In an electrolytic cell it is positive.|In a galvanic cell it is negative.
+the cathode|the electrode where electrons are gained by a substance|Metals are deposited on it.|In electroplating, the object to be coated is placed here.
+electrolysis|breaking up a compound by passing electricity through it|The substance must be molten or in solution.|Sodium metal and chlorine gas are made in this way.
+an electrolyte|a substance that conducts electricity when melted or dissolved, by movement of ions|Acids, bases and salts are examples.|Sugar solution does not conduct electricity.
+a salt bridge|the tube that completes the circuit and keeps both solutions neutral|It often contains potassium chloride in jelly.|It lets ions pass without mixing the two solutions.
+galvanising|coating iron with zinc to prevent rust|Zinc is more reactive, so it is attacked first.|It protects even when the coat is scratched.
+
+@em|Which cell or battery {v}?|Which statement about the {k} is correct?
+Daniell cell|uses zinc in zinc sulphate and copper in copper sulphate|Its voltage is about 1.1 volts.|Zinc is the negative electrode in it.
+lead storage battery|can be charged again and is used in cars|Its electrodes are lead and lead dioxide.|Its liquid is dilute sulphuric acid.
+dry cell|has a zinc case and a carbon rod and is used in torches|Its voltage is about 1.5 volts.|It cannot be charged again.
+fuel cell|joins hydrogen and oxygen to give electricity and water|It was used in spacecraft.|It works as long as the gases are supplied.
+lithium-ion battery|is light, can be charged again and is used in mobile phones|Its voltage is about 3.7 volts.|Ions of the lightest metal move between its electrodes.
+
+# Thermochemistry
+@em|In thermochemistry, what is the name for {v}?|In thermochemistry, what is meant by {k}?
+an exothermic reaction|a reaction that gives out heat|Its enthalpy change is negative.|Burning and neutralisation are examples.
+an endothermic reaction|a reaction that takes in heat|Its enthalpy change is positive.|Photosynthesis and the decomposition of limestone are examples.
+enthalpy|the total heat content of a system at constant pressure|Its symbol is H.|Only its change can be measured in a reaction.
+Hess's law|the rule that total heat change does not depend on the path of a reaction|It follows from the conservation of energy.|It helps to find heats that cannot be measured directly.
+heat of neutralisation|the heat given out when acid and base form one mole of water|For strong acids and bases it is about -57 kJ per mole.|It is nearly constant because H⁺ and OH⁻ are the only ions reacting.
+heat of combustion|the heat given out when one mole of a substance burns completely|It is measured in a bomb calorimeter.|It is always a negative enthalpy change.
+bond energy|the energy needed to break one mole of a given bond in the gas state|The triple bond of nitrogen has a very high value.|Breaking takes in energy, while forming gives it out.
+
+# Chemical Equilibrium
+@mm|In reactions and equilibrium, what is the name for {v}?|In reactions and equilibrium, what is meant by {k}?
+dynamic equilibrium|the state in which forward and reverse reactions go at the same rate|The concentrations stay constant.|Both reactions continue all the time.
+Le Chatelier's principle|the rule that a system in balance shifts to reduce a change made on it|The change may be in concentration, pressure or temperature.|It helps factories to choose the best conditions.
+a catalyst|a substance that speeds up a reaction without being used up|It gives a path with lower activation energy.|It does not change the position of equilibrium.
+the common ion effect|the fall in solubility or ionisation when a shared ion is added|Adding HCl gas to salt solution makes pure salt separate.|It is also used in making buffers.
+the solubility product|the product of ion concentrations in a saturated solution of a slightly soluble salt|Its symbol is Ksp.|A solid separates when the ionic product is larger than it.
+the law of mass action|the rule that reaction rate is proportional to the active masses of the reactants|Guldberg and Waage gave it in 1864.|The equilibrium constant is derived from it.
+
+# Organic Chemistry
+@em|Which functional group is present in {k}?|Which class of organic compounds has the group {v}?
+alcohols|-OH (hydroxyl)|Ethanol is an example.|Their names end in "ol".|The number of such groups may be one or more, as in glycerol, which has three.
+aldehydes|-CHO|Methanal and ethanal are examples.|They reduce Tollens' reagent and form a silver mirror.|Their names end in "al".
+ketones|>C=O between two carbon atoms|Propanone, or acetone, is the simplest one.|They do not give the silver mirror test.
+carboxylic acids|-COOH|Ethanoic acid in vinegar is an example.|They turn blue litmus red.|They are weak acids, and their names end in "oic acid".
+amines|-NH2|Methylamine is an example.|They are basic, like ammonia.|They are derived from ammonia by replacing hydrogen with alkyl groups.
+ethers|C-O-C|Diethyl ether was once used as an anaesthetic.|They have low boiling points, because they cannot form hydrogen bonds with each other.
+alkyl halides|a halogen atom joined to an alkyl chain|Chloromethane is an example.|They are used to make many other organic compounds.
+
+@em|Which organic compound is {v}?|What is {k} known as or used for?
+methane|the main part of natural gas|Its formula is CH4.|It is also called marsh gas.|It is the simplest hydrocarbon and a greenhouse gas.
+ethene|used to ripen fruits and to make polythene|Its formula is C2H4.|It has one double bond.|It turns bromine water colourless.
+ethyne|used with oxygen for welding|Its common name is acetylene.|It has a triple bond and is made from calcium carbide.
+ethanol|the alcohol made by fermentation of sugar|Yeast changes glucose into it.|It is used as a solvent, fuel and germ killer.
+benzene|the simplest aromatic hydrocarbon, with a ring of six carbons|Its formula is C6H6.|Kekule proposed its ring structure.
+chloroform|once used to make patients unconscious|Its formula is CHCl3.|In air and light it slowly forms poisonous phosgene.
+glycerol|obtained as a by-product of soap making|It has three hydroxyl groups.|It is used in creams and medicines.|It is a thick and sweet liquid.
+phenol|also called carbolic acid and used in disinfectants|Its formula is C6H5OH.|It is weakly acidic.|The hydroxyl group in it is joined directly to a benzene ring.
+methanol|the poisonous alcohol that can cause blindness|It is also called wood spirit.|Its formula is CH3OH.|It must never be mixed with drinks.
+
+@mm|Which organic reaction is {v}?|What happens in {k}?
+saponification|the making of soap from fat and a strong base|Glycerol is also formed.|Sodium hydroxide gives hard soap.|Potassium hydroxide gives soft soap.
+esterification|the reaction of an acid with an alcohol to form a sweet-smelling compound|Concentrated sulphuric acid is the catalyst.|Water is also formed.
+cracking|the breaking of large hydrocarbons into smaller ones by heat|It gives more petrol from heavy oil.|Alkenes are also formed.
+polymerisation|the joining of many small molecules into a very large one|Ethene gives polythene in this way.|The small units are called monomers.
+fermentation|the change of sugar into ethanol and carbon dioxide by yeast|It takes place without oxygen.|It is also used in baking bread.
+hydrogenation|the addition of hydrogen to a double bond, often with nickel|Vegetable oil becomes solid ghee in this way.|It changes an unsaturated compound into a saturated one.

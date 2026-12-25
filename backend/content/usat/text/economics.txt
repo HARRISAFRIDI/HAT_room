@@ -1,0 +1,159 @@
+= Scarcity, utility and economic systems | Basic terms, factors of production, laws of utility and the great economists.
++ The economic problem
+c Wants are unlimited but resources are limited, so every society must choose.
+- What to produce, how to produce and for whom
+- **Opportunity cost**: the next best alternative given up
+- **Production possibility curve**: slopes down, because more of one good means less of another
+q You leave a job of Rs. 80,000 to run a shop that earns Rs. 100,000. What is your economic profit? => 100,000 − 80,000 = Rs. 20,000, because the salary given up is a cost.
+r Micro = one unit (price theory). Macro = whole economy (income theory).
+t Opportunity cost is only the next best choice, not all the choices given up. || متبادل لاگت صرف اگلا بہترین انتخاب ہے، سب نہیں۔
++ Factors of production
+c Every good is made by four factors, and each has its own reward.
+- **Land** → rent
+- **Labour** → wages
+- **Capital** (man-made means) → interest
+- **Enterprise** (organises and bears risk) → profit
+q Is a river a part of land or capital? => Land, because it is a gift of nature.
++ Utility
+c Each extra unit of a good usually gives less extra satisfaction.
+f Marginal utility = Change in total utility from one more unit      Consumer's surplus = Willing to pay − Actually paid
+- When marginal utility is zero, total utility is highest
+- **Equi-marginal law**: the last rupee on each good should give equal utility
+q Total utility of 2 units is 18 and of 3 units is 24. Find the marginal utility of the third unit. => 24 − 18 = 6.
+a The first glass of water on a hot day is worth far more to you than the fifth.
++ Economists and definitions
+c Each definition of economics stresses a different thing.
+- **Adam Smith**: wealth (1776)
+- **Marshall**: material welfare
+- **Robbins**: scarcity and choice
+- **Keynes**: total demand and employment. **Malthus**: population. **Ricardo**: comparative advantage
+q Who defined economics in terms of ends and scarce means? => Lionel Robbins.
+
+= Demand, supply and elasticity | Laws, shifts, equilibrium and how to calculate elasticity.
++ Demand and its shifts
+c Price changes move us along the curve; other changes shift the whole curve.
+- Income, tastes, population and prices of other goods shift demand
+- **Substitutes** (tea, coffee): price of one up, demand for the other up
+- **Complements** (car, petrol): price of one up, demand for the other down
+- **Inferior goods**: demand falls when income rises
+q The price of tea rises. What happens to the demand for coffee? => It rises, because coffee is a substitute.
+x Saying "demand falls" when only the price has risen. Correct: quantity demanded falls.
++ Equilibrium
+c The market settles where quantity demanded equals quantity supplied.
+- Price above equilibrium → surplus → price falls
+- Price below equilibrium → shortage → price rises
+q Qd = 100 − 2P and Qs = 10 + P. Find the price. => 100 − 2P = 10 + P, so 90 = 3P and P = 30.
+t Demand up: price and quantity both rise. Supply up: price falls, quantity rises. || طلب بڑھے تو قیمت اور مقدار دونوں بڑھیں، رسد بڑھے تو قیمت گرے۔
+a Equilibrium is like a bargain in the bazaar: the price settles where the buyer and the seller both agree.
++ Elasticity
+c Elasticity compares percentage changes, not simple changes.
+f Price elasticity = % change in quantity ÷ % change in price
+- More than 1: elastic (luxuries). Less than 1: inelastic (salt, medicine). Equal to 1: unitary
+- Elastic demand: cut the price to raise revenue. Inelastic demand: raise the price
+q Price rises from 10 to 12 and quantity falls from 100 to 70. Find the elasticity. => 30% ÷ 20% = 1.5, so demand is elastic.
+r Income elasticity is negative for inferior goods; cross elasticity is negative for complements.
+
+= Costs, revenue and markets | Cost formulas, profit maximisation and the main types of market.
++ Costs
+c Some costs stay the same and some change with output.
+f Total cost = Fixed + Variable      Average cost = Total cost ÷ Output      Marginal cost = Change in total cost ÷ Change in output
+- Average fixed cost keeps falling as output rises
+- Marginal cost cuts average cost at its lowest point
+q Fixed cost 5,000 and variable cost 7,000 for 100 units. Find the average cost. => 12,000 ÷ 100 = Rs. 120.
+a Marginal and average work like cricket scores: if today's score is below your average, the average falls.
++ Profit
+c A firm should keep producing until the last unit adds as much to cost as to revenue.
+f Profit is greatest where MC = MR      Profit = Total revenue − Total cost
+- In the short run, close down only if price is below average variable cost
+q MR is Rs. 50 and MC is Rs. 40. Should the firm produce more? => Yes, the next unit adds Rs. 10 to profit.
+t Profit is greatest where marginal cost equals marginal revenue. || منافع وہاں سب سے زیادہ ہے جہاں ایم سی اور ایم آر برابر ہوں۔
++ Types of market
+c Count the sellers and ask whether the products are identical.
+- **Perfect competition**: many sellers, identical goods, price taker
+- **Monopolistic competition**: many sellers, different brands
+- **Oligopoly**: few sellers. **Duopoly**: two. **Monopoly**: one
+- **Monopsony**: one buyer
+q Mobile phone networks in a country: which market? => Oligopoly, because a few large firms share the market.
+r In the long run a perfectly competitive firm earns only normal profit.
+
+= National income, inflation and jobs | GDP, GNP, multiplier, inflation and types of unemployment.
++ Measuring national income
+c Output, income and expenditure are three ways of looking at the same total.
+f GDP = C + I + G + (X − M)      GNP = GDP + Net income from abroad      NNP = GNP − Depreciation      Per capita income = National income ÷ Population
+- Count only **final goods** to avoid double counting
+- Leave out second-hand sales, unpaid housework and transfer payments
+q C 600, I 150, G 120, X 80, M 100. Find GDP. => 600 + 150 + 120 − 20 = 850.
+r GDP counts what is made inside the country. GNP counts what its people earn, at home and abroad.
++ The multiplier
+c One person's spending is another person's income, so money works more than once.
+f MPC = Change in consumption ÷ Change in income      Multiplier = 1 ÷ (1 − MPC)      MPC + MPS = 1
+q MPC is 0.8 and investment rises by Rs. 100 billion. Find the rise in income. => Multiplier 5, so Rs. 500 billion.
+a The multiplier is like a stone thrown into a pond: one splash makes many circles, each smaller than the one before.
++ Inflation
+c Inflation is a continuous rise in the general price level.
+f Inflation rate = (New index − Old index) ÷ Old index × 100
+- **Demand-pull**: too much spending. **Cost-push**: higher wages or fuel prices
+- **Stagflation**: inflation and unemployment together
+- Losers: people with fixed incomes, lenders. Gainers: debtors
+q The index rises from 200 to 220. Find the inflation rate. => 20 ÷ 200 × 100 = 10%.
+x Giving the difference in points (20) as the rate.
+t "Real" always means that the effect of rising prices has been removed. || حقیقی قدر کا مطلب ہے کہ مہنگائی کا اثر نکال دیا گیا ہے۔
++ Unemployment
+c The cure depends on the cause.
+- **Frictional**: between jobs. **Structural**: skills no longer needed
+- **Cyclical**: slump. **Seasonal**: part of the year
+- **Disguised**: more workers than needed
+q Four people do farm work that needs only two. What type is it? => Disguised unemployment.
+
+= Money, banking and public finance | Functions of money, control of credit, taxes and the budget.
++ Money
+c Money is anything that everyone accepts in payment.
+- Medium of exchange, measure of value, store of value, standard of deferred payment
+- It ended the need for a double coincidence of wants
+- **Gresham's law**: bad money drives out good money
+f MV = PT, so P = MV ÷ T
+q M = 500, V = 4, T = 200. Find P. => 2,000 ÷ 200 = 10.
++ Monetary policy
+c The central bank controls how much banks can lend and at what rate.
+- To reduce inflation: raise the policy rate, raise the reserve ratio, sell securities
+- In a recession: do the opposite
+q Which action reduces credit: buying or selling securities? => Selling, because money moves to the central bank.
+t Central bank = monetary policy. Government budget = fiscal policy. || مانیٹری پالیسی مرکزی بینک، فسکل پالیسی حکومت۔
+a Monetary policy is like a water tap: the central bank opens it a little to help trade and closes it a little to stop inflation.
++ Taxes and budget
+c Taxes raise revenue and can also reduce inequality.
+- **Direct**: burden cannot be shifted (income tax). **Indirect**: can be shifted (sales tax)
+- **Progressive**: rate rises with income. **Proportional**: same rate. **Regressive**: heavier on the poor
+- **Deficit**: spending more than revenue
+q Income up to Rs. 600,000 is free and 5% is charged above it. Find the tax on Rs. 1,000,000. => 5% of 400,000 = Rs. 20,000.
+x Charging the rate on the whole income instead of only the taxable part.
+r Direct taxes are on income, indirect taxes are on spending.
+
+= International trade and Pakistan's economy | Comparative advantage, balance of payments, world bodies and key facts on Pakistan.
++ Why nations trade
+c A country gains by making the goods in which it gives up least.
+- **Absolute advantage** (Smith): makes more with the same resources
+- **Comparative advantage** (Ricardo): lower opportunity cost
+f Terms of trade = Export price index ÷ Import price index × 100
+q Export index 120, import index 100. Find the terms of trade. => 120, which is favourable.
+a If a lawyer also types fast, it is still better to hire a typist. Nations trade for the same reason: each does what it gives up least for.
++ Balance of payments and exchange rate
+c The balance of trade counts only goods; the balance of payments counts everything.
+- Services and remittances are **invisible** items
+- When the rupee loses value, exports become cheaper for foreigners and imports dearer for us
+q A machine costs $100. The dollar rises from Rs. 150 to Rs. 180. How much dearer is it? => 100 × 30 = Rs. 3,000.
+r Balance of trade is only about goods. Balance of payments covers all dealings with other countries.
+t When the rupee loses value, imports cost more and our exports look cheaper to others. || روپیہ گرے تو درآمدات مہنگی اور برآمدات سستی ہو جاتی ہیں۔
++ World organisations
+c Each body has one main job.
+- **IMF**: balance of payments help. **World Bank**: development loans. **WTO**: trade rules, since 1995
+- **ADB**: Asian development, Manila. **OPEC**: oil policy, Vienna
+q Which body replaced GATT? => The WTO, in 1995.
++ Economy of Pakistan
+c Pakistan has a mixed economy in which services make the largest part of GDP.
+- Financial year: 1 July to 30 June
+- **Rabi** crops: wheat, gram, barley. **Kharif** crops: cotton, rice, sugarcane, maize
+- Textiles, based on cotton, are the largest export group
+- **NFC**: divides tax revenue between centre and provinces. **FBR**: collects federal taxes
+- **CPEC**: joins Gwadar with western China
+q Which crop season does wheat belong to? => Rabi: sown in winter and harvested in spring.

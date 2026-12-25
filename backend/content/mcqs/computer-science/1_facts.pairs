@@ -1,0 +1,220 @@
+# Computer Fundamentals
+@em|Which part of a computer is {v}?|What is the main job of the {k}?
+control unit|the part of the CPU that directs all other parts|It fetches and decodes instructions and sends signals to other units.|It does not do the calculations itself.
+arithmetic logic unit|the part of the CPU that calculates and compares|Addition and tests such as "greater than" are done here.|It works under the direction of the control unit.
+registers|the very small and fastest storage inside the CPU|They hold the data and address being used at the moment.|They are faster than cache and main memory.
+cache memory|the fast memory between the CPU and RAM|It keeps copies of data used again and again.|This saves the CPU from waiting for the slower RAM.
+motherboard|the main circuit board connecting all components|The CPU, memory and expansion cards are fitted on it.|Data moves between them through buses.
+power supply unit|the unit converting mains AC into low-voltage DC|The electronic parts need steady low voltages such as 5 V and 12 V.|A fault in it can stop the whole system.
+system bus|the set of lines carrying data and signals between components|It has three parts: data, address and control.|A wider one can move more bits at a time.
+
+@em|Which type of memory {v}?|Which statement describes {k}?
+RAM|loses its contents when the power is switched off|It holds the programs and data in use now.|It can be both read and written.
+ROM|keeps its contents permanently and is mainly read|It stores the start-up instructions of the computer.|It is non-volatile.
+EPROM|can be erased by ultraviolet light and programmed again|The chip has a small glass window for the light.|EEPROM is erased electrically instead.
+flash memory|is erased and rewritten electrically in blocks|It is used in USB drives, memory cards and solid-state drives.|It has no moving parts and is non-volatile.
+virtual memory|uses part of the disk as if it were main memory|It lets large programs run on a computer with less RAM.|It is much slower, because a disk is slower than RAM.
+
+@em|Which device is {v}?|What is the use of a {k}?
+scanner|an input device that turns paper images into digital form|Light is reflected from the page and measured.|With OCR software the text can then be edited.
+plotter|an output device that draws large and accurate line drawings|Engineers and architects use it for maps and plans.|It is slower than a printer, but suits very large paper.
+barcode reader|an input device that reads printed black and white lines|Shops use it to find the price of an item.|It avoids typing mistakes.
+microphone|an input device that changes sound into electrical signals|The signals are then changed into digital data.|It is used for recording and voice commands.
+projector|an output device that shows the screen on a wall|It is used in classrooms and meetings.|Many people can see it at the same time.
+joystick|an input device used mainly for games and simulators|Moving its stick controls movement on the screen.|Pilots also train with it.
+
+@em|Which generation of computers used {v}?|Which electronic component marks the {k} generation of computers?
+first|vacuum tubes|They were large, hot and often failed.|ENIAC and UNIVAC belong to this period.|The period is usually given as about 1940 to 1956.
+second|transistors|They were smaller, cooler and more reliable than tubes.|High-level languages such as FORTRAN and COBOL came into use.
+third|integrated circuits|Many components were placed on one small chip of silicon.|Keyboards, monitors and operating systems became common.
+fourth|microprocessors|The whole CPU was placed on a single chip.|Personal computers became possible.|The Intel 4004 of 1971 was the first of them.
+
+@mm|Who is known for {v}?|What is {k} known for?
+Charles Babbage|designing the Analytical Engine|He is called the father of the computer.|His machine had the basic ideas of input, store and processing.
+Ada Lovelace|writing the first algorithm meant for a machine|She worked on notes for Babbage's engine.|The language Ada is named after her.
+Alan Turing|the theoretical machine that is the basis of computer science|He also helped to break the Enigma code in the Second World War.|The Turing test for machine intelligence is named after him.
+John von Neumann|the stored-program design of computers|Program and data are kept in the same memory.|Most computers still follow this design.
+Tim Berners-Lee|inventing the World Wide Web|He proposed it in 1989 at CERN.|The Web is a service that runs on the Internet.
+Blaise Pascal|making an early mechanical adding machine|He built it in the 1640s, and a programming language bears his name.|It worked with wheels and gears.
+
+@em|Which type of software is {v}?|What is {k}?
+an operating system|the software that manages hardware and runs programs|Windows, Linux and Android are examples.|No application can run normally without it.
+a compiler|the software that translates a whole program at once into machine code|It lists the errors after checking the whole program.|The translated program then runs fast.
+an interpreter|the software that translates and runs a program line by line|It stops at the first line that has an error.|It makes testing easy, but programs run more slowly.
+an assembler|the software that translates assembly language into machine code|Assembly uses short words such as ADD and MOV.|Each instruction usually becomes one machine instruction.
+utility software|the software that maintains and protects the computer|Antivirus, backup and disk clean-up programs are examples.|It supports the system rather than the user's own work.
+application software|the software that does a particular job for the user|Word processors, spreadsheets and games are examples.|It runs on top of system software.
+firmware|the software stored permanently in a hardware device|The BIOS or UEFI of a computer is an example.|It starts the device before other programs load.
+
+@em|Which kind of harmful program or attack is {v}?|What is {k}?
+a virus|a program that attaches to files and spreads when they are opened|It needs a host file and some action by the user.|It may slow the system or destroy data.
+a worm|a program that copies itself across networks without a host file|It can spread without any action by the user.|It often makes networks very slow.
+a Trojan horse|a harmful program that pretends to be useful|The user installs it willingly, thinking it is safe.|It does not copy itself.
+spyware|a program that secretly collects the user's information|It may record passwords or visited sites.|It sends this data to someone else.
+ransomware|a program that locks files and demands money|The files are encrypted, so they cannot be opened.|Regular backups are the best protection.
+phishing|a fake message or site used to steal passwords|It often looks like a message from a bank.|Check the address before entering any details.
+
+# Networking
+@em|Which network device {v}?|What does a {k} do?
+router|connects different networks and chooses paths for data|It uses IP addresses to forward packets.|At home it joins the local network to the Internet.
+switch|sends data only to the intended device inside a LAN|It learns the MAC address on each port.|This avoids useless traffic.
+hub|repeats incoming data to all connected devices|It does not look at the address of the receiver.|So it causes more traffic and collisions than a switch.
+modem|converts signals so that data can travel over telephone or cable lines|The name comes from modulator and demodulator.|One is needed at each end of the line.
+repeater|strengthens a weak signal so that it can travel further|Signals become weak over long cables.|It does not read or change the data.
+gateway|joins networks that use different protocols|It translates data from one form to another.|It can work at all layers of the OSI model.
+firewall|blocks unwanted traffic according to security rules|It may be hardware or software.|It stands between a trusted and an untrusted network.
+
+@em|Which protocol is used {v}?|What is the main use of {k}?
+HTTP|to transfer web pages|Browsers and web servers use it.|Its secure form, HTTPS, encrypts the data.|Its usual port is 80, while HTTPS uses 443.
+FTP|to transfer files between computers|It uses separate connections for commands and data.|Its usual control port is 21.
+SMTP|to send e-mail|Mail servers also use it to pass messages to each other.|POP3 and IMAP are used for receiving.|Its usual port is 25.
+DNS|to change domain names into IP addresses|People remember names, while machines need numbers.|It works like a telephone directory of the Internet.
+DHCP|to give IP addresses to devices automatically|A new device asks for an address when it joins the network.|It saves setting every device by hand.
+IMAP|to read e-mail that stays stored on the server|The same mailbox can be used from several devices.|POP3 usually downloads mail to a single device.
+
+@em|Which network topology has {v}?|What is the main feature of a {k} topology?
+star|all devices connected to one central switch or hub|If one cable fails, only that device is affected.|If the centre fails, the whole network stops.
+bus|all devices sharing a single main cable|It needs little cable and is cheap.|A break in the main cable stops the network.
+ring|each device connected to exactly two neighbours in a closed loop|Data usually passes from device to device in one direction.|A single break can stop the network.
+mesh|direct links from each device to many or all others|It is very reliable, because there are many paths.|It needs the most cable and ports.
+tree|groups of star networks joined in levels|It is easy to expand by adding branches.|Failure of the top cable affects large parts.
+
+@em|Which layer of the OSI model is responsible for {v}?|What is the {k} layer of the OSI model responsible for?
+physical|sending raw bits over a medium|Cables, voltages and connectors belong here.|It is the first and lowest layer.|Hubs and repeaters work here.
+data link|moving frames between neighbouring devices and using MAC addresses|It also detects errors in frames.|Switches work mainly here.
+network|routing packets and using IP addresses|It chooses the path from one network to another.|Routers work here.|An example of its protocols is IP.
+transport|complete delivery between end systems by TCP or UDP|It divides data into segments and controls the flow.|TCP is reliable, while UDP is faster but gives no guarantee.
+presentation|translation, encryption and compression of data|It makes data readable for the receiving system.|It lies just below the top layer.
+application|network services used directly by user programs|E-mail, file transfer and web access belong here.|It is the seventh and top layer.
+
+@em|Which type of network covers {v}?|What area does a {k} cover?
+PAN|a few metres around one person|Bluetooth between a phone and earphones is an example.|The letters stand for Personal Area Network.
+LAN|one building or a small campus|It is fast and usually owned by one organisation.|The letters stand for Local Area Network.
+MAN|a city|Cable television networks are an example.|The letters stand for Metropolitan Area Network.|It is larger than a LAN and smaller than a WAN.
+WAN|a country or the whole world|The Internet is the largest example.|The letters stand for Wide Area Network.|It often uses telephone lines, optical fibre and satellites.
+
+# Operating Systems
+@em|In operating systems, what is the name for {v}?|In operating systems, what is meant by {k}?
+a process|a program in execution|The same program opened twice makes two of them.|Each has its own memory and state.|A program on the disk that is not running is not one.
+a thread|the smallest unit of execution inside a process|Several can share the same memory.|A browser may use one for each tab or download.
+a deadlock|two or more processes waiting for each other for ever|Each holds a resource that the other needs.|None can continue until one is stopped.
+the kernel|the core part of the system that is always in memory|It manages the CPU, memory and devices.|Other parts request its services through system calls.
+the shell|the part that takes commands from the user|It may be text based or graphical.|It passes the requests to the core of the system.
+booting|loading the operating system when the computer starts|A small program in ROM begins it.|It may be cold (from power off) or warm (restart).
+paging|dividing memory into fixed-size blocks|Logical blocks are placed in physical frames of equal size.|It removes external fragmentation.
+thrashing|spending more time swapping pages than doing work|It happens when there is too little RAM for the running programs.|Closing some programs or adding RAM helps.
+spooling|keeping print jobs in a queue on disk|The CPU is free while the slow printer works.|Several users can share one printer in this way.
+
+@mm|Which CPU scheduling method {v}?|What does {k} scheduling do?
+first come first served|runs processes in the order of their arrival|It is simple, but one long process can delay many short ones.|It is non-preemptive.
+shortest job first|runs the process with the smallest running time next|It gives the lowest average waiting time.|Long processes may have to wait very long.
+round robin|gives each process a fixed time slice in turn|It suits systems where many users share a computer.|If the slice is too small, much time is lost in switching.
+priority|runs the most important process first|Less important ones may starve.|Raising their importance slowly with time, called ageing, solves this.
+
+@em|Which type of operating system is {v}?|What is a {k} system?
+batch|one that runs similar jobs together without user interaction|Payroll and billing were run in this way.|The user gets the result only after the whole job is done.
+real-time|one that must respond within a fixed and very short time|It is used in aircraft, medical devices and robots.|A late answer is treated as a failure.
+time-sharing|one that lets many users work at once by quick switching|Each user gets a small slice of CPU time.|It seems to each user that the computer is theirs alone.
+distributed|one that manages many linked computers as a single system|Work and data are shared between machines.|If one machine fails, others can continue.
+
+# Databases
+@em|In databases, what is the name for {v}?|In databases, what is {k}?
+a primary key|the field that uniquely identifies each record|It can be neither repeated nor empty.|A roll number in a student table is an example.
+a foreign key|a field that refers to the primary key of another table|It creates the link between two tables.|Its values must exist in the other table or be empty.
+a record|one complete row of a table|It holds all the facts about one person or thing.|It is also called a tuple.|In a student table, there is one for each student.
+a field|one column of a table|It holds one kind of fact, such as the name or city.|It is also called an attribute.|In a student table, "father's name" may be one.
+redundancy|unnecessary repetition of the same data|It wastes space and may lead to different values for one fact.|Normalisation is used to reduce it.
+normalisation|organising tables to reduce repeated data|Large tables are divided into smaller, related ones.|It is done in steps called normal forms.
+an index|a structure that makes searching a table faster|It works like the index at the end of a book.|It needs extra space and slows down insertions a little.
+a query|a request for information from the database|It is usually written in SQL.|It can combine data from several tables.
+a view|a virtual table created from a stored query|It holds no data of its own.|It can hide private columns from some users.
+a candidate key|any field or set of fields that could serve as the unique identifier|One of them is chosen as the primary key.|The others are called alternate keys.
+
+@em|Which SQL command is used {v}?|In SQL, what is {k} used for?
+SELECT|to read data from tables|It is the most common command in SQL.|WHERE can be added to choose only some rows.|Example: SELECT name FROM students;
+INSERT|to add new rows to a table|The values are given after the word VALUES.|It does not change the rows that already exist.
+UPDATE|to change values in existing rows|Without WHERE it changes every row.|The new values follow the word SET.|Example: UPDATE students SET city = 'Lahore' WHERE id = 5;
+DELETE|to remove rows from a table|The structure of the table remains.|Without WHERE all rows are removed.|DROP TABLE, in contrast, removes the table itself.
+CREATE TABLE|to define a new table and its columns|It belongs to the data definition language.|The data type of each column is stated.
+DROP TABLE|to remove a table completely with its structure|Both the data and the definition are lost.|It should be used with great care.
+ORDER BY|to sort the result|ASC gives rising order and DESC gives falling order.|It is written near the end of a query.|Rising order is used if nothing is stated.
+GROUP BY|to form groups of rows for functions such as SUM|It can give, for example, total sales for each city.|HAVING is used to filter these groups.
+
+# Programming Concepts
+@em|In programming, what is the name for {v}?|In programming, what is meant by {k}?
+a variable|a named memory location whose value can change|It must have a type in languages such as C.|Its value is lost when the program ends.
+a constant|a value that does not change while the program runs|The value of pi is often stored in this way.|It prevents accidental changes.
+a loop|a set of statements repeated many times|It ends when its condition becomes false.|FOR and WHILE are common forms.
+a function|a named block of code that performs one task|It can be used many times from different places.|It may receive values and return a result.
+recursion|a function calling itself|It must have a base case to stop.|Without it the stack becomes full.|Finding a factorial is a common example.
+a syntax error|breaking the grammar rules of the language|A missing semicolon in C is an example.|The compiler finds it before the program runs.
+a logical error|a mistake that lets the program run but gives a wrong result|Using + in place of - is an example.|The compiler cannot find it, so testing is needed.
+a run-time error|a failure that occurs while the program is running|Division by zero is a common example.|The program may stop suddenly.
+debugging|finding and removing mistakes in a program|Testing shows that a mistake exists; this finds and corrects it.|Programmers use breakpoints and printed values.
+a flowchart|a diagram showing the steps of a solution|Standard symbols are joined by arrows.|It helps to plan before writing code.
+pseudocode|an outline of a program in simple English-like words|It has no strict grammar.|It can be turned into any programming language.
+an array|a group of values of one type stored under a single name|Each value is reached by its index.|In C the first index is 0.
+
+@em|Which flowchart symbol is used {v}?|In a flowchart, what is the {k} used for?
+oval|to show the start or end|It is also called the terminal symbol.|Every flowchart has at least two of them.|The words Start and Stop are written inside it.
+rectangle|to show a process or calculation|For example: total = price x quantity.|It has one way in and one way out.|Assigning a value to a variable is also shown by it.
+diamond|to show a decision|It has a question with exits such as Yes and No.|Loops and IF statements need it.|It has one way in and usually two ways out.
+parallelogram|to show input or output|Reading marks or printing a result is written here.|It has slanting sides.|The same symbol serves for both input and output.
+arrow|to show the direction of flow|It joins the symbols in the right order.|Without it the order of steps would not be clear.
+
+@mm|In object-oriented programming, what is the name for {v}?|In object-oriented programming, what is meant by {k}?
+a class|a blueprint from which objects are made|It defines the data and functions of its objects.|It normally uses no memory for data until an object is created.
+an object|an instance of a class|A car named "myCar" may be one, made from a class Car.|It has its own values for the data members.
+inheritance|a class receiving the features of another class|The new class is called the derived or child class.|It lets old code be used again.
+encapsulation|binding data and functions together and hiding the details|Private data can be changed only through functions.|This protects data from misuse.
+polymorphism|one name having many forms|One function name can work in different ways for different objects.|Overloading and overriding are examples.
+a constructor|a special function that runs automatically when an object is created|In C++ and Java it has the same name as the class.|It gives starting values to the object.
+
+# Data Structures
+@em|Which data structure {v}?|Which statement describes a {k}?
+stack|removes the last item added first (LIFO)|Items are added by push and removed by pop at the top.|The undo command and function calls use it.
+queue|removes the first item added first (FIFO)|Items join at the rear and leave from the front.|Print jobs are handled in this way.
+linked list|stores items in nodes joined by pointers|Items need not be next to each other in memory.|Adding an item at the start is quick, but there is no direct access by position.
+tree|arranges items in levels below a single root|Folders on a disk are arranged in this way.|A node without children is called a leaf.
+graph|shows items as vertices joined by edges in any manner|Road maps and social networks can be shown by it.|It may contain closed paths, called cycles.
+hash table|finds items by calculating their position from a key|On average a search takes the same short time at any size.|When two keys get the same position, it is called a collision.
+
+@mm|Which way of visiting a binary tree has {v}?|In which order does {k} traversal visit a binary tree?
+preorder|root, then left subtree, then right subtree|The root is visited before its children.|It is useful for copying a tree.
+inorder|left subtree, then root, then right subtree|In a binary search tree it gives the values in rising order.|The root comes between the two sides.
+postorder|left subtree, then right subtree, then root|The root is visited last.|It is useful for deleting a tree from the bottom.
+level order|nodes level by level from top to bottom|It is also called breadth-first.|A queue is used to remember the next nodes.
+
+# Algorithms
+@mm|Which algorithm works by {v}?|How does {k} work?
+linear search|checking each item one after another|It works on unsorted lists too.|For n items the worst case needs n comparisons.
+binary search|halving a sorted list at each step|The middle item is compared with the value wanted.|A list of 1,000 items needs at most 10 comparisons.
+bubble sort|repeatedly swapping neighbours that are in the wrong order|After each pass the largest remaining value reaches its place.|It is simple but slow for long lists.
+selection sort|finding the smallest remaining item and placing it next|It makes few swaps but many comparisons.|Its time is of order n squared.
+insertion sort|placing each item in its proper position among the earlier ones|It is like arranging playing cards in the hand.|It is very quick if the list is nearly sorted.
+merge sort|dividing the list into halves, sorting them and joining them|It is a divide and conquer method.|Its time is of order n log n in every case.
+quick sort|dividing the list around a chosen pivot|Smaller items go to one side and larger items to the other.|It is fast on average, but a bad pivot makes it slow.
+
+# Digital Logic
+@em|Which logic gate gives {v}?|When does the {k} gate give the output 1?
+AND|1 only when all inputs are 1|It works like two switches in series.|Its Boolean expression is A.B.|With inputs 1 and 0 the output is therefore 0.
+OR|1 when at least one input is 1|It works like two switches in parallel.|Its Boolean expression is A + B.|The output is 0 only when every input is 0.
+NAND|1 unless all inputs are 1|It is the opposite of the AND gate.|It is a universal gate: any circuit can be made from it alone.
+NOR|1 only when all inputs are 0|It is the opposite of the OR gate.|It is also a universal gate.|If even one input is 1, the output becomes 0.
+XOR|1 only when two inputs are different|It is used in adders to find the sum bit.|For equal inputs its output is 0.|The name means "exclusive OR".
+XNOR|1 whenever two inputs are equal, and 0 otherwise|It is the opposite of XOR.|It is used to compare two bits.|For inputs 0 and 1 the output is 0.
+
+@mm|Which digital circuit {v}?|What does a {k} do?
+half adder|adds two bits and gives a sum and a carry|The sum comes from XOR and the carry from AND.|It cannot take a carry from an earlier column.
+full adder|adds three bits, including the carry from the previous column|It can be made from two half adders and an OR gate.|Several of them add longer binary numbers.
+multiplexer|selects one of many inputs and sends it to one output|Select lines decide which input passes.|With n select lines there can be 2 to the power n inputs.
+decoder|turns an n-bit code into one active line out of many|A 3-bit code can choose one of 8 lines.|It is used to select memory locations.
+flip-flop|stores one bit of information|It has two stable states, 0 and 1.|Registers and counters are made from it.|It is the basic memory unit of sequential circuits.
+counter|goes through a fixed sequence of states with clock pulses|It is made of flip-flops.|Digital clocks use it.|With n flip-flops it can have up to 2 to the power n states.
+
+# Number Systems
+@em|Which number system uses {v}?|Which digits does the {k} system use?
+binary|only the digits 0 and 1|Computers use it because a circuit is either on or off.|Its base is 2.|Each of its digits is called a bit.
+octal|the digits 0 to 7|One digit of it stands for three binary digits.|Its base is 8.|The digits 8 and 9 never appear in it. For example, octal 10 equals 8 in ordinary numbers.
+decimal|the digits 0 to 9|It is the system of everyday life.|Its base is 10.|The place values are 1, 10, 100 and so on. Computers change such numbers to base 2 before working on them.
+hexadecimal|the digits 0 to 9 and letters A to F|One digit of it stands for four binary digits.|Its base is 16, and A means 10 while F means 15.

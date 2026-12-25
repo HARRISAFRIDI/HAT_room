@@ -1,0 +1,173 @@
+= Atomic structure and quantum numbers | Particles, ions, configurations, quantum numbers and rules.
++ Particles and ions
+c The number of protons fixes the element; electrons change when an ion is formed.
+f Neutrons = Mass number − Atomic number      Electrons in ion = Z − charge
+q How many electrons does Ca²⁺ have (Z = 20)? => 20 − 2 = 18.
+x Changing the number of protons in an ion. It never changes.
+r The atomic number is the number of protons and never changes for an element.
+t For a positive ion subtract electrons, for a negative ion add them. || مثبت آئن میں الیکٹران کم ہوتے ہیں، منفی آئن میں زیادہ۔
++ Electronic configuration
+c Electrons fill the lowest energy first: 1s, 2s, 2p, 3s, 3p, 4s, 3d.
+f Electrons in shell n = 2n²      s = 2, p = 6, d = 10, f = 14
+q Write the configuration of chlorine (17). => 1s² 2s² 2p⁶ 3s² 3p⁵.
++ Quantum numbers and rules
+c Four numbers describe every electron.
+- **n**: size. **l**: shape. **m**: direction. **spin**: +1/2 or −1/2
+- **Pauli**: no two electrons have all four equal. **Hund**: fill singly first
+q How many unpaired electrons does nitrogen have? => Three, by Hund's rule.
+a Quantum numbers are like the address of an electron: city, street, house and room. No two electrons have the same full address.
++ Discoveries
+c Learn each scientist with one discovery.
+- **Thomson**: electron. **Rutherford**: nucleus. **Chadwick**: neutron. **Bohr**: fixed orbits
+q Which experiment showed the nucleus? => The gold foil experiment.
+
+= Periodic table and bonding | Groups, trends, kinds of bonds, shapes and hybridisation.
++ Groups and trends
+c Across a period atoms become smaller; down a group they become larger.
+- **Ionisation energy** and **electronegativity** rise across and fall down
+- **Metallic character** falls across and rises down
+f p-block group number = Outer electrons + 10
+q In which group is chlorine, with 7 outer electrons? => Group 17.
+r Atomic size becomes smaller across a period and larger down a group.
++ Kinds of bonds
+c Electrons are transferred in ionic bonds and shared in covalent bonds.
+- **Coordinate**: both electrons from one atom
+- **Hydrogen bonding**: H joined to F, O or N
+q Why does water boil at a higher temperature than H2S? => Because of hydrogen bonding.
+a An ionic bond is like giving a gift, and a covalent bond is like two friends sharing one book.
++ Shapes
+c Pairs of electrons stay as far apart as possible.
+- **CH4** tetrahedral 109.5°. **NH3** pyramidal 107°. **H2O** bent 104.5°
+- **CO2** linear. **BF3** trigonal planar. **SF6** octahedral
+q Why is the angle in water smaller than in methane? => Two lone pairs push the bonds closer.
++ Sigma, pi and hybridisation
+c A single bond is sigma; extra bonds are pi.
+- **sp³**: ethane. **sp²**: ethene. **sp**: ethyne
+q Count the bonds in ethene. => 5 sigma and 1 pi.
+t Single bond: 1 sigma. Double bond: 1 sigma and 1 pi. Triple bond: 1 sigma and 2 pi. || ہر بانڈ میں ایک سگما ہوتا ہے، باقی سب پائی ہوتے ہیں۔
+
+= Stoichiometry: moles and solutions | Molar mass, moles, gas volume, yield, molarity and dilution.
++ Moles
+c The mole is the bridge between grams, particles and gas volume.
+f Moles = Mass ÷ Molar mass      Particles = Moles × 6.02 × 10²³      Volume at STP = Moles × 22.4 dm³
+q How many moles are in 54 g of water? => 54 ÷ 18 = 3.
+a A mole is a counting word like a dozen. A dozen means 12 things, and a mole means 6.02 × 10²³ things.
+r Moles = Mass in grams ÷ Molar mass.
++ Reactions
+c Use the numbers in the balanced equation as a ratio of moles.
+q CaCO3 → CaO + CO2. What mass of CO2 comes from 50 g of CaCO3? => 0.5 mol gives 0.5 mol = 22 g.
+x Going from grams to grams directly.
+t Change grams into moles first, and only then use the equation. || پہلے گرام کو مول میں بدلیں، پھر مساوات استعمال کریں۔
++ Percentages
+c Percentage by mass compares a part with the whole.
+f % of element = Its mass in one mole ÷ Molar mass × 100      % yield = Actual ÷ Theoretical × 100
+q Find the percentage of calcium in CaCO3. => 40 ÷ 100 × 100 = 40%.
++ Solutions
+c Dilution changes the volume and not the moles.
+f Molarity = Moles ÷ Volume in dm³      M1V1 = M2V2
+q 100 cm³ of 2 M acid is made up to 400 cm³. Find the molarity. => 200 ÷ 400 = 0.5 M.
+
+= Gases, liquids and solids | Gas laws, diffusion, changes of state and types of solids.
++ Gas laws
+c Always change °C to kelvin.
+f Boyle: P1V1 = P2V2      Charles: V1/T1 = V2/T2      Dalton: P = p1 + p2 + p3
+q 3 dm³ of gas at 27 °C is heated to 127 °C at constant pressure. => 3 × 400 ÷ 300 = 4 dm³.
+a Gas particles in a smaller box are like people in a smaller room: they hit the walls more often, so the pressure rises.
+r Use kelvin, never °C, in every gas law.
++ Diffusion
+c Light gases move faster.
+f Rate1 ÷ Rate2 = √(M2 ÷ M1)
+q How many times faster is hydrogen than oxygen? => √(32 ÷ 2) = 4.
+t The lighter the gas, the faster it spreads. || گیس جتنی ہلکی ہو اتنی تیزی سے پھیلتی ہے۔
++ Ideal and real gases
+c Real gases are nearly ideal at high temperature and low pressure.
+q Why do gases become liquids when cooled and pressed? => The molecules come close and attract each other.
++ Solids
+c The kind of particles decides the properties.
+- **Ionic**: hard, conducts when melted. **Molecular**: soft. **Covalent network**: very hard. **Metallic**: conducts as a solid
+q To which type does diamond belong? => Covalent network.
+
+= Energy changes and equilibrium | Enthalpy, Hess's law, Kc, Kp and Le Chatelier's principle.
++ Heat of reactions
+c Heat given out means a negative enthalpy change.
+f ΔH = H(products) − H(reactants)      q = mcΔT
+q How much heat warms 100 g of water by 20 °C? => 100 × 4.2 × 20 = 8,400 J = 8.4 kJ.
+r Negative ΔH means that heat is given out.
++ Hess's law
+c The total heat change is the same by any path.
+q Two steps have −110 kJ and −283 kJ. Find the total. => −393 kJ.
++ Equilibrium constant
+c At equilibrium both reactions continue at equal rates.
+f Kc = [Products] ÷ [Reactants], with powers from the equation      Kp = Kc(RT)^Δn
+q For A + B ⇌ C with 2, 4 and 16 mol/dm³, find Kc. => 16 ÷ 8 = 2.
++ Le Chatelier's principle
+c The system shifts to reduce the change.
+- **More pressure**: to fewer gas moles. **More heat**: in the endothermic direction. **Catalyst**: no shift
+q How does pressure affect H2 + I2 ⇌ 2HI? => Not at all, because both sides have 2 moles of gas.
+a Equilibrium is like a crowded seesaw: push one side and the system moves to balance itself again.
+t A catalyst brings equilibrium sooner but does not move it. || عمل انگیز توازن جلدی لاتا ہے مگر اسے بدلتا نہیں۔
+
+= Acids, bases and salts in detail | Theories, pH, neutralisation, common names and indicators.
++ Theories
+c Each theory is wider than the one before.
+- **Arrhenius**: H⁺ in water. **Bronsted-Lowry**: proton donor. **Lewis**: electron-pair acceptor
+q Is ammonia a Lewis acid or base? => A base, because it gives a lone pair.
++ pH
+c Each step of 1 on the scale means ten times.
+f pH = −log[H⁺]      pH + pOH = 14 (25 °C)
+q Find the pH of 0.01 M NaOH. => pOH = 2, so pH = 12.
+x Giving 2 for a base.
+a The pH scale is like a ladder where each step means ten times more or less acid.
+r Below 7 is acid, 7 is neutral and above 7 is base, at 25 °C.
+t A fall of 2 in pH means 100 times more H⁺ ions. || پی ایچ دو کم ہو تو تیزابیت سو گنا بڑھ جاتی ہے۔
++ Neutralisation
+c Equal moles of H⁺ and OH⁻ are needed.
+f MaVa = MbVb (for one H⁺ and one OH⁻)
+q How much 0.05 M NaOH neutralises 25 cm³ of 0.1 M HCl? => 2.5 ÷ 0.05 = 50 cm³.
++ Common names
+c Exams often use the old names.
+- **Baking soda** NaHCO3. **Washing soda** Na2CO3.10H2O. **Caustic soda** NaOH. **Quicklime** CaO. **Blue vitriol** CuSO4.5H2O
+q Which is used in baking, NaHCO3 or NaOH? => NaHCO3.
+
+= Electrochemistry step by step | Oxidation numbers, cells, EMF and electrolysis.
++ Oxidation and reduction
+c Oxidation is loss of electrons, and reduction is gain.
+f Sum of oxidation numbers in a neutral compound = 0
+q Find the oxidation number of Mn in KMnO4. => 1 + x − 8 = 0, so +7.
+r Oxidation is loss of electrons, reduction is gain of electrons.
++ Cells and EMF
+c The metal with the lower reduction potential is the anode.
+f EMF = E(cathode) − E(anode)
+q Zn = −0.76 V and Cu = +0.34 V. Find the EMF. => 0.34 + 0.76 = 1.10 V.
+a A cell is like water flowing from a high tank to a low one: electrons flow by themselves and can do work on the way.
+t Oxidation always takes place at the anode, in every kind of cell. || آکسیڈیشن ہمیشہ اینوڈ پر ہوتی ہے۔
++ Electrolysis
+c Positive ions go to the cathode and gain electrons.
+f Q = It      1 F = 96,500 C = 1 mole of electrons
+q How many faradays give 1 mol of Al from Al³⁺? => 3 F.
++ Rusting
+c Iron rusts only when both oxygen and water are present.
+q How does zinc protect iron? => It is more reactive, so it is attacked first.
+
+= Organic chemistry: families and reactions | Naming, functional groups, isomers and important reactions.
++ Hydrocarbons
+c The ending of the name shows the bond.
+f Alkane CnH2n+2      Alkene CnH2n      Alkyne CnH2n−2
+- **1** meth, **2** eth, **3** prop, **4** but, **5** pent, **6** hex
+q Write the formula of propene. => n = 3, so C3H6.
+r Alkanes CₙH₂ₙ₊₂, alkenes CₙH₂ₙ, alkynes CₙH₂ₙ₋₂.
+t Count the hydrogen atoms to find the family. || ہائیڈروجن کے ایٹم گن کر خاندان پہچانیں۔
++ Functional groups
+c The functional group decides the reactions.
+- **Alcohol** −OH. **Aldehyde** −CHO. **Ketone** C=O inside the chain. **Acid** −COOH. **Amine** −NH2. **Ether** C−O−C
+q To which family does CH3COOH belong? => Carboxylic acids.
+a A functional group is like a uniform: it tells you at once which family the molecule belongs to and how it will behave.
++ Reactions
+c Learn the name with what is made.
+- **Saponification**: soap. **Esterification**: ester. **Fermentation**: ethanol. **Hydrogenation**: ghee from oil. **Polymerisation**: plastic
+q What else is formed with soap? => Glycerol.
++ Isomers and tests
+c Isomers have the same formula but different structures.
+- Bromine water loses its colour with alkenes and alkynes
+- Tollens' reagent gives a silver mirror with aldehydes
+q How can you tell ethane from ethene? => Ethene turns bromine water colourless.

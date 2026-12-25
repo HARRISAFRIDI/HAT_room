@@ -1,0 +1,455 @@
+# Business Organization
+
+m|The liability of a shareholder in a company limited by shares is limited to:
+=the unpaid amount on his shares|his whole private property|the debts of the directors|the profit of the last year
+A company is a separate legal person, so its debts are its own.
+A shareholder who has fully paid for his shares cannot be asked for more, whatever the company owes.
+If part of the price is unpaid, he can be asked for that part only.
+
+m|The minimum number of members needed to form a private company with more than one member in Pakistan is:
+=2|3|7|50
+The Companies Act, 2017 allows two or more persons to form a private company.
+A public company needs at least three members.
+A company can also be formed by one person, and it is then called a single member company.
+
+m|The maximum number of members in a private company in Pakistan is:
+=50|20|100|7
+A private company limits its members to 50, not counting persons in its employment.
+It also restricts the transfer of shares and cannot invite the public to buy them.
+A public company has no upper limit on its members.
+
+e|The regulator of companies in Pakistan is the:
+=Securities and Exchange Commission of Pakistan|State Bank of Pakistan|Federal Board of Revenue|Pakistan Stock Exchange
+The SECP registers companies and supervises the corporate sector, capital market and insurance.
+The State Bank supervises banks, and the FBR collects federal taxes.
+The stock exchange is a market for trading shares and is itself supervised by the SECP.
+
+m|The main advantage of a sole proprietorship is:
+=quick decisions and secrecy|limited liability|unlimited capital|permanent existence
+The owner need not consult anyone, so he can act at once and keep his plans private.
+However, his liability is unlimited and his capital is limited to what he can save or borrow.
+The business may also end with his death or illness.
+
+m|Perpetual succession of a company means that:
+=it continues even if its members change or die|its directors serve for life|its shares can never be sold|it can never be closed
+A company exists separately from its members.
+So the death, insolvency or retirement of a member does not end it.
+It can only be closed by the legal process of winding up.
+
+m|Voting in a cooperative society is based on the principle of:
+=one member, one vote|one share, one vote|votes according to age|votes according to profit
+A cooperative is run democratically for the benefit of its members.
+Each member has an equal voice, whether he owns one share or many.
+In a joint stock company votes depend on the number of shares held.
+
+m|Holders of ordinary shares are the real owners of a company because they:
+=bear the risk and normally have voting rights|get a fixed dividend every year|are paid before everyone else|lend money to the company
+Ordinary shareholders elect the directors by voting.
+They receive a dividend only after others are paid, and may get nothing in a bad year.
+A fixed return is a feature of preference shares and debentures.
+
+m|Preference shareholders have priority over ordinary shareholders in:
+=payment of dividend and return of capital|electing directors|managing the factory|receiving interest on loans
+Their dividend, usually at a fixed rate, is paid before any dividend on ordinary shares.
+On winding up their capital is also returned first.
+In exchange for this safety they normally have limited voting rights.
+
+h|A person buys debentures of a company. He becomes:
+=a creditor of the company|an owner of the company|a director of the company|a partner of the company
+A debenture is a loan to the company, so its holder is a lender.
+He receives fixed interest even in a year of loss, but he has no vote.
+Owners are those who hold shares.
+
+m|Registration of a partnership firm in Pakistan is:
+=not compulsory, but an unregistered firm faces legal limits|compulsory before starting business|not allowed by law|done by the State Bank
+The Partnership Act, 1932 does not force a firm to register.
+But an unregistered firm cannot, in general, sue others to enforce its contract rights.
+Registration is done with the Registrar of Firms.
+
+h|A partner buys goods for the firm in the ordinary course of business. Who is bound by the contract?
+=All the partners|Only that partner|Only the seller|The partner with the largest capital
+Every partner is an agent of the firm and of the other partners.
+So an act done by one of them in the usual business of the firm binds all of them.
+This is why partners should choose each other with care.
+
+e|Which business is easiest to start?
+=Sole proprietorship|Public company|Cooperative society|Private company
+A sole proprietor needs few legal formalities and can begin with small capital.
+Companies and cooperative societies must be registered under the law with several documents.
+That takes time and money.
+
+m|Division of labour in a business leads mainly to:
+=greater skill and higher output|more boredom but less output|the end of all supervision|smaller markets
+Each worker does one part of the job again and again, so he becomes faster and more skilled.
+Time is saved because he does not change tools or places.
+Boredom is a real disadvantage, but total output still rises.
+
+m|A person who organises the factors of production and takes the risk of business is called:
+=an entrepreneur|an employee|a broker|an auditor
+An entrepreneur brings together land, labour and capital.
+He decides what to produce and bears the risk of loss.
+His reward is profit, while an employee gets a fixed salary.
+
+m|Commerce includes:
+=trade and aids to trade|only manufacturing|only farming|only personal services
+Commerce is concerned with moving goods from producers to consumers.
+Trade is the buying and selling itself; aids to trade are transport, banking, insurance, storage and advertising.
+Manufacturing and farming produce goods, so they belong to industry.
+
+e|Mining, fishing and farming are examples of:
+=primary industry|secondary industry|commerce|direct services
+Primary industries take products directly from nature.
+Secondary industries, such as textile mills, change raw materials into finished goods.
+Commerce then distributes these goods to consumers.
+
+m|Changing raw cotton into cloth is an example of:
+=manufacturing industry|extractive industry|construction industry|trade
+Manufacturing changes the form of a material and makes it more useful.
+Extractive industries, such as mining, only take materials from nature.
+Trade buys and sells goods without changing their form.
+
+m|The Pakistan Stock Exchange was formed by merging the exchanges of:
+=Karachi, Lahore and Islamabad|Karachi, Quetta and Peshawar|Lahore, Multan and Faisalabad|Islamabad, Peshawar and Quetta
+Pakistan used to have three separate stock exchanges.
+They were merged in January 2016 to make one national market.
+A single exchange gives companies and investors a larger market for shares.
+
+m|The stock exchange is a market for:
+=existing shares and securities|fresh fruit and vegetables|foreign goods|bank notes only
+Investors who already own shares can sell them there to other investors.
+This makes shares easy to turn into cash, which encourages people to invest.
+Prices rise and fall according to demand and supply.
+
+h|A "bull" on the stock exchange is a person who:
+=buys shares hoping that prices will rise|sells shares hoping that prices will fall|buys only government bonds|gives legal advice on shares
+A bull expects a rise, so he buys now to sell later at a higher price.
+A bear expects a fall, so he sells now and hopes to buy back at a lower price.
+A market with generally rising prices is called a bull market.
+
+# Trade
+
+m|International trade takes place mainly because countries:
+=differ in resources and cost of production|have the same resources|use the same currency|have equal populations
+Climate, minerals, skills and technology are not the same everywhere.
+So each country produces what it can make at a lower relative cost and buys the rest from others.
+Different currencies are in fact a difficulty of foreign trade and not its cause.
+
+e|A tax on goods imported into a country is called:
+=customs duty|income tax|excise duty|property tax
+Customs duty is collected at ports and borders when goods enter the country.
+It raises revenue and also protects local industry by making imports dearer.
+Excise duty is charged on goods produced inside the country.
+
+m|A limit on the quantity of a good that can be imported is called:
+=a quota|a tariff|a subsidy|a rebate
+A quota fixes the maximum quantity, for example 5,000 cars a year.
+A tariff does not limit quantity directly; it makes the imported good more expensive by a tax.
+A subsidy is help given by the government to local producers.
+
+m|Balance of trade is the difference between the value of:
+=visible exports and visible imports|all receipts and all payments|taxes and government spending|gold and bank notes
+Balance of trade covers only goods that can be seen, such as rice and machinery.
+Balance of payments is wider: it adds services, remittances and movements of capital.
+If exports of goods are greater than imports, the balance is favourable.
+
+m|Selling goods in a foreign market at a price below their home price or cost is called:
+=dumping|hoarding|smuggling|barter
+A firm may do this to get rid of extra stock or to drive out local competitors.
+The importing country may answer with an anti-dumping duty.
+Smuggling is different: it is moving goods secretly without paying duty.
+
+e|A middleman who brings buyer and seller together for a commission is a:
+=broker|wholesaler|retailer|manufacturer
+A broker does not own or keep the goods.
+He only arranges the bargain and receives a commission called brokerage.
+A wholesaler and a retailer buy the goods in their own names.
+
+m|A commission agent who also guarantees payment by the buyers is called a:
+=del credere agent|bonded agent|clearing agent|forwarding agent
+Such an agent receives an extra commission, called del credere commission.
+In exchange he bears the loss if a buyer does not pay.
+Clearing and forwarding agents deal with customs and dispatch, not with credit risk.
+
+m|Goods are kept in a bonded warehouse until:
+=customs duty is paid|they are sold to consumers|they are repaired|the ship returns
+A bonded warehouse is supervised by the customs authorities.
+An importer can store his goods there and pay the duty later, even in parts.
+Goods meant for re-export can be sent out again from there without paying import duty.
+
+m|The main function of warehousing is to create utility of:
+=time|form|ownership|risk
+Many goods are produced in one season but needed all the year.
+Warehousing keeps them safe until they are wanted, so it creates time utility.
+Transport creates place utility, and manufacturing creates form utility.
+
+e|Transport creates:
+=place utility|form utility|time utility only|no utility
+Goods are more useful where they are needed than where they are made.
+Transport moves them from farms and factories to markets, which adds place utility.
+Storage, on the other hand, adds time utility.
+
+m|A departmental store is best described as:
+=a large shop with many sections under one roof|a chain of similar shops in many cities|a shop on wheels|a store owned by its customers
+Each section sells one class of goods, such as clothes, shoes or furniture.
+Customers can buy everything they need in one place.
+A chain of similar shops under one management is called a multiple shop.
+
+m|Buying and selling through websites and mobile applications is called:
+=e-commerce|entrepot trade|hire purchase|consignment
+E-commerce uses the internet to show goods, take orders and receive payment.
+It saves the cost of a shop and reaches customers everywhere at any hour.
+Its weak points are delivery delays, fraud and not being able to examine the goods.
+
+h|Under hire purchase, the buyer becomes the owner of the goods when he:
+=pays the last instalment|signs the agreement|receives the goods|pays the first instalment
+The buyer uses the goods from the start but only hires them.
+If he stops paying, the seller can take the goods back.
+In an instalment sale it is different: ownership passes to the buyer at once.
+
+m|In a consignment, goods sent to an agent for sale remain the property of the:
+=consignor (sender)|consignee (agent)|carrier|insurance company
+The agent only sells the goods for the sender and earns a commission.
+Until they are sold, the sender owns them and bears the risk.
+So sending goods on consignment is not a sale.
+
+# Banking
+
+e|The central bank of Pakistan is the:
+=State Bank of Pakistan|National Bank of Pakistan|Habib Bank|Bank of Punjab
+The State Bank was opened by Quaid-e-Azam on 1 July 1948.
+It issues currency notes, controls credit and supervises other banks.
+The National Bank of Pakistan is a commercial bank, although it is owned by the state.
+
+e|Which function belongs only to the central bank?
+=Issuing currency notes|Accepting deposits from the public|Giving loans to shopkeepers|Providing lockers
+The right to issue notes is given to the central bank alone, so that the money supply can be controlled.
+Taking deposits, lending and providing lockers are the work of commercial banks.
+The central bank does not normally deal with the general public.
+
+m|The central bank is called the lender of last resort because it:
+=lends to banks when they cannot get money elsewhere|lends to every citizen|never lends to anyone|lends only to foreign countries
+A sound bank may suddenly face heavy withdrawals.
+If no one else will lend, the central bank provides cash against good securities.
+This keeps the public's trust in the banking system.
+
+m|The rate at which the central bank lends to commercial banks is called the:
+=bank rate (policy rate)|exchange rate|inflation rate|tax rate
+When this rate is raised, banks pay more for funds and charge their customers more.
+Borrowing falls, which helps to control inflation.
+Lowering it makes loans cheaper and encourages business.
+
+h|To reduce inflation, the central bank may:
+=sell government securities to the public|buy government securities|lower the cash reserve ratio|lower the policy rate
+When the public buys securities, money moves from people and banks to the central bank.
+Banks then have less to lend, so spending falls.
+The other three actions put more money into the economy and may raise prices.
+
+m|Commercial banks earn most of their profit from:
+=the difference between lending and deposit rates|selling lockers|printing notes|government taxes
+Banks pay depositors a certain rate and charge borrowers a higher one.
+The difference, called the spread, is their main income.
+Fees for lockers and drafts add a smaller amount.
+
+m|Credit creation by banks means that:
+=loans lead to new deposits in the banking system|banks print notes|banks receive gold|customers close their accounts
+When a bank gives a loan, it usually credits the borrower's account.
+The money is spent and deposited again in some bank, which can then lend part of it.
+So total deposits become several times larger than the first cash deposit.
+
+m|In Islamic banking, a contract in which one party provides capital and the other provides work is:
+=Mudarabah|Murabaha|Ijarah|Takaful
+In Mudarabah profit is shared in an agreed ratio.
+A financial loss is borne by the provider of capital, while the worker loses his effort.
+Murabaha is a sale at cost plus known profit, Ijarah is leasing, and Takaful is Islamic insurance.
+
+m|In Islamic banking, a sale at cost plus an agreed and known profit is called:
+=Murabaha|Musharakah|Mudarabah|Ijarah
+The bank buys the goods and sells them to the customer at a higher price, usually payable later.
+Both the cost and the profit are told to the customer.
+In Musharakah, by contrast, partners put in capital together and share profit and loss.
+
+e|ATM stands for:
+=Automated Teller Machine|Automatic Transfer Money|Any Time Money|Account Transfer Machine
+A teller is the bank employee who receives and pays cash.
+The machine does this work automatically at any hour with a card and PIN.
+"Any Time Money" is a popular phrase, but it is not the real full form.
+
+m|A bill of exchange is different from a promissory note because a bill:
+=is an order to pay|is a promise to pay|is always payable in kind|needs no signature
+A bill is drawn by the creditor and orders the debtor to pay, so it needs his acceptance.
+A promissory note is written by the debtor himself and promises payment.
+Both must be in writing and signed.
+
+m|Usually three days added to the due date of a bill of exchange are called:
+=days of grace|working days|bank holidays|notice days
+The bill becomes legally payable on the last of these days.
+For example, a bill due by calculation on 10 March is payable on 13 March.
+A bill payable on demand does not get them.
+
+m|The transfer of a negotiable instrument to another person by signing on its back is called:
+=endorsement|acceptance|crossing|dishonour
+The holder signs and passes the instrument to another person, who can then claim the money.
+Acceptance is the signature of the drawee on a bill, showing that he agrees to pay.
+Crossing is drawing two parallel lines on the face of a cheque.
+
+# Insurance
+
+e|The basic purpose of insurance is to:
+=spread the loss of a few among many|make profit from accidents|prevent all accidents|collect taxes
+Many people facing the same risk pay small premiums into one fund.
+The few who actually suffer a loss are paid from it.
+Insurance does not stop the accident; it only reduces its financial effect.
+
+m|The principle of indemnity does not apply to:
+=life insurance|fire insurance|marine insurance|motor insurance
+Indemnity means paying only the actual loss, which must be measured in money.
+Human life has no market price, so the agreed sum is paid in full.
+Property insurance, such as fire and marine, does follow this principle.
+
+h|A house worth Rs. 5 million is insured against fire with two companies for its full value each. If it is completely destroyed, the owner can recover in total:
+=Rs. 5 million|Rs. 10 million|Rs. 2.5 million|nothing
+Fire insurance is a contract of indemnity, so only the actual loss is paid.
+The two companies share the payment under the principle of contribution.
+If he received Rs. 10 million, he would make a profit from the fire, which is not allowed.
+
+m|In life insurance, insurable interest must exist:
+=at the time of taking the policy|only at the time of death|only when the claim is paid|never
+It is enough that the interest existed when the contract was made.
+In marine insurance it must exist at the time of the loss.
+In fire insurance it must exist both at the time of the contract and at the time of the loss.
+
+m|A person hides a serious illness while buying life insurance. The insurer may:
+=refuse the claim because good faith was broken|pay double the amount|pay only the medical bills|be fined for not asking
+Insurance is based on utmost good faith, so all important facts must be told.
+The illness would have changed the premium or the decision to insure.
+Hiding it gives the insurer the right to cancel the contract.
+
+m|Which risk cannot normally be insured?
+=Loss due to a fall in fashion or demand|Loss by fire|Loss of cargo at sea|Death of the insured
+An insurable risk must be accidental and its chance must be measurable from past records.
+A fall in demand is a normal business risk that depends on the owner's decisions.
+Fire, loss at sea and death can be measured from experience, so they can be insured.
+
+e|The Islamic alternative to conventional insurance is:
+=Takaful|Ijarah|Zakat|Murabaha
+In Takaful, participants contribute to a common fund to help one another.
+Members who suffer a loss are paid from this fund, and any surplus may be shared.
+Ijarah means leasing, and Murabaha is a sale at cost plus known profit.
+
+m|An endowment policy pays the sum insured:
+=on death or at the end of a fixed period, whichever is earlier|only on death|only after 100 years|only if there is an accident
+The policy is taken for a fixed term, such as 20 years.
+If the insured survives, he receives the money himself; if he dies earlier, his nominee gets it.
+A whole life policy pays only when the insured dies.
+
+m|The average clause in fire insurance applies when the property is:
+=insured for less than its value|insured for more than its value|not insured at all|insured for exactly its value
+A person who insures only part of the value has paid a smaller premium.
+So he is treated as bearing part of the risk himself, and his claim is reduced in proportion.
+If the property is fully insured, the whole loss is paid.
+
+# Marketing
+
+e|The central aim of modern marketing is to:
+=satisfy customer needs at a profit|sell whatever is produced|cut the wages of workers|avoid competition
+Modern marketing starts by finding out what customers want.
+Goods are then designed, priced and distributed to meet those wants, and the firm earns profit from satisfied buyers.
+"Sell whatever is produced" is the older selling idea, which begins with the product.
+
+m|Selling milk directly from a farmer to consumers is an example of a:
+=zero-level (direct) channel|one-level channel|two-level channel|three-level channel
+The level is counted by the number of middlemen between producer and consumer.
+Here there is no middleman, so the channel is direct.
+Producer to retailer to consumer would be a one-level channel.
+
+m|Setting a low price at first to win many customers quickly is called:
+=penetration pricing|skimming pricing|cost-plus pricing|psychological pricing
+A low price helps a new product to enter the market and gain a large share.
+Skimming is the opposite: a high price at first, reduced later.
+It is common for new electronic products with little competition.
+
+m|Pricing a shirt at Rs. 1,999 instead of Rs. 2,000 is an example of:
+=psychological pricing|penetration pricing|cost-plus pricing|dumping
+The buyer notices the first digit and feels that the price is much lower.
+The real difference is only Re. 1.
+Cost-plus pricing means adding a fixed percentage to cost.
+
+m|Goods such as salt, soap and newspapers, bought often and without much thought, are:
+=convenience goods|shopping goods|speciality goods|industrial goods
+Customers buy them at the nearest shop with little comparison.
+So they must be available in as many shops as possible.
+For shopping goods, such as furniture, buyers compare price and quality first.
+
+h|Marketing differs from selling because marketing:
+=begins before production with the study of needs|begins after goods are produced|deals only with exchange of money|ends when the goods are sold
+Marketing first finds out what people need, and only then the product is planned.
+It continues after the sale with service and feedback.
+Selling is only one part of it: turning ready goods into cash.
+
+m|After-sales service is mainly provided to:
+=build customer trust and repeat sales|increase production cost only|avoid paying tax|reduce the product's life
+Free repair and advice show the customer that the firm stands behind its product.
+A satisfied buyer returns and tells others.
+It is very important for machines, vehicles and electronic goods.
+
+m|A trademark is:
+=a legally protected brand name or symbol|a tax on trade|a licence to import|a discount to traders
+Registration gives the owner the sole right to use the name or symbol for his goods.
+Others who copy it can be taken to court.
+A patent protects an invention, and copyright protects writing, music and art.
+
+# Business Communication
+
+e|"Yours faithfully" is the correct ending for a letter that begins with:
+=Dear Sir|Dear Ali|My dear friend|Dear Mr. Khan
+When the name is not used in the greeting, the formal ending is "Yours faithfully".
+When the person is addressed by name, as in "Dear Mr. Khan", "Yours sincerely" is used.
+Matching the two shows care and good manners.
+
+m|Which is NOT one of the seven Cs of communication?
+=Costliness|Clarity|Conciseness|Courtesy
+The seven Cs are completeness, conciseness, consideration, concreteness, clarity, courtesy and correctness.
+They guide a writer in preparing an effective message.
+Costliness is not a quality of a good message.
+
+m|Conciseness in a business letter means:
+=giving the message in the fewest necessary words|leaving out important facts|using difficult words|writing in capital letters
+Busy readers want the point quickly, so extra words should be removed.
+But nothing necessary may be left out, because completeness is also required.
+"Now" is better than "at this point of time".
+
+m|A letter to a customer reminding him of an unpaid bill is a:
+=collection letter|sales letter|letter of enquiry|letter of complaint
+Collection letters ask for payment of overdue accounts.
+They usually begin politely and become firmer if there is no reply.
+The aim is to get the money without losing the customer.
+
+m|A letter asking a seller for prices and terms is a letter of:
+=enquiry|order|complaint|adjustment
+A buyer first asks for a price list, quality, discount and delivery time.
+The seller replies with a quotation.
+An order is sent only after the buyer accepts the terms.
+
+m|Body language, gestures and facial expressions are forms of:
+=non-verbal communication|written communication|oral communication|formal reports
+Non-verbal communication sends a message without words.
+A smile, a nod or avoiding eye contact all tell us something.
+If gestures and words disagree, people usually believe the gestures.
+
+m|The main advantage of written over oral communication is that it:
+=provides a permanent record|is always faster|gives immediate feedback|needs no language skill
+A letter or e-mail can be kept and shown later as proof.
+Oral communication is quicker and brings an answer at once, but it may be forgotten or denied.
+So important business matters are confirmed in writing.
+
+e|A message sent to the wrong person or misunderstood because of difficult words shows a:
+=communication barrier|good feedback|formal channel|clear medium
+A barrier is anything that stops the correct meaning from reaching the receiver.
+Difficult language, noise, distance and emotions are common barriers.
+Simple words and checking for feedback help to remove them.
+
+m|In an e-mail, "Bcc" means that the addresses entered there:
+=are hidden from other receivers|must reply first|receive a shorter message|are blocked
+Bcc stands for blind carbon copy.
+Persons in Bcc receive the message, but the others cannot see their addresses.
+Addresses in Cc (carbon copy) are visible to everyone.
