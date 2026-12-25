@@ -31,10 +31,11 @@ const FOOTER_LINKS = [
     links: FEATURES,
   },
   {
-    title: "Your account",
+    title: "HATroom",
     links: [
       { href: "/register", label: "Create free account" },
       { href: "/login", label: "Log in" },
+      { href: "/about", label: "About us" },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/terms", label: "Terms of service" },
     ],
@@ -76,6 +77,11 @@ function MobileLinks() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href="/about" className={item}>
+              About us
+            </Link>
+          </li>
         </ul>
       </div>
       <Link href="/login" className="flex h-12 items-center justify-center rounded-lg border border-white/30 font-semibold text-white hover:bg-white/10 sm:hidden">

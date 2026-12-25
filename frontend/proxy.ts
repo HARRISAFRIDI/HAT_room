@@ -8,7 +8,7 @@ const AUTH_PAGES = ["/login", "/register"];
 /**
  * Addresses with two versions: visitors (and Google) get the public page from
  * app/(public)/about, students who are logged in get their own page.
- * The /about address itself is never linked; its canonical tag names the real address.
+ * Those /about/<name> addresses are never linked (/about itself is a normal page); the canonical tag names the real address.
  */
 const SHARED = ["/past-papers", "/practice", "/learn"];
 

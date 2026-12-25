@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/usat-registration", 0.8, "monthly"),
     page("/hat-vs-gat", 0.8, "monthly"),
     ...CATEGORY_GUIDES.map((g) => page(`/${g.exam.toLowerCase()}-test/${g.slug}`, 0.8, "monthly")),
+    page("/about", 0.5, "monthly"),
     page("/privacy", 0.2, "yearly"),
     page("/terms", 0.2, "yearly"),
   ];
