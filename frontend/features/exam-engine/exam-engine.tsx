@@ -153,13 +153,13 @@ export function ExamEngine({ attempt }: { attempt: Attempt }) {
   const select = useCallback(
     (position: number, option: Option) => {
       const prev = state.answers[position];
-      if (prev.checked) return;
+      if (prev.checked || questions[position - 1]?.deleted) return;
       const seq = nextSeq();
       const selected = prev.selected === option ? null : option;
       dispatch({ type: "select", position, option, seq });
       save.queue({ position, selected, marked: prev.marked, seq });
     },
-    [nextSeq, save, state.answers],
+    [nextSeq, questions, save, state.answers],
   );
 
   const toggleMark = useCallback(() => {
@@ -334,7 +334,7 @@ export function ExamEngine({ attempt }: { attempt: Attempt }) {
               subjectName={subjectName[q.subject_id] ?? ""}
               onSelect={select}
             />
-            {isPractice && !answer.checked && (
+            {isPractice && !answer.checked && !q.deleted && (
               <div className="mt-5">
                 <Button variant="secondary" size="sm" onClick={check} disabled={!answer.selected} loading={checking}>
                   <Lightbulb className="h-4 w-4" aria-hidden /> Check answer

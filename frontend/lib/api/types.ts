@@ -102,6 +102,8 @@ export interface AttemptQuestion {
   stem: string;
   image_url: string | null;
   options: Record<Option, string>;
+  /** The admin removed this question; `stem` then holds a short note. */
+  deleted?: boolean;
   selected: Option | null;
   marked: boolean;
   seq: number;
@@ -189,8 +191,9 @@ export interface ReviewItem {
   stem: string;
   image_url: string | null;
   options: Record<Option, string>;
+  deleted?: boolean;
   selected: Option | null;
-  correct: Option;
+  correct: Option | null;
   is_correct: boolean | null;
   marked: boolean;
   explanation: string | null;

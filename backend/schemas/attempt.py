@@ -41,7 +41,8 @@ class QuestionForAttempt(BaseModel):
     subject_id: int
     stem: str
     image_url: str | None
-    options: dict[str, str]  # {"A": "...", ...}
+    options: dict[str, str]  # {"A": "...", ...}; empty when deleted
+    deleted: bool = False
     selected: OptionLetter | None
     marked: bool
     seq: int

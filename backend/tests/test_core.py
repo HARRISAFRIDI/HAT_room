@@ -291,6 +291,50 @@ async def test_admin_delete_question(admin):
     assert (await admin.get(f"/admin/questions/{qid}")).status_code == 404
 
 
+async def test_deleted_question_leaves_a_note_and_keeps_scores(admin, student):
+    """Deleting a practised question: the result stays the same and a note replaces the question."""
+    note = "This MCQ was deleted by the admin due to some problem."
+    sql = "SELECT question_id FROM attempt_questions WHERE attempt_id = :a AND position = 1"
+
+    async def practise():
+        r = await student.post("/practice", json=start)
+        assert r.status_code == 201, r.text
+        return r.json()["id"]
+
+    home = (await admin.get("/admin/taxonomy")).json()
+    subject = next(s["id"] for s in home["subjects"] if s["slug"] == "physics")
+    start = {"category": "USAT-E", "mode": "subject", "ref_id": subject, "count": 5}
+
+    # Finished practice.
+    done = await practise()
+    chk = await student.post(f"/attempts/{done}/check/1", json={"selected": "A", "seq": 1})
+    assert chk.status_code == 200, chk.text
+    await student.post(f"/attempts/{done}/submit")
+    before = (await student.get(f"/results/{done}")).json()
+    old = (await student.get(f"/results/{done}/review")).json()["items"]
+    qid = (await _sql(sql, a=done))[0][0]
+    assert (await admin.delete(f"/admin/questions/{qid}")).json() == {"deleted": True, "archived": False}
+    assert (await student.get(f"/results/{done}")).json() == before
+    new = (await student.get(f"/results/{done}/review")).json()["items"]
+    assert len(new) == len(old) and new[1:] == old[1:]
+    assert (new[0]["stem"], new[0]["deleted"], new[0]["options"]) == (note, True, {})
+    assert new[0]["is_correct"] == old[0]["is_correct"]
+
+    # Practice that is still open: the note is shown, and the question is not scored.
+    live = await practise()
+    n = len((await student.get(f"/attempts/{live}")).json()["questions"])
+    qid = (await _sql(sql, a=live))[0][0]
+    await admin.delete(f"/admin/questions/{qid}")
+    qs = (await student.get(f"/attempts/{live}")).json()["questions"]
+    assert len(qs) == n and qs[0]["deleted"] and qs[0]["stem"] == note and not qs[1]["deleted"]
+    r = await student.post(f"/attempts/{live}/check/1", json={"selected": "A", "seq": 1})
+    assert r.status_code == 409
+    assert (await student.post(f"/attempts/{live}/submit")).status_code == 200
+    assert (await student.get(f"/results/{live}")).json()["total_marks"] == n - 1
+    for page in ("/me/overview", "/me/mistakes", "/learn"):
+        assert (await student.get(page)).status_code == 200, page
+
+
 async def test_only_super_admin_changes_roles(admin, student):
     """A normal admin (not in SUPER_ADMIN_EMAILS) cannot make or remove admins."""
     sid = (await student.get("/me")).json()["id"]

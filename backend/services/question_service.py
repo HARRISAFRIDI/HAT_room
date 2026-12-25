@@ -4,7 +4,7 @@ from sqlalchemy import delete, exists, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.errors import bad_request, not_found
-from models import AttemptQuestion, Bookmark, MockTest, MockTestQuestion, Question, User
+from models import Bookmark, MockTest, MockTestQuestion, Question, User
 from schemas.admin import BulkStatusIn, PublishDraftsIn, QuestionIn, QuestionPatch
 from services.audit import audit
 from services.taxonomy import get_taxonomy
@@ -135,17 +135,14 @@ async def update_question(
 
 
 async def delete_question(db: AsyncSession, admin: User, question_id: int) -> dict:
-    """Hard-delete an unused question; archive one that attempts or mock papers use.
+    """Hard-delete a question; archive one that a mock test or past paper uses.
 
-    Past results keep pointing at used questions, so those cannot be removed.
+    Students who practised a deleted question keep their score and see a short note in its place.
     Archived questions are hidden from students and from the default admin list.
     """
     q = await get_question(db, question_id)
     used = await db.scalar(
-        select(
-            exists().where(AttemptQuestion.question_id == q.id)
-            | exists().where(MockTestQuestion.question_id == q.id)
-        )
+        select(exists().where(MockTestQuestion.question_id == q.id))
     )
     if used:
         q.status = "archived"

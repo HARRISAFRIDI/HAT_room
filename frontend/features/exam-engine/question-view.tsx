@@ -32,6 +32,20 @@ export const QuestionView = memo(function QuestionView({
   onSelect: (position: number, option: Option) => void;
 }) {
   const locked = answer.checked;
+  if (q.deleted) {
+    return (
+      <article aria-labelledby={`q-${q.position}`}>
+        <span className="tabular rounded-md bg-forest-900 px-2 py-1 text-xs font-semibold text-white">
+          Q{q.position}
+          <span className="text-sage-300"> / {total}</span>
+        </span>
+        <h2 id={`q-${q.position}`} className="mt-4 text-[17px] font-semibold leading-relaxed text-ink sm:text-lg">
+          {q.stem}
+        </h2>
+        <p className="mt-2 text-sm text-ink-soft">Please go to the next question. This one does not count in your score.</p>
+      </article>
+    );
+  }
   return (
     <article aria-labelledby={`q-${q.position}`}>
       <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold">

@@ -48,7 +48,7 @@ export function QuestionActions({
     try {
       const res = await api<{ deleted: boolean; archived: boolean }>(`/admin/questions/${id}`, { method: "DELETE" });
       if (res.archived) {
-        window.alert("Students have already used this question, so it was archived instead. It is now hidden everywhere.");
+        window.alert("This question is part of a mock test or past paper, so it was archived instead. It is now hidden everywhere.");
       }
       if (afterDelete) router.push(afterDelete);
       router.refresh();

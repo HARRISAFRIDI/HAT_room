@@ -156,8 +156,9 @@ class AttemptQuestion(Base):
         Uuid, ForeignKey("attempts.id", ondelete="CASCADE"), primary_key=True
     )
     position: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
-    question_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("questions.id", ondelete="RESTRICT"), index=True
+    # NULL = the admin deleted the question; the student's answer and score stay.
+    question_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("questions.id", ondelete="SET NULL"), index=True
     )
     section_id: Mapped[int] = mapped_column(ForeignKey("sections.id", ondelete="RESTRICT"))
     subject_id: Mapped[int] = mapped_column(ForeignKey("subjects.id", ondelete="RESTRICT"))

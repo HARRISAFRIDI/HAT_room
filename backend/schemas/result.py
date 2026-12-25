@@ -58,9 +58,10 @@ class ReviewItem(BaseModel):
     topic: str | None
     stem: str
     image_url: str | None
-    options: dict[str, str]
+    options: dict[str, str]  # empty when deleted
+    deleted: bool = False
     selected: str | None
-    correct: str
+    correct: str | None
     is_correct: bool | None
     marked: bool
     explanation: str | None

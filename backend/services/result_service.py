@@ -103,6 +103,7 @@ async def get_review(db: AsyncSession, user: User, attempt_id: uuid.UUID) -> dic
         await db.execute(
             select(
                 aq.position,
+                aq.question_id,
                 aq.section_id,
                 aq.subject_id,
                 aq.selected_option,
@@ -119,7 +120,7 @@ async def get_review(db: AsyncSession, user: User, attempt_id: uuid.UUID) -> dic
                 q.explanation,
                 q.solution,
             )
-            .join(q, q.id == aq.question_id)
+            .outerjoin(q, q.id == aq.question_id)
             .where(aq.attempt_id == attempt.id)
             .order_by(aq.position)
         )
@@ -132,9 +133,12 @@ async def get_review(db: AsyncSession, user: User, attempt_id: uuid.UUID) -> dic
                 "section": t.sections[r.section_id]["name"],
                 "subject": t.subjects[r.subject_id]["name"],
                 "topic": t.topics.get(r.topic_id, {}).get("name") if r.topic_id else None,
-                "stem": r.stem,
+                "stem": r.stem if r.question_id else attempt_service.DELETED_STEM,
+                "deleted": r.question_id is None,
                 "image_url": r.image_url,
-                "options": {"A": r.option_a, "B": r.option_b, "C": r.option_c, "D": r.option_d},
+                "options": {"A": r.option_a, "B": r.option_b, "C": r.option_c, "D": r.option_d}
+                if r.question_id
+                else {},
                 "selected": r.selected_option,
                 "correct": r.correct_option,
                 "is_correct": r.is_correct,

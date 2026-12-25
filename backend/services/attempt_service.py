@@ -36,6 +36,7 @@ from services import premium_service, progress_service
 from services.taxonomy import Taxonomy, get_taxonomy
 
 PRACTICE_SECONDS_PER_QUESTION = 72  # 120 min / 100 MCQs
+DELETED_STEM = "This MCQ was deleted by the admin due to some problem."
 ESSAY_MAX = {"argument": 15, "narrative": 10}
 
 
@@ -502,6 +503,7 @@ async def get_attempt(db: AsyncSession, user_id: uuid.UUID, attempt_id: uuid.UUI
         await db.execute(
             select(
                 aq.position,
+                aq.question_id,
                 aq.section_id,
                 aq.subject_id,
                 aq.selected_option,
@@ -517,7 +519,7 @@ async def get_attempt(db: AsyncSession, user_id: uuid.UUID, attempt_id: uuid.UUI
                 case((aq.is_checked, q.correct_option), else_=None).label("correct"),
                 case((aq.is_checked, q.explanation), else_=None).label("explanation"),
             )
-            .join(q, q.id == aq.question_id)
+            .outerjoin(q, q.id == aq.question_id)
             .where(aq.attempt_id == attempt.id)
             .order_by(aq.position)
         )
@@ -546,9 +548,12 @@ async def get_attempt(db: AsyncSession, user_id: uuid.UUID, attempt_id: uuid.UUI
                 "position": r.position,
                 "section_id": r.section_id,
                 "subject_id": r.subject_id,
-                "stem": r.stem,
+                "stem": r.stem if r.question_id else DELETED_STEM,
+                "deleted": r.question_id is None,
                 "image_url": r.image_url,
-                "options": {"A": r.option_a, "B": r.option_b, "C": r.option_c, "D": r.option_d},
+                "options": {"A": r.option_a, "B": r.option_b, "C": r.option_c, "D": r.option_d}
+                if r.question_id
+                else {},
                 "selected": r.selected_option,
                 "marked": r.is_marked,
                 "seq": r.client_seq,
@@ -665,7 +670,10 @@ async def check_answer(
                 Question.id == row.question_id
             )
         )
-    ).one()
+    ).first()
+    if q is None:
+        await db.rollback()
+        raise conflict(DELETED_STEM, "question_deleted")
     await db.commit()
     return {
         "position": position,

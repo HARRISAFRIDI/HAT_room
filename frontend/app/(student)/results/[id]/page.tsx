@@ -250,6 +250,18 @@ function BreakdownCard({ title, rows }: { title: string; rows: Breakdown[] }) {
 function ReviewCard({ item }: { item: ReviewItem }) {
   const status = !item.selected ? "unanswered" : item.is_correct ? "correct" : "incorrect";
   const Icon = status === "correct" ? CheckCircle2 : status === "incorrect" ? XCircle : MinusCircle;
+  if (item.deleted) {
+    return (
+      <li className="rounded-xl border border-line bg-surface p-5 shadow-card">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span className="tabular rounded-md bg-forest-900 px-2 py-1 text-white">Q{item.position}</span>
+          <span className="rounded-md bg-sage-100 px-2 py-1 text-forest-800">{item.subject}</span>
+        </div>
+        <p className="mt-3 font-semibold leading-relaxed">{item.stem}</p>
+        <p className="mt-1.5 text-sm text-ink-soft">Your score for this test has not changed.</p>
+      </li>
+    );
+  }
   return (
     <li className="rounded-xl border border-line bg-surface p-5 shadow-card">
       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
