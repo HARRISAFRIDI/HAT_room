@@ -258,7 +258,7 @@ async def test_import_file_size_limits(admin, monkeypatch):
     monkeypatch.setattr(storage_service, "delete_import", fake_delete)
     r = await admin.post("/admin/questions/import", data={"exam": "HAT", "file_path": path, "dry_run": "true"})
     assert r.status_code == 200, r.text
-    assert r.json()["valid"] == 5 and deleted == []
+    assert r.json()["valid"] + r.json()["skipped"] == 5 and deleted == []
     r = await admin.post("/admin/questions/import", data={"exam": "HAT", "file_path": path, "dry_run": "false"})
     assert r.status_code == 200, r.text
     assert deleted == [path]

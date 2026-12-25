@@ -165,3 +165,64 @@ async def test_document_import_api(admin):
         data={"dry_run": "false", "exam": "HAT", "subject": "quantitative", "topic": "Arithmetic"},
     )
     assert r.json()["inserted"] == 1
+
+
+async def test_import_skips_repeated_questions(admin):
+    head = "exam,subject,topic,question,option_a,option_b,option_c,option_d,correct\n"
+    first = head + (
+        "USAT,Physics,,Repeat check: unit of force?,Newton,Joule,Watt,Pascal,A\n"
+        "USAT,Physics,,Repeat check: unit of power?,Newton,Joule,Watt,Pascal,C\n"
+    )
+
+    async def send(name, body, **data):
+        r = await admin.post(
+            "/admin/questions/import",
+            files={"file": (name, body.encode(), "text/plain")},
+            data={"dry_run": "false", **data},
+        )
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    s = await send("a.csv", first)
+    assert (s["inserted"], s["skipped"]) == (2, 0)
+
+    # The same file again: nothing new, no error and no empty batch.
+    s = await send("a.csv", first)
+    assert (s["valid"], s["skipped"], s["inserted"], s["batch"]) == (0, 2, 0, None)
+    assert "already on the site" in s["skipped_rows"][0]["reason"]
+
+    second = head + (
+        # Same question: other case and spaces, options in another order, other wrong options.
+        "USAT,Physics,Brand new topic,REPEAT check:  unit of force?,Metre,Second,newton,Tesla,C\n"
+        # Same text but another right answer, or another subject: different questions.
+        "USAT,Physics,,Repeat check: unit of force?,Dyne,Joule,Watt,Pascal,A\n"
+        "USAT,Chemistry,,Repeat check: unit of force?,Newton,Joule,Watt,Pascal,A\n"
+        "USAT,Physics,,Repeat check: unit of charge?,Coulomb,Joule,Watt,Pascal,A\n"
+        "USAT,Physics,,Repeat check: unit of charge?,Joule,Coulomb,Watt,Pascal,B\n"
+    )
+    check = await send("b.csv", second, dry_run="true")
+    assert (check["total_rows"], check["valid"], check["skipped"], check["inserted"]) == (5, 3, 2, 0)
+    assert check["new_topics"] == []  # only a skipped row used it
+    assert [r["row"] for r in check["skipped_rows"]] == [2, 6]
+    assert check["skipped_rows"][1]["reason"] == "repeated in this file"
+    s = await send("b.csv", second)
+    assert (s["inserted"], s["skipped"]) == (3, 2)
+    listed = (await admin.get(f"/admin/questions?batch={s['batch']}")).json()
+    assert listed["total"] == 3
+
+    # A past paper keeps every question, in order, and links the ones already on the site.
+    paper = head + (
+        "USAT,Physics,,Repeat check: unit of length?,Metre,Joule,Watt,Pascal,A\n"
+        "USAT,Physics,,Repeat check: unit of power?,Newton,Joule,Watt,Pascal,C\n"
+        "USAT,Physics,,Repeat check: unit of time?,Second,Joule,Watt,Pascal,A\n"
+        "USAT,Physics,,Repeat check: unit of time?,Second,Joule,Watt,Pascal,A\n"
+    )
+    meta = {"category": "USAT-E", "purpose": "past_paper", "paper_title": "Repeat check paper"}
+    s = await send("c.csv", paper, **meta)
+    assert (s["inserted"], s["reused"], s["skipped"]) == (3, 1, 1)
+    assert (await admin.get(f"/admin/questions?batch={s['batch']}")).json()["total"] == 2
+    detail = (await admin.get(f"/admin/mock-tests/{s['paper_id']}")).json()
+    assert [q["stem"].split()[-1] for q in detail["questions"]] == ["length?", "power?", "time?"]
+    # Every question already on the site: the paper is still made in full.
+    s = await send("c.csv", paper, **{**meta, "paper_title": "Repeat check paper two"})
+    assert (s["inserted"], s["reused"]) == (3, 3) and s["paper_id"]

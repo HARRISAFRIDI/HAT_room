@@ -31,6 +31,11 @@ interface McqSummary {
   valid: number;
   invalid: number;
   errors: { row: number | string; message: string }[];
+  /** Repeated questions that are left out of the import. */
+  skipped: number;
+  skipped_rows: { row: number | string; stem: string; reason: string }[];
+  /** Past paper only: questions already on the site that the paper links instead of copying. */
+  reused: number;
   new_topics: string[];
   warnings: string[];
   kind: "sheet" | "document";
@@ -632,6 +637,7 @@ function MultiResult({
   const found = items.reduce((a, it) => a + (isLesson ? (it.lesson?.lessons ?? 0) : (it.mcq?.total_rows ?? 0)), 0);
   const valid = items.reduce((a, it) => a + (isLesson ? (it.lesson?.lessons ?? 0) : (it.mcq?.valid ?? 0)), 0);
   const invalid = items.reduce((a, it) => a + (it.mcq?.invalid ?? 0), 0);
+  const skipped = items.reduce((a, it) => a + (it.mcq?.skipped ?? 0), 0);
   const inserted = items.reduce((a, it) => a + (isLesson ? (it.lesson?.inserted ?? 0) : (it.mcq?.inserted ?? 0)), 0);
   const pending = isLesson
     ? !lessonsPublished && inserted > 0
@@ -643,7 +649,12 @@ function MultiResult({
         <Mini label={isLesson ? "Lessons" : "Valid"} value={valid} tone="text-emerald-600" />
         {isLesson ? <Mini label="Saved" value={inserted} /> : <Mini label="Need fixing" value={invalid} tone={invalid ? "text-rose-600" : undefined} />}
       </div>
-      {!isLesson && found > 0 && <p className="text-sm text-slate-500">{found} questions found across all files.</p>}
+      {!isLesson && found > 0 && (
+        <p className="text-sm text-slate-500">
+          {found} questions found across all files.
+          {skipped > 0 && ` ${skipped} repeated ${skipped === 1 ? "question is" : "questions are"} skipped.`}
+        </p>
+      )}
       {inserted > 0 && (
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
           <p className="flex flex-1 items-center gap-2 font-semibold text-emerald-800">
@@ -678,7 +689,7 @@ function MultiResult({
                     {isLesson
                       ? `${l?.lessons ?? 0} lesson${l?.lessons === 1 ? "" : "s"}`
                       : s
-                        ? `${s.valid} valid${s.invalid ? ` · ${s.invalid} to fix` : ""}`
+                        ? `${s.valid} ${s.batch ? "imported" : "new"}${s.skipped ? ` · ${s.skipped} repeated` : ""}${s.invalid ? ` · ${s.invalid} to fix` : ""}`
                         : "failed"}
                   </span>
                   {s?.batch && !publishedBatches.includes(s.batch) && (
@@ -700,6 +711,7 @@ function MultiResult({
                   {blocked && !it.error && <Alert>Fix the rows below, or tick &ldquo;Skip invalid questions&rdquo; to import only the valid ones.</Alert>}
                   {s && (
                     <>
+                      <Repeats s={s} />
                       <Warnings items={s.warnings ?? []} />
                       {s.errors.length > 0 && (
                         <ul className="max-h-40 space-y-1 overflow-y-auto text-sm">
@@ -760,6 +772,37 @@ function Warnings({ items }: { items: string[] }) {
   );
 }
 
+function Repeats({ s }: { s: McqSummary }) {
+  if (!s.skipped && !s.reused) return null;
+  return (
+    <div className="space-y-2 text-sm text-slate-600">
+      {s.reused > 0 && (
+        <p>
+          {s.reused} {s.reused === 1 ? "question is" : "questions are"} already on the site. The paper uses {s.reused === 1 ? "that one" : "those"}, so no second copy is made.
+        </p>
+      )}
+      {s.skipped > 0 && (
+        <details className="rounded-xl border border-slate-200">
+          <summary className="cursor-pointer px-3 py-2 font-semibold text-slate-800">
+            {s.valid === 0 && s.invalid === 0
+              ? "Nothing new to import: every question is a repeat"
+              : `${s.skipped} repeated ${s.skipped === 1 ? "question" : "questions"} skipped`}
+          </summary>
+          <ul className="max-h-56 divide-y divide-slate-100 overflow-y-auto border-t border-slate-100">
+            {s.skipped_rows.map((r, i) => (
+              <li key={i} className="px-3 py-2">
+                <span className="font-semibold text-amber-700">{typeof r.row === "number" ? `Row ${r.row}` : r.row}:</span> {r.reason}
+                <span className="block truncate text-slate-500">{r.stem}</span>
+              </li>
+            ))}
+            {s.skipped > s.skipped_rows.length && <li className="px-3 py-2">and {s.skipped - s.skipped_rows.length} more</li>}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
+}
+
 function McqResult({
   s,
   purpose,
@@ -775,9 +818,10 @@ function McqResult({
 }) {
   return (
     <>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Mini label={s.kind === "document" ? "Found" : "Rows"} value={s.total_rows} />
-        <Mini label="Valid" value={s.valid} tone="text-emerald-600" />
+        <Mini label={purpose === "past_paper" ? "In the paper" : "New"} value={s.valid} tone="text-emerald-600" />
+        <Mini label="Repeated" value={s.skipped} tone={s.skipped ? "text-amber-700" : undefined} />
         <Mini label="Need fixing" value={s.invalid} tone={s.invalid ? "text-rose-600" : undefined} />
       </div>
       {s.subjects?.length > 0 && (
@@ -789,6 +833,7 @@ function McqResult({
           ))}
         </div>
       )}
+      <Repeats s={s} />
       <Warnings items={s.warnings ?? []} />
       {s.new_topics.length > 0 && (
         <p className="text-sm text-slate-600">

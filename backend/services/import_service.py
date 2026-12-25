@@ -3,7 +3,11 @@ as drafts. Purpose "bank" feeds practice, quizzes and mocks; purpose "past_paper
 solvable past paper (a mock_tests row with kind='past_paper') for one category.
 
 Subject is optional: section headings and keywords decide it, among the subjects of the chosen
-category (or test)."""
+category (or test).
+
+Questions that repeat are skipped: same test and subject, same question text and picture, and the
+same right answer (the wrong options may differ). A past paper keeps its full length instead: it
+links the question already on the site, so no second copy is made."""
 
 import csv
 import io
@@ -11,7 +15,8 @@ import re
 import secrets
 from datetime import UTC, date, datetime, time
 
-from sqlalchemy import insert
+from sqlalchemy import Text, cast, func, insert, select
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -177,6 +182,95 @@ def _section_for(t: Taxonomy, cat: dict, subject_id: int) -> int:
     return min(mcq, key=lambda s: (s["sort_order"], s["id"]))["id"]
 
 
+def _norm(s: str | None) -> str:
+    return " ".join((s or "").split()).lower()
+
+
+def _repeat_key(q) -> tuple[int, str, str, str]:
+    """What makes two questions the same, apart from their subject."""
+    return (
+        q["exam_id"],
+        _norm(q["stem"]),
+        (q["image_url"] or "").strip(),
+        _norm(q[f"option_{q['correct_option'].lower()}"]),
+    )
+
+
+async def _find_on_site(db: AsyncSession, valid: list[dict]) -> dict[tuple, list]:
+    """Questions of any status that share their text with a row of the file, by repeat key."""
+
+    # Finds candidates by text without spaces (much faster than a regex on the whole bank);
+    # _repeat_key then decides.
+    def norm_sql(col):
+        return func.lower(func.translate(col, " \t\r\n\u00a0", ""))
+
+    if not valid:
+        return {}
+    texts = select(
+        func.unnest(cast(list({v["stem"] for v in valid}), ARRAY(Text))).label("stem")
+    ).subquery()
+    stmt = select(
+        Question.id,
+        Question.exam_id,
+        Question.subject_id,
+        Question.status,
+        Question.stem,
+        Question.image_url,
+        Question.option_a,
+        Question.option_b,
+        Question.option_c,
+        Question.option_d,
+        Question.correct_option,
+    ).where(
+        Question.exam_id.in_({v["exam_id"] for v in valid}),
+        norm_sql(Question.stem).in_(select(norm_sql(texts.c.stem))),
+    )
+    if not any(v["_auto"] for v in valid):
+        stmt = stmt.where(Question.subject_id.in_({v["subject_id"] for v in valid}))
+    found: dict[tuple, list] = {}
+    order = {"published": 0, "draft": 1, "archived": 2}
+    rows = (await db.execute(stmt)).mappings().all()
+    for q in sorted(rows, key=lambda q: (order[q["status"]], q["id"])):
+        found.setdefault(_repeat_key(q), []).append(q)
+    return found
+
+
+async def _drop_repeats(
+    db: AsyncSession, valid: list[dict], *, is_paper: bool
+) -> tuple[list[dict], list[dict]]:
+    """Split rows into those to use and those skipped. In a past paper, a question already on the
+    site is kept and gets its id in `_existing`."""
+    on_site = await _find_on_site(db, valid)
+    seen: dict[tuple, list[dict]] = {}
+    kept: list[dict] = []
+    skipped: list[dict] = []
+    for v in valid:
+        key = _repeat_key(v)
+        earlier = seen.setdefault(key, [])
+        # A detected subject is only a guess, so it does not make a question a different one.
+        if any(is_paper or v["_auto"] or e["_auto"] or e["subject_id"] == v["subject_id"] for e in earlier):
+            skipped.append({"row": v["_row"], "stem": v["stem"][:160], "reason": "repeated in this file"})
+            continue
+        earlier.append(v)
+        same = [q for q in on_site.get(key, []) if v["_auto"] or q["subject_id"] == v["subject_id"]]
+        if is_paper:
+            # Archived questions are hidden from papers, so those need a fresh copy.
+            v["_existing"] = next((q["id"] for q in same if q["status"] != "archived"), None)
+        elif same:
+            q = same[0]
+            state = "" if q["status"] == "published" else f", {q['status']}"
+            skipped.append(
+                {
+                    "row": v["_row"],
+                    "stem": v["stem"][:160],
+                    "reason": f"already on the site (question {q['id']}{state})",
+                }
+            )
+            continue
+        kept.append(v)
+    return kept, skipped
+
+
 async def run_import(
     db: AsyncSession,
     admin: User,
@@ -253,8 +347,6 @@ async def run_import(
     new_topics: dict[tuple[int, str], str] = {}
     errors: list[dict] = []
     valid: list[dict] = []
-    guessed = 0
-    fallback = 0
     fallback_id = None
     if cat is not None and t.blueprint(cat["id"]):
         fallback_id = max(t.blueprint(cat["id"]), key=lambda b: b["mcq_count"])["subject_id"]
@@ -271,7 +363,7 @@ async def run_import(
             problems.append("exam must be HAT or USAT")
         raw_subject = (r.get("subject") or default_subject or "").strip()
         subject_id = _resolve_subject(t, raw_subject)
-        auto = False
+        auto = no_clue = False
         if subject_id is None and raw_subject:
             problems.append(f"unknown subject '{raw_subject}'")
         elif subject_id is not None and cat is not None and subject_id not in allowed.values():
@@ -289,10 +381,7 @@ async def run_import(
                 subject_id = fallback_id
                 if subject_id is None:
                     problems.append("no subject: choose one or add a 'Subject:' line")
-                else:
-                    fallback += 1
-            else:
-                guessed += 1
+                no_clue = True
         for f in ("stem", "option_a", "option_b", "option_c", "option_d"):
             if not r.get(f):
                 problems.append(f"{f.replace('_', ' ')} is empty")
@@ -347,8 +436,18 @@ async def run_import(
                 "source": r.get("source") or (paper_title.strip() if purpose == "past_paper" and paper_title else None),
                 "image_url": r.get("image_url") or None,
                 "_auto": auto,
+                "_no_clue": no_clue,
+                "_row": f"Q{n}" if is_document else n,
+                "_existing": None,
             }
         )
+
+    valid, skipped = await _drop_repeats(db, valid, is_paper=purpose == "past_paper")
+    reused = sum(v["_existing"] is not None for v in valid)
+    used_topics = {v["_topic_key"] for v in valid if v["_existing"] is None}
+    new_topics = {k: name for k, name in new_topics.items() if k in used_topics}
+    fallback = sum(v["_no_clue"] for v in valid)
+    guessed = sum(v["_auto"] for v in valid) - fallback
 
     if guessed:
         warnings.append(f"Subject was detected automatically for {guessed} question(s). Check them in the preview.")
@@ -366,6 +465,9 @@ async def run_import(
         "valid": len(valid),
         "invalid": len(errors),
         "errors": errors[:200],
+        "skipped": len(skipped),
+        "skipped_rows": skipped[:200],
+        "reused": reused,
         "new_topics": sorted({v for v in new_topics.values()}),
         "warnings": warnings,
         "kind": "document" if is_document else "sheet",
@@ -417,18 +519,24 @@ async def run_import(
     batch = f"imp-{datetime.now(UTC):%Y%m%d%H%M%S}-{secrets.token_hex(2)}"
     payload = []
     for v in valid:
-        v.pop("_auto")
-        tk = v.pop("_topic_key")
-        if v["topic_id"] is None and tk is not None:
-            v["topic_id"] = topic_index.get(tk)
-        payload.append({**v, "status": "draft", "import_batch": batch, "created_by": admin.id})
+        if v["_existing"] is not None:
+            continue
+        if v["topic_id"] is None and v["_topic_key"] is not None:
+            v["topic_id"] = topic_index.get(v["_topic_key"])
+        row = {k: x for k, x in v.items() if not k.startswith("_")}
+        payload.append({**row, "status": "draft", "import_batch": batch, "created_by": admin.id})
     paper_id = None
     if purpose == "past_paper":
-        ids = (
-            await db.execute(
-                insert(Question).returning(Question.id, sort_by_parameter_order=True), payload
-            )
-        ).scalars().all()
+        new_ids = iter(
+            (
+                await db.execute(
+                    insert(Question).returning(Question.id, sort_by_parameter_order=True), payload
+                )
+            ).scalars().all()
+            if payload
+            else []
+        )
+        ids = [v["_existing"] or next(new_ids) for v in valid]
         paper = MockTest(
             category_id=cat["id"],  # type: ignore[index]
             kind="past_paper",
@@ -453,20 +561,20 @@ async def run_import(
                     "question_id": qid,
                     "section_id": _section_for(t, cat, v["subject_id"]),  # type: ignore[arg-type]
                 }
-                for i, (qid, v) in enumerate(zip(ids, payload, strict=True), start=1)
+                for i, (qid, v) in enumerate(zip(ids, valid, strict=True), start=1)
             ],
         )
         paper_id = paper.id
-        audit(db, admin, "past_paper.import", "mock_test", paper.id, {"questions": len(ids)})
+        audit(db, admin, "past_paper.import", "mock_test", paper.id, {"questions": len(ids), "reused": reused})
     else:
         await db.execute(insert(Question), payload)
-    audit(db, admin, "question.import", "question", batch, {"inserted": len(payload)})
+    audit(db, admin, "question.import", "question", batch, {"inserted": len(payload), "skipped": len(skipped)})
     await db.commit()
     if new_topics:
         taxonomy_cache.invalidate()
     summary.update(
         batch=batch,
-        inserted=len(payload),
+        inserted=len(valid),
         paper_id=paper_id,
         published=bool(publish and paper_id),
     )
