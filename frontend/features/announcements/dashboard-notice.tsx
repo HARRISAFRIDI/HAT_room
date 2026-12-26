@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Megaphone } from "lucide-react";
 
 import type { Announcements } from "@/lib/api/types";
-import { formatDay } from "@/lib/utils";
+import { cn, formatDay } from "@/lib/utils";
 
-import { daysLabel, registerLine } from "./announcement-card";
+import { AnnouncementStage, daysLabel, GLASS, registerLine } from "./announcement-card";
 
 const WEEK = 7 * 24 * 3600_000;
 
@@ -23,23 +23,26 @@ export function DashboardNotice({ data, now }: { data: Announcements; now: numbe
   ].filter((r) => !!r);
   if (!rows.length) return null;
   return (
-    <Link
-      href="/announcements"
-      aria-label="Open announcements"
-      className="group mb-6 flex items-center gap-4 rounded-2xl border border-line bg-surface px-5 py-4 shadow-card transition-colors hover:border-blue-200"
-    >
-      <ul className="min-w-0 flex-1 space-y-3">
-        {rows.map((r) => (
-          <li key={r.id} className="flex items-center gap-3">
-            <r.icon className="h-5 w-5 shrink-0 text-amber-600" aria-hidden />
-            <span className="min-w-0">
-              <span className="block truncate font-bold text-forest-950">{r.title}</span>
-              {r.body && <span className="line-clamp-2 text-sm text-muted">{r.body}</span>}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <ArrowRight className="h-5 w-5 shrink-0 text-blue-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
-    </Link>
+    <AnnouncementStage className="mb-6 p-3">
+      <Link
+        href="/announcements"
+        className={cn(GLASS, "group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-white/20 sm:px-5")}
+      >
+        <ul className="min-w-0 flex-1 space-y-3">
+          {rows.map((r) => (
+            <li key={r.id} className="flex items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-amber-300 to-amber-500 text-[#0b1a3a] shadow-[inset_0_1px_0_rgb(255_255_255/0.6)]">
+                <r.icon className="h-5 w-5" aria-hidden />
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate font-bold text-white">{r.title}</span>
+                {r.body && <span className="line-clamp-2 text-sm text-cyan-50/90">{r.body}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <ArrowRight className="h-5 w-5 shrink-0 text-white transition-transform group-hover:translate-x-0.5" aria-hidden />
+      </Link>
+    </AnnouncementStage>
   );
 }

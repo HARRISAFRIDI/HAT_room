@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
+  Bell,
   BookOpen,
   Brain,
   CalendarCheck,
@@ -37,6 +38,7 @@ import {
 
 import { Logo, LogoMark } from "@/components/shared/logo";
 import { VisitTracker } from "@/features/admin/visit-tracker";
+import { useUnreadAnnouncements } from "@/features/announcements/use-unread";
 import type { Me } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
@@ -126,6 +128,7 @@ export function AppShell({
     document.cookie = `${SIDEBAR_COOKIE}=${next ? "collapsed" : "open"}; path=/; max-age=31536000; samesite=lax`;
   }
 
+  const unread = useUnreadAnnouncements(me.id, pathname, !admin);
   const groups = admin ? ADMIN : STUDENT;
   const home = admin ? "/admin" : "/dashboard";
 
@@ -142,6 +145,7 @@ export function AppShell({
           <Menu className="h-5 w-5" aria-hidden />
         </button>
         <Logo href={home} />
+        {!admin && <BellLink unread={unread} active={pathname === "/announcements"} className="ml-auto text-ink-soft hover:bg-sage-100" />}
       </header>
 
       {/* Drawer backdrop (phones) */}
@@ -176,6 +180,9 @@ export function AppShell({
               <LogoMark />
             </Link>
           )}
+          {!admin && !collapsed && (
+            <BellLink unread={unread} active={pathname === "/announcements"} className="ml-auto hidden text-slate-300 hover:bg-white/10 hover:text-white md:grid" />
+          )}
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
@@ -185,6 +192,10 @@ export function AppShell({
             <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
+
+        {!admin && collapsed && (
+          <BellLink unread={unread} active={pathname === "/announcements"} className="mx-auto mt-3 hidden text-slate-300 hover:bg-white/10 hover:text-white md:grid" />
+        )}
 
         {/* Test track */}
         {!admin && me.preferred_category && (
@@ -310,6 +321,22 @@ export function AppShell({
         {!admin && <VisitTracker />}
       </div>
     </div>
+  );
+}
+
+/** Small bell that opens the announcements, with a red dot while some are unread. */
+function BellLink({ active, unread, className }: { active: boolean; unread: boolean; className: string }) {
+  return (
+    <Link
+      href="/announcements"
+      aria-label={unread ? "Announcements, new" : "Announcements"}
+      title={unread ? "New announcements" : "Announcements"}
+      aria-current={active ? "page" : undefined}
+      className={cn("relative grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors", className)}
+    >
+      <Bell className={cn("h-[18px] w-[18px]", active && "fill-current")} aria-hidden />
+      {unread && <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-white" aria-hidden />}
+    </Link>
   );
 }
 

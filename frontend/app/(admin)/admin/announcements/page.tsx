@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Badge, Card, EmptyState } from "@/components/ui/card";
 import { ActionButton } from "@/features/admin/action-button";
 import type { Taxonomy } from "@/features/admin/types";
-import { AnnouncementCard } from "@/features/announcements/announcement-card";
+import { AnnouncementCard, AnnouncementStage } from "@/features/announcements/announcement-card";
 import { AnnouncementForm, VisibilityButton } from "@/features/announcements/announcement-form";
 import { pageApi, requireAdmin } from "@/lib/api/server";
 import type { Announcement } from "@/lib/api/types";
@@ -35,7 +35,9 @@ export default async function AdminAnnouncementsPage() {
         <ul className="space-y-5">
           {items.map((a) => (
             <li key={a.id}>
-              <AnnouncementCard a={a} />
+              <AnnouncementStage className="p-3 sm:p-4">
+                <AnnouncementCard a={a} />
+              </AnnouncementStage>
               <div className="mt-2 flex flex-wrap items-center gap-2 px-1">
                 <Badge tone={a.published ? "success" : "gold"}>{a.published ? "Visible to students" : "Hidden"}</Badge>
                 <AnnouncementForm exams={exams} edit={a} />
