@@ -70,9 +70,9 @@ function DeckFields({ subjects, exams, deck }: { subjects: Subject[]; exams: str
           </Select>
         </Field>
       </div>
-      <Field label="Subject" htmlFor="subject_id" hint="Students only see a deck if its subject is in their category.">
+      <Field label="Subject" htmlFor="subject_id" hint="Choose a subject for USAT. Students see only subjects in their track.">
         <Select id="subject_id" name="subject_id" defaultValue={deck?.subject_id ?? ""}>
-          <option value="">Every category</option>
+          <option value="">No subject (hidden from USAT)</option>
           {subjects.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}

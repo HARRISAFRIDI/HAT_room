@@ -76,17 +76,40 @@ def _scope(t: Taxonomy, user: User) -> tuple[int | None, list[int]]:
     return cat["exam_id"], [r["subject_id"] for r in t.blueprint(cat["id"])]
 
 
+def _deck_scope(t: Taxonomy, user: User) -> tuple[dict, dict[int, str]]:
+    """Use the same blueprint for deck visibility and exam relevance notes."""
+    exam_id, sids = _scope(t, user)
+    cat = t.categories.get(user.preferred_category_id)
+    usat = t.exams.get(exam_id, {}).get("code") == "USAT"
+    notes = {}
+    if usat and cat:
+        for row in t.blueprint(cat["id"]):
+            if row["mcq_count"] <= 0:
+                continue
+            sid = row["subject_id"]
+            subject = t.subjects[sid]
+            count = row["mcq_count"]
+            if subject["slug"] == "quantitative":
+                reason = f"Quantitative Reasoning ({count} MCQs) includes arithmetic, algebra and geometry."
+            elif subject["slug"] == "english-verbal":
+                reason = f"Verbal Reasoning ({count} MCQs) tests analogies and sentence completion."
+            else:
+                reason = f"Review these concepts for the {count} {subject['name']} questions."
+            notes[sid] = f"{cat['code']} · {reason}"
+    return {"exam_id": exam_id, "sids": list(notes) if usat else sids, "usat": usat}, notes
+
+
 _VISIBLE = """
   d.status = 'published'
   AND (d.exam_id IS NULL OR d.exam_id = :exam_id)
-  AND (d.subject_id IS NULL OR cardinality(CAST(:sids AS int[])) = 0
+  AND ((NOT :usat AND (d.subject_id IS NULL OR cardinality(CAST(:sids AS int[])) = 0))
        OR d.subject_id = ANY(CAST(:sids AS int[])))
 """
 
 
 async def decks(db: AsyncSession, user: User) -> dict:
     t = await get_taxonomy(db)
-    exam_id, sids = _scope(t, user)
+    scope, notes = _deck_scope(t, user)
     rows = (
         await db.execute(
             text(
@@ -104,12 +127,13 @@ async def decks(db: AsyncSession, user: User) -> dict:
                 ORDER BY d.sort_order, d.id
                 """
             ),
-            {"uid": user.id, "exam_id": exam_id, "sids": sids},
+            {"uid": user.id, **scope},
         )
     ).mappings().all()
     items = [
         {
             **dict(r),
+            "relevance": notes.get(r["subject_id"]),
             "subject": t.subjects.get(r["subject_id"], {}).get("name") if r["subject_id"] else None,
         }
         for r in rows
@@ -143,7 +167,7 @@ async def reviewed_today(db: AsyncSession, user_id: uuid.UUID) -> int:
 async def summary(db: AsyncSession, user: User) -> dict:
     """Small numbers for the dashboard."""
     t = await get_taxonomy(db)
-    exam_id, sids = _scope(t, user)
+    scope, _ = _deck_scope(t, user)
     due, new = (
         await db.execute(
             text(
@@ -155,7 +179,7 @@ async def summary(db: AsyncSession, user: User) -> dict:
                 WHERE {_VISIBLE}
                 """
             ),
-            {"uid": user.id, "exam_id": exam_id, "sids": sids},
+            {"uid": user.id, **scope},
         )
     ).one()
     return {"due": due, "new": new, "reviewed_today": await reviewed_today(db, user.id)}
@@ -163,11 +187,11 @@ async def summary(db: AsyncSession, user: User) -> dict:
 
 async def deck_detail(db: AsyncSession, user: User, deck_id: int) -> dict:
     t = await get_taxonomy(db)
-    exam_id, sids = _scope(t, user)
+    scope, notes = _deck_scope(t, user)
     deck = (
         await db.execute(
             text(f"SELECT d.* FROM decks d WHERE d.id = :id AND {_VISIBLE}"),
-            {"id": deck_id, "exam_id": exam_id, "sids": sids},
+            {"id": deck_id, **scope},
         )
     ).mappings().first()
     if deck is None:
@@ -186,6 +210,7 @@ async def deck_detail(db: AsyncSession, user: User, deck_id: int) -> dict:
     ).mappings().all()
     return {
         "id": deck["id"],
+        "relevance": notes.get(deck["subject_id"]),
         "kind": deck["kind"],
         "title": deck["title"],
         "description": deck["description"],
@@ -207,11 +232,11 @@ async def deck_detail(db: AsyncSession, user: User, deck_id: int) -> dict:
 async def queue(db: AsyncSession, user: User, deck_id: int | None, limit: int) -> dict:
     """Cards to review now: due cards first (oldest first), then up to 10 new ones."""
     t = await get_taxonomy(db)
-    exam_id, sids = _scope(t, user)
-    params = {"uid": user.id, "exam_id": exam_id, "sids": sids, "lim": limit, "deck": deck_id}
+    scope, notes = _deck_scope(t, user)
+    params = {"uid": user.id, **scope, "lim": limit, "deck": deck_id}
     deck_filter = " AND d.id = :deck" if deck_id is not None else ""
     base = f"""
-        SELECT c.id, c.front, c.back, c.example, d.id AS deck_id, d.title AS deck, d.kind,
+        SELECT c.id, c.front, c.back, c.example, d.id AS deck_id, d.title AS deck, d.kind, d.subject_id,
                r.ease, r.interval_days, r.reps, r.due_at
         FROM decks d JOIN cards c ON c.deck_id = d.id
         LEFT JOIN card_reviews r ON r.card_id = c.id AND r.user_id = :uid
@@ -242,6 +267,7 @@ async def queue(db: AsyncSession, user: User, deck_id: int | None, limit: int) -
                 "example": r["example"],
                 "deck_id": r["deck_id"],
                 "deck": r["deck"],
+                "relevance": notes.get(r["subject_id"]),
                 "kind": r["kind"],
                 "status": _status(r["reps"], r["interval_days"]),
                 "preview": preview(ease, interval, reps),
@@ -252,7 +278,7 @@ async def queue(db: AsyncSession, user: User, deck_id: int | None, limit: int) -
 
 async def review(db: AsyncSession, user: User, card_id: int, grade: Grade) -> dict:
     t = await get_taxonomy(db)
-    exam_id, sids = _scope(t, user)
+    scope, _ = _deck_scope(t, user)
     row = (
         await db.execute(
             text(
@@ -263,7 +289,7 @@ async def review(db: AsyncSession, user: User, card_id: int, grade: Grade) -> di
                 WHERE c.id = :cid AND {_VISIBLE}
                 """
             ),
-            {"uid": user.id, "cid": card_id, "exam_id": exam_id, "sids": sids},
+            {"uid": user.id, "cid": card_id, **scope},
         )
     ).mappings().first()
     if row is None:

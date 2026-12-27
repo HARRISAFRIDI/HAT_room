@@ -5,6 +5,7 @@ import { ArrowRight, Brain, CheckCircle2, Clock3, Eye, Lightbulb, Play, Sigma, S
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, EmptyState } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
+import { RelevanceNote } from "@/features/memorize/relevance-note";
 import { pageApi } from "@/lib/api/server";
 import type { DeckKind, Decks } from "@/lib/api/types";
 import { HUES, type Hue } from "@/lib/palette";
@@ -112,7 +113,8 @@ export default async function MemorizePage() {
                           )}
                         </div>
                         {d.description && <p className="mt-3 line-clamp-2 text-sm text-ink-soft">{d.description}</p>}
-                        <div className="mt-4">
+                        {d.relevance && <div className="mt-3"><RelevanceNote text={d.relevance} /></div>}
+                        <div className="mt-auto pt-4">
                           <div className="flex h-2 overflow-hidden rounded-full bg-sage-100" aria-hidden>
                             <span className="h-full bg-emerald-500" style={{ width: `${(d.mastered * 100) / d.total}%` }} />
                             <span className={cn("h-full", meta.hue.bar)} style={{ width: `${(learning * 100) / d.total}%` }} />
@@ -149,9 +151,9 @@ export default async function MemorizePage() {
         })
       )}
 
-      <p className="flex items-center gap-1.5 text-sm text-muted">
+      <p className="text-sm leading-relaxed text-muted">
         How it works: rate each card honestly. <b>Again</b> brings it back in 10 minutes, <b>Good</b> in a day, then 3 days, then longer and
-        longer. <ArrowRight className="h-3.5 w-3.5" aria-hidden /> A card with a gap of 3 weeks counts as mastered.
+        longer. <ArrowRight className="inline size-3.5" aria-hidden /> A card with a gap of 3 weeks counts as mastered.
       </p>
     </>
   );

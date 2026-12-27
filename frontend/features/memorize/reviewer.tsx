@@ -6,6 +6,7 @@ import { ArrowLeft, Brain, CheckCircle2, RotateCcw } from "lucide-react";
 
 import { Button, LinkButton, Spinner } from "@/components/ui/button";
 import { Alert } from "@/components/ui/card";
+import { RelevanceNote } from "@/features/memorize/relevance-note";
 import { api, errorMessage } from "@/lib/api/client";
 import type { Grade, QueueCard } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
@@ -141,12 +142,13 @@ export function Reviewer({ deckId }: { deckId: number | null }) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="mb-3 flex items-center justify-between text-sm">
+      <div className="mb-3 flex items-center justify-between gap-3 text-sm">
         <span className="font-semibold text-ink-soft">{card.deck}</span>
-        <span className="tabular text-muted">
+        <span className="tabular shrink-0 text-muted">
           {state.index + 1} / {total}
         </span>
       </div>
+      {card.relevance && <div className="mb-3"><RelevanceNote text={card.relevance} /></div>}
       <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-sage-100">
         <div className="h-full rounded-full bg-forest-900 transition-[width] duration-300" style={{ width: `${(state.index * 100) / total}%` }} />
       </div>

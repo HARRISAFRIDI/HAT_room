@@ -51,6 +51,38 @@ async def test_memorize_flow(other_student, admin):
     assert ov["memorize"]["reviewed_today"] == 2 and ov["plan_today"] is None
 
 
+async def test_usat_deck_relevance(other_student, admin):
+    common = {"Essential Vocabulary I", "Essential Vocabulary II", "Algebra & Arithmetic Formulas", "Geometry & Mensuration"}
+    science = {"Physics Formulas", "Chemistry Essentials"}
+    tracks = {
+        "USAT-E": science, "USAT-M": science,
+        "USAT-CS": {"Physics Formulas", "Computer Science Basics"},
+        "USAT-A": set(), "USAT-GS": set(), "USAT-COM": set(),
+    }
+    created = await admin.post("/admin/decks", json={"kind": "fact", "title": "Unassigned", "cards": "Q | A"})
+    did = created.json()["id"]
+    await admin.patch(f"/admin/decks/{did}", json={"status": "published"})
+    try:
+        for code, extra in tracks.items():
+            assert (await other_student.patch("/me", json={"preferred_category": code})).status_code == 200
+            decks = (await other_student.get("/memorize/decks")).json()["decks"]
+            assert {d["title"] for d in decks} == common | extra
+            assert all(code in d["relevance"] for d in decks)
+            algebra = next(d for d in decks if d["title"].startswith("Algebra"))
+            assert "Quantitative Reasoning (25 MCQs)" in algebra["relevance"]
+            detail = (await other_student.get(f"/memorize/decks/{algebra['id']}")).json()
+            queue = (await other_student.get(f"/memorize/queue?deck_id={algebra['id']}")).json()
+            assert detail["relevance"] == queue["cards"][0]["relevance"] == algebra["relevance"]
+        assert (await other_student.get(f"/memorize/decks/{did}")).status_code == 404
+        assert not (await other_student.get(f"/memorize/queue?deck_id={did}")).json()["cards"]
+        cid = (await admin.get(f"/admin/decks/{did}")).json()["cards"][0]["id"]
+        assert (await other_student.post(f"/memorize/cards/{cid}/review", json={"grade": "good"})).status_code == 404
+        await other_student.patch("/me", json={"preferred_category": "HAT-I"})
+        assert (await other_student.get(f"/memorize/decks/{did}")).status_code == 200
+    finally:
+        await admin.delete(f"/admin/decks/{did}")
+
+
 async def test_admin_deck_editor(admin, student):
     assert (await student.get("/admin/decks")).status_code == 403
     bad = await admin.post("/admin/decks", json={"kind": "fact", "title": "X", "cards": "no pipe here"})

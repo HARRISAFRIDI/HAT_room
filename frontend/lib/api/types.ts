@@ -314,6 +314,7 @@ export type DeckKind = "vocabulary" | "formula" | "fact";
 export type CardStatus = "new" | "learning" | "mastered";
 
 export interface DeckSummary {
+  relevance?: string | null;
   id: number;
   kind: DeckKind;
   title: string;
@@ -331,6 +332,7 @@ export interface Decks {
 }
 
 export interface DeckDetail {
+  relevance?: string | null;
   id: number;
   kind: DeckKind;
   title: string;
@@ -342,6 +344,7 @@ export interface DeckDetail {
 export type Grade = "again" | "hard" | "good" | "easy";
 
 export interface QueueCard {
+  relevance?: string | null;
   id: number;
   front: string;
   back: string;

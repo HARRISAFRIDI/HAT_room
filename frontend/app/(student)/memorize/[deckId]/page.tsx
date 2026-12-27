@@ -4,6 +4,7 @@ import { Play } from "lucide-react";
 
 import { Breadcrumbs, PageHeader } from "@/components/shared/page-header";
 import { LinkButton } from "@/components/ui/button";
+import { RelevanceNote } from "@/features/memorize/relevance-note";
 import { pageApi } from "@/lib/api/server";
 import type { CardStatus, DeckDetail } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
@@ -45,6 +46,7 @@ export default async function DeckPage({ params }: { params: Promise<{ deckId: s
             <div className="p-4">
               <p className={cn("text-ink-soft", formula && "font-semibold text-blue-800")}>{c.back}</p>
               {c.example && <p className="mt-3 border-l-2 border-forest-100 pl-3 text-sm italic text-muted">{c.example}</p>}
+              {deck.relevance && <div className="mt-3"><RelevanceNote text={deck.relevance} /></div>}
             </div>
           </li>
         ))}
