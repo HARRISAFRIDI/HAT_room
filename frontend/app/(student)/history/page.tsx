@@ -8,7 +8,8 @@ import { Badge, Card, EmptyState } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
 import { pageApi } from "@/lib/api/server";
 import type { HistoryItem, Page } from "@/lib/api/types";
-import { MODE_LABEL, formatDate } from "@/lib/utils";
+import { scoreTone } from "@/lib/palette";
+import { MODE_LABEL, cn, formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Test history" };
 
@@ -19,7 +20,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader eyebrow="History" title="Your attempts" description="Every practice session and mock test you have taken." />
-      <Card>
+      <Card className="overflow-hidden">
         {data.items.length === 0 ? (
           <EmptyState
             icon={<History className="h-5 w-5" />}
@@ -28,9 +29,9 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
             action={<LinkButton href="/dashboard">Start preparing</LinkButton>}
           />
         ) : (
-          <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead className="border-b border-line bg-paper text-left text-xs text-muted">
+          <div className="@container">
+            <table className="block w-full text-sm @2xl:table">
+              <thead className="sr-only hero-navy text-left text-xs text-white @2xl:not-sr-only">
                 <tr>
                   <th className="px-5 py-3 font-semibold">Attempt</th>
                   <th className="px-5 py-3 font-semibold">Type</th>
@@ -38,7 +39,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
                   <th className="px-5 py-3 text-right font-semibold">Score</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="block divide-y divide-line @2xl:table-row-group">
                 {data.items.map((h) => {
                   const href =
                     h.status === "in_progress"
@@ -46,23 +47,25 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
                       : h.essay_status === "pending" || h.essay_status === "in_progress"
                         ? `/attempt/${h.id}/essays`
                         : `/results/${h.id}`;
+                  const percent = h.total_marks ? Math.round(((h.score ?? 0) / h.total_marks) * 100) : 0;
+                  const tone = scoreTone(percent);
                   return (
-                    <tr key={h.id} className="hover:bg-paper">
-                      <td className="px-5 py-3">
-                        <Link href={href} className="font-semibold text-forest-950 hover:underline">
+                    <tr key={h.id} className="grid grid-cols-[1fr_auto] items-center gap-2 p-4 hover:bg-forest-50 @2xl:table-row [&>td]:@2xl:px-5 [&>td]:@2xl:py-4">
+                      <td className="col-span-2 [overflow-wrap:anywhere]">
+                        <Link href={href} className="font-bold text-forest-950 hover:text-forest-800 hover:underline">
                           {h.title}
                         </Link>
                       </td>
-                      <td className="px-5 py-3 text-ink-soft">{MODE_LABEL[h.mode]}</td>
-                      <td className="px-5 py-3 text-muted">{formatDate(h.started_at)}</td>
-                      <td className="tabular px-5 py-3 text-right">
+                      <td><span className="inline-block rounded-lg bg-forest-50 px-2 py-1 text-xs font-semibold text-forest-800">{MODE_LABEL[h.mode]}</span></td>
+                      <td className="text-xs text-muted">{formatDate(h.started_at)}</td>
+                      <td className="tabular col-start-2 row-start-2 row-end-4 text-right">
                         {h.status === "in_progress" ? (
                           <Badge tone="gold">In progress</Badge>
                         ) : h.total_marks ? (
-                          <span className="font-bold text-forest-900">
+                          <span className="inline-flex items-center gap-2 font-bold text-forest-950">
                             {h.score}/{h.total_marks}
-                            <span className="ml-1.5 text-xs font-semibold text-muted">
-                              {Math.round(((h.score ?? 0) / h.total_marks) * 100)}%
+                            <span className={cn("rounded-lg px-2 py-1 text-xs", tone.soft, tone.text)}>
+                              {percent}%
                             </span>
                           </span>
                         ) : (

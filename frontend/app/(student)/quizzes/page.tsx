@@ -26,26 +26,29 @@ export default async function QuizzesPage() {
         description="Short, focused quizzes with instant feedback, explanations and a score at the end."
       />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <Card className="relative overflow-hidden rounded-2xl p-5 sm:p-7">
-          <span className="absolute inset-x-0 top-0 h-1 bg-sky-500" aria-hidden />
-          <div className="mb-6 flex items-center gap-3">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-600 text-white shadow-sm">
+        <Card className="min-w-0 self-start overflow-hidden">
+          <div className="hero-surface relative flex items-center gap-4 overflow-hidden p-5 text-white sm:p-7">
+            <Zap className="absolute -right-4 -bottom-8 hidden size-44 rotate-12 text-white/10 sm:block" strokeWidth={1.5} aria-hidden />
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/30">
               <Zap className="h-6 w-6" aria-hidden />
             </span>
-            <div>
-              <h2 className="text-xl font-extrabold">Build a quiz</h2>
-              <p className="text-sm text-muted">Pick a subject, length and level.</p>
+            <div className="relative">
+              <h2 className="text-xl font-extrabold text-white">Build a quiz</h2>
+              <p className="mt-1 text-sm text-blue-50">Pick a subject, length and level.</p>
             </div>
           </div>
-          <QuizBuilder category={ov.category.code} subjects={subjects} />
+          <div className="p-4 sm:p-6">
+            <QuizBuilder category={ov.category.code} subjects={subjects} />
+          </div>
         </Card>
 
         <div className="min-w-0 space-y-6">
           <Card className="overflow-hidden rounded-2xl">
             <CardHeader
+              className="border-indigo-100 bg-indigo-50"
               title={
                 <span className="flex items-center gap-2">
-                  <BarChart3 className="h-4 w-4 text-indigo-600" aria-hidden /> Your quiz scores
+                  <BarChart3 className="size-9 rounded-xl bg-indigo-600 p-2 text-white" aria-hidden /> Your quiz scores
                 </span>
               }
             />
@@ -76,8 +79,10 @@ export default async function QuizzesPage() {
             )}
           </Card>
 
-          <Card className="rounded-2xl p-5">
-            <h3 className="text-base font-bold">Performance by subject</h3>
+          <Card className="overflow-hidden p-5">
+            <h3 className="-mx-5 -mt-5 mb-4 flex items-center gap-2 border-b border-teal-100 bg-teal-50 px-5 py-4 text-base font-bold">
+              <TrendingUp className="size-9 shrink-0 rounded-xl bg-teal-700 p-2 text-white" aria-hidden /> Performance by subject
+            </h3>
             {stats.strong_subjects.length === 0 && stats.weak_subjects.length === 0 ? (
               <p className="mt-2 text-sm text-muted">Answer at least 5 questions in a subject to see how you are doing.</p>
             ) : (

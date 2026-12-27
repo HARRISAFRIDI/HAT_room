@@ -60,11 +60,11 @@ export default async function AccountPage() {
         <Section id="achievements" icon={<Award className="h-5 w-5" aria-hidden />} hue={HUES.violet} title="Achievements" sub={`${earned} of ${ov.achievements.length} earned`}>
           <ul className="grid gap-2 sm:grid-cols-2">
             {ov.achievements.map((a) => (
-              <li key={a.key} className={cn("flex items-center gap-3 rounded-xl border p-3", a.earned ? "border-amber-200 bg-amber-50" : "border-line")}>
+              <li key={a.key} className={cn("flex items-center gap-3 rounded-2xl border p-4", a.earned ? "border-amber-200 bg-linear-to-br from-amber-50 to-white shadow-card" : "border-line bg-paper")}>
                 <span
                   className={cn(
                     "grid h-10 w-10 shrink-0 place-items-center rounded-xl",
-                    a.earned ? "bg-amber-500 text-white" : "bg-sage-100 text-sage-500",
+                    a.earned ? "bg-amber-600 text-white shadow-sm ring-4 ring-amber-100" : "bg-sage-100 text-sage-500",
                   )}
                 >
                   {a.earned ? <Award className="h-5 w-5" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
@@ -113,12 +113,11 @@ function Section({
 }) {
   return (
     <Card id={id} className="relative scroll-mt-20 overflow-hidden rounded-2xl">
-      <span className={cn("absolute inset-x-0 top-0 h-1", hue.line)} aria-hidden />
-      <div className="flex items-center gap-3 border-b border-line px-5 py-4">
-        <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl", hue.tile)}>{icon}</span>
+      <div className={cn("flex items-center gap-3 border-b px-4 py-4 sm:px-5", hue.soft, hue.softBorder)}>
+        <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl text-white shadow-sm", hue.grad)}>{icon}</span>
         <div className="min-w-0">
           <h2 className="text-base font-bold">{title}</h2>
-          {sub && <p className="truncate text-sm text-muted">{sub}</p>}
+          {sub && <p className="mt-0.5 text-sm text-ink-soft">{sub}</p>}
         </div>
       </div>
       <div className="p-5">{children}</div>

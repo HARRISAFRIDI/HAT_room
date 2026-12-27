@@ -26,36 +26,32 @@ export default async function MorePage() {
   return (
     <>
       <PageHeader eyebrow="Resources" title="More" description="Your history, test information and student resources." />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((it, i) => {
           const hue = hueAt(i);
           const inner = (
             <>
-              <span className={cn("absolute inset-x-0 top-0 h-1", hue.line)} aria-hidden />
-              <span className="flex items-start gap-3">
-                <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-2xl", it.soon ? "bg-sage-100 text-sage-500" : hue.tile)}>
-                  <it.icon className="h-5 w-5" aria-hidden />
+              <span className={cn("flex items-center gap-3 px-4 py-4 sm:p-5", it.soon ? "bg-sage-100 text-ink-soft" : hue.soft)}>
+                <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", it.soon ? "bg-surface" : cn(hue.grad, "text-white shadow-sm"))}>
+                  <it.icon className="size-5" aria-hidden />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2 font-bold text-forest-950">
-                    {it.label}
-                    {it.soon && (
-                      <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-700">Soon</span>
-                    )}
-                  </span>
-                  <span className="mt-1 block text-sm text-muted">{it.body}</span>
-                </span>
-                {!it.soon && <ArrowRight className={cn("h-5 w-5 shrink-0", hue.text)} aria-hidden />}
+                <span className="flex-1 text-base font-extrabold tracking-tight text-forest-950">{it.label}</span>
+                {it.soon ? (
+                  <span className="rounded-full bg-surface px-2 py-1 text-xs font-semibold">Soon</span>
+                ) : (
+                  <ArrowRight className={cn("size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1", hue.text)} aria-hidden />
+                )}
               </span>
+              <span className="block px-4 py-4 text-sm leading-relaxed text-ink-soft sm:px-5">{it.body}</span>
             </>
           );
-          const cls = "relative block overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-card";
+          const cls = "group block overflow-hidden rounded-2xl border border-line bg-surface";
           return it.href ? (
-            <Link key={it.label} href={it.href} className={cn(cls, "transition-[transform,border-color] duration-200 hover:-translate-y-0.5", hue.hover)}>
+            <Link key={it.label} href={it.href} className={cn(cls, "shadow-card transition-shadow", hue.hover)}>
               {inner}
             </Link>
           ) : (
-            <div key={it.label} className={cn(cls, "opacity-80")} aria-disabled>
+            <div key={it.label} className={cn(cls, "border-dashed")} aria-disabled>
               {inner}
             </div>
           );

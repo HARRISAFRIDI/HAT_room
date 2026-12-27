@@ -76,16 +76,16 @@ export default async function MistakesPage({
               href={href(t.key, subject)}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-2xl border p-3.5 transition-colors",
-                active ? "border-blue-300 bg-blue-50 shadow-card" : "border-line bg-surface hover:border-blue-200",
+                "flex flex-wrap items-center gap-2 rounded-2xl border p-3 shadow-card transition-colors sm:gap-3 sm:p-4",
+                active ? "hero-surface border-forest-800 text-white" : "border-line bg-surface text-forest-950 hover:border-forest-600",
               )}
             >
-              <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl", t.tone)}>
+              <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", active ? "bg-white/15 ring-1 ring-white/30" : t.tone)}>
                 <t.icon className="h-5 w-5" aria-hidden />
               </span>
               <span>
-                <span className="tabular block text-xl font-extrabold text-forest-950">{n}</span>
-                <span className="block text-xs font-semibold text-muted">{t.label}</span>
+                <span className="tabular block text-2xl font-extrabold">{n}</span>
+                <span className={cn("block text-xs font-semibold", active ? "text-blue-50" : "text-ink-soft")}>{t.label}</span>
               </span>
             </Link>
           );
@@ -145,10 +145,10 @@ function FilterChip({ href, active, label }: { href: string; active: boolean; la
 
 function MistakeCard({ item, n }: { item: MistakeItem; n: number }) {
   return (
-    <Card className="overflow-hidden rounded-2xl">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line bg-paper px-5 py-2.5 text-xs">
-        <span className="tabular font-bold text-ink-soft">Q{n}</span>
-        <span className="font-semibold text-forest-950">{item.subject}</span>
+    <Card className="overflow-hidden [overflow-wrap:anywhere]">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line bg-linear-to-r from-forest-50 to-surface px-4 py-3 text-xs sm:px-5">
+        <span className="tabular rounded-lg bg-forest-900 px-2 py-1.5 font-bold text-white">Q{n}</span>
+        <span className="text-sm font-bold text-forest-950">{item.subject}</span>
         <span className={cn("rounded-full px-2 py-0.5 font-bold capitalize", KIND_BADGE[item.kind])}>{item.kind}</span>
         {item.flagged && item.kind !== "flagged" && (
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 font-bold text-amber-700">
@@ -165,7 +165,7 @@ function MistakeCard({ item, n }: { item: MistakeItem; n: number }) {
           <img src={item.image_url} alt="" loading="lazy" className="mt-3 max-h-64 rounded-lg border border-line" />
         )}
         <details className="group mt-4">
-          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-sm font-semibold text-blue-700 hover:bg-blue-50 [&::-webkit-details-marker]:hidden">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-bold text-forest-800 hover:bg-forest-100 after:mb-1 after:size-2 after:rotate-45 after:border-r-2 after:border-b-2 group-open:after:mt-1 group-open:after:mb-0 group-open:after:rotate-225 [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Show answer</span>
             <span className="hidden group-open:inline">Hide answer</span>
           </summary>
