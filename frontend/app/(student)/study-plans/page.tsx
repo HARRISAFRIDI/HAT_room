@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AlertTriangle, CalendarCheck, CheckCircle2, Clock3, Flag, Repeat } from "lucide-react";
+import { AlertTriangle, CalendarCheck, CheckCircle2, ChevronDown, Clock3, Flag, Repeat } from "lucide-react";
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card } from "@/components/ui/card";
 import { Ring } from "@/components/ui/ring";
-import { DeletePlanButton, PlanChooser, TASK_LOOK, TaskRow } from "@/features/plans/plan-client";
+import { DeletePlanButton, PlanChooser, TaskRow } from "@/features/plans/plan-client";
+import { TASK_LOOK } from "@/features/plans/task-look";
 import { ServerApiError, requireUser, serverApi } from "@/lib/api/server";
 import type { StudyPlan } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
@@ -34,7 +35,7 @@ export default async function StudyPlansPage() {
         <PageHeader
           eyebrow={`${me.target_exam} · ${me.preferred_category_name ?? me.preferred_category}`}
           title="Study Plans"
-          description="Get a day-by-day plan for your test: what to practise, when to take mocks and when to revise."
+          description="Pick a pace and a daily study time. We’ll schedule your practice, mock tests and revision."
         />
         <PlanChooser />
       </>
@@ -43,7 +44,9 @@ export default async function StudyPlansPage() {
 
   const today = plan.schedule.find((d) => d.day === plan.today);
   const weeks: StudyPlan["schedule"][] = [];
+  const counts = new Map<keyof typeof TASK_LOOK, number>();
   plan.schedule.forEach((d, i) => {
+    for (const task of d.tasks) counts.set(task.kind, (counts.get(task.kind) ?? 0) + 1);
     if (i % 7 === 0) weeks.push([]);
     weeks[weeks.length - 1].push(d);
   });
@@ -106,11 +109,18 @@ export default async function StudyPlansPage() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-6">
           {today && !plan.finished && (
-            <Card className="rounded-2xl p-5">
-              <h2 className="flex items-center gap-2 text-lg font-bold">
-                <CalendarCheck className="h-5 w-5 text-blue-600" aria-hidden /> Today · {fmt(today.date)}
-              </h2>
-              <div className="mt-4 space-y-2">
+            <Card className="overflow-hidden">
+              <div className="flex items-center gap-3 border-b border-forest-100 bg-forest-50 p-4 sm:px-5">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-forest-900 text-white">
+                  <CalendarCheck className="size-6" aria-hidden />
+                </span>
+                <div className="flex-1">
+                  <h2 className="text-lg font-bold">Today’s tasks</h2>
+                  <p className="text-xs font-medium text-ink-soft">{fmt(today.date)}</p>
+                </div>
+                <span className="text-sm font-bold text-forest-900">{today.tasks.filter((t) => t.done).length}/{today.tasks.length} done</span>
+              </div>
+              <div className="space-y-2 p-3 sm:p-5">
                 {today.tasks.map((t) => (
                   <TaskRow key={t.id} task={t} />
                 ))}
@@ -124,24 +134,25 @@ export default async function StudyPlansPage() {
               const open = week.some((d) => d.day === plan.today);
               const doneDays = week.filter((d) => d.done).length;
               return (
-                <details key={wi} open={open} className="group rounded-2xl border border-line bg-surface shadow-card">
+                <details key={wi} open={open} className="group rounded-2xl border border-line bg-surface shadow-card open:border-forest-100">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
-                    <span className="font-bold text-forest-950">
+                    <span className="flex-1 font-bold text-forest-950">
                       Week {wi + 1}
-                      <span className="ml-2 text-sm font-normal text-muted">
+                      <span className="mt-1 block text-xs font-medium text-muted">
                         {fmt(week[0].date)} – {fmt(week[week.length - 1].date)}
                       </span>
                     </span>
-                    <span className="tabular rounded-full bg-sage-100 px-2.5 py-0.5 text-xs font-bold text-ink-soft">
+                    <span className="tabular rounded-full bg-forest-50 px-2.5 py-1 text-xs font-bold text-forest-900">
                       {doneDays}/{week.length} days
                     </span>
+                    <ChevronDown className="size-4 text-muted group-open:rotate-180" aria-hidden />
                   </summary>
-                  <ol className="space-y-4 border-t border-line px-5 py-4">
+                  <ol className="space-y-4 border-t border-line px-3 py-4 sm:px-5">
                     {week.map((d) => {
                       const past = d.day < plan.today;
                       return (
                         <li key={d.day}>
-                          <p className={cn("mb-2 flex items-center gap-2 text-sm font-bold", d.day === plan.today ? "text-blue-700" : "text-ink-soft")}>
+                          <p className={cn("mb-2 flex flex-wrap items-center gap-2 text-sm font-bold", d.day === plan.today ? "text-blue-700" : "text-ink-soft")}>
                             Day {d.day} · {fmt(d.date)}
                             {d.day === plan.today && <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] uppercase text-white">Today</span>}
                             {d.done && <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-label="Done" />}
@@ -167,7 +178,7 @@ export default async function StudyPlansPage() {
             <h3 className="text-base font-bold">What&apos;s in your plan</h3>
             <ul className="mt-4 space-y-2.5">
               {(Object.keys(TASK_LOOK) as (keyof typeof TASK_LOOK)[]).map((k) => {
-                const n = plan.schedule.reduce((a, d) => a + d.tasks.filter((t) => t.kind === k).length, 0);
+                const n = counts.get(k);
                 if (!n) return null;
                 const look = TASK_LOOK[k];
                 const label = {
@@ -185,21 +196,22 @@ export default async function StudyPlansPage() {
                       <look.icon className="h-4 w-4" aria-hidden />
                     </span>
                     <span className="flex-1 font-semibold text-ink-soft">{label}</span>
-                    <span className="tabular font-bold text-forest-950">{n}</span>
+                    <span className={cn("tabular min-w-8 rounded-lg px-2 py-1 text-center font-bold", look.hue.soft, look.hue.text)}>{n}</span>
                   </li>
                 );
               })}
             </ul>
           </Card>
-          <Card className="rounded-2xl p-5">
-            <h3 className="flex items-center gap-2 text-base font-bold">
+          <details className="group rounded-2xl border border-line bg-surface p-4 shadow-card" open={!plan.matches_track}>
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-bold [&::-webkit-details-marker]:hidden">
               <Repeat className="h-4 w-4 text-indigo-600" aria-hidden /> Start a different plan
-            </h3>
+              <ChevronDown className="ml-auto size-4 shrink-0 text-muted group-open:rotate-180" aria-hidden />
+            </summary>
             <p className="mt-1 text-sm text-muted">Replaces this plan. Sessions you already finished stay in your history.</p>
             <div className="mt-4">
               <PlanChooser hasPlan />
             </div>
-          </Card>
+          </details>
         </div>
       </div>
     </>

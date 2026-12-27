@@ -2,37 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import {
-  BookOpen,
-  Brain,
-  CalendarDays,
-  Check,
-  Layers,
-  NotebookPen,
-  PenLine,
-  Play,
-  Rocket,
-  Timer,
-  Zap,
-} from "lucide-react";
+import { CalendarDays, Check, Clock3, Play, Rocket, Timer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/card";
 import { Input } from "@/components/ui/form";
 import { api, errorMessage } from "@/lib/api/client";
-import type { PlanTask, PlanTaskKind } from "@/lib/api/types";
-import { HUES, type Hue } from "@/lib/palette";
+import type { PlanTask } from "@/lib/api/types";
+import { HUES } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 
-export const TASK_LOOK: Record<PlanTaskKind, { icon: typeof Zap; hue: Hue }> = {
-  practice_subject: { icon: BookOpen, hue: HUES.emerald },
-  practice_section: { icon: Layers, hue: HUES.violet },
-  quiz: { icon: Zap, hue: HUES.sky },
-  mock: { icon: Timer, hue: HUES.blue },
-  mistakes: { icon: NotebookPen, hue: HUES.rose },
-  memorize: { icon: Brain, hue: HUES.violet },
-  essay: { icon: PenLine, hue: HUES.orange },
-};
+import { TASK_LOOK } from "./task-look";
 
 /** One task: start/resume its session, or tick it done. */
 export function TaskRow({ task, compact = false }: { task: PlanTask; compact?: boolean }) {
@@ -73,7 +53,7 @@ export function TaskRow({ task, compact = false }: { task: PlanTask; compact?: b
         onClick={toggle}
         disabled={busy !== null}
         aria-pressed={task.done}
-        aria-label={task.done ? "Mark as not done" : "Mark as done"}
+        aria-label={`Mark ${task.title} as ${task.done ? "not done" : "done"}`}
         className={cn(
           "grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 transition-colors",
           task.done ? "border-emerald-500 bg-emerald-500 text-white" : "border-line-strong hover:border-emerald-400",
@@ -87,7 +67,7 @@ export function TaskRow({ task, compact = false }: { task: PlanTask; compact?: b
         </span>
       )}
       <div className="min-w-0 flex-1">
-        <p className={cn("text-sm font-semibold", task.done ? "text-muted line-through" : "text-forest-950")}>{task.title}</p>
+        <p className={cn("text-sm font-semibold [overflow-wrap:anywhere]", task.done ? "text-muted line-through" : "text-forest-950")}>{task.title}</p>
         <p className="text-xs text-muted">
           About {task.minutes} min{task.in_progress ? " · in progress" : ""}
         </p>
@@ -130,63 +110,70 @@ export function PlanChooser({ hasPlan = false }: { hasPlan?: boolean }) {
   }
 
   const options = [
-    { k: "30" as const, title: "30-day plan", body: "Steady preparation: every subject, a weekly mock and revision days.", icon: CalendarDays, hue: HUES.blue },
-    { k: "14" as const, title: "14-day plan", body: "A fast track: more practice per day and two full mocks.", icon: Rocket, hue: HUES.orange },
-    { k: "custom" as const, title: "Custom plan", body: "Pick your exam date and the plan fits the days you have.", icon: Timer, hue: HUES.violet },
-  ];
+    { k: "30", title: "30-day plan", pace: "Steady pace", body: "Cover every subject with weekly mocks and time for revision.", icon: CalendarDays, hue: HUES.blue },
+    { k: "14", title: "14-day plan", pace: "Fast track", body: "Focus on daily practice and two full mocks before your test.", icon: Rocket, hue: HUES.orange },
+    { k: "custom", title: "Custom plan", pace: "Flexible", body: "Set your exam date or start with a 21-day schedule.", icon: Timer, hue: HUES.violet },
+  ] as const;
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-3" role="radiogroup" aria-label="Plan length">
-        {options.map((o) => (
-          <button
-            key={o.k}
-            type="button"
-            role="radio"
-            aria-checked={kind === o.k}
-            onClick={() => setKind(o.k)}
-            className={cn(
-              "relative overflow-hidden rounded-2xl border-2 p-5 text-left transition-[border-color,transform] duration-200 hover:-translate-y-0.5",
-              kind === o.k ? cn("border-blue-500", o.hue.soft) : "border-line bg-surface hover:border-blue-200",
-            )}
-          >
-            <span className={cn("grid h-11 w-11 place-items-center rounded-2xl", o.hue.tile)}>
-              <o.icon className="h-5 w-5" aria-hidden />
-            </span>
-            <span className="mt-3 block text-lg font-extrabold text-forest-950">{o.title}</span>
-            <span className="mt-1 block text-sm text-ink-soft">{o.body}</span>
-            {kind === o.k && (
-              <span className="absolute right-4 top-4 grid h-6 w-6 place-items-center rounded-full bg-blue-600 text-white">
-                <Check className="h-3.5 w-3.5" aria-hidden />
+    <div className="@container space-y-5">
+      <fieldset className="min-w-0">
+        <legend className="mb-3 text-lg font-bold text-forest-950">Choose your pace</legend>
+        <div className="grid gap-3 @2xl:grid-cols-3 @2xl:gap-4">
+          {options.map((o) => (
+            <label
+              key={o.k}
+              className={cn(
+                "relative flex cursor-pointer overflow-hidden rounded-2xl border bg-surface shadow-card transition-shadow has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-forest-900 @2xl:flex-col",
+                kind === o.k ? "border-forest-900 ring-2 ring-forest-900" : cn("border-line", o.hue.hover),
+              )}
+            >
+              <input
+                type="radio"
+                name="plan-kind"
+                className="sr-only"
+                checked={kind === o.k}
+                onChange={() => setKind(o.k)}
+              />
+              <span className={cn("relative flex w-16 shrink-0 items-center justify-center overflow-hidden text-white @2xl:h-28 @2xl:w-full @2xl:justify-start @2xl:px-5", o.hue.grad)}>
+                <o.icon className="absolute -right-3 -bottom-6 hidden size-32 -rotate-12 text-white/15 @2xl:block" strokeWidth={1.5} aria-hidden />
+                <span className="grid size-11 place-items-center rounded-xl bg-white/15 ring-1 ring-white/30 @2xl:size-14">
+                  <o.icon className="size-6 @2xl:size-7" aria-hidden />
+                </span>
               </span>
-            )}
-          </button>
-        ))}
-      </div>
+              <span className="block flex-1 p-4 @2xl:p-5">
+                <span className={cn("block pr-6 text-xs font-bold tracking-wide uppercase", o.hue.text)}>{o.pace}</span>
+                <span className="mt-1 block text-lg font-extrabold tracking-tight text-forest-950 @2xl:text-xl">{o.title}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{o.body}</span>
+              </span>
+              <span aria-hidden className={cn("absolute top-3 right-3 grid size-6 place-items-center rounded-full border-2 @2xl:top-32 @2xl:right-4",
+                kind === o.k ? "border-forest-900 bg-forest-900 text-white" : "border-line-strong")}>
+                {kind === o.k && <Check className="size-4" strokeWidth={3} />}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
-      <div className="grid gap-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-2">
-        <div>
-          <p className="text-sm font-bold text-forest-950">Time per day</p>
-          <div className="mt-2 flex rounded-xl bg-sage-100 p-1" role="radiogroup" aria-label="Minutes per day">
+      <div className="grid items-start gap-5 rounded-2xl border border-line bg-surface p-4 shadow-card @2xl:grid-cols-[1fr_auto] @2xl:p-6">
+        <fieldset className="min-w-0">
+          <legend className="flex items-center gap-2 text-base font-bold text-forest-950">
+            <Clock3 className="size-5 text-forest-900" aria-hidden /> Time per day
+          </legend>
+          <div className="mt-3 flex max-w-md gap-1 rounded-xl bg-sage-100 p-1">
             {MINUTES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                role="radio"
-                aria-checked={minutes === m}
-                onClick={() => setMinutes(m)}
-                className={cn(
-                  "h-9 flex-1 rounded-lg text-sm font-bold transition-colors",
-                  minutes === m ? "bg-forest-900 text-white" : "text-ink-soft hover:bg-white",
-                )}
-              >
+              <label key={m} className={cn(
+                "grid h-10 flex-1 cursor-pointer place-items-center rounded-lg text-sm font-bold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest-900",
+                minutes === m ? "bg-forest-900 text-white shadow-sm" : "text-ink-soft hover:bg-surface",
+              )}>
+                <input type="radio" name="daily-minutes" className="sr-only" checked={minutes === m} onChange={() => setMinutes(m)} />
                 {m < 60 ? `${m} min` : `${m / 60} h`}
-              </button>
+              </label>
             ))}
           </div>
-        </div>
+        </fieldset>
         {kind === "custom" && (
-          <div>
+          <div className="min-w-0 @2xl:col-start-1">
             <label htmlFor="exam_date" className="text-sm font-bold text-forest-950">
               Exam date
             </label>
@@ -194,12 +181,11 @@ export function PlanChooser({ hasPlan = false }: { hasPlan?: boolean }) {
             <p className="mt-1 text-xs text-muted">7 to 120 days from today. Leave empty for a 21-day plan.</p>
           </div>
         )}
+        <Button size="lg" className="@2xl:col-start-2 @2xl:row-start-1 @2xl:self-end" onClick={create} loading={busy}>
+          <Rocket className="h-4 w-4" aria-hidden /> {hasPlan ? "Create new plan" : "Create my plan"}
+        </Button>
       </div>
-
       {error && <Alert>{error}</Alert>}
-      <Button size="lg" onClick={create} loading={busy}>
-        <Rocket className="h-4 w-4" aria-hidden /> {hasPlan ? "Create new plan" : "Create my plan"}
-      </Button>
       <p className="text-xs text-muted">
         The plan follows your category&apos;s official weightage and gives extra days to the subjects where your accuracy is lowest.
       </p>
