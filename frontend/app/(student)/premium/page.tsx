@@ -63,7 +63,7 @@ export default async function PremiumPage() {
               <>
                 <p className="text-sm font-semibold text-white/75">Premium</p>
                 <p className="tabular mt-1 text-4xl font-extrabold">
-                  Rs {s.price}
+                  Rs {pending ? req.amount : s.price}
                 </p>
                 <p className="text-sm text-white/75">for {s.days} days</p>
               </>
@@ -105,7 +105,7 @@ export default async function PremiumPage() {
             {req.status === "pending" && (
               <>
                 <p className="font-bold">Your receipt is being checked</p>
-                <p>Sent on {formatDate(req.created_at)}. Premium opens here as soon as it is approved; you do not need to send it again.</p>
+                <p>Rs {req.amount} submitted on {formatDate(req.created_at)}. Premium opens here as soon as it is approved; you do not need to send it again.</p>
               </>
             )}
             {req.status === "approved" && (
@@ -170,7 +170,7 @@ export default async function PremiumPage() {
         <section aria-labelledby="pay" className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <div>
             <h2 id="pay" className="text-lg font-bold text-forest-950">
-              {s.is_premium ? "Add 30 more days" : "How to pay"}
+              {s.is_premium ? `Add ${s.days} more days` : "How to pay"}
             </h2>
             <ol className="mt-3 space-y-2 text-sm text-slate-700">
               <li className="flex gap-2.5">

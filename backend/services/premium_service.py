@@ -88,13 +88,21 @@ async def info(db: AsyncSession, user: User) -> dict:
     }
 
 
-def premium_required(feature: str, message: str) -> AppError:
+_PRICE = "premium_price_rs"
+
+
+async def price(db: AsyncSession) -> int:
+    value = await db.scalar(select(AppSetting.value).where(AppSetting.key == _PRICE))
+    return value["rs"] if value else get_settings().premium_price_rs
+
+
+async def premium_required(db: AsyncSession, feature: str, message: str) -> AppError:
     s = get_settings()
     return AppError(
         402,
         "premium_required",
         message,
-        {"feature": feature, "price": s.premium_price_rs, "days": s.premium_days},
+        {"feature": feature, "price": await price(db), "days": s.premium_days},
     )
 
 
@@ -119,7 +127,8 @@ async def ensure_practice(db: AsyncSession, user: User, category_id: int) -> Non
         await _used(db, user.id, category_id, PRACTICE_MODES)
         >= get_settings().free_practice_sessions
     ):
-        raise premium_required(
+        raise await premium_required(
+            db,
             "practice",
             "You have used your free practice session for this test. "
             "Get Premium to practise every section and subject.",
@@ -130,7 +139,8 @@ async def ensure_past_paper(db: AsyncSession, user: User, category_id: int) -> N
     if await has_access(db, user):
         return
     if await _used(db, user.id, category_id, ("past_paper",)) >= get_settings().free_past_papers:
-        raise premium_required(
+        raise await premium_required(
+            db,
             "past_paper",
             "You have used your free past paper for this test. "
             "Get Premium to solve all past papers.",
@@ -185,7 +195,7 @@ async def status(db: AsyncSession, user: User) -> dict:
     ).scalar_one_or_none()
     return {
         **await info(db, user),
-        "price": s.premium_price_rs,
+        "price": await price(db),
         "days": s.premium_days,
         "payment": {
             "method": s.payment_method,
@@ -218,6 +228,7 @@ async def submit(
     transaction_ref: str | None,
     sender_number: str | None,
     note: str | None,
+    expected_price: int | None = None,
 ) -> dict:
     s = get_settings()
     if not await enabled(db):
@@ -232,9 +243,16 @@ async def submit(
     kind = _image_type(receipt)
     if kind is None:
         raise bad_request("Upload the receipt as a JPG, PNG or WebP image.", "receipt_type")
+    amount = await price(db)
+    if expected_price is not None and expected_price != amount:
+        raise conflict(
+            f"Premium now costs Rs {amount}. Refresh before paying. "
+            "If you already paid, contact support with your receipt before sending more money.",
+            "price_changed",
+        )
     req = PaymentRequest(
         user_id=user.id,
-        amount=s.premium_price_rs,
+        amount=amount,
         transaction_ref=_clean(transaction_ref, 64),
         sender_number=_clean(sender_number, 30),
         note=_clean(note, 300),
@@ -321,6 +339,7 @@ async def admin_list(db: AsyncSession, status_filter: str | None) -> dict:
     )
     return {
         "enabled": await enabled(db),
+        "price": await price(db),
         "items": items,
         "counts": {k: counts.get(k, 0) for k in ("pending", "approved", "rejected")},
         "premium_users": [dict(a) for a in active],
@@ -406,6 +425,28 @@ async def admin_set_premium(
     audit(db, admin, "premium.grant" if days else "premium.revoke", "user", user_id, {"days": days})
     await db.commit()
     return {"user_id": user_id, "premium_until": until}
+
+
+async def admin_change_price(db: AsyncSession, admin: User, expected: int, delta: int) -> dict:
+    _require_super(admin)
+    # Create the row on first use so concurrent changes can lock the same setting.
+    await db.execute(
+        pg_insert(AppSetting)
+        .values(key=_PRICE, value={"rs": get_settings().premium_price_rs})
+        .on_conflict_do_nothing(index_elements=[AppSetting.key])
+    )
+    setting = await db.get(AppSetting, _PRICE, with_for_update=True)
+    current = setting.value["rs"]
+    if current != expected:
+        raise conflict("The price changed. Refresh this page and try again.", "price_changed")
+    new_price = current + delta
+    if delta not in (-100, 100) or not 100 <= new_price <= 2_147_483_647:
+        raise bad_request("Choose a valid Rs 100 step. The minimum is Rs 100.", "invalid_price")
+    setting.value = {"rs": new_price}
+    setting.updated_by = admin.id
+    audit(db, admin, "premium.price", "app_setting", None, {"old": current, "new": new_price})
+    await db.commit()
+    return {"price": new_price}
 
 
 async def admin_set_enabled(db: AsyncSession, admin: User, on: bool) -> dict:

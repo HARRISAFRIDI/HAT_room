@@ -78,6 +78,7 @@ export function PaymentForm({ price }: { price: number }) {
     try {
       const blob = await shrink(file);
       const fd = new FormData();
+      fd.append("expected_price", String(price));
       fd.append("receipt", blob, blob === file ? file.name : "receipt.jpg");
       if (tid.trim()) fd.append("transaction_ref", tid.trim());
       if (sender.trim()) fd.append("sender_number", sender.trim());

@@ -348,7 +348,9 @@ async def lesson(db: AsyncSession, user: User, lid: int) -> dict:
 
 async def set_done(db: AsyncSession, user: User, lid: int, done: bool) -> None:
     if (await lesson(db, user, lid))["locked"]:  # visibility + premium check
-        raise premium_service.premium_required("lesson", "This lesson is part of Premium.")
+        raise await premium_service.premium_required(
+            db, "lesson", "This lesson is part of Premium."
+        )
     if done:
         await db.execute(
             pg_insert(LessonProgress)

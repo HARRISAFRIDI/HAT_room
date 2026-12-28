@@ -46,6 +46,34 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
 
       <PremiumSwitch enabled={data.enabled} canChange={canReview} paid={data.premium_users.length} />
 
+      <section className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+        <div>
+          <h2 className="font-bold text-forest-950">Premium price &middot; Rs {data.price}</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Applies to new purchases and renewals. Active plans and submitted receipts stay unchanged.
+          </p>
+        </div>
+        {canReview && (
+          <div className="flex gap-2">
+            {[-100, 100].map((delta) => {
+              const next = data.price + delta;
+              if (next < 100) return null;
+              return (
+                <ActionButton
+                  key={next}
+                  path="/admin/payments/price"
+                  method="PATCH"
+                  body={{ expected_price: data.price, delta }}
+                  confirmText={`Change the Premium price from Rs ${data.price} to Rs ${next}?`}
+                >
+                  {delta < 0 ? "Decrease" : "Increase"} Rs 100
+                </ActionButton>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
       <nav className="mb-5 flex flex-wrap gap-2" aria-label="Payment status">
         {TABS.map((t) => {
           const n = t.key === "all" ? null : data.counts[t.key];

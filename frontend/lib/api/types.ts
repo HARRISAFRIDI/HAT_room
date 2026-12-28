@@ -522,6 +522,7 @@ export interface AdminPayment extends PaymentRequestOut {
 }
 
 export interface AdminPayments {
+  price: number;
   /** Premium switched on for the site. */
   enabled: boolean;
   items: AdminPayment[];

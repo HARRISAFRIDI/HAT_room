@@ -3,9 +3,6 @@ import { Crown, Lock } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-export const PREMIUM_PRICE = 200;
-export const PREMIUM_DAYS = 30;
-
 /** Shown when the free plan's limit is reached: what happened and how to unlock. */
 export function PremiumPrompt({ message, className }: { message: string; className?: string }) {
   return (
@@ -18,7 +15,7 @@ export function PremiumPrompt({ message, className }: { message: string; classNa
         href="/premium"
         className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-3 py-1.5 text-sm font-bold text-forest-950 hover:bg-amber-500"
       >
-        <Crown className="h-4 w-4" aria-hidden /> Get Premium: Rs {PREMIUM_PRICE} for {PREMIUM_DAYS} days
+        <Crown className="h-4 w-4" aria-hidden /> Get Premium
       </Link>
     </div>
   );
@@ -60,7 +57,7 @@ export function FreePlanNote({
         href="/premium"
         className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-bold text-forest-950 hover:bg-amber-500"
       >
-        Rs {PREMIUM_PRICE} for {PREMIUM_DAYS} days
+        View Premium price
       </Link>
     </div>
   );

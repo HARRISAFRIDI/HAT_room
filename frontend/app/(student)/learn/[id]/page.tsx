@@ -53,7 +53,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                   href="/premium"
                   className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-bold text-forest-950 hover:bg-amber-500"
                 >
-                  <Crown className="h-4 w-4" aria-hidden /> Get Premium: Rs 200 for 30 days
+                  <Crown className="h-4 w-4" aria-hidden /> Get Premium
                 </Link>
               </div>
               {topics.length > 0 && (

@@ -212,3 +212,35 @@ async def test_super_admin_switches_premium_off_for_everyone(
         assert (await other_student.get("/me")).json()["premium_until"] == paid_until
     finally:
         premium_service.forget_switch()
+
+
+async def test_price_steps_preserve_receipts_and_access(admin, free_student, monkeypatch):
+    path = "/admin/payments/price"
+    change = {"expected_price": 200, "delta": 100}
+    assert (await free_student.patch(path, json=change)).status_code == 403
+    assert (await admin.patch(path, json=change)).status_code == 403
+    monkeypatch.setattr(get_settings(), "super_admin_emails", "admin@test.pk")
+    assert (await admin.patch(path, json={**change, "delta": 50})).status_code == 422
+    assert (await admin.patch(path, json=change)).json()["price"] == 300
+    assert (await admin.patch(path, json=change)).status_code == 409
+    assert (await admin.get("/admin/payments")).json()["price"] == 300
+    files = {"receipt": ("r.png", PNG, "image/png")}
+    stale = await free_student.post("/premium/requests", files=files, data={"expected_price": 200})
+    assert stale.status_code == 409
+    req = await free_student.post("/premium/requests", files=files, data={"expected_price": 300})
+    assert req.json()["amount"] == 300
+    down = {"expected_price": 300, "delta": -100}
+    assert (await admin.patch(path, json=down)).json()["price"] == 200
+    status = (await free_student.get("/premium")).json()
+    assert status["price"] == 200 and status["request"]["amount"] == 300
+    review = await admin.post(f"/admin/payments/{req.json()['id']}/review", json={"approve": True})
+    until = review.json()["premium_until"]
+    assert until
+    down["expected_price"] = 200
+    assert (await admin.patch(path, json=down)).json()["price"] == 100
+    down["expected_price"] = 100
+    assert (await admin.patch(path, json=down)).status_code == 400
+    status = (await free_student.get("/premium")).json()
+    assert status["is_premium"] and status["premium_until"] == until
+    assert status["price"] == 100 and status["request"]["amount"] == 300
+    assert (await admin.patch(path, json={**change, "expected_price": 100})).json()["price"] == 200

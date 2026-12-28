@@ -28,6 +28,7 @@ async def submit_payment(
     user: CurrentUser,
     db: DB,
     receipt: UploadFile = File(...),
+    expected_price: int | None = Form(None, ge=1),
     transaction_ref: str | None = Form(None, max_length=64),
     sender_number: str | None = Form(None, max_length=30),
     note: str | None = Form(None, max_length=300),
@@ -36,7 +37,9 @@ async def submit_payment(
     data = await receipt.read(limit + 1)
     if len(data) > limit:
         raise bad_request("The screenshot is too large.", "receipt_too_big")
-    return await premium_service.submit(db, user, data, transaction_ref, sender_number, note)
+    return await premium_service.submit(
+        db, user, data, transaction_ref, sender_number, note, expected_price
+    )
 
 
 # ------------------------------------------------------------------ admin
@@ -56,6 +59,16 @@ async def payments(
 @admin.get("/payments/pending-count")
 async def payments_pending(_: AdminUser, db: DB) -> dict:
     return {"pending": await premium_service.pending_count(db)}
+
+
+class PriceChange(BaseModel):
+    expected_price: int = Field(ge=1, strict=True)
+    delta: Literal[-100, 100]
+
+
+@admin.patch("/payments/price")
+async def change_price(data: PriceChange, user: AdminUser, db: DB) -> dict:
+    return await premium_service.admin_change_price(db, user, data.expected_price, data.delta)
 
 
 class SwitchIn(BaseModel):
