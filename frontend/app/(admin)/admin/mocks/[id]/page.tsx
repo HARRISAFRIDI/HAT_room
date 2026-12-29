@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Breadcrumbs, PageHeader } from "@/components/shared/page-header";
 import { Badge, Card } from "@/components/ui/card";
 import { ActionButton } from "@/features/admin/action-button";
+import { PaperQuestions, type PaperQuestion } from "@/features/admin/paper-questions";
 import { pageApi } from "@/lib/api/server";
-import { OPTIONS, type Option } from "@/lib/api/types";
+import { OPTIONS } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
 interface MockDetail {
@@ -18,16 +19,7 @@ interface MockDetail {
   status: string;
   duration_min: number;
   question_count: number;
-  questions: {
-    position: number;
-    question_id: number;
-    section: string;
-    subject: string;
-    stem: string;
-    options: Record<Option, string>;
-    correct: Option;
-    status: string;
-  }[];
+  questions: PaperQuestion[];
 }
 
 export default async function MockDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -58,33 +50,35 @@ export default async function MockDetailPage({ params }: { params: Promise<{ id:
               </ActionButton>
             )}
             <ActionButton path={`/admin/mock-tests/${m.id}`} method="DELETE" variant="danger" confirmText={`Delete this ${what}? (It is archived if students already took it.)`} redirectTo={paper ? "/admin/past-papers" : "/admin/mocks"}>
-              Delete
+              {paper ? "Delete entire paper" : "Delete"}
             </ActionButton>
           </div>
         }
       />
-      <ol className="space-y-3">
-        {m.questions.map((q) => (
-          <Card key={q.position} className="p-4">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="tabular rounded bg-forest-900 px-2 py-0.5 text-white">Q{q.position}</span>
-              <span className="text-ink-soft">{q.section} · {q.subject}</span>
-              <Link href={`/admin/questions/${q.question_id}`} className="text-muted hover:text-blue-700 hover:underline">
-                #{q.question_id} · edit
-              </Link>
-              {q.status !== "published" && <Badge tone={paper ? "neutral" : "danger"}>{paper ? "paper only" : q.status}</Badge>}
-            </div>
-            <p className="mt-2 whitespace-pre-wrap text-sm font-semibold">{q.stem}</p>
-            <div className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
-              {OPTIONS.map((o) => (
-                <p key={o} className={cn("rounded px-2 py-1", q.correct === o ? "bg-success-soft font-semibold text-success" : "text-ink-soft")}>
-                  {o}. {q.options[o]}
-                </p>
-              ))}
-            </div>
-          </Card>
-        ))}
-      </ol>
+      {paper ? <PaperQuestions paperId={m.id} questions={m.questions} /> : (
+        <ol className="space-y-3">
+          {m.questions.map((q) => (
+            <Card key={q.position} className="p-4">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span className="tabular rounded bg-forest-900 px-2 py-0.5 text-white">Q{q.position}</span>
+                <span className="text-ink-soft">{q.section} · {q.subject}</span>
+                <Link href={`/admin/questions/${q.question_id}`} className="text-muted hover:text-blue-700 hover:underline">
+                  #{q.question_id} · edit
+                </Link>
+                {q.status !== "published" && <Badge tone="danger">{q.status}</Badge>}
+              </div>
+              <p className="mt-2 whitespace-pre-wrap text-sm font-semibold">{q.stem}</p>
+              <div className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
+                {OPTIONS.map((o) => (
+                  <p key={o} className={cn("rounded px-2 py-1", q.correct === o ? "bg-success-soft font-semibold text-success" : "text-ink-soft")}>
+                    {o}. {q.options[o]}
+                  </p>
+                ))}
+              </div>
+            </Card>
+          ))}
+        </ol>
+      )}
     </>
   );
 }

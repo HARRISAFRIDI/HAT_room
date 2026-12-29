@@ -22,10 +22,7 @@ def _https_image(v: str | None) -> str | None:
     return v
 
 
-class QuestionIn(BaseModel):
-    exam_id: int
-    subject_id: int
-    topic_id: int | None = None
+class QuestionContent(BaseModel):
     stem: str = Field(min_length=1, max_length=10000)
     image_url: str | None = Field(default=None, max_length=500)
     option_a: str = Field(min_length=1, max_length=2000)
@@ -35,10 +32,6 @@ class QuestionIn(BaseModel):
     correct_option: OptionLetter
     explanation: str | None = Field(default=None, max_length=10000)
     solution: str | None = Field(default=None, max_length=20000)
-    difficulty: Difficulty = "medium"
-    marks: int = Field(default=1, ge=1, le=10)
-    status: QuestionStatus = "draft"
-    source: str | None = Field(default=None, max_length=255)
 
     @field_validator("stem", "option_a", "option_b", "option_c", "option_d")
     @classmethod
@@ -52,6 +45,24 @@ class QuestionIn(BaseModel):
     @classmethod
     def _image(cls, v: str | None) -> str | None:
         return _https_image(v)
+
+
+class QuestionIn(QuestionContent):
+    exam_id: int
+    subject_id: int
+    topic_id: int | None = None
+    difficulty: Difficulty = "medium"
+    marks: int = Field(default=1, ge=1, le=10)
+    status: QuestionStatus = "draft"
+    source: str | None = Field(default=None, max_length=255)
+
+
+class PaperQuestionEdit(QuestionContent, extra="forbid"):
+    pass
+
+
+class PaperReplacement(BaseModel, extra="forbid"):
+    replacement_id: int = Field(gt=0)
 
 
 class QuestionPatch(BaseModel):

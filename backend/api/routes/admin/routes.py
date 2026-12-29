@@ -25,6 +25,8 @@ from schemas.admin import (
     MockTestPatch,
     PaperIn,
     PaperPatch,
+    PaperQuestionEdit,
+    PaperReplacement,
     PublishDraftsIn,
     QuestionAdminOut,
     QuestionIn,
@@ -45,6 +47,7 @@ from services import (
     essay_service,
     import_files,
     import_service,
+    paper_question_service,
     question_service,
     storage_service,
     student_insights_service,
@@ -277,6 +280,34 @@ async def create_mock(data: MockTestIn, admin: AdminUser, db: DB) -> dict:
 @router.get("/mock-tests/{mid}")
 async def mock_detail(mid: int, db: DB) -> dict:
     return await admin_service.mock_detail(db, mid)
+
+
+_PAPER_SLOT = "/past-papers/{mid}/questions/{position}/{qid}"
+
+
+@router.get(_PAPER_SLOT + "/replacements")
+async def paper_replacements(
+    mid: int, position: int, qid: int, db: DB,
+    q: str = Query("", max_length=200), page: int = Query(1, ge=1),
+) -> dict:
+    return await paper_question_service.replacements(db, mid, position, qid, q, page)
+
+
+@router.put(_PAPER_SLOT)
+async def change_paper_question(
+    mid: int, position: int, qid: int, data: PaperQuestionEdit | PaperReplacement,
+    admin: AdminUser, db: DB,
+) -> OkResponse:
+    await paper_question_service.change(db, admin, mid, position, qid, data)
+    return OkResponse()
+
+
+@router.delete(_PAPER_SLOT)
+async def remove_paper_question(
+    mid: int, position: int, qid: int, admin: AdminUser, db: DB,
+) -> OkResponse:
+    await paper_question_service.change(db, admin, mid, position, qid, None)
+    return OkResponse()
 
 
 @router.patch("/mock-tests/{mid}", response_model=OkResponse)

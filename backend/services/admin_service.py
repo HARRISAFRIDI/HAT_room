@@ -474,7 +474,7 @@ async def list_mocks(db: AsyncSession, category: str | None, kind: str = "mock")
             "created_at": m.created_at,
             "published_at": m.published_at,
         }
-        for m in (await db.execute(stmt.limit(200))).scalars()
+        for m in (await db.execute(stmt if kind == "past_paper" else stmt.limit(200))).scalars()
     ]
 
 
@@ -519,6 +519,9 @@ async def mock_detail(db: AsyncSession, mock_id: int) -> dict:
                 Question.id,
                 Question.subject_id,
                 Question.stem,
+                Question.image_url,
+                Question.explanation,
+                Question.solution,
                 Question.option_a,
                 Question.option_b,
                 Question.option_c,
@@ -551,6 +554,9 @@ async def mock_detail(db: AsyncSession, mock_id: int) -> dict:
                 "section": t.sections[r.section_id]["name"],
                 "subject": t.subjects[r.subject_id]["name"],
                 "stem": r.stem,
+                "image_url": r.image_url,
+                "explanation": r.explanation,
+                "solution": r.solution,
                 "options": {"A": r.option_a, "B": r.option_b, "C": r.option_c, "D": r.option_d},
                 "correct": r.correct_option,
                 "status": r.status,

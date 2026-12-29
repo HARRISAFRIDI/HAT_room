@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { LinkButton } from "@/components/ui/button";
 import { ActionButton } from "@/features/admin/action-button";
 import { examColor } from "@/features/admin/student-meta";
+import type { Taxonomy } from "@/features/admin/types";
 import { pageApi } from "@/lib/api/server";
 import { cn, formatClock, formatDate, formatDay } from "@/lib/utils";
 
@@ -24,21 +25,52 @@ interface PaperRow {
   created_at: string;
 }
 
-export default async function AdminPastPapers() {
-  const papers = await pageApi<PaperRow[]>("/admin/mock-tests?kind=past_paper", {}, "/admin/past-papers");
+export default async function AdminPastPapers({ searchParams }: {
+  searchParams: Promise<{ exam?: string; category?: string }>;
+}) {
+  const [params, taxonomy, all] = await Promise.all([
+    searchParams,
+    pageApi<Taxonomy>("/admin/taxonomy", {}, "/admin/past-papers"),
+    pageApi<PaperRow[]>("/admin/mock-tests?kind=past_paper", {}, "/admin/past-papers"),
+  ]);
+  const exam = taxonomy.exams.find((e) => e.code === params.exam);
+  const categories = taxonomy.categories.filter((c) => !exam || c.exam_id === exam.id);
+  const category = categories.find((c) => c.code === params.category);
+  const papers = all.filter((p) => (!exam || p.exam === exam.code) && (!category || p.category_code === category.code));
+  const filter = (active: boolean) => cn("rounded-lg border px-3 py-1.5 text-sm font-semibold",
+    active ? "border-forest-900 bg-forest-900 text-white" : "border-line bg-white text-ink-soft hover:bg-sage-100");
   const live = papers.filter((p) => p.status === "published").length;
   return (
     <>
       <PageHeader
         eyebrow="Content"
         title="Past papers"
-        description="Real HAT and USAT papers that students of the same category solve under exam timing. Answers are shown only after they submit."
+        description="Choose a test and category, then open a paper to review its questions and answers."
         action={
           <LinkButton href="/admin/import?purpose=past_paper">
             <Upload className="h-4 w-4" aria-hidden /> Upload past paper
           </LinkButton>
         }
       />
+      <nav aria-label="Filter past papers" className="mb-5 space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <Link href="/admin/past-papers" className={filter(!exam)}>All tests</Link>
+          {taxonomy.exams.map((e) => (
+            <Link key={e.id} href={`?exam=${encodeURIComponent(e.code)}`} className={filter(exam?.id === e.id)}>{e.code}</Link>
+          ))}
+        </div>
+        {exam && (
+          <div className="flex flex-wrap gap-2">
+            <Link href={`?exam=${encodeURIComponent(exam.code)}`} className={filter(!category)}>All categories</Link>
+            {categories.map((c) => (
+              <Link key={c.id} href={{ pathname: "/admin/past-papers", query: { exam: exam.code, category: c.code } }}
+                className={filter(c.id === category?.id)}>
+                {c.name.includes(c.code) ? c.name : `${c.code} · ${c.name}`}
+              </Link>
+            ))}
+          </div>
+        )}
+      </nav>
       <div className="mb-4 flex flex-wrap gap-2 text-sm">
         <span className="rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-700">{live} published</span>
         <span className="rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-700">{papers.length - live} draft</span>
@@ -49,12 +81,12 @@ export default async function AdminPastPapers() {
             <span className="grid h-12 w-12 place-items-center rounded-full bg-amber-50 text-amber-600">
               <ScrollText className="h-6 w-6" aria-hidden />
             </span>
-            <p className="mt-3 font-semibold text-slate-900">No past papers yet</p>
+            <p className="mt-3 font-semibold text-slate-900">No past papers for this selection</p>
             <p className="mt-1 max-w-md text-sm text-slate-500">
               Upload a paper as PDF, Word or TXT. Choose its test and category; subjects are detected from its section headings.
             </p>
             <LinkButton href="/admin/import?purpose=past_paper" size="sm" className="mt-4">
-              Upload the first paper
+              Upload a paper
             </LinkButton>
           </div>
         ) : (
@@ -103,6 +135,7 @@ export default async function AdminPastPapers() {
                     </td>
                     <td className="px-5 py-2.5">
                       <div className="flex justify-end gap-2">
+                        <LinkButton href={`/admin/mocks/${p.id}`} size="sm" variant="secondary">Review questions</LinkButton>
                         {p.status === "published" ? (
                           <ActionButton path={`/admin/mock-tests/${p.id}`} method="PATCH" body={{ status: "draft" }}>
                             Unpublish
