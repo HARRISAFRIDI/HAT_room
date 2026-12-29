@@ -16,6 +16,7 @@ export function StartButton({
   className,
   disabled,
   essays = false,
+  premiumRequired = false,
   confirmText,
   warning,
 }: {
@@ -27,6 +28,7 @@ export function StartButton({
   className?: string;
   disabled?: boolean;
   essays?: boolean;
+  premiumRequired?: boolean;
   confirmText?: string;
   /** Shown on the first click; the student can still start from inside it. */
   warning?: ReactNode;
@@ -38,6 +40,10 @@ export function StartButton({
   const [warned, setWarned] = useState(false);
 
   async function start(force = false) {
+    if (premiumRequired) {
+      setPremium("Please purchase Premium to solve this past paper.");
+      return;
+    }
     if (warning && !warned && !force) {
       setWarned(true);
       return;
@@ -75,7 +81,7 @@ export function StartButton({
         </div>
       )}
       {error && <p className="mt-2 text-sm text-danger">{error}</p>}
-      {premium && <PremiumPrompt message={premium} className="mt-2 text-left" />}
+      {premium && <PremiumPrompt message={premium} href={endpoint.startsWith("/past-papers/") ? "/premium#pay" : "/premium"} className="mt-2 text-left" />}
     </div>
   );
 }

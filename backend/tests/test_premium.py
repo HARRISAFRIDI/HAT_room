@@ -259,8 +259,12 @@ async def test_free_paper_settings(admin, free_student, other_student, monkeypat
         await client.patch("/me", json={"preferred_category": "HAT-I"})
     try:
         assert (await admin.put(path, json=both)).json() == {"HAT": 0, "USAT": 0}
-        assert (await free_student.get("/past-papers")).json()["papers"] == []
-        assert (await free_student.post(start)).status_code == 402
+        listing = (await free_student.get("/past-papers")).json()
+        assert paper in {item["id"] for item in listing["papers"]}
+        assert listing["access"]["left"] == 0
+        blocked = await free_student.post(start)
+        assert blocked.status_code == 402
+        assert blocked.json()["error"]["code"] == "premium_required"
         assert (await other_student.post(start)).status_code == 201
         await admin.put(path, json={"exam": "HAT", "limit": 2})
         assert (await admin.get("/admin/payments")).json()["paper_limits"] == {"HAT": 2, "USAT": 0}

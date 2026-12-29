@@ -4,7 +4,7 @@ import { Crown, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Shown when the free plan's limit is reached: what happened and how to unlock. */
-export function PremiumPrompt({ message, className }: { message: string; className?: string }) {
+export function PremiumPrompt({ message, className, href = "/premium" }: { message: string; className?: string; href?: string }) {
   return (
     <div role="status" className={cn("rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-950", className)}>
       <p className="flex items-start gap-2">
@@ -12,7 +12,7 @@ export function PremiumPrompt({ message, className }: { message: string; classNa
         <span>{message}</span>
       </p>
       <Link
-        href="/premium"
+        href={href}
         className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-3 py-1.5 text-sm font-bold text-forest-950 hover:bg-amber-500"
       >
         <Crown className="h-4 w-4" aria-hidden /> Get Premium

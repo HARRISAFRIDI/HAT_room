@@ -25,15 +25,6 @@ export default async function PastPapersPage() {
     }),
   ]);
   if (!me.preferred_category || !data) redirect("/onboarding");
-  if (data.access?.free === 0 && data.access.left === 0 && !data.papers.length) {
-    return (
-      <section className="hero-surface space-y-4 rounded-2xl p-8 text-white">
-        <h1 className="text-3xl font-extrabold">Past papers for {data.category.name}</h1>
-        <p>Past papers for this test are available with Premium.</p>
-        <LinkButton href="/premium" variant="gold">View Premium</LinkButton>
-      </section>
-    );
-  }
   const best = data.papers.reduce<number | null>((m, p) => (p.best === null ? m : Math.max(m ?? 0, p.best)), null);
   const pct = data.totals.papers ? Math.round((data.totals.solved / data.totals.papers) * 100) : 0;
 
@@ -158,6 +149,7 @@ export default async function PastPapersPage() {
                     <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
                       <StartButton
                         endpoint={`/past-papers/${p.id}/start`}
+                        premiumRequired={!p.in_progress && data.access?.left === 0}
                         body={{}}
                         variant={p.in_progress ? "primary" : "gold"}
                         confirmText={p.in_progress ? undefined : `Start "${p.title}"? The ${p.duration_min}-minute timer starts now.`}

@@ -420,8 +420,6 @@ async def past_papers(db: AsyncSession, user: User) -> dict:
     ).mappings().all()
     usage = await premium_service.usage(db, user, cat["id"])
     access = usage["past_papers"] | {"premium": usage["premium"]}
-    if not access["premium"] and access["free"] == 0:
-        rows = [row for row in rows if row["in_progress"]]
     papers = [
         {**dict(r), "best": int(r["best"]) if r["best"] is not None else None} for r in rows
     ]

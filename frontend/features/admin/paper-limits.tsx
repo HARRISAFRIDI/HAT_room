@@ -23,7 +23,8 @@ export function PaperLimits({ limits, canChange }: { limits: Limits; canChange: 
       <h2 className="font-bold text-forest-950">Free past paper attempts</h2>
       <p className="mt-1 text-sm text-muted">
         Students can choose any paper. Each start counts toward the limit for that category.
-        Set 0 to hide papers, or 1 for one free attempt. Students can finish a paper already started.
+        Set 0 to require Premium for new attempts, or 1 for one free attempt. All papers stay visible.
+        Students can finish a paper already started.
       </p>
       <p className="mt-3 text-sm font-semibold text-forest-950">
         HAT · {limits.HAT || "None"} &nbsp; / &nbsp; USAT · {limits.USAT || "None"}

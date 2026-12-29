@@ -4,7 +4,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models import User
-from services import memorize_service, plan_service, premium_service, progress_service
+from services import memorize_service, plan_service, progress_service
 
 
 async def overview(db: AsyncSession, user: User) -> dict:
@@ -28,11 +28,7 @@ async def overview(db: AsyncSession, user: User) -> dict:
             {"uid": user.id, "cid": user.preferred_category_id},
         )
     ).one()
-    hidden = (
-        not await premium_service.has_access(db, user)
-        and await premium_service.paper_limit(db, user.preferred_category_id) == 0
-    )
-    ov["past_papers"] = {"available": counts.papers, "solved": counts.solved, "hidden": hidden}
+    ov["past_papers"] = {"available": counts.papers, "solved": counts.solved}
     ov["lessons_done"] = counts.lessons_done
 
     extra: list[dict] = []
@@ -56,7 +52,7 @@ async def overview(db: AsyncSession, user: User) -> dict:
                 "action": {"type": "link", "href": "/study-plans"},
             }
         )
-    if not hidden and counts.papers > counts.solved:
+    if counts.papers > counts.solved:
         extra.append(
             {
                 "kind": "past_paper",

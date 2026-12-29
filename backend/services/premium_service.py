@@ -174,7 +174,7 @@ async def ensure_past_paper(db: AsyncSession, user: User, category_id: int) -> N
         return
     limit = await paper_limit(db, category_id)
     if limit == 0:
-        raise await premium_required(db, "past_paper", "Past papers require Premium for this test.")
+        raise await premium_required(db, "past_paper", "Please purchase Premium to solve this past paper.")
     # Serialize concurrent starts so they cannot spend the same free attempt twice.
     await db.scalar(select(User.id).where(User.id == user.id).with_for_update())
     if await _used(db, user.id, category_id, ("past_paper",)) >= limit:

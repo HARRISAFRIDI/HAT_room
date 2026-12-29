@@ -282,7 +282,7 @@ export interface Overview {
   achievements: { key: string; title: string; description: string; earned: boolean }[];
   memorize: { due: number; new: number; reviewed_today: number };
   plan_today: { day: number; days: number; percent: number; behind: number; finished: boolean; tasks: PlanTask[] } | null;
-  past_papers: { available: number; solved: number; hidden: boolean };
+  past_papers: { available: number; solved: number };
   lessons_done: number;
 }
 
