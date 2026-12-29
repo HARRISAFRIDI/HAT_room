@@ -43,7 +43,9 @@ export function FreePlanNote({
         </span>
         <span>
           <b>Free plan:</b>{" "}
-          {left > 0 ? (
+          {free === 0 ? (
+            <>This test has no free {name}.</>
+          ) : left > 0 ? (
             <>
               {left} of {free} free {name} left for this test.
             </>

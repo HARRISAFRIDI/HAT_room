@@ -150,7 +150,7 @@ export default async function PremiumPage() {
             <tbody>
               <Row
                 label="Past papers"
-                free={`${s.usage.past_papers.free} per test`}
+                free={s.usage.past_papers.free ? `${s.usage.past_papers.free} per category` : "None"}
                 premium="All papers, as many times as you like"
               />
               <Row

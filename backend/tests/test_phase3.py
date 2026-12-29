@@ -136,10 +136,12 @@ async def test_import_without_subject_and_past_paper(admin, other_student):
 
     # Students of the category see it only once published; others never.
     await other_student.patch("/me", json={"preferred_category": "HAT-I"})
-    assert (await other_student.get("/past-papers")).json()["papers"] == []
+    before = (await other_student.get("/past-papers")).json()["papers"]
+    assert all(p["id"] != pid for p in before)
     await admin.patch(f"/admin/mock-tests/{pid}", json={"status": "published"})
     pp = (await other_student.get("/past-papers")).json()
-    assert [p["id"] for p in pp["papers"]] == [pid] and pp["papers"][0]["attempts"] == 0
+    assert [p["attempts"] for p in pp["papers"] if p["id"] == pid] == [0]
+    assert len(pp["papers"]) == len(before) + 1
 
     start = await other_student.post(f"/past-papers/{pid}/start")
     assert start.status_code == 201, start.text
@@ -154,7 +156,8 @@ async def test_import_without_subject_and_past_paper(admin, other_student):
     assert chk.status_code == 403
     await other_student.post(f"/attempts/{aid}/submit")
     pp = (await other_student.get("/past-papers")).json()
-    assert pp["papers"][0]["attempts"] == 1 and pp["totals"]["solved"] == 1
+    assert [p["attempts"] for p in pp["papers"] if p["id"] == pid] == [1]
+    assert pp["totals"]["solved"] == 1
 
     # Not visible to another category; mocks list unaffected.
     await other_student.patch("/me", json={"preferred_category": "HAT-II"})

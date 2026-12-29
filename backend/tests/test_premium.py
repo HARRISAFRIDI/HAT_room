@@ -244,3 +244,32 @@ async def test_price_steps_preserve_receipts_and_access(admin, free_student, mon
     assert status["is_premium"] and status["premium_until"] == until
     assert status["price"] == 100 and status["request"]["amount"] == 300
     assert (await admin.patch(path, json={**change, "expected_price": 100})).json()["price"] == 200
+
+
+async def test_free_paper_settings(admin, free_student, other_student, monkeypatch):
+    path = "/admin/payments/past-papers"
+    both = {"exam": "both", "limit": 0}
+    assert (await admin.put(path, json=both)).status_code == 403
+    assert (await free_student.put(path, json=both)).status_code == 403
+    monkeypatch.setattr(get_settings(), "super_admin_emails", "admin@test.pk")
+    assert (await admin.put(path, json={**both, "limit": -1})).status_code == 422
+    paper = await _past_paper(admin, "Plan settings paper")
+    start = f"/past-papers/{paper}/start"
+    for client in (free_student, other_student):
+        await client.patch("/me", json={"preferred_category": "HAT-I"})
+    try:
+        assert (await admin.put(path, json=both)).json() == {"HAT": 0, "USAT": 0}
+        assert (await free_student.get("/past-papers")).json()["papers"] == []
+        assert (await free_student.post(start)).status_code == 402
+        assert (await other_student.post(start)).status_code == 201
+        await admin.put(path, json={"exam": "HAT", "limit": 2})
+        assert (await admin.get("/admin/payments")).json()["paper_limits"] == {"HAT": 2, "USAT": 0}
+        assert (await free_student.post(start)).status_code == 201
+        assert (await free_student.get("/past-papers")).json()["access"]["left"] == 1
+        await free_student.patch("/me", json={"preferred_category": "USAT-E"})
+        assert (await free_student.get("/past-papers")).json()["access"]["free"] == 0
+        await admin.put(path, json=both)
+        await free_student.patch("/me", json={"preferred_category": "HAT-I"})
+        assert (await free_student.post(start)).json()["resumed"]
+    finally:
+        await admin.put(path, json={**both, "limit": 1})

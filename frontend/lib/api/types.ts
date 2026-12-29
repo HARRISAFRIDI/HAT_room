@@ -282,7 +282,7 @@ export interface Overview {
   achievements: { key: string; title: string; description: string; earned: boolean }[];
   memorize: { due: number; new: number; reviewed_today: number };
   plan_today: { day: number; days: number; percent: number; behind: number; finished: boolean; tasks: PlanTask[] } | null;
-  past_papers: { available: number; solved: number };
+  past_papers: { available: number; solved: number; hidden: boolean };
   lessons_done: number;
 }
 
@@ -522,6 +522,7 @@ export interface AdminPayment extends PaymentRequestOut {
 }
 
 export interface AdminPayments {
+  paper_limits: Record<"HAT" | "USAT", number>;
   price: number;
   /** Premium switched on for the site. */
   enabled: boolean;

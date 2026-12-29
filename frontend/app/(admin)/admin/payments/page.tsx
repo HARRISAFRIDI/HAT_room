@@ -5,6 +5,7 @@ import { Crown, ExternalLink, Power, ShieldAlert } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Badge, EmptyState } from "@/components/ui/card";
 import { ActionButton } from "@/features/admin/action-button";
+import { PaperLimits } from "@/features/admin/paper-limits";
 import { PaymentActions } from "@/features/admin/payment-actions";
 import { pageApi, requireAdmin } from "@/lib/api/server";
 import type { AdminPayments } from "@/lib/api/types";
@@ -45,6 +46,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       )}
 
       <PremiumSwitch enabled={data.enabled} canChange={canReview} paid={data.premium_users.length} />
+      <PaperLimits limits={data.paper_limits} canChange={canReview} />
 
       <section className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
         <div>
@@ -230,7 +232,7 @@ function PremiumSwitch({ enabled, canChange, paid }: { enabled: boolean; canChan
           </p>
           <p className="mt-0.5 max-w-2xl text-sm text-slate-600">
             {enabled
-              ? "Free students get 1 past paper and 1 practice session per test, and the first lessons of each subject. Premium opens everything."
+              ? "Free students have limited past papers, practice sessions and lessons. Premium opens everything."
               : "Everything is open to every student for free, and new payments are paused. Turn it back on to bring the free-plan limits back."}{" "}
             Students who already paid keep their Premium days either way{paid ? ` (${paid} now)` : ""}.
           </p>

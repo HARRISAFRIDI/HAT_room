@@ -39,7 +39,7 @@ const SAMPLES: Sample[] = [
 const FAQS: Faq[] = [
   {
     q: "Are the past papers free?",
-    a: "You can start with a free account. The free plan includes one past paper for your test category; the optional Premium plan opens all of them.",
+    a: "You can start with a free account. Free access depends on your test. Check Past Papers for your allowance. Premium opens all papers.",
   },
   {
     q: "Do the past papers have solutions?",

@@ -66,6 +66,16 @@ class PriceChange(BaseModel):
     delta: Literal[-100, 100]
 
 
+class PaperLimit(BaseModel):
+    exam: Literal["HAT", "USAT", "both"]
+    limit: int = Field(ge=0, le=2147483647, strict=True)
+
+
+@admin.put("/payments/past-papers")
+async def change_paper_limit(data: PaperLimit, user: AdminUser, db: DB) -> dict:
+    return await premium_service.admin_set_paper_limit(db, user, data.exam, data.limit)
+
+
 @admin.patch("/payments/price")
 async def change_price(data: PriceChange, user: AdminUser, db: DB) -> dict:
     return await premium_service.admin_change_price(db, user, data.expected_price, data.delta)

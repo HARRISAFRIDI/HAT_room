@@ -135,14 +135,53 @@ async def ensure_practice(db: AsyncSession, user: User, category_id: int) -> Non
         )
 
 
+async def paper_limits(db: AsyncSession) -> dict[str, int]:
+    keys = {exam: f"free_past_papers_{exam}" for exam in ("HAT", "USAT")}
+    rows = await db.execute(
+        select(AppSetting.key, AppSetting.value).where(AppSetting.key.in_(keys.values()))
+    )
+    saved = {key: value["limit"] for key, value in rows}
+    return {exam: saved.get(key, get_settings().free_past_papers) for exam, key in keys.items()}
+
+
+async def paper_limit(db: AsyncSession, category_id: int | None) -> int:
+    taxonomy = await get_taxonomy(db)
+    category = taxonomy.categories.get(category_id) if category_id else None
+    if not category:
+        return get_settings().free_past_papers
+    exam = taxonomy.exams[category["exam_id"]]["code"]
+    return (await paper_limits(db)).get(exam, get_settings().free_past_papers)
+
+
+async def admin_set_paper_limit(db: AsyncSession, admin: User, exam: str, limit: int) -> dict:
+    _require_super(admin)
+    for code in ("HAT", "USAT") if exam == "both" else (exam,):
+        values = {"value": {"limit": limit}, "updated_by": admin.id}
+        await db.execute(
+            pg_insert(AppSetting)
+            .values(key=f"free_past_papers_{code}", **values)
+            .on_conflict_do_update(
+                index_elements=[AppSetting.key], set_={**values, "updated_at": func.now()}
+            )
+        )
+    audit(db, admin, "premium.paper_limit", "app_setting", None, {"exam": exam, "limit": limit})
+    await db.commit()
+    return await paper_limits(db)
+
+
 async def ensure_past_paper(db: AsyncSession, user: User, category_id: int) -> None:
     if await has_access(db, user):
         return
-    if await _used(db, user.id, category_id, ("past_paper",)) >= get_settings().free_past_papers:
+    limit = await paper_limit(db, category_id)
+    if limit == 0:
+        raise await premium_required(db, "past_paper", "Past papers require Premium for this test.")
+    # Serialize concurrent starts so they cannot spend the same free attempt twice.
+    await db.scalar(select(User.id).where(User.id == user.id).with_for_update())
+    if await _used(db, user.id, category_id, ("past_paper",)) >= limit:
         raise await premium_required(
             db,
             "past_paper",
-            "You have used your free past paper for this test. "
+            "You have no free past paper attempts left for this test. "
             "Get Premium to solve all past papers.",
         )
 
@@ -151,16 +190,17 @@ async def usage(db: AsyncSession, user: User, category_id: int | None) -> dict:
     """What the free plan has left in the student's category (for banners)."""
     s = get_settings()
     premium = await has_access(db, user)
+    limit = await paper_limit(db, category_id)
     out = {
         "premium": premium,
         "free_lessons_per_subject": s.free_lessons_per_subject,
-        "past_papers": {"free": s.free_past_papers, "used": 0, "left": None},
+        "past_papers": {"free": limit, "used": 0, "left": None},
         "practice": {"free": s.free_practice_sessions, "used": 0, "left": None},
     }
     if category_id is None:
         return out
     for key, modes, free in (
-        ("past_papers", ("past_paper",), s.free_past_papers),
+        ("past_papers", ("past_paper",), limit),
         ("practice", PRACTICE_MODES, s.free_practice_sessions),
     ):
         used = await _used(db, user.id, category_id, modes)
@@ -339,6 +379,7 @@ async def admin_list(db: AsyncSession, status_filter: str | None) -> dict:
     )
     return {
         "enabled": await enabled(db),
+        "paper_limits": await paper_limits(db),
         "price": await price(db),
         "items": items,
         "counts": {k: counts.get(k, 0) for k in ("pending", "approved", "rejected")},
