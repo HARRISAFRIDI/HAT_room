@@ -1,10 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, memo, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
+import styles from "./tutor.module.css";
 import hatbot from "./hatbot.webp";
 import { usePathname } from "next/navigation";
-import { ArrowDown, Loader2, Send, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, CalendarDays, ChartNoAxesCombined, ListChecks, X } from "lucide-react";
 import { streamChat, type Chat } from "./stream";
 import { api, ApiError, errorMessage } from "@/lib/api/client";
 
@@ -13,15 +14,50 @@ type Target = Question | "general";
 type Status = { general: boolean; question: boolean };
 const OpenQuestion = createContext<((target: Target) => void) | null>(null);
 
-function HatBotIcon({ size }: { size: number }) {
+const HatBotIcon = memo(function HatBotIcon({ size }: { size: number }) {
   return <Image src={hatbot} alt="" width={size} height={size} className="shrink-0 rounded-full" />;
-}
+});
+
+const actions = [
+  { label: "Review my last five mocks", Icon: ChartNoAxesCombined },
+  { label: "Plan my revision", Icon: CalendarDays },
+  { label: "Quiz me on ratios", Icon: ListChecks },
+];
+
+const Reply = memo(function Reply({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-start gap-2">
+      <HatBotIcon size={28} />
+      <div className="min-w-0 rounded-2xl rounded-tl-sm border border-violet-100 bg-white/95 px-4 py-3 shadow-[0_3px_14px_#4225750a]">
+        <p className="mb-1 text-xs font-bold tracking-wide text-violet-700">HatBot</p>
+        <p dir="auto" className="whitespace-pre-wrap">{children}</p>
+      </div>
+    </div>
+  );
+});
+
+const promptStyle = "ml-auto w-fit max-w-[88%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-[#6241bb] px-4 py-2.5 text-white shadow-sm";
+
+// Only the draft changes as tokens arrive. Keep prior replies out of that render path.
+const History = memo(function History({ chat }: { chat: Chat }) {
+  return (
+    <>
+      {chat.explanation && <Reply>{chat.explanation}</Reply>}
+      {chat.turns.map(({ message, answer }, i) => (
+        <div key={i} className="space-y-4">
+          <p dir="auto" className={promptStyle}>{message}</p>
+          <Reply>{answer}</Reply>
+        </div>
+      ))}
+    </>
+  );
+});
 
 export function AskAI(props: Question) {
   const open = useContext(OpenQuestion);
   return open && (
     <button type="button" onClick={() => open(props)}
-      className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-forest-200 bg-forest-50 px-3 py-2 text-xs font-bold text-forest-900 hover:bg-forest-100">
+      className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-bold text-violet-900 hover:bg-violet-100">
       <HatBotIcon size={18} /> Ask HatBot
     </button>
   );
@@ -51,7 +87,7 @@ export function Tutor({ children, practice = false }: { children: ReactNode; pra
       {!practice && status?.general && (
         <button type="button" title="Open HatBot Assistant" aria-label="Open HatBot Assistant" onClick={() => setTarget("general")}
           className="fixed bottom-20 right-4 z-30 grid size-12 place-items-center rounded-full transition-transform motion-safe:hover:scale-105 sm:bottom-6 sm:right-6">
-          <span className="rounded-full shadow-lg ring-2 ring-white"><HatBotIcon size={40} /></span>
+          <span className={styles.beacon}><HatBotIcon size={40} /></span>
         </button>
       )}
       {target && <ChatPanel target={target} close={() => setTarget(null)} />}
@@ -103,7 +139,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
   // Ease toward the bottom even when several chunks arrive in the same frame.
   useEffect(() => {
     const box = messages.current;
-    if (!box || paused) return;
+    if (!box || paused || (general && !pending && !chat?.turns.length)) return;
     let frame = 0;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function step() {
@@ -115,10 +151,11 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
     }
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [draft, chat, paused, busy, error, pending]);
+  }, [draft, chat, paused, busy, error, pending, general]);
 
-  async function send(message: string) {
-    if (!message.trim() || busy || !chat?.remaining) return;
+  async function send(text: string) {
+    const message = text.trim();
+    if (!message || busy || !chat?.remaining) return;
     const request = new AbortController();
     controller.current = request;
     setBusy(true);
@@ -133,7 +170,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
       if (request.signal.aborted) return;
       if (e instanceof ApiError && e.code === "ai_limit") setChat({ ...chat, remaining: 0 });
       if (e instanceof ApiError && e.code === "ai_scope") setChat({ ...chat, remaining: Math.max(0, chat.remaining - 1) });
-      setInput(message);
+      setInput(text);
       setError(errorMessage(e));
     } finally {
       setPending("");
@@ -142,23 +179,23 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
     }
   }
 
-  const suggestions = general ? ["Review my last five mocks", "Plan my revision", "Quiz me on ratios"]
+  const welcome = general && chat && !chat.turns.length && !pending;
+  const suggestions = general ? actions.map(action => action.label)
     : ["Simplify this", "Explain my choice", "Show a similar example"];
-  const promptStyle = "ml-auto w-fit max-w-[88%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-forest-900 px-4 py-2.5 text-white";
-  const answerStyle = "whitespace-pre-wrap rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-4 py-3.5 text-ink-soft shadow-sm";
+  const disabled = busy || !chat?.remaining;
 
   return (
     <dialog ref={dialog} onCancel={close} onClick={e => { if (e.target === e.currentTarget) close(); }}
       aria-labelledby="tutor-title"
-      className="m-auto h-[min(740px,94dvh)] max-h-[96dvh] w-[calc(100%-1rem)] max-w-lg overflow-hidden rounded-3xl bg-paper p-0 text-ink shadow-2xl backdrop:bg-slate-950/35 sm:mr-6 sm:h-[min(760px,90dvh)]">
-      <div className="flex h-full flex-col">
-        <header className="flex items-center gap-3 bg-[#112749] px-5 py-4 text-white">
-          <HatBotIcon size={36} />
+      className="m-auto h-[min(740px,96dvh)] max-h-[96dvh] w-[calc(100%-1rem)] max-w-lg overflow-hidden rounded-[28px] border border-white/80 bg-white p-0 text-[#29233e] shadow-2xl backdrop:bg-[#1c1439]/35 backdrop:backdrop-blur-[2px] sm:mr-6 sm:h-[min(780px,92dvh)]">
+      <div className="flex h-full flex-col bg-linear-to-br from-[#eae2ff] via-[#faf8ff] to-white">
+        <header className="flex shrink-0 items-center gap-3 border-b border-white bg-white/55 px-4 py-3 shadow-[0_2px_18px_#5035850a] backdrop-blur-xl sm:px-5">
+          <HatBotIcon size={40} />
           <div className="flex-1">
-            <h2 id="tutor-title" className="font-bold tracking-tight text-white!">HatBot Assistant</h2>
-            <p className="mt-0.5 text-xs text-blue-100">{general ? "Study help and mock test insights" : "Step-by-step explanations"}</p>
+            <h2 id="tutor-title" className="text-lg font-extrabold tracking-tight text-[#2e214a]!">HatBot Assistant</h2>
+            <p className="text-xs text-[#675982]">{general ? "Your HAT & USAT study partner" : "Step-by-step explanations"}</p>
           </div>
-          <button type="button" onClick={close} aria-label="Close" className="rounded-full p-2 hover:bg-white/15"><X size={20} /></button>
+          <button type="button" onClick={close} aria-label="Close" className="grid size-11 place-items-center rounded-full text-[#594676] hover:bg-violet-100"><X size={20} /></button>
         </header>
         <div className="relative min-h-0 flex-1">
           <div ref={messages} tabIndex={0} aria-label="Conversation"
@@ -169,49 +206,58 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
               else if (box.scrollTop < lastScroll.current - 1) follow(false);
               lastScroll.current = box.scrollTop;
             }}
-            className="h-full space-y-4 overflow-y-auto overscroll-contain bg-gradient-to-b from-[#e7effb] to-[#f4f7fc] px-4 py-5 text-[15px] leading-7 [overflow-anchor:none] [overflow-wrap:anywhere] sm:px-5">
-            {chat && general && !chat.turns.length && !pending && (
-              <div className="px-1 pt-5">
-                <p className="text-xl font-bold tracking-tight">What would you like to study?</p>
-                <p className="mt-1 text-sm leading-6 text-muted">Ask about a topic, practise a skill or review your recent mock tests.</p>
-              </div>
+            className="h-full space-y-5 overflow-y-auto overscroll-contain px-4 py-5 text-[15px] leading-7 [overflow-anchor:none] [overflow-wrap:anywhere] sm:px-5">
+            {welcome && (
+              <section className="flex min-h-full flex-col justify-center">
+                <div className="relative mx-auto mb-4 rounded-full shadow-[0_0_36px_7px_#b99afc70]">
+                  <HatBotIcon size={76} />
+                  <span aria-hidden className="absolute -inset-x-7 inset-y-5 -rotate-12 rounded-[100%] border border-violet-400/50" />
+                </div>
+                <h3 className="text-center text-2xl font-extrabold tracking-tight text-[#312052]!">What shall we study?</h3>
+                <p className="mx-auto mt-1 max-w-xs text-center text-sm leading-6 text-[#685a80]">Type a question or choose an idea below.</p>
+                {!!chat.remaining && <div className="mx-auto mt-5 grid w-full max-w-sm gap-2">
+                  {actions.map(({ label, Icon }) => (
+                    <button key={label} onClick={() => send(label)}
+                      className="flex min-h-14 items-center gap-3 rounded-2xl border border-violet-100 bg-white/85 px-3 text-left text-sm font-semibold text-[#413061] shadow-[0_3px_10px_#58349909] transition hover:border-violet-300 hover:bg-white disabled:opacity-50">
+                      <span className="grid size-9 place-items-center rounded-xl bg-violet-50 text-violet-700"><Icon size={18} /></span>
+                      {label}<ArrowUpRight size={17} className="ml-auto text-violet-500" />
+                    </button>
+                  ))}
+                </div>}
+              </section>
             )}
-            {chat?.explanation && <p dir="auto" className={answerStyle}>{chat.explanation}</p>}
-            {chat?.turns.map(({ message, answer }, i) => (
-              <div key={i} className="space-y-4">
-                <p dir="auto" className={promptStyle}>{message}</p>
-                <p dir="auto" className={answerStyle}>{answer}</p>
-              </div>
-            ))}
+            {chat && <History chat={chat} />}
             {pending && <p className={promptStyle} dir="auto">{pending}</p>}
-            {busy && (draft ? <p dir="auto" className={answerStyle}>{draft}<span aria-hidden className="ml-1 inline-block h-4 w-0.5 bg-forest-900 align-middle motion-safe:animate-pulse" /></p>
-              : <p className="flex items-center gap-2 text-sm text-muted"><Loader2 size={16} className="motion-safe:animate-spin" />{pending ? "Thinking..." : "Opening HatBot..."}</p>)}
-            {error && <p role="alert" className="rounded-xl bg-white p-3 text-sm text-danger">{error}</p>}
-            {!busy && !!chat?.remaining && <div className="flex flex-wrap gap-2">
-              {suggestions.map(s => <button key={s} onClick={() => send(s)} className="rounded-full border border-forest-100 bg-white px-3.5 py-2 text-xs font-semibold text-forest-800 transition hover:bg-forest-50">{s}</button>)}
+            {busy && <Reply>{draft ? <>{draft}<span aria-hidden className="ml-1 inline-block h-4 w-0.5 bg-violet-600 align-middle motion-safe:animate-pulse" /></>
+              : <span role="status" className="text-sm text-violet-800 motion-safe:animate-pulse">{pending ? "Thinking..." : "Opening HatBot..."}</span>}</Reply>}
+            {!welcome && !disabled && <div className="flex flex-wrap gap-2">
+              {suggestions.map(s => <button key={s} onClick={() => send(s)} className="min-h-11 rounded-full border border-violet-200 bg-white/80 px-3.5 text-xs font-semibold text-violet-800 hover:bg-violet-50">{s}</button>)}
             </div>}
           </div>
-          {paused && <button onClick={() => follow(true)} className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white shadow-lg"><ArrowDown size={14} />Latest</button>}
+          {paused && <button onClick={() => follow(true)} className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-violet-900 px-4 py-2 text-xs font-semibold text-white shadow-lg"><ArrowDown size={14} />Latest</button>}
         </div>
-        <footer className="border-t border-line bg-white px-4 py-3 sm:px-5">
-          <div className="mb-2 flex items-center justify-between gap-2 text-xs text-muted" role="status">
+        <footer className="shrink-0 px-3 pb-3 pt-2 sm:px-5 sm:pb-4">
+          {error && <p role="alert" className="mb-2 text-sm text-danger">{error}</p>}
+          <div className="mb-2 flex items-center justify-between gap-2 px-1 text-xs text-[#675982]" role="status">
             <span>{busy ? draft ? "Writing answer..." : "Connecting..." : chat ? chat.remaining + " left today" : "HatBot unavailable"}</span>
             <span>Resets at midnight PKT</span>
           </div>
-          <form className="flex items-end gap-2 rounded-2xl border border-line-strong bg-slate-50 p-1.5 focus-within:border-forest-600 focus-within:ring-2 focus-within:ring-forest-100"
+          <form className="rounded-[24px] border border-violet-200 bg-white p-1.5 shadow-[0_6px_24px_#4e268817] focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-100"
             onSubmit={e => { e.preventDefault(); void send(input); }}>
-            <textarea aria-label="Ask HatBot" rows={1} maxLength={1200} value={input} disabled={busy || !chat?.remaining}
-              onKeyDown={e => {
-                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                  e.preventDefault();
-                  void send(input);
-                }
-              }}
-              onChange={e => setInput(e.target.value)} placeholder={general ? "Ask about exam preparation" : "Ask a follow-up"}
-              className="max-h-28 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-base outline-none [field-sizing:content]" />
-            <button aria-label="Send" disabled={busy || !chat?.remaining || !input.trim()} className="grid size-10 shrink-0 place-items-center rounded-xl bg-forest-900 text-white hover:bg-forest-800 disabled:opacity-40"><Send size={17} /></button>
+            <div className="flex items-end gap-1">
+              <textarea aria-label="Ask HatBot" rows={1} maxLength={1200} value={input} disabled={disabled}
+                onKeyDown={e => {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    void send(input);
+                  }
+                }}
+                onChange={e => setInput(e.target.value)} placeholder={general ? "Ask about your exam" : "Ask a follow-up"}
+                className="max-h-[18dvh] min-w-0 flex-1 resize-none bg-transparent py-2.5 pl-3 text-base leading-6 outline-none placeholder:text-[#80758f] [field-sizing:content]" />
+              <button aria-label="Send" disabled={disabled || !input.trim()} className="grid size-11 shrink-0 place-items-center rounded-full bg-[#6741c0] text-white shadow-sm hover:bg-violet-800 disabled:bg-[#e6ddf9] disabled:text-[#8065b8]"><ArrowUp size={21} /></button>
+            </div>
           </form>
-          <p className="mt-2 text-[11px] leading-4 text-muted">Gemini uses your questions and relevant study data. Admins can review chats. Check answers and keep personal details private.</p>
+          <p className="mt-2 px-1 text-[11px] leading-4 text-[#685d7d]">Gemini receives your questions and relevant study data. Admins can review chats. Check answers and keep personal details private.</p>
         </footer>
       </div>
     </dialog>
