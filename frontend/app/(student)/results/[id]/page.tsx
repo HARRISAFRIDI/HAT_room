@@ -1,3 +1,4 @@
+import { AskAI } from "@/features/ai/tutor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -179,7 +180,7 @@ export default async function ResultPage({
           ) : (
             <ol className="space-y-4">
               {items.map((it) => (
-                <ReviewCard key={it.position} item={it} />
+                <ReviewCard attemptId={id} key={it.position} item={it} />
               ))}
             </ol>
           )}
@@ -247,7 +248,7 @@ function BreakdownCard({ title, rows }: { title: string; rows: Breakdown[] }) {
   );
 }
 
-function ReviewCard({ item }: { item: ReviewItem }) {
+function ReviewCard({ item, attemptId }: { item: ReviewItem; attemptId: string }) {
   const status = !item.selected ? "unanswered" : item.is_correct ? "correct" : "incorrect";
   const Icon = status === "correct" ? CheckCircle2 : status === "incorrect" ? XCircle : MinusCircle;
   if (item.deleted) {
@@ -318,6 +319,7 @@ function ReviewCard({ item }: { item: ReviewItem }) {
           )}
         </div>
       )}
+      {!item.deleted && <AskAI attempt_id={attemptId} position={item.position} />}
     </li>
   );
 }

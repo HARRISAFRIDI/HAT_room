@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     db_pool_size: int = 5  # 0 => NullPool (one connection per request)
     db_max_overflow: int = 5
 
+    ai_master_key: str = ""
+    ai_bootstrap_ciphertext: str = ""
+    ai_model: str = "gemini-3.1-flash-lite"
+
     # --- auth ---
     secret_key: str = Field(min_length=32)
     access_token_ttl_minutes: int = 60 * 24 * 7

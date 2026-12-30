@@ -1,3 +1,4 @@
+import { Tutor } from "@/features/ai/tutor";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -14,7 +15,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
   if (!me.preferred_category) redirect("/onboarding");
   return (
     <AppShell me={me} initialCollapsed={jar.get(SIDEBAR_COOKIE)?.value === "collapsed"}>
-      {children}
+      <Tutor>{children}</Tutor>
     </AppShell>
   );
 }

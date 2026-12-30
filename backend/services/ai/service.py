@@ -1,0 +1,237 @@
+import asyncio
+import hashlib
+import json
+import uuid
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy import and_, or_, select, text
+
+from core.config import get_settings
+from core.errors import AppError, bad_request, conflict, forbidden, not_found
+from models import Attempt, AttemptQuestion, Question, Result, Subject, Topic
+from services.ai import keys, tutor
+from services.premium_service import is_premium
+
+EXPLANATION_VERSION = 1
+
+
+async def settings(db):
+    row = dict((await db.execute(text("SELECT * FROM hatroom_ai.settings"))).mappings().one())
+    row["ciphertext"] = row["ciphertext"] or get_settings().ai_bootstrap_ciphertext
+    return row
+
+
+async def locked(db, uid):
+    a = Attempt
+    cutoff = datetime.now(UTC) - timedelta(seconds=get_settings().attempt_grace_seconds)
+    return bool(
+        await db.scalar(
+            select(a.id)
+            .where(
+                a.user_id == uid,
+                or_(
+                    and_(
+                        a.mode.in_(("full_mock", "past_paper")),
+                        a.status == "in_progress",
+                        or_(a.deadline_at.is_(None), a.deadline_at >= cutoff),
+                    ),
+                    and_(
+                        a.essay_status == "in_progress",
+                        or_(a.essay_deadline_at.is_(None), a.essay_deadline_at >= cutoff),
+                    ),
+                ),
+            )
+            .limit(1)
+        )
+    )
+
+
+async def check_access(db, uid, mode):
+    config = await settings(db)
+    if not config[mode] or not config["ciphertext"]:
+        raise forbidden("This assistant is currently disabled.")
+    if await locked(db, uid):
+        raise forbidden("AI is paused during timed tests. Submit your test to continue.")
+    return config
+
+
+async def question(db, uid, request):
+    a, aq, q = Attempt, AttemptQuestion, Question
+    stmt = (
+        select(q, aq.selected_option, Subject.name, Topic.name)
+        .select_from(a)
+        .join(aq, aq.attempt_id == a.id)
+        .join(q, q.id == aq.question_id)
+        .join(Subject, Subject.id == aq.subject_id)
+        .outerjoin(Topic, Topic.id == q.topic_id)
+        .where(a.user_id == uid)
+    )
+    if request.question_id:
+        stmt = stmt.where(a.status == "submitted", q.id == request.question_id).order_by(
+            a.submitted_at.desc()
+        )
+    else:
+        stmt = stmt.where(
+            a.id == request.attempt_id,
+            aq.position == request.position,
+            or_(
+                a.status == "submitted",
+                and_(
+                    aq.is_checked, a.mode.in_(("topic", "subject", "section", "quiz", "mistakes"))
+                ),
+            ),
+        )
+    row = (await db.execute(stmt.limit(1))).first()
+    if not row:
+        raise not_found("Checked or submitted question")
+    item, selected, subject, topic = row
+    mcq = dict(
+        subject=subject,
+        topic=topic,
+        question=item.stem,
+        diagram_present=bool(item.image_url),
+        options=[item.option_a, item.option_b, item.option_c, item.option_d],
+        correct=item.correct_option,
+        explanation=item.explanation,
+        solution=item.solution,
+    )
+    version = [EXPLANATION_VERSION, item.id, item.image_url, mcq]
+    digest = hashlib.sha256(json.dumps(version, sort_keys=True).encode()).hexdigest()
+    return digest, mcq, selected
+
+
+async def reserve_cache(db, digest, lease):
+    # A short database lease coalesces misses across Vercel workers without
+    # keeping a transaction open during generation. Crashed workers expire.
+    for _ in range(15):
+        args = {"hash": digest, "lease": lease}
+        answer = await db.scalar(
+            text("SELECT answer FROM hatroom_ai.explanations WHERE hash=:hash"), args
+        )
+        if answer:
+            return answer
+        if await db.scalar(
+            text("""
+            INSERT INTO hatroom_ai.explanations AS e(hash,lease) VALUES (:hash,:lease)
+            ON CONFLICT(hash) DO UPDATE SET lease=:lease, started=now()
+            WHERE e.answer IS NULL AND e.started < now() - interval '90 seconds'
+            RETURNING true"""),
+            args,
+        ):
+            return None
+        await db.commit()
+        await asyncio.sleep(1)
+    raise conflict("This explanation is still being prepared. Please reopen it shortly.")
+
+
+async def history(db, params):
+    rows = (
+        (
+            await db.execute(
+                text("""
+        SELECT message,answer FROM hatroom_ai.turns WHERE student=:uid AND thread=:thread
+        ORDER BY id DESC LIMIT 12"""),
+                params,
+            )
+        )
+        .mappings()
+        .all()
+    )
+    return [dict(row) for row in reversed(rows)]
+
+
+async def chat(db, user, request):
+    uid = user.id
+    config = await check_access(db, uid, request.mode)
+    limit = config["premium_limit" if is_premium(user) else "free_limit"]
+    params = {
+        "uid": uid,
+        "thread": "general",
+        "lease": uuid.uuid4(),
+        "limit": limit,
+        "day": (datetime.now(UTC) + timedelta(hours=5)).date(),
+    }
+    context = {}
+    explanation = None
+    if request.mode == "question":
+        digest, mcq, selected = await question(db, uid, request)
+        params["thread"] = digest
+        context["mcq"] = mcq
+        if request.message:
+            context["student_choice"] = selected
+            explanation = await db.scalar(
+                text("SELECT answer FROM hatroom_ai.explanations WHERE hash=:thread"), params
+            )
+            if not explanation:
+                raise bad_request("Open the question explanation first.")
+            context["explanation"] = explanation
+    turns = await history(db, params)
+    if not request.message:
+        if request.mode == "question":
+            explanation = await reserve_cache(db, params["thread"], params["lease"])
+        if explanation or request.mode == "general":
+            if explanation:
+                await check_access(db, uid, request.mode)
+            used = await db.scalar(
+                text("SELECT used FROM hatroom_ai.usage WHERE student=:uid AND day=:day"), params
+            )
+            return dict(explanation=explanation, turns=turns, remaining=max(0, limit - (used or 0)))
+    else:
+        context.update(message=request.message, history=turns[-5:])
+
+    key = keys.decrypt(config["ciphertext"])
+    used = await db.scalar(
+        text("""
+        INSERT INTO hatroom_ai.usage AS u(student,day,used) VALUES (:uid,:day,1)
+        ON CONFLICT(student,day) DO UPDATE SET used=u.used+1 WHERE u.used < :limit
+        RETURNING used"""),
+        params,
+    )
+    if not used:
+        raise AppError(429, "ai_limit", "Daily AI limit reached. Resets at midnight Pakistan time.")
+    progress = []
+    if request.mode == "general":
+        rows = await db.execute(
+            select(Result.score, Result.total_marks, Result.subject_breakdown)
+            .join(Attempt, Attempt.id == Result.attempt_id)
+            .where(
+                Attempt.user_id == uid, Attempt.status == "submitted", Attempt.mode == "full_mock"
+            )
+            .order_by(Attempt.submitted_at.desc())
+            .limit(5)
+        )
+        progress = [dict(r) for r in rows.mappings()]
+    await db.commit()
+    try:
+        answer = await tutor.run(key, context, progress)
+    except AppError as error:
+        if error.status >= 500:
+            await db.execute(
+                text("UPDATE hatroom_ai.usage SET used=used-1 WHERE student=:uid AND day=:day"),
+                params,
+            )
+        if not request.message:
+            await db.execute(
+                text("DELETE FROM hatroom_ai.explanations WHERE hash=:thread AND lease=:lease"),
+                params,
+            )
+        await db.commit()
+        raise
+    await check_access(db, uid, request.mode)
+    params.update(answer=answer, message=request.message)
+    if request.message:
+        await db.execute(
+            text("""INSERT INTO hatroom_ai.turns(student,thread,message,answer)
+            VALUES (:uid,:thread,:message,:answer)"""),
+            params,
+        )
+        turns.append(dict(message=request.message, answer=answer))
+    else:
+        await db.execute(
+            text("""UPDATE hatroom_ai.explanations SET answer=:answer
+            WHERE hash=:thread AND lease=:lease"""),
+            params,
+        )
+        explanation = answer
+    await db.commit()
+    return dict(explanation=explanation, turns=turns[-12:], remaining=limit - used)

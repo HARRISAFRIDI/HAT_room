@@ -1,3 +1,4 @@
+import { Tutor } from "@/features/ai/tutor";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
@@ -15,5 +16,6 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
   if (attempt.status === "submitted") {
     redirect(attempt.essay_status === "pending" || attempt.essay_status === "in_progress" ? `/attempt/${id}/essays` : `/results/${id}`);
   }
-  return <ExamEngine attempt={attempt} />;
+  const engine = <ExamEngine attempt={attempt} />;
+  return attempt.mode === "full_mock" || attempt.mode === "past_paper" ? engine : <Tutor practice>{engine}</Tutor>;
 }

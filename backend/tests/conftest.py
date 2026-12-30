@@ -38,6 +38,7 @@ def _run(*args: str) -> None:
 async def database():
     engine = build_engine(TEST_DB, pool_size=0)
     async with engine.begin() as conn:
+        await conn.execute(text("DROP SCHEMA IF EXISTS hatroom_ai CASCADE"))
         await conn.execute(text("DROP SCHEMA public CASCADE"))
         await conn.execute(text("CREATE SCHEMA public"))
     await engine.dispose()
@@ -146,7 +147,7 @@ async def question_bank(admin):
     plan = {
         ("USAT", "English"): 25,
         ("USAT", "Quantitative"): 30,
-        ("USAT", "Physics"): 12,
+        ("USAT", "Physics"): 15,  # Keep two pages of replacements after deletion tests.
         ("USAT", "Chemistry"): 12,
         ("USAT", "Mathematics"): 12,
         ("HAT", "Verbal"): 30,

@@ -16,6 +16,7 @@ import {
   Loader2,
 } from "lucide-react";
 
+import { AskAI } from "@/features/ai/tutor";
 import { LogoMark } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -334,6 +335,7 @@ export function ExamEngine({ attempt }: { attempt: Attempt }) {
               subjectName={subjectName[q.subject_id] ?? ""}
               onSelect={select}
             />
+            {isPractice && answer.checked && !q.deleted && <AskAI attempt_id={attempt.id} position={q.position} />}
             {isPractice && !answer.checked && !q.deleted && (
               <div className="mt-5">
                 <Button variant="secondary" size="sm" onClick={check} disabled={!answer.selected} loading={checking}>

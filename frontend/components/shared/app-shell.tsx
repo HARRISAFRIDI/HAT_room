@@ -31,6 +31,7 @@ import {
   Upload,
   UserRound,
   Users,
+  Sparkles,
   Wallet,
   X,
   Zap,
@@ -98,6 +99,7 @@ const ADMIN: Group[] = [
     items: [
       { href: "/admin/students", label: "Students", icon: Users },
       { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
+      { href: "/admin/ai", label: "AI settings", icon: Sparkles },
       { href: "/admin/payments", label: "Payments", icon: Wallet },
       { href: "/admin/forum", label: "Forum", icon: MessagesSquare },
     ],

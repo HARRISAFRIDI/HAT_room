@@ -50,7 +50,7 @@ async def test_delete_account(admin, student, free_student, question_bank):
     c.cookies.update(cookie)
     assert (await c.get("/me")).status_code == 401
     columns = await _sql(
-        "SELECT cl.relname, a.attname FROM pg_constraint k JOIN pg_class cl ON cl.oid = k.conrelid "
+        "SELECT cl.oid::regclass::text, a.attname FROM pg_constraint k JOIN pg_class cl ON cl.oid = k.conrelid "
         "JOIN pg_attribute a ON a.attrelid = k.conrelid AND a.attnum = k.conkey[1] "
         "WHERE k.contype = 'f' AND k.confrelid = 'users'::regclass"
     )

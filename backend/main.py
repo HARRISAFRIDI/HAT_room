@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
 from api.routes import (
+    ai,
     announcements,
     attempts,
     auth,
@@ -58,6 +59,7 @@ if settings.cors_origins:
 
 v1 = APIRouter(prefix="/api/v1")
 for r in (
+    ai.router,
     health.router,
     auth.router,
     catalog.router,

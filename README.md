@@ -131,3 +131,38 @@ cd backend  && ruff check . && pytest -q     # pytest needs TEST_DATABASE_URL (a
 cd frontend && npm run typecheck && npm run lint && npm run build
 ```
 
+
+## HATroom AI tutor
+
+Install backend requirements and run `python -m alembic upgrade head` from
+`backend/` before serving the new routes. The migration creates a private
+`hatroom_ai` schema with row security enabled. Use the schema owner for the
+backend connection and keep this schema outside the Supabase Data API.
+
+Configure `AI_MASTER_KEY` as a random base64-encoded 32-byte backend secret
+(see `backend/.env.example`). Keep it stable across deployments and instances
+sharing a database. A super admin enters a Gemini key in **Admin > AI settings**.
+The backend verifies it using a small generation request and stores AES-GCM
+ciphertext. A new key can be saved there without a deployment. If the master
+key changes, re-enter the Gemini key. Never set these secrets in the frontend.
+The optional encrypted local bootstrap only works with its matching master key.
+
+The two switches control the general assistant and MCQ tutor separately.
+Both share the daily allowance, resetting at midnight in Pakistan. A new
+explanation costs one request. General messages and follow-ups cost one each
+and may make two provider calls for classification and generation. Rejected
+messages count toward the limit. Provider failures are refunded. Reading
+history and cached explanations is free.
+
+The service authorizes each question through the signed-in student's checked
+practice answer or submitted attempt. Cache keys include the question content
+and `EXPLANATION_VERSION` in `backend/services/ai/service.py`. Bump that version
+when changing the initial teaching instructions. Only text is sent for diagram
+questions. Chat turns are stored per student and thread. The last 12 are
+displayed and up to five previous turns are sent to Gemini. Performance responses
+can use scores and subject breakdowns from the student's last five submitted
+mocks. Do not enable external LangGraph tracing with student data.
+
+Run `python -m pytest tests/test_ai.py` against a disposable local test database.
+The test fixture drops and recreates schemas. Never point TEST_DATABASE_URL
+at a development or live database.

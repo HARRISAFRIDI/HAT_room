@@ -1,3 +1,4 @@
+import { AskAI } from "@/features/ai/tutor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CircleSlash, Flag, NotebookPen, RotateCcw, XCircle } from "lucide-react";
@@ -206,6 +207,7 @@ function MistakeCard({ item, n }: { item: MistakeItem; n: number }) {
               {item.explanation && item.solution && <p className="mt-2 whitespace-pre-line">{item.solution}</p>}
             </div>
           )}
+          <AskAI question_id={item.question_id} />
         </details>
       </div>
     </Card>
