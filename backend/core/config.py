@@ -70,7 +70,6 @@ class Settings(BaseSettings):
     free_practice_sessions: int = 1
     free_lessons_per_subject: int = 2
     # Where students send the payment (shown on the Premium page).
-    payment_method: str = "Easypaisa"
     payment_account_number: str = "03315459913"
     payment_account_name: str = "Haris Habib"
     max_receipt_mb: int = 4

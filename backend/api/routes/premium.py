@@ -4,7 +4,7 @@ import uuid
 from typing import Literal
 
 from fastapi import APIRouter, File, Form, Query, Response, UploadFile
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from api.dependencies import DB, AdminUser, CurrentUser
 from core.config import get_settings
@@ -59,6 +59,26 @@ async def payments(
 @admin.get("/payments/pending-count")
 async def payments_pending(_: AdminUser, db: DB) -> dict:
     return {"pending": await premium_service.pending_count(db)}
+
+
+class PaymentAccount(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    method: str = Field(min_length=1, max_length=60, pattern=r"^[^\p{C}]+$")
+    account_name: str = Field(min_length=1, max_length=120, pattern=r"^[^\p{C}]+$")
+    account_number: str = Field(pattern=r"^(?:[0-9]{6,34}|[A-Za-z]{2}[0-9]{2}[A-Za-z0-9]{11,30})$")
+
+
+class AccountChange(BaseModel):
+    expected: list[PaymentAccount] = Field(max_length=30)
+    accounts: list[PaymentAccount] = Field(max_length=30)
+
+
+@admin.put("/payments/accounts")
+async def change_accounts(data: AccountChange, user: AdminUser, db: DB) -> dict:
+    values = data.model_dump()
+    return await premium_service.admin_set_accounts(
+        db, user, values["expected"], values["accounts"]
+    )
 
 
 class PriceChange(BaseModel):

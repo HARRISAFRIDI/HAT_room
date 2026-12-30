@@ -5,7 +5,7 @@ Free plan (limits in settings): per category, `free_past_papers` past-paper atte
 `free_lessons_per_subject` lessons of each subject. Premium opens everything for
 `premium_days` days. Admins always have full access.
 
-A student pays (Easypaisa), uploads the receipt screenshot, and a super admin approves
+A student pays, uploads the receipt screenshot, and a super admin approves
 it; approving adds the days to whatever premium time the student still has.
 
 A super admin can switch Premium off for the whole site: then every student gets full
@@ -174,7 +174,9 @@ async def ensure_past_paper(db: AsyncSession, user: User, category_id: int) -> N
         return
     limit = await paper_limit(db, category_id)
     if limit == 0:
-        raise await premium_required(db, "past_paper", "Please purchase Premium to solve this past paper.")
+        raise await premium_required(
+            db, "past_paper", "Please purchase Premium to solve this past paper."
+        )
     # Serialize concurrent starts so they cannot spend the same free attempt twice.
     await db.scalar(select(User.id).where(User.id == user.id).with_for_update())
     if await _used(db, user.id, category_id, ("past_paper",)) >= limit:
@@ -237,11 +239,7 @@ async def status(db: AsyncSession, user: User) -> dict:
         **await info(db, user),
         "price": await price(db),
         "days": s.premium_days,
-        "payment": {
-            "method": s.payment_method,
-            "account_number": s.payment_account_number,
-            "account_name": s.payment_account_name,
-        },
+        "accounts": await payment_accounts(db),
         "usage": await usage(db, user, user.preferred_category_id),
         "request": _request_out(latest) if latest else None,
     }
@@ -321,6 +319,55 @@ def _require_super(admin: User) -> None:
         raise forbidden("Only a super admin can approve payments or change premium access.")
 
 
+_ACCOUNTS = "premium_payment_accounts"
+
+
+def default_accounts() -> list[dict]:
+    settings = get_settings()
+    return [
+        {
+            "method": method,
+            "account_name": settings.payment_account_name,
+            "account_number": settings.payment_account_number,
+        }
+        for method in ("NayaPay", "SadaPay")
+    ]
+
+
+async def payment_accounts(db: AsyncSession) -> list[dict]:
+    row = await db.get(AppSetting, _ACCOUNTS)
+    return row.value["accounts"] if row else default_accounts()
+
+
+async def admin_set_accounts(
+    db: AsyncSession, admin: User, expected: list[dict], accounts: list[dict]
+) -> dict:
+    _require_super(admin)
+    identifiers = {(a["method"].casefold(), a["account_number"].upper()) for a in accounts}
+    if len(identifiers) != len(accounts):
+        raise bad_request("This payment account is already listed.")
+    await db.execute(
+        pg_insert(AppSetting)
+        .values(key=_ACCOUNTS, value={"accounts": default_accounts()})
+        .on_conflict_do_nothing(index_elements=[AppSetting.key])
+    )
+    row = await db.get(AppSetting, _ACCOUNTS, with_for_update=True)
+    if row.value["accounts"] != expected:
+        raise conflict("Payment accounts changed. Refresh the page before editing.")
+    row.value = {"accounts": accounts}
+    row.updated_by = admin.id
+    audit(
+        db,
+        admin,
+        "premium.accounts",
+        "app_setting",
+        None,
+        {"previous_count": len(expected), "new_count": len(accounts)},
+    )
+    await db.commit()
+    return {"accounts": accounts}
+
+
 async def admin_list(db: AsyncSession, status_filter: str | None) -> dict:
     t = await get_taxonomy(db)
     where = "WHERE p.status = :st" if status_filter else ""
@@ -378,6 +425,7 @@ async def admin_list(db: AsyncSession, status_filter: str | None) -> dict:
         .all()
     )
     return {
+        "accounts": await payment_accounts(db),
         "enabled": await enabled(db),
         "paper_limits": await paper_limits(db),
         "price": await price(db),

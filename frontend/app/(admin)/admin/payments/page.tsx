@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Badge, EmptyState } from "@/components/ui/card";
 import { ActionButton } from "@/features/admin/action-button";
 import { PaperLimits } from "@/features/admin/paper-limits";
+import { PaymentAccounts } from "@/features/admin/payment-accounts";
 import { PaymentActions } from "@/features/admin/payment-actions";
 import { pageApi, requireAdmin } from "@/lib/api/server";
 import type { AdminPayments } from "@/lib/api/types";
@@ -35,7 +36,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       <PageHeader
         eyebrow="People"
         title="Payments"
-        description="Students send a screenshot of their Easypaisa payment. Check it against the account, then approve to open Premium for that student."
+        description="Check each receipt against the receiving account before approving Premium."
       />
 
       {!canReview && (
@@ -46,6 +47,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       )}
 
       <PremiumSwitch enabled={data.enabled} canChange={canReview} paid={data.premium_users.length} />
+      <PaymentAccounts key={JSON.stringify(data.accounts)} initial={data.accounts} canChange={canReview} />
       <PaperLimits limits={data.paper_limits} canChange={canReview} />
 
       <section className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">

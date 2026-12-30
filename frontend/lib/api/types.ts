@@ -493,13 +493,19 @@ export interface PaymentRequestOut {
   reviewed_at: string | null;
 }
 
+export interface PaymentAccount {
+  method: string;
+  account_number: string;
+  account_name: string;
+}
+
 export interface PremiumStatus {
   is_premium: boolean;
   premium_until: string | null;
   premium_enabled?: boolean;
   price: number;
   days: number;
-  payment: { method: string; account_number: string; account_name: string };
+  accounts: PaymentAccount[];
   usage: {
     premium: boolean;
     free_lessons_per_subject: number;
@@ -522,6 +528,7 @@ export interface AdminPayment extends PaymentRequestOut {
 }
 
 export interface AdminPayments {
+  accounts: PaymentAccount[];
   paper_limits: Record<"HAT" | "USAT", number>;
   price: number;
   /** Premium switched on for the site. */

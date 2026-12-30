@@ -71,7 +71,10 @@ async def test_free_plan_limits(admin, free_student, question_bank):
 
     status = (await free_student.get("/premium")).json()
     assert status["price"] == 200 and status["days"] == 30
-    assert status["payment"]["account_number"] == get_settings().payment_account_number
+    assert [a["method"] for a in status["accounts"]] == ["NayaPay", "SadaPay"]
+    assert all(
+        a["account_number"] == get_settings().payment_account_number for a in status["accounts"]
+    )
     assert status["usage"]["practice"]["left"] == 0 and status["request"] is None
 
 
@@ -277,3 +280,27 @@ async def test_free_paper_settings(admin, free_student, other_student, monkeypat
         assert (await free_student.post(start)).json()["resumed"]
     finally:
         await admin.put(path, json={**both, "limit": 1})
+
+
+async def test_payment_accounts(admin, free_student, monkeypatch):
+    url = "/admin/payments/accounts"
+    original = (await admin.get("/admin/payments")).json()["accounts"]
+    edited = [{**original[0], "account_name": "Test Holder", "account_number": "03001234567"}]
+    payload = {"expected": original, "accounts": edited}
+    assert (await free_student.put(url, json=payload)).status_code == 403
+    assert (await admin.put(url, json=payload)).status_code == 403
+    monkeypatch.setattr(get_settings(), "super_admin_emails", "admin@test.pk")
+    assert (await admin.put(url, json={**payload, "accounts": edited * 2})).status_code == 400
+    invalid = [{**edited[0], "account_number": "123"}]
+    assert (await admin.put(url, json={**payload, "accounts": invalid})).status_code == 422
+    try:
+        assert (await admin.put(url, json=payload)).status_code == 200
+        assert (await free_student.get("/premium")).json()["accounts"] == edited
+        assert (await admin.put(url, json=payload)).status_code == 409
+        assert (await admin.put(url, json={"expected": edited, "accounts": []})).status_code == 200
+        assert (await free_student.get("/premium")).json()["accounts"] == []
+    finally:
+        current = (await admin.get("/admin/payments")).json()["accounts"]
+        assert (
+            await admin.put(url, json={"expected": current, "accounts": original})
+        ).status_code == 200

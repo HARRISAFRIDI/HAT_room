@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Check, CheckCircle2, Clock3, Crown, Gift, Mail, Minus, ShieldCheck, XCircle } from "lucide-react";
 
 import { CopyNumber, PaymentForm } from "@/features/premium/payment-form";
@@ -30,6 +29,12 @@ function Row({ label, free, premium }: { label: string; free: string | null; pre
 
 export default async function PremiumPage() {
   const [, s] = await Promise.all([requireUser("/premium"), pageApi<PremiumStatus>("/premium", {}, "/premium")]);
+  const destinations: { name: string; number: string; methods: string[] }[] = [];
+  for (const account of s.accounts) {
+    const existing = destinations.find(d => d.name === account.account_name && d.number === account.account_number);
+    if (existing) existing.methods.push(account.method);
+    else destinations.push({ name: account.account_name, number: account.account_number, methods: [account.method] });
+  }
   const req = s.request;
   const pending = req?.status === "pending";
   // A super admin can switch Premium off: then everything is free and payments pause.
@@ -49,7 +54,8 @@ export default async function PremiumPage() {
             </p>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Every past paper, all practice, every lesson</h1>
             <p className="mt-2 text-white/75">
-              One payment opens everything for {s.days} days. Pay by {s.payment.method}, send the receipt, and we unlock your account.
+              One payment opens everything for {s.days} days.
+              {on && !pending && s.accounts.length > 0 && ` Pay via ${s.accounts.map(a => a.method).join(" or ")} and send your receipt.`}
             </p>
           </div>
           <div className="shrink-0 rounded-2xl bg-white/10 p-5 text-center ring-1 ring-white/20">
@@ -172,43 +178,32 @@ export default async function PremiumPage() {
             <h2 id="pay" className="text-lg font-bold text-forest-950">
               {s.is_premium ? `Add ${s.days} more days` : "How to pay"}
             </h2>
-            <ol className="mt-3 space-y-2 text-sm text-slate-700">
-              <li className="flex gap-2.5">
-                <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">1</span>
-                Send Rs {s.price} using one of the payment options below.
-              </li>
-              <li className="flex gap-2.5">
-                <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">2</span>
-                Take a screenshot of the success screen.
-              </li>
-              <li className="flex gap-2.5">
-                <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">3</span>
-                Upload it here. We check it and open Premium on your account.
-              </li>
-            </ol>
-            <div className="mt-5 rounded-2xl border border-slate-200 p-4 text-center">
-              <Image
-                src="/premium/easypaisa-qr.jpeg"
-                alt={`${s.payment.method} QR code for ${s.payment.account_name}`}
-                width={720}
-                height={788}
-                className="mx-auto h-auto w-56"
-              />
-              <p className="mt-3 text-xs font-semibold text-slate-500">{s.payment.method} account</p>
-              <p className="text-base font-bold text-forest-950">{s.payment.account_name}</p>
-              <p className="tabular text-lg font-extrabold tracking-wide text-forest-900">{s.payment.account_number}</p>
-              <div className="mt-2 flex justify-center">
-                <CopyNumber value={s.payment.account_number} />
-              </div>
-            </div>
-            <section className="mt-3 rounded-2xl bg-forest-50 p-4 text-center text-sm text-slate-700">
-              <h3 className="font-bold text-forest-950">NayaPay or SadaPay</h3>
-              <p className="mt-1">
-                You can also pay <strong>{s.payment.account_name}</strong> using the same number,{" "}
-                <strong className="tabular">{s.payment.account_number}</strong>.
-              </p>
-              <p className="mt-2">Please upload a screenshot of your receipt after paying.</p>
-            </section>
+            {destinations.length === 0 ? (
+              <p className="mt-3 text-sm text-slate-700">New payments are paused. If you already paid, you can still send your receipt.</p>
+            ) : (
+              <ol className="mt-3 space-y-2 text-sm text-slate-700">
+                <li className="flex gap-2.5">
+                  <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">1</span>
+                  Send Rs {s.price} using one of the payment options below.
+                </li>
+                <li className="flex gap-2.5">
+                  <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">2</span>
+                  Take a screenshot of the success screen.
+                </li>
+                <li className="flex gap-2.5">
+                  <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">3</span>
+                  Upload it here. We check it and open Premium on your account.
+                </li>
+              </ol>
+            )}
+            {destinations.map(({ name, number, methods }) => (
+              <section key={number + ":" + name} className="mt-4 rounded-2xl border border-forest-100 bg-forest-50 p-4 text-center [overflow-wrap:anywhere]">
+                <h3 className="font-bold text-forest-950">{methods.join(" or ")}</h3>
+                <p className="mt-2 text-sm font-semibold text-slate-700">{name}</p>
+                <p className="tabular mb-3 text-lg font-extrabold tracking-wide text-forest-900">{number}</p>
+                <CopyNumber value={number} />
+              </section>
+            ))}
           </div>
           <div className="min-w-0">
             <h3 className="text-base font-bold text-forest-950">Send your receipt</h3>
