@@ -1,13 +1,17 @@
+import asyncio
+import json
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Response
+from anyio import CancelScope
+from fastapi import APIRouter, Depends, Request, Response
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 from sqlalchemy import text
 
 from api.dependencies import DB, AdminUser, CurrentUser
 from core.config import get_settings
-from core.errors import bad_request, forbidden
+from core.errors import AppError, bad_request, forbidden
 from services.ai import keys, service, tutor
 
 
@@ -53,8 +57,43 @@ async def status(user: CurrentUser, db: DB):
 
 
 @router.post("/ai/chat")
-async def chat(data: Chat, user: CurrentUser, db: DB):
-    return await service.chat(db, user, data)
+async def chat(data: Chat, user: CurrentUser, db: DB, request: Request):
+    if "text/event-stream" not in request.headers.get("accept", ""):
+        return await service.chat(db, user, data)
+
+    async def events():
+        queue = asyncio.Queue()
+
+        async def emit(delta):
+            await queue.put({"delta": delta})
+
+        async def produce():
+            try:
+                result = await service.chat(db, user, data, emit=emit)
+                await queue.put({"done": result})
+            except AppError as exc:
+                await queue.put(
+                    {"error": {"status": exc.status, "code": exc.code, "message": exc.message}}
+                )
+            finally:
+                queue.put_nowait(None)
+
+        task = asyncio.create_task(produce())
+        try:
+            yield ": connected\n\n"
+            while (event := await queue.get()) is not None:
+                yield "data: " + json.dumps(event, ensure_ascii=False) + "\n\n"
+        finally:
+            with CancelScope(shield=True):
+                if not task.done():
+                    task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "private, no-store, no-transform", "X-Accel-Buffering": "no"},
+    )
 
 
 @router.get("/admin/ai")

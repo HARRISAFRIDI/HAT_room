@@ -12,32 +12,67 @@ from core.errors import AppError
 REFUSAL = "Please ask a respectful question about this topic or your exam preparation."
 
 
-async def generate(key: str, instruction: str, data: dict, tokens: int = 1600) -> str:
+async def chunks(client, url, headers, payload, streaming):
+    if not streaming:
+        response = await client.post(url + ":generateContent", headers=headers, json=payload)
+        response.raise_for_status()
+        yield response.json()
+        return
+    async with client.stream(
+        "POST", url + ":streamGenerateContent?alt=sse", headers=headers, json=payload
+    ) as response:
+        response.raise_for_status()
+        async for line in response.aiter_lines():
+            if line.startswith("data:"):
+                yield json.loads(line[5:])
+
+
+async def generate(key: str, instruction: str, data: dict, tokens: int = 1600, *, emit=None) -> str:
     model = get_settings().ai_model
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}"
+    headers = {"x-goog-api-key": key}
     payload = {
         "systemInstruction": {"parts": [{"text": instruction}]},
         "contents": [{"parts": [{"text": json.dumps(data, ensure_ascii=False)}]}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": tokens},
     }
+    answer = ""
+    sent = 0
+    finished = False
     try:
         async with httpx.AsyncClient(timeout=30) as client:
-            res = await client.post(url, headers={"x-goog-api-key": key}, json=payload)
-        res.raise_for_status()
-        result = res.json()
-        if result.get("promptFeedback", {}).get("blockReason"):
-            raise AppError(403, "ai_scope", REFUSAL)
-        candidate = result["candidates"][0]
-        if candidate.get("finishReason") == "SAFETY":
-            raise AppError(403, "ai_scope", REFUSAL)
-        if candidate.get("finishReason") != "STOP":
+            async for result in chunks(client, url, headers, payload, emit is not None):
+                if result.get("promptFeedback", {}).get("blockReason"):
+                    raise AppError(403, "ai_scope", REFUSAL)
+                candidate = result["candidates"][0]
+                reason = candidate.get("finishReason")
+                if reason in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST"):
+                    raise AppError(403, "ai_scope", REFUSAL)
+                if reason and reason != "STOP":
+                    raise ValueError
+                finished = reason == "STOP"
+                answer += "".join(
+                    part.get("text", "")
+                    for part in candidate.get("content", {}).get("parts", [])
+                    if not part.get("thought")
+                )
+                if key in answer:
+                    raise ValueError
+                # Hold a split refusal or credential prefix until it is unambiguous.
+                if emit and not "DENY".startswith(answer.strip()):
+                    end = len(answer)
+                    for n in range(min(len(key) - 1, end), 0, -1):
+                        if answer.endswith(key[:n]):
+                            end -= n
+                            break
+                    if end > sent:
+                        await emit(answer[sent:end])
+                        sent = end
+        if not finished or not answer.strip():
             raise ValueError
-        answer = "".join(
-            p.get("text", "") for p in candidate["content"]["parts"] if not p.get("thought")
-        ).strip()
-        if not answer or key in answer:
-            raise ValueError
-        return answer
+        if emit and sent < len(answer) and answer.strip() != "DENY":
+            await emit(answer[sent:])
+        return answer.strip()
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         raise AppError(
             503, "ai_provider", "Gemini is unavailable. Try again later or contact an admin."
@@ -50,7 +85,7 @@ class State(TypedDict, total=False):
     answer: str
 
 
-async def run(key: str, context: dict, progress: list | None = None) -> str:
+async def run(key: str, context: dict, progress: list | None = None, *, emit=None) -> str:
     scope = (
         "Only this MCQ, its topic, related examples and follow-ups."
         if "mcq" in context
@@ -86,6 +121,8 @@ async def run(key: str, context: dict, progress: list | None = None) -> str:
             "If the answer key seems flawed, flag the discrepancy. For follow-ups answer the latest message. "
             "Keep answers under 300 words. For forbidden requests output DENY only."
         )
+        if emit:
+            return {"answer": await generate(key, instruction, data, emit=emit)}
         return {"answer": await generate(key, instruction, data)}
 
     graph = StateGraph(State)

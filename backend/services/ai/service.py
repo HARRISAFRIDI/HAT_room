@@ -140,7 +140,7 @@ async def history(db, params):
     return [dict(row) for row in reversed(rows)]
 
 
-async def chat(db, user, request):
+async def chat(db, user, request, *, emit=None):
     uid = user.id
     config = await check_access(db, uid, request.mode)
     limit = config["premium_limit" if is_premium(user) else "free_limit"]
@@ -202,10 +202,22 @@ async def chat(db, user, request):
         )
         progress = [dict(r) for r in rows.mappings()]
     await db.commit()
+    next_check = 0.0
+
+    async def publish(delta):
+        nonlocal next_check
+        now = asyncio.get_running_loop().time()
+        if now >= next_check:
+            await check_access(db, uid, request.mode)
+            await db.commit()
+            next_check = now + 3
+        await emit(delta)
+
     try:
-        answer = await tutor.run(key, context, progress)
-    except AppError as error:
-        if error.status >= 500:
+        answer = await tutor.run(key, context, progress, emit=publish if emit else None)
+        await check_access(db, uid, request.mode)
+    except (AppError, asyncio.CancelledError) as error:
+        if isinstance(error, AppError) and error.status >= 500:
             await db.execute(
                 text("UPDATE hatroom_ai.usage SET used=used-1 WHERE student=:uid AND day=:day"),
                 params,
@@ -217,7 +229,6 @@ async def chat(db, user, request):
             )
         await db.commit()
         raise
-    await check_access(db, uid, request.mode)
     params.update(answer=answer, message=request.message)
     if request.message:
         await db.execute(

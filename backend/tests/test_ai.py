@@ -1,5 +1,6 @@
 import asyncio
 import base64
+import json
 import os
 
 import pytest
@@ -9,6 +10,8 @@ from core.config import get_settings
 from core.errors import AppError
 from db.session import get_sessionmaker
 from services.ai import keys, tutor
+
+original_generate = tutor.generate
 
 
 @pytest.fixture(autouse=True)
@@ -108,3 +111,41 @@ async def test_key_rotation(admin, monkeypatch):
         finally:
             await db.execute(text("UPDATE hatroom_ai.settings SET ciphertext=NULL"))
             await db.commit()
+
+
+async def test_streaming_tutor(free_student, monkeypatch):
+    # Exercise the actual parser/graph with split provider events.
+    monkeypatch.setattr(tutor, "generate", original_generate)
+
+    async def chunks(client, url, headers, payload, streaming):
+        message = json.loads(payload["contents"][0]["parts"][0]["text"])["message"]
+        texts = ["deny" if message == "abuse" else "teach"]
+        if streaming:
+            texts = ["First ", "line", " and next"]
+        for index, value in enumerate(texts):
+            candidate = {"content": {"parts": [{"text": value}]}}
+            if index == len(texts) - 1 and (not streaming or message != "interrupted"):
+                candidate["finishReason"] = "STOP"
+            yield {"candidates": [candidate]}
+
+    monkeypatch.setattr(tutor, "chunks", chunks)
+
+    async def ask(message):
+        response = await free_student.post(
+            "/ai/chat",
+            headers={"Accept": "text/event-stream"},
+            json={"mode": "general", "message": message},
+        )
+        assert response.headers["content-type"].startswith("text/event-stream")
+        return [
+            json.loads(line[5:]) for line in response.text.splitlines() if line.startswith("data:")
+        ]
+
+    events = await ask("help")
+    assert [e["delta"] for e in events[:-1]] == ["First ", "line", " and next"]
+    assert events[-1]["done"]["turns"] == [{"message": "help", "answer": "First line and next"}]
+    blocked = await ask("abuse")
+    assert len(blocked) == 1 and blocked[0]["error"]["code"] == "ai_scope"
+    assert (await ask("interrupted"))[-1]["error"]["status"] == 503
+    chat = (await free_student.post("/ai/chat", json={"mode": "general"})).json()
+    assert chat["remaining"] == 3 and len(chat["turns"]) == 1
