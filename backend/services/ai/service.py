@@ -179,7 +179,10 @@ async def chat(db, user, request, *, emit=None):
     else:
         context.update(message=request.message, history=turns[-5:])
 
-    key = keys.decrypt(config["ciphertext"])
+    entries = keys.entries(config["ciphertext"])
+    credentials = [keys.try_decrypt(entry) for entry in entries]
+    if not any(credentials):
+        raise AppError(503, "ai_config", "AI credentials need administrator attention.")
     used = await db.scalar(
         text("""
         INSERT INTO hatroom_ai.usage AS u(student,day,used) VALUES (:uid,:day,1)
@@ -214,7 +217,19 @@ async def chat(db, user, request, *, emit=None):
         await emit(delta)
 
     try:
-        answer = await tutor.run(key, context, progress, emit=publish if emit else None)
+        answer, skipped = await tutor.run(
+            credentials, context, progress, emit=publish if emit else None
+        )
+        if skipped:
+            # Never overwrite a concurrent key edit or another worker's promotion.
+            await db.execute(
+                text("""UPDATE hatroom_ai.settings SET ciphertext=:new
+                        WHERE ciphertext=:old"""),
+                {
+                    "new": ".".join(entries[skipped:] + entries[:skipped]),
+                    "old": config["ciphertext"],
+                },
+            )
         await check_access(db, uid, request.mode)
     except (AppError, asyncio.CancelledError) as error:
         if isinstance(error, AppError) and error.status >= 500:

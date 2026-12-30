@@ -211,7 +211,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
               className="max-h-28 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-base outline-none [field-sizing:content]" />
             <button aria-label="Send" disabled={busy || !chat?.remaining || !input.trim()} className="grid size-10 shrink-0 place-items-center rounded-xl bg-forest-900 text-white hover:bg-forest-800 disabled:opacity-40"><Send size={17} /></button>
           </form>
-          <p className="mt-2 text-[11px] leading-4 text-muted">Gemini uses your questions and relevant study data. Check answers and keep personal details private.</p>
+          <p className="mt-2 text-[11px] leading-4 text-muted">Gemini uses your questions and relevant study data. Admins can review chats. Check answers and keep personal details private.</p>
         </footer>
       </div>
     </dialog>

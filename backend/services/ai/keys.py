@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import os
 
 from cryptography.exceptions import InvalidTag
@@ -26,3 +27,21 @@ def decrypt(value: str) -> str:
         return cipher().decrypt(raw[:12], raw[12:], None).decode()
     except (ValueError, InvalidTag):
         raise AppError(503, "ai_config", "AI credentials need administrator attention.") from None
+
+
+# Each encrypted value is base64. A dot separates entries without changing
+# existing single-key installations or the environment bootstrap format.
+def entries(ciphertext: str | None) -> list[str]:
+    return ciphertext.split(".") if ciphertext else []
+
+
+def identifier(entry: str) -> str:
+    return hashlib.sha256(entry.encode()).hexdigest()[:24]
+
+
+def try_decrypt(entry: str) -> str | None:
+    # Let admins add a replacement after a master key change.
+    try:
+        return decrypt(entry)
+    except AppError:
+        return None

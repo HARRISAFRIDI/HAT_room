@@ -141,10 +141,12 @@ backend connection and keep this schema outside the Supabase Data API.
 
 Configure `AI_MASTER_KEY` as a random base64-encoded 32-byte backend secret
 (see `backend/.env.example`). Keep it stable across deployments and instances
-sharing a database. A super admin enters a Gemini key in **Admin > AI settings**.
-The backend verifies it using a small generation request and stores AES-GCM
-ciphertext. A new key can be saved there without a deployment. If the master
-key changes, re-enter the Gemini key. Never set these secrets in the frontend.
+sharing a database. Super admins can add and remove Gemini keys in **Admin > AI settings**.
+The backend verifies each key before saving it with AES-GCM encryption.
+If Gemini rejects a key or reports a quota limit, HatBot tries the next key
+before streaming any text. A successful backup becomes primary. Retries count
+as one student request. If the master key changes, re-enter the Gemini keys
+and remove the unreadable entries. Never set these secrets in the frontend.
 The optional encrypted local bootstrap only works with its matching master key.
 
 The two switches control the general assistant and MCQ tutor separately.
@@ -158,8 +160,9 @@ The service authorizes each question through the signed-in student's checked
 practice answer or submitted attempt. Cache keys include the question content
 and `EXPLANATION_VERSION` in `backend/services/ai/service.py`. Bump that version
 when changing the initial teaching instructions. Only text is sent for diagram
-questions. Chat turns are stored per student and thread. The last 12 are
-displayed and up to five previous turns are sent to Gemini. Performance responses
+questions. Chat turns are stored per student and thread. Admins can search
+saved chats by student name or email in **AI settings > User AI messages**.
+The student sees the last 12 turns and up to five previous turns are sent to Gemini. Performance responses
 can use scores and subject breakdowns from the student's last five submitted
 mocks. Do not enable external LangGraph tracing with student data.
 

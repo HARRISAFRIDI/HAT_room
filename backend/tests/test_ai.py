@@ -149,3 +149,85 @@ async def test_streaming_tutor(free_student, monkeypatch):
     assert (await ask("interrupted"))[-1]["error"]["status"] == 503
     chat = (await free_student.post("/ai/chat", json={"mode": "general"})).json()
     assert chat["remaining"] == 3 and len(chat["turns"]) == 1
+
+
+async def test_pool_and_messages(admin, free_student, monkeypatch):
+    import httpx
+
+    path = "/admin/ai/keys"
+    messages = "/admin/ai/messages"
+    backup = "backup-test-secret-12345"
+    config = get_settings()
+    monkeypatch.setattr(config, "super_admin_emails", "")
+    assert (await admin.post(path, json={"key": backup})).status_code == 403
+    monkeypatch.setattr(config, "super_admin_emails", "admin@test.pk")
+    async with get_sessionmaker()() as db:
+        try:
+            saved = await admin.post(path, json={"key": backup})
+            assert saved.status_code == 200 and backup not in saved.text
+            first, second = saved.json()["keys"]
+            assert (await admin.post(path, json={"key": backup})).status_code == 409
+            calls = []
+
+            async def generate(key, instruction, data, **kwargs):
+                calls.append(key)
+                if key != backup:
+                    await tutor.check_status(httpx.Response(400, text="API key expired"))
+                return "teach" if "Classify" in instruction else "A useful reply"
+
+            monkeypatch.setattr(tutor, "generate", generate)
+            body = {"mode": "general", "message": "Review ratios"}
+            reply = await free_student.post("/ai/chat", json=body)
+            assert reply.json()["remaining"] == 4
+            assert calls == ["dummy-secret", backup, backup]
+            assert (await admin.get("/admin/ai")).json()["keys"] == [second, first]
+            assert (await free_student.get(messages)).status_code == 403
+            item = (await admin.get(messages)).json()["items"][0]
+            assert item["preview"] == body["message"]
+            detail = messages + "/" + str(item["id"])
+            assert (await free_student.get(detail)).status_code == 403
+            assert (await admin.get(detail)).json()["items"] == [
+                {"id": item["id"], "message": body["message"], "answer": "A useful reply"}
+            ]
+            assert (await admin.get(messages, params={"q": "no-match-here"})).json()["items"] == []
+
+            async def exhausted(*args, **kwargs):
+                await tutor.check_status(httpx.Response(429))
+
+            monkeypatch.setattr(tutor, "generate", exhausted)
+            assert (await free_student.post("/ai/chat", json=body)).status_code == 503
+            history = (await free_student.post("/ai/chat", json={"mode": "general"})).json()
+            assert history["remaining"] == 4 and len(history["turns"]) == 1
+            assert (await admin.delete(path + "/" + first["id"])).status_code == 200
+            assert (await admin.delete(path + "/" + second["id"])).status_code == 409
+        finally:
+            await db.execute(text("UPDATE hatroom_ai.settings SET ciphertext=NULL"))
+            await db.commit()
+
+
+async def test_unreadable_key_and_stream_failover(monkeypatch):
+    import httpx
+
+    monkeypatch.setattr(tutor, "generate", original_generate)
+    calls = []
+
+    async def chunks(client, url, headers, payload, streaming):
+        key = headers["x-goog-api-key"]
+        calls.append((key, streaming))
+        if streaming and key == "primary":
+            await tutor.check_status(httpx.Response(403))
+        value = "answer" if streaming else "teach"
+        yield {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": value}]}}]}
+
+    monkeypatch.setattr(tutor, "chunks", chunks)
+    output = []
+
+    async def emit(delta):
+        output.append(delta)
+
+    result = await tutor.run(
+        [keys.try_decrypt("broken"), "primary", "backup"], {"message": "study"}, emit=emit
+    )
+    assert result == ("answer", 2)
+    assert output == ["answer"]
+    assert calls == [("primary", False), ("primary", True), ("backup", True)]
