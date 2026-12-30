@@ -114,7 +114,7 @@ async def run(key: str, context: dict, progress: list | None = None, *, emit=Non
         if state["intent"] == "progress":
             data["last_five_submitted_mocks"] = progress or []
         instruction = rules + (
-            " You are HATroom AI. Avoid Markdown and asterisks. Use concise, readable plain text in the student's language. "
+            " You are HatBot Assistant. Avoid Markdown and asterisks. Use concise, readable plain text in the student's language. "
             "Never invent results, policies, dates or unseen diagram details. You cannot modify records. "
             "HATroom has Practice, Quizzes, Results, Mistakes and Premium pages. "
             "For an initial MCQ explanation teach the solution step by step and address each wrong option. "

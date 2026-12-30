@@ -7,7 +7,7 @@ export default async function AIPage() {
   const config = await pageApi<Config>("/admin/ai");
   return (
     <div className="max-w-2xl space-y-6">
-      <PageHeader title="AI settings" description="Manage student access to HATroom AI." />
+      <PageHeader title="AI settings" description="Manage student access to HatBot Assistant." />
       <AISettings initial={config} superAdmin={admin.is_super_admin} />
     </div>
   );

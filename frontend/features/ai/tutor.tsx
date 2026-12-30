@@ -1,8 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
+import hatbot from "./hatbot.webp";
 import { usePathname } from "next/navigation";
-import { ArrowDown, Loader2, Send, Sparkles, X } from "lucide-react";
+import { ArrowDown, Loader2, Send, X } from "lucide-react";
 import { streamChat, type Chat } from "./stream";
 import { api, ApiError, errorMessage } from "@/lib/api/client";
 
@@ -11,12 +13,16 @@ type Target = Question | "general";
 type Status = { general: boolean; question: boolean };
 const OpenQuestion = createContext<((target: Target) => void) | null>(null);
 
+function HatBotIcon({ size }: { size: number }) {
+  return <Image src={hatbot} alt="" width={size} height={size} className="shrink-0 rounded-full" />;
+}
+
 export function AskAI(props: Question) {
   const open = useContext(OpenQuestion);
   return open && (
     <button type="button" onClick={() => open(props)}
       className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-forest-200 bg-forest-50 px-3 py-2 text-xs font-bold text-forest-900 hover:bg-forest-100">
-      <Sparkles size={15} aria-hidden /> Ask AI
+      <HatBotIcon size={18} /> Ask HatBot
     </button>
   );
 }
@@ -43,9 +49,9 @@ export function Tutor({ children, practice = false }: { children: ReactNode; pra
     <OpenQuestion.Provider value={status?.question ? setTarget : null}>
       {children}
       {!practice && status?.general && (
-        <button type="button" title="Ask HATroom AI" aria-label="Ask HATroom AI" onClick={() => setTarget("general")}
-          className="fixed bottom-20 right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-forest-900 text-white shadow-lg ring-2 ring-white transition hover:bg-forest-800 sm:bottom-6 sm:right-6">
-          <Sparkles size={22} />
+        <button type="button" title="Open HatBot Assistant" aria-label="Open HatBot Assistant" onClick={() => setTarget("general")}
+          className="fixed bottom-20 right-4 z-30 grid size-12 place-items-center rounded-full transition-transform motion-safe:hover:scale-105 sm:bottom-6 sm:right-6">
+          <span className="rounded-full shadow-lg ring-2 ring-white"><HatBotIcon size={40} /></span>
         </button>
       )}
       {target && <ChatPanel target={target} close={() => setTarget(null)} />}
@@ -147,9 +153,9 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
       className="m-auto h-[min(740px,94dvh)] max-h-[96dvh] w-[calc(100%-1rem)] max-w-lg overflow-hidden rounded-3xl bg-paper p-0 text-ink shadow-2xl backdrop:bg-slate-950/35 sm:mr-6 sm:h-[min(760px,90dvh)]">
       <div className="flex h-full flex-col">
         <header className="flex items-center gap-3 bg-[#112749] px-5 py-4 text-white">
-          <div className="grid size-10 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20"><Sparkles size={21} /></div>
+          <HatBotIcon size={36} />
           <div className="flex-1">
-            <h2 id="tutor-title" className="font-bold tracking-tight text-white!">{general ? "HATroom AI" : "AI question tutor"}</h2>
+            <h2 id="tutor-title" className="font-bold tracking-tight text-white!">HatBot Assistant</h2>
             <p className="mt-0.5 text-xs text-blue-100">{general ? "Study help and mock test insights" : "Step-by-step explanations"}</p>
           </div>
           <button type="button" onClick={close} aria-label="Close" className="rounded-full p-2 hover:bg-white/15"><X size={20} /></button>
@@ -179,7 +185,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
             ))}
             {pending && <p className={promptStyle} dir="auto">{pending}</p>}
             {busy && (draft ? <p dir="auto" className={answerStyle}>{draft}<span aria-hidden className="ml-1 inline-block h-4 w-0.5 bg-forest-900 align-middle motion-safe:animate-pulse" /></p>
-              : <p className="flex items-center gap-2 text-sm text-muted"><Loader2 size={16} className="motion-safe:animate-spin" />{pending ? "Thinking..." : "Opening tutor..."}</p>)}
+              : <p className="flex items-center gap-2 text-sm text-muted"><Loader2 size={16} className="motion-safe:animate-spin" />{pending ? "Thinking..." : "Opening HatBot..."}</p>)}
             {error && <p role="alert" className="rounded-xl bg-white p-3 text-sm text-danger">{error}</p>}
             {!busy && !!chat?.remaining && <div className="flex flex-wrap gap-2">
               {suggestions.map(s => <button key={s} onClick={() => send(s)} className="rounded-full border border-forest-100 bg-white px-3.5 py-2 text-xs font-semibold text-forest-800 transition hover:bg-forest-50">{s}</button>)}
@@ -189,12 +195,12 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
         </div>
         <footer className="border-t border-line bg-white px-4 py-3 sm:px-5">
           <div className="mb-2 flex items-center justify-between gap-2 text-xs text-muted" role="status">
-            <span>{busy ? draft ? "Writing answer..." : "Connecting..." : chat ? chat.remaining + " left today" : "Tutor unavailable"}</span>
+            <span>{busy ? draft ? "Writing answer..." : "Connecting..." : chat ? chat.remaining + " left today" : "HatBot unavailable"}</span>
             <span>Resets at midnight PKT</span>
           </div>
           <form className="flex items-end gap-2 rounded-2xl border border-line-strong bg-slate-50 p-1.5 focus-within:border-forest-600 focus-within:ring-2 focus-within:ring-forest-100"
             onSubmit={e => { e.preventDefault(); void send(input); }}>
-            <textarea aria-label="Ask AI" rows={1} maxLength={1200} value={input} disabled={busy || !chat?.remaining}
+            <textarea aria-label="Ask HatBot" rows={1} maxLength={1200} value={input} disabled={busy || !chat?.remaining}
               onKeyDown={e => {
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                   e.preventDefault();
