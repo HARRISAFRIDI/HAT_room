@@ -105,7 +105,7 @@ export function PaymentForm({ price }: { price: number }) {
               <ImageUp className="h-5 w-5" aria-hidden />
             </span>
             <span className="text-sm font-semibold text-slate-800">Choose the screenshot of your Rs {price} payment</span>
-            <span className="text-xs text-slate-500">JPG or PNG. The Easypaisa success screen is best.</span>
+            <span className="text-xs text-slate-500">Upload a JPG, PNG or WebP showing the successful payment.</span>
           </>
         )}
         <input

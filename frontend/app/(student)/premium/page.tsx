@@ -175,7 +175,7 @@ export default async function PremiumPage() {
             <ol className="mt-3 space-y-2 text-sm text-slate-700">
               <li className="flex gap-2.5">
                 <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">1</span>
-                Send Rs {s.price} by {s.payment.method}: scan the code or use the number.
+                Send Rs {s.price} using one of the payment options below.
               </li>
               <li className="flex gap-2.5">
                 <span className="tabular grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">2</span>
@@ -201,6 +201,14 @@ export default async function PremiumPage() {
                 <CopyNumber value={s.payment.account_number} />
               </div>
             </div>
+            <section className="mt-3 rounded-2xl bg-forest-50 p-4 text-center text-sm text-slate-700">
+              <h3 className="font-bold text-forest-950">NayaPay or SadaPay</h3>
+              <p className="mt-1">
+                You can also pay <strong>{s.payment.account_name}</strong> using the same number,{" "}
+                <strong className="tabular">{s.payment.account_number}</strong>.
+              </p>
+              <p className="mt-2">Please upload a screenshot of your receipt after paying.</p>
+            </section>
           </div>
           <div className="min-w-0">
             <h3 className="text-base font-bold text-forest-950">Send your receipt</h3>
