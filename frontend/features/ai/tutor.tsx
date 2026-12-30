@@ -24,13 +24,19 @@ const actions = [
   { label: "Quiz me on ratios", Icon: ListChecks },
 ];
 
+function lessonText(text: string) {
+  return text.split(/^(Trick|Note to remember|Analogy)$/gm).map((part, i) =>
+    i % 2 ? <strong key={i} className="font-extrabold text-violet-800">{part}</strong> : part
+  );
+}
+
 const Reply = memo(function Reply({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-start gap-2">
       <HatBotIcon size={28} />
       <div className="min-w-0 rounded-2xl rounded-tl-sm border border-violet-100 bg-white/95 px-4 py-3 shadow-[0_3px_14px_#4225750a]">
         <p className="mb-1 text-xs font-bold tracking-wide text-violet-700">HatBot</p>
-        <p dir="auto" className="whitespace-pre-wrap">{children}</p>
+        <p dir="auto" className="whitespace-pre-wrap [unicode-bidi:plaintext]">{typeof children === "string" ? lessonText(children) : children}</p>
       </div>
     </div>
   );
@@ -228,7 +234,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
             )}
             {chat && <History chat={chat} />}
             {pending && <p className={promptStyle} dir="auto">{pending}</p>}
-            {busy && <Reply>{draft ? <>{draft}<span aria-hidden className="ml-1 inline-block h-4 w-0.5 bg-violet-600 align-middle motion-safe:animate-pulse" /></>
+            {busy && <Reply>{draft ? <>{lessonText(draft)}<span aria-hidden className="ml-1 inline-block h-4 w-0.5 bg-violet-600 align-middle motion-safe:animate-pulse" /></>
               : <span role="status" className="text-sm text-violet-800 motion-safe:animate-pulse">{pending ? "Thinking..." : "Opening HatBot..."}</span>}</Reply>}
             {!welcome && !disabled && <div className="flex flex-wrap gap-2">
               {suggestions.map(s => <button key={s} onClick={() => send(s)} className="min-h-11 rounded-full border border-violet-200 bg-white/80 px-3.5 text-xs font-semibold text-violet-800 hover:bg-violet-50">{s}</button>)}

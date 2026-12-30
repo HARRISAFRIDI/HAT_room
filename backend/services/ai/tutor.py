@@ -1,6 +1,7 @@
 """Stateless LangGraph. Only the service can load history or student data."""
 
 import json
+import re
 from typing import TypedDict
 
 import httpx
@@ -10,6 +11,39 @@ from core.config import get_settings
 from core.errors import AppError
 
 REFUSAL = "Please ask a respectful question about this topic or your exam preparation."
+
+SIMPLE_LESSON = """
+For this simple explanation, use at most 100 words including the ending.
+Start directly with 2 or 3 numbered steps. Give one short idea per step in everyday words.
+Explain why the answer works. Use small numbers where helpful. Skip long introductions and recaps.
+Mix easy English with a short, natural Urdu phrase in the steps and another in the memory note.
+Use Urdu script by default, or Roman Urdu if the student writes that way. Respect explicit language requests.
+Leave exactly three empty lines after the last step. Then use these three plain headings in order,
+each on its own line, with one short sentence below it. Replace the instructions in brackets.
+Trick
+[Give a reliable shortcut or quick check.]
+Note to remember
+[Give the key rule in friendly Urdu, e.g. یاد رکھیں، فیصد کا مطلب ہے ہر سو میں سے۔]
+Analogy
+[Use one familiar everyday comparison that explains the same idea.]
+"""
+
+
+def format_lesson(answer: str) -> str:
+    # Four newline characters leave three empty lines between the two sections.
+    for title in ("Trick", "Note to remember", "Analogy"):
+        pattern = rf"\n[ \t*]*{title}[ \t*]*(?::[ \t*]*|\n)"
+        match = re.search(pattern, answer, re.IGNORECASE)
+        if match:
+            gap = "\n\n\n\n" if title == "Trick" else "\n\n"
+            answer = (
+                answer[: match.start()].rstrip()
+                + gap
+                + title
+                + "\n"
+                + answer[match.end() :].lstrip()
+            )
+    return answer
 
 
 class KeyRejected(AppError):
@@ -136,6 +170,8 @@ async def run(
         label = await request(
             rules + " Classify the latest message. Return exactly one lowercase word: "
             "deny for prohibited, progress for permitted requests needing own scores, "
+            "simple for permitted requests for an easier explanation, including 'Simplify this', "
+            "'explain in simple terms', 'asaan alfaaz mein' or 'آسان الفاظ میں سمجھائیں', "
             "teach for other permitted questions. Never answer the question.",
             state["context"],
         )
@@ -153,16 +189,18 @@ async def run(
             "If the answer key seems flawed, flag the discrepancy. For follow-ups answer the latest message. "
             "Keep answers under 300 words. For forbidden requests output DENY only."
         )
-        if emit:
-            return {"answer": await request(instruction, data, emit=emit)}
-        return {"answer": await request(instruction, data)}
+        simple = state["intent"] == "simple"
+        if simple:
+            instruction += SIMPLE_LESSON
+        answer = await request(instruction, data, **({"emit": emit} if emit else {}))
+        return {"answer": format_lesson(answer) if simple else answer}
 
     graph = StateGraph(State)
     graph.add_node("classify", classify)
     graph.add_node("teach", teach)
     graph.add_edge(START, "classify")
     graph.add_conditional_edges(
-        "classify", lambda s: "teach" if s["intent"] in ("teach", "progress") else END
+        "classify", lambda s: "teach" if s["intent"] in ("teach", "simple", "progress") else END
     )
     graph.add_edge("teach", END)
     result = await graph.compile().ainvoke({"context": context})

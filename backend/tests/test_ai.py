@@ -14,6 +14,31 @@ from services.ai import keys, tutor
 original_generate = tutor.generate
 
 
+@pytest.mark.parametrize("question", [False, True])
+async def test_simple_lesson(monkeypatch, question):
+    calls = []
+
+    async def generate(key, instruction, data):
+        calls.append(instruction)
+        if "Classify" in instruction:
+            return "simple"
+        return (
+            "1. Half means two equal parts.\n2. نصف یعنی آدھا۔\n"
+            "Trick: Divide by two.\nNote to remember\nدونوں حصے برابر ہوں۔\n"
+            "**Analogy**\nShare a roti equally with a friend."
+        )
+
+    monkeypatch.setattr(tutor, "generate", generate)
+    context = {"message": "Simplify this" if question else "Explain halves in simple terms"}
+    if question:
+        context["mcq"] = {"question": "What is one half?"}
+    answer, _ = await tutor.run(["dummy"], context)
+    assert len(calls) == 2 and tutor.SIMPLE_LESSON in calls[1]
+    assert "آدھا۔\n\n\n\nTrick\nDivide by two." in answer
+    assert "\n\nNote to remember\nدونوں" in answer
+    assert "\n\nAnalogy\nShare" in answer
+
+
 @pytest.fixture(autouse=True)
 def fake(monkeypatch):
     config = get_settings()
