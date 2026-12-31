@@ -376,13 +376,13 @@ export default async function DashboardPage() {
                   return (
                     <li key={h.id}>
                       <Link href={active ? resumeHref(h) : `/results/${h.id}`}
-                        data-active={active} className="group relative flex items-center gap-3 rounded-xl sm:gap-4">
+                        data-mode={h.mode} data-active={active} className="group relative flex items-center gap-3 rounded-xl sm:gap-4">
                         <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", hue.tile)}>
                           <Icon size={20} aria-hidden />
                         </span>
                         <div className="min-w-0 flex-1">
                           <p title={h.title} className="text-sm leading-snug font-bold group-hover:text-forest-700 sm:text-base">{shortTitle(h.title, cat.name)}</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted">
+                          <p className="mt-1 text-xs leading-relaxed text-ink-soft">
                             <span className="hidden sm:inline">{MODE_LABEL[h.mode] ?? h.mode} · </span>
                             {formatDate(h.started_at)}
                           </p>

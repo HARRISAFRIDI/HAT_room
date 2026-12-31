@@ -199,13 +199,23 @@
 .subjects li:nth-child(3n+2) .subjectIcon {color:#6843af;background:#efe9ff}
 .subjects li:nth-child(3n) .subjectIcon {color:#096b61;background:#d9f6ef}
 .history {
-  background:linear-gradient(145deg,#eae7fb,#f5f6ff 65%);
-  border-color:#dddaf4;
+  background:linear-gradient(145deg,#dfd9fa,#f1f3ff 70%);
+  border-color:#ccc4ef;
 }
-.activity a {padding:13px}
-.activity a[data-active=true] {background:#edf4ff;border-color:#b6cef6}
+.activity a {
+  --tint:#c8deff;
+  padding:13px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--tint),white 38%),var(--tint));
+  border-color:color-mix(in srgb,var(--tint),#273c75 12%);
+}
+.activity a[data-mode=section] {--tint:#dcd0ff}
+.activity a:is([data-mode=subject],[data-mode=topic]) {--tint:#b7ebd4}
+.activity a:is([data-mode=past_paper],[data-mode=essay]) {--tint:#ffe28a}
+.activity a[data-mode=mistakes] {--tint:#ffd1d9}
+.activity a[data-mode=quiz] {--tint:#bce8fa}
+.activity a[data-active=true] {border-color:#5383d7;box-shadow:inset 4px 0 #2059bb}
 .activity a[data-active=true] > span:nth-last-child(2) {background:#2059bb;color:white}
-.activity a:hover {border-color:#859fda}
+.activity a:is(:hover,:focus-visible) {border-color:#2059bb}
 .quick {
   background:linear-gradient(135deg,#f6faff,#e5edfb);
   border-color:#d7e3f6;
