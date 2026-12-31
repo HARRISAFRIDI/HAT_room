@@ -208,7 +208,10 @@
   background:linear-gradient(125deg,color-mix(in srgb,var(--tint),white 38%),var(--tint));
   border-color:color-mix(in srgb,var(--tint),#273c75 12%);
 }
-.activity a[data-mode=section] {--tint:#dcd0ff}
+.activity a[data-mode=section] {
+  --tint:#BDAAF0;
+  background:var(--tint);
+}
 .activity a:is([data-mode=subject],[data-mode=topic]) {--tint:#b7ebd4}
 .activity a:is([data-mode=past_paper],[data-mode=essay]) {--tint:#ffe28a}
 .activity a[data-mode=mistakes] {--tint:#ffd1d9}
