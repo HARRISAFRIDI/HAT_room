@@ -170,7 +170,7 @@
   box-shadow:0 0 0 1px #ffffff16;
 }
 .performance {
-  background:linear-gradient(135deg,#c5dcff,#dceaff 85%);
+  background:#B3CFFF;
   border-color:#cfdef6;
 }
 .subjects,.activity {
@@ -209,7 +209,7 @@
   border-color:color-mix(in srgb,var(--tint),#273c75 12%);
 }
 .activity a[data-mode=section] {
-  --tint:#BDAAF0;
+  --tint:#CABBF3;
   background:var(--tint);
 }
 .activity a:is([data-mode=subject],[data-mode=topic]) {--tint:#b7ebd4}
