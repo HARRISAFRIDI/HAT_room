@@ -32,10 +32,16 @@ const HatBotIcon = memo(function HatBotIcon({ size }: { size: number }) {
   return <Image src={hatbot} alt="" width={size} height={size} className="shrink-0 rounded-full" />;
 });
 
-const actions = [
+const studentActions = [
   { label: "Review my last five mocks", Icon: ChartNoAxesCombined },
   { label: "Plan my revision", Icon: CalendarDays },
   { label: "Quiz me on ratios", Icon: ListChecks },
+];
+
+const adminActions = [
+  { label: "Which subjects need topic labels?", Icon: ChartNoAxesCombined },
+  { label: "Check USAT-E inventory against the blueprint", Icon: ListChecks },
+  { label: "How should I review a flagged MCQ?", Icon: Sparkles },
 ];
 
 function lessonText(text: string) {
@@ -97,7 +103,7 @@ export function AskAI(props: Question) {
   );
 }
 
-export function Tutor({ children, practice = false }: { children: ReactNode; practice?: boolean }) {
+export function Tutor({ children, practice = false, admin = false }: { children: ReactNode; practice?: boolean; admin?: boolean }) {
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>();
   const [target, setTarget] = useState<Target | null>(null);
@@ -126,12 +132,13 @@ export function Tutor({ children, practice = false }: { children: ReactNode; pra
           <span className={styles.beacon}><HatBotIcon size={40} /></span>
         </button>
       )}
-      {target && <ChatPanel target={target} close={() => setTarget(null)} />}
+      {target && <ChatPanel admin={admin} target={target} close={() => setTarget(null)} />}
     </OpenQuestion.Provider>
   );
 }
 
-function ChatPanel({ target, close }: { target: Target; close: () => void }) {
+function ChatPanel({ target, close, admin }: { target: Target; close: () => void; admin: boolean }) {
+  const actions = admin ? adminActions : studentActions;
   const general = target === "general";
   const study = !general && "action" in target ? target.action : null;
   const [chat, setChat] = useState<Chat>();
@@ -231,7 +238,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
           <HatBotIcon size={40} />
           <div className="flex-1">
             <h2 id="tutor-title" className="text-lg font-extrabold tracking-tight text-[#2e214a]!">HatBot Assistant</h2>
-            <p className="text-xs text-[#675982]">{study ? labels[study] : general ? "Your HAT & USAT study partner" : "Step-by-step explanations"}</p>
+            <p className="text-xs text-[#675982]">{admin ? "Admin assistant · Read only" : study ? labels[study] : general ? "Your HAT & USAT study partner" : "Step-by-step explanations"}</p>
           </div>
           <button type="button" onClick={close} aria-label="Close" className="grid size-11 place-items-center rounded-full text-[#594676] hover:bg-violet-100"><X size={20} /></button>
         </header>
@@ -251,8 +258,8 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
                   <HatBotIcon size={76} />
                   <span aria-hidden className="absolute -inset-x-7 inset-y-5 -rotate-12 rounded-[100%] border border-violet-400/50" />
                 </div>
-                <h3 className="text-center text-2xl font-extrabold tracking-tight text-[#312052]!">What shall we study?</h3>
-                <p className="mx-auto mt-1 max-w-xs text-center text-sm leading-6 text-[#685a80]">Type a question or choose an idea below.</p>
+                <h3 className="text-center text-2xl font-extrabold tracking-tight text-[#312052]!">{admin ? "What needs review?" : "What shall we study?"}</h3>
+                <p className="mx-auto mt-1 max-w-xs text-center text-sm leading-6 text-[#685a80]">{admin ? "Type “Review #123” to check a question’s subject, choices and answer key." : "Type a question or choose an idea below."}</p>
                 {!!chat.remaining && <div className="mx-auto mt-5 grid w-full max-w-sm gap-2">
                   {actions.map(({ label, Icon }) => (
                     <button key={label} onClick={() => send(label)}
@@ -290,7 +297,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
                     void send(input);
                   }
                 }}
-                onChange={e => setInput(e.target.value)} placeholder={general ? "Ask about your exam" : "Ask a follow-up"}
+                onChange={e => setInput(e.target.value)} placeholder={admin ? "Review #123 or ask about mocks" : general ? "Ask about your exam" : "Ask a follow-up"}
                 className="max-h-[18dvh] min-w-0 flex-1 resize-none bg-transparent py-2.5 pl-3 text-base leading-6 outline-none placeholder:text-[#80758f] [field-sizing:content]" />
               <button aria-label="Send" disabled={disabled || !input.trim()} className="grid size-11 shrink-0 place-items-center rounded-full bg-[#6741c0] text-white shadow-sm hover:bg-violet-800 disabled:bg-[#e6ddf9] disabled:text-[#8065b8]"><ArrowUp size={21} /></button>
             </div>

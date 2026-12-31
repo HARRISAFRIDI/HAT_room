@@ -48,9 +48,8 @@ from schemas.admin import (
     TopicIn,
     TopicPatch,
 )
-from services import past_paper_rules, storage_service
+from services import mock_engine, past_paper_rules, storage_service
 from services import taxonomy as taxonomy_cache
-from services.attempt_service import _generated_paper
 from services.audit import audit
 from services.student_insights_service import MODE_FEATURE_SQL
 from services.taxonomy import get_taxonomy
@@ -481,7 +480,7 @@ async def list_mocks(db: AsyncSession, category: str | None, kind: str = "mock")
 async def create_mock(db: AsyncSession, admin: User, data: MockTestIn) -> dict:
     t = await get_taxonomy(db)
     cat = t.category(data.category)
-    paper = await _generated_paper(db, t, cat)
+    paper = await mock_engine.generate(db, t, cat)
     if not paper:
         raise bad_request("No published questions are available for this category yet.")
     m = MockTest(

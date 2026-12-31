@@ -1,7 +1,7 @@
 """Attempt lifecycle: create (practice / full mock / essay), load, autosave, check, submit.
 
 Performance notes
-- A whole paper is created with one random-selection query + one bulk insert.
+- Full mocks are validated before the timer starts and inserted in bulk.
 - Loading an attempt is one join query; the answer key is never selected
   (except `is_checked` practice rows, resolved inside SQL with CASE).
 - Autosave is a single UPDATE ... FROM unnest(...) that also enforces ownership,
@@ -32,8 +32,8 @@ from models import (
     User,
 )
 from schemas.attempt import CheckIn, FullMockIn, PracticeIn, SaveAnswersIn
-from services import premium_service, progress_service
-from services.taxonomy import Taxonomy, get_taxonomy
+from services import mock_engine, premium_service, progress_service
+from services.taxonomy import get_taxonomy
 
 PRACTICE_SECONDS_PER_QUESTION = 72  # 120 min / 100 MCQs
 DELETED_STEM = "This MCQ was deleted by the admin due to some problem."
@@ -179,48 +179,6 @@ async def create_practice(db: AsyncSession, user: User, data: PracticeIn) -> Att
     return attempt
 
 
-_FULL_MOCK_SQL = text(
-    """
-    SELECT s.id, s.subject_id FROM (
-      SELECT q.id, q.subject_id,
-             row_number() OVER (PARTITION BY q.subject_id ORDER BY random()) AS rn
-      FROM questions q
-      WHERE q.exam_id = :exam_id AND q.status = 'published'
-        AND q.subject_id = ANY(CAST(:subject_ids AS int[]))
-    ) s
-    JOIN unnest(CAST(:subject_ids AS int[]), CAST(:quotas AS int[])) AS b(subject_id, quota)
-      ON b.subject_id = s.subject_id
-    WHERE s.rn <= b.quota
-    """
-)
-
-
-async def _generated_paper(db: AsyncSession, t: Taxonomy, cat: dict) -> list[dict]:
-    bp = t.blueprint(cat["id"])
-    if not bp:
-        return []
-    rows = (
-        await db.execute(
-            _FULL_MOCK_SQL,
-            {
-                "exam_id": cat["exam_id"],
-                "subject_ids": [r["subject_id"] for r in bp],
-                "quotas": [r["mcq_count"] for r in bp],
-            },
-        )
-    ).all()
-    by_subject: dict[int, list[int]] = {}
-    for qid, sid in rows:
-        by_subject.setdefault(sid, []).append(qid)
-    paper = []
-    for r in bp:  # keep official section/subject order
-        for qid in by_subject.get(r["subject_id"], []):
-            paper.append(
-                {"question_id": qid, "subject_id": r["subject_id"], "section_id": r["section_id"]}
-            )
-    return paper
-
-
 async def create_full_mock(db: AsyncSession, user: User, data: FullMockIn) -> tuple[Attempt, bool]:
     t = await get_taxonomy(db)
     cat = t.category(data.category)
@@ -268,10 +226,10 @@ async def create_full_mock(db: AsyncSession, user: User, data: FullMockIn) -> tu
                 .order_by(MockTestQuestion.position)
             )
         ).mappings()
-        paper = [dict(r) for r in rows]
+        paper = await mock_engine.generate(db, t, cat, fixed=list(rows))
         duration, title, mock_test_id = mock.duration_min, f"{cat['name']}: {mock.title}", mock.id
     else:
-        paper = await _generated_paper(db, t, cat)
+        paper = await mock_engine.generate(db, t, cat, user.id)
 
     if not paper:
         raise bad_request(
@@ -281,6 +239,8 @@ async def create_full_mock(db: AsyncSession, user: User, data: FullMockIn) -> tu
     essay_options = None
     if cat["essay_duration_min"]:
         essay_options = await _pick_essay_options(db, cat["exam_id"])
+        if not essay_options or any(len(pool) != 3 for pool in essay_options.values()):
+            raise mock_engine.shortage("Three published prompts per essay type are required.")
 
     now = utcnow()
     attempt = Attempt(

@@ -212,7 +212,7 @@ async def conversations(
                 text("""
         WITH threads AS (
             SELECT student, thread, max(id) AS latest, count(*) AS turns
-            FROM hatroom_ai.turns GROUP BY student, thread
+            FROM hatroom_ai.turns WHERE thread != 'admin' GROUP BY student, thread
         )
         SELECT u.full_name, u.email, t.id, t.thread LIKE 'general%' AS general,
                left(t.message, 140) AS preview, c.turns
@@ -242,7 +242,7 @@ async def conversation(
                 text("""
         SELECT u.full_name, u.email, t.student, t.thread, e.answer AS explanation
         FROM hatroom_ai.turns t JOIN public.users u ON u.id=t.student
-        LEFT JOIN hatroom_ai.explanations e ON e.hash=t.thread WHERE t.id=:id
+        LEFT JOIN hatroom_ai.explanations e ON e.hash=t.thread WHERE t.id=:id AND t.thread != 'admin'
     """),
                 {"id": turn_id},
             )

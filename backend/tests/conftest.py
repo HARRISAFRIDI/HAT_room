@@ -134,9 +134,36 @@ async def free_student(app):
 def make_csv(rows: list[tuple[str, str, str, str]]) -> bytes:
     """rows: (exam, subject, topic, correct)"""
     lines = ["exam,subject,topic,question,option_a,option_b,option_c,option_d,correct,explanation"]
+    offsets = {}
     for i, (exam, subject, topic, correct) in enumerate(rows):
+        j = offsets.get((exam, subject), 0)
+        offsets[exam, subject] = j + 1
+        stem = f"Q{i} about {subject}?"
+        if subject in ("English", "Verbal"):
+            starter = (
+                ["CAT : KITTEN ::"] * 6
+                + ["Choose the synonym of"] * 5
+                + ["She ___ the story"] * 9
+                + [
+                    "Passage: A child visits a public library every day to read stories about the stars. Question: Which detail"
+                ]
+                * 5
+            )
+            stem = (
+                f"{starter[j % len(starter)]} {subject} item {chr(65 + j // 26)}{chr(65 + j % 26)}?"
+            )
+        if subject == "Quantitative" and exam == "USAT":
+            topic = ""
+            stem = (
+                ["Add"] * 7
+                + ["Simplify"] * 5
+                + ["Area of triangle"] * 4
+                + ["Solve equation"] * 4
+                + ["Find the median"] * 4
+                + ["How many workers"] * 6
+            )[j] + f" {subject} example {i}?"
         lines.append(
-            f'{exam},{subject},{topic},"Q{i} about {subject}?",A{i},B{i},C{i},D{i},{correct},"Because {correct}"'
+            f'{exam},{subject},{topic},"{stem}",A{i},B{i},C{i},D{i},{correct},"Because {correct}"'
         )
     return ("\n".join(lines) + "\n").encode()
 
@@ -157,11 +184,15 @@ async def question_bank(admin):
     rows = []
     for (exam, subject), n in plan.items():
         for i in range(n):
-            rows.append((exam, subject, "Algebra" if subject == "Quantitative" else "", "ABCD"[i % 4]))
+            rows.append(
+                (exam, subject, "Algebra" if subject == "Quantitative" else "", "ABCD"[i % 4])
+            )
     files = {"file": ("bank.csv", make_csv(rows), "text/csv")}
     r = await admin.post("/admin/questions/import", files=files, data={"dry_run": "false"})
     assert r.status_code == 200, r.text
     batch = r.json()["batch"]
-    r = await admin.post("/admin/questions/bulk-status", json={"batch": batch, "status": "published"})
+    r = await admin.post(
+        "/admin/questions/bulk-status", json={"batch": batch, "status": "published"}
+    )
     assert r.json()["updated"] == len(rows)
     return batch

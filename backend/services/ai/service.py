@@ -9,7 +9,7 @@ from sqlalchemy import and_, or_, select, text
 from core.config import get_settings
 from core.errors import AppError, bad_request, conflict, forbidden, not_found
 from models import Attempt, AttemptQuestion, Question, Result, Subject, Topic
-from services.ai import keys, study, tutor
+from services.ai import admin, keys, study, tutor
 from services.premium_service import is_premium
 
 EXPLANATION_VERSION = 1
@@ -143,10 +143,11 @@ async def history(db, params):
 async def chat(db, user, request, *, emit=None):
     uid = user.id
     config = await check_access(db, uid, request.mode)
-    limit = config["premium_limit" if is_premium(user) else "free_limit"]
+    staff = user.role == "admin" and request.mode == "general" and not request.action
+    limit = config["premium_limit" if staff or is_premium(user) else "free_limit"]
     params = {
         "uid": uid,
-        "thread": "general",
+        "thread": "admin" if staff else "general",
         "lease": uuid.uuid4(),
         "limit": limit,
         "day": (datetime.now(UTC) + timedelta(hours=5)).date(),
@@ -166,7 +167,9 @@ async def chat(db, user, request, *, emit=None):
                 raise bad_request("Open the question explanation first.")
             context["explanation"] = explanation
     progress = []
-    if request.mode == "general" and (
+    if staff and request.message:
+        context["admin"] = await admin.snapshot(db, request.message)
+    elif request.mode == "general" and (
         request.action == "readiness" or (not request.action and request.message)
     ):
         query = (

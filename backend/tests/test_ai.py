@@ -116,6 +116,19 @@ async def test_access_cache_and_exam_lock(other_student, free_student, question_
     assert (await c.post("/ai/chat", json=ref)).status_code == 403
 
 
+async def test_admin_review_is_private(admin, free_student, question_bank, fake):
+    async with get_sessionmaker()() as db:
+        qid = await db.scalar(text("select min(id) from questions where status='published'"))
+    data = {"mode": "general", "message": f"Review #{qid}"}
+    assert (await admin.post("/ai/chat", json=data)).status_code == 200
+    assert fake[-1]["admin"]["review"]["id"] == qid
+    assert "USAT-E" in fake[-1]["admin"]["blueprints"]
+    assert (await free_student.post("/ai/chat", json=data)).status_code == 200
+    assert "admin" not in fake[-1]
+    assert (await free_student.post("/ai/chat", json={**data, "admin": True})).status_code == 422
+    assert not (await admin.get("/admin/ai/messages?q=admin@test.pk")).json()["items"]
+
+
 async def test_limits_and_privacy(free_student, other_student, monkeypatch):
     c = free_student
     body = {"mode": "general", "message": "explain ratios"}
