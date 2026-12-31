@@ -170,8 +170,8 @@
   box-shadow:0 0 0 1px #ffffff16;
 }
 .performance {
-  background:linear-gradient(135deg,#b6d3fc,#d3e5ff 70%);
-  border-color:#a2c3ef;
+  background:linear-gradient(135deg,#e5efff,#f4f8ff 70%);
+  border-color:#cfdef6;
 }
 .subjects,.activity {
   display:grid;
