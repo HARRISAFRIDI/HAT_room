@@ -191,6 +191,8 @@ async def chat(db, user, request, *, emit=None):
             context["recent_mocks"] = progress
         # Reuse the report and its follow-ups until the underlying page data changes.
         version = [user.preferred_category_id, request.lesson_id, context]
+        if request.action in study.COACH_ACTIONS:
+            version.append("coach-v1")
         digest = hashlib.sha256(json.dumps(version, sort_keys=True).encode()).hexdigest()
         params["thread"] = "general:" + digest
     turns = await history(db, params)

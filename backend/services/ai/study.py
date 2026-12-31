@@ -12,21 +12,23 @@ LABELS = {
     "lesson": "Simplify this lesson",
 }
 
+COACH_ACTIONS = {"readiness", "mistakes", "plan"}
+
 INSTRUCTIONS = {
     "readiness": (
         "Report on readiness using subject accuracy, coverage and recent mock scores "
-        "(newest first). Separate strengths, gaps and next steps. Mention sample sizes. "
+        "(newest first). Pick the most useful strength or gap and mention sample size. "
         "Never predict marks. If evidence is sparse, suggest a baseline quiz or mock."
     ),
     "mistakes": (
         "Analyze the sample of recent unresolved wrong answers. Compare chosen and correct "
-        "answers. Explain likely misconceptions as hypotheses, cite concrete examples and "
+        "answers for one example. Frame a possible misconception as a hypothesis and "
         "give a short practice drill. Do not extrapolate sample counts to the whole notebook."
     ),
     "plan": (
-        "Suggest a revised schedule for the supplied dates, with minutes per task. Prioritize "
+        "Suggest one or two schedule changes for the supplied dates, with minutes per task. Prioritize "
         "weak subjects and unfinished work. Keep completed tasks, mock dates and daily time "
-        "limits. Explain one tradeoff. Make clear the saved plan has not changed."
+        "limits. Make clear the saved plan has not changed."
     ),
     "lesson": (
         "Teach the supplied lesson in simple language. Preserve important definitions and "

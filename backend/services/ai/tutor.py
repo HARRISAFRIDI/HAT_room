@@ -9,9 +9,20 @@ from langgraph.graph import END, START, StateGraph
 
 from core.config import get_settings
 from core.errors import AppError
-from services.ai.study import INSTRUCTIONS
+from services.ai.study import COACH_ACTIONS, INSTRUCTIONS
 
 REFUSAL = "Please ask a respectful question about this topic or your exam preparation."
+
+COACH = """
+Act as a personal exam coach. Aim for 40–80 words, shorter for a simple answer.
+Lead with the answer. Skip introductions, recaps and repeated advice.
+Use only relevant sections with short **bold headings** on their own lines.
+Bold key facts with **double asterisks**. Use no other Markdown except short dash bullets.
+Give a candid, encouraging opinion when asked. Separate observations from advice.
+Base assessments only on supplied student data. Cite relevant figures with their sample size.
+If evidence is missing, say what is unknown and suggest a baseline. Never predict marks.
+For improvement questions, give 1–3 specific, achievable next steps tied to the main gap.
+"""
 
 SIMPLE_LESSON = """
 For this simple explanation, use at most 100 words including the ending.
@@ -166,30 +177,41 @@ async def run(
         raise KeyRejected()
 
     async def classify(state: State):
-        if not state["context"].get("message"):
-            return {"intent": "teach"}
+        context = state["context"]
+        if not context.get("message"):
+            return {"intent": "coach" if context.get("action") in COACH_ACTIONS else "teach"}
         label = await request(
             rules + " Classify the latest message. Return exactly one lowercase word: "
-            "deny for prohibited, progress for permitted requests needing own scores, "
+            "deny for prohibited, progress for personal performance, readiness, opinions "
+            "about the student's results, weaknesses or how they should improve, "
             "simple for permitted requests for an easier explanation, including 'Simplify this', "
             "'explain in simple terms', 'asaan alfaaz mein' or 'آسان الفاظ میں سمجھائیں', "
-            "teach for other permitted questions. Never answer the question.",
-            state["context"],
+            "teach for MCQs, quizzes, worked examples and conceptual explanations, "
+            "coach for all other permitted requests including planning, opinions, advice "
+            "and navigation. Use history to resolve follow-ups. Never answer the question.",
+            context,
         )
         return {"intent": label.lower()}
 
     async def teach(state: State):
         data = dict(state["context"])
-        if state["intent"] == "progress" and not data.get("action"):
+        coaching = "mcq" not in data and state["intent"] in ("progress", "coach")
+        if coaching and state["intent"] == "progress" and not data.get("action"):
             data["last_five_submitted_mocks"] = progress or []
         instruction = rules + (
-            " You are HatBot Assistant. Avoid Markdown and asterisks. Use concise, readable plain text in the student's language. "
+            " You are HatBot Assistant. Answer the latest request in the student's language. "
             "Never invent results, policies, dates or unseen diagram details. You cannot modify records. "
             "HATroom has Practice, Quizzes, Results, Mistakes and Premium pages. "
-            "For an initial MCQ explanation teach the solution step by step and address each wrong option. "
-            "If the answer key seems flawed, flag the discrepancy. For follow-ups answer the latest message. "
-            "Keep answers under 300 words. For forbidden requests output DENY only."
+            "For forbidden requests output DENY only."
         )
+        if coaching:
+            instruction += COACH
+        else:
+            instruction += (
+                " Avoid Markdown and asterisks. Use concise, readable plain text. "
+                "For an initial MCQ explanation teach the solution step by step and address each wrong option. "
+                "If the answer key seems flawed, flag the discrepancy. Keep answers under 300 words."
+            )
         if data.get("action") and not data.get("message"):
             instruction += " " + INSTRUCTIONS[data["action"]]
         simple = state["intent"] == "simple"
@@ -203,7 +225,7 @@ async def run(
     graph.add_node("teach", teach)
     graph.add_edge(START, "classify")
     graph.add_conditional_edges(
-        "classify", lambda s: "teach" if s["intent"] in ("teach", "simple", "progress") else END
+        "classify", lambda s: "teach" if s["intent"] in ("teach", "simple", "progress", "coach") else END
     )
     graph.add_edge("teach", END)
     result = await graph.compile().ainvoke({"context": context})

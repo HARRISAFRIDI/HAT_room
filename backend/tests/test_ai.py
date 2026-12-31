@@ -14,6 +14,37 @@ from services.ai import keys, tutor
 original_generate = tutor.generate
 
 
+@pytest.mark.parametrize(
+    "context,label,coach",
+    [
+        ({"message": "How am I doing?"}, "progress", True),
+        ({"message": "Plan my revision"}, "coach", True),
+        ({"message": "Explain ratios"}, "teach", False),
+        ({"message": "Any tips?", "mcq": {}}, "coach", False),
+        ({"action": "readiness"}, None, True),
+        ({"action": "plan"}, None, True),
+        ({"action": "mistakes"}, None, True),
+        ({"action": "lesson"}, None, False),
+        ({"action": "mistakes", "message": "Explain fractions"}, "teach", False),
+        ({"mcq": {}}, None, False),
+    ],
+)
+async def test_response_style(monkeypatch, context, label, coach):
+    mocks = [{"score": 72, "total_marks": 100}]
+
+    async def generate(key, instruction, data):
+        if "Classify" in instruction:
+            assert label
+            return label
+        assert (tutor.COACH in instruction) == coach
+        assert ("Avoid Markdown" in instruction) != coach
+        assert data.get("last_five_submitted_mocks") == (mocks if label == "progress" else None)
+        return "Answer"
+
+    monkeypatch.setattr(tutor, "generate", generate)
+    assert await tutor.run(["dummy"], context, mocks) == ("Answer", 0)
+
+
 @pytest.mark.parametrize("question", [False, True])
 async def test_simple_lesson(monkeypatch, question):
     calls = []

@@ -39,8 +39,12 @@ const actions = [
 ];
 
 function lessonText(text: string) {
-  return text.split(/^(Trick|Note to remember|Analogy)$/gm).map((part, i) =>
-    i % 2 ? <strong key={i} className="font-extrabold text-violet-800">{part}</strong> : part
+  return text.split(/(^(?:Trick|Note to remember|Analogy)$|\*\*[^*\n]+\*\*)/gm).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-extrabold text-violet-800">
+        {part.startsWith("**") ? part.slice(2, -2) : part}
+      </strong>
+    ) : part
   );
 }
 
