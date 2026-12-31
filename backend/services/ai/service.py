@@ -9,7 +9,7 @@ from sqlalchemy import and_, or_, select, text
 from core.config import get_settings
 from core.errors import AppError, bad_request, conflict, forbidden, not_found
 from models import Attempt, AttemptQuestion, Question, Result, Subject, Topic
-from services.ai import keys, tutor
+from services.ai import keys, study, tutor
 from services.premium_service import is_premium
 
 EXPLANATION_VERSION = 1
@@ -165,11 +165,41 @@ async def chat(db, user, request, *, emit=None):
             if not explanation:
                 raise bad_request("Open the question explanation first.")
             context["explanation"] = explanation
+    progress = []
+    if request.mode == "general" and (
+        request.action == "readiness" or (not request.action and request.message)
+    ):
+        query = (
+            select(Result.score, Result.total_marks, Result.subject_breakdown)
+            .join(Attempt, Attempt.id == Result.attempt_id)
+            .where(
+                Attempt.user_id == uid,
+                Attempt.status == "submitted",
+                Attempt.mode == "full_mock",
+            )
+            .order_by(Attempt.submitted_at.desc())
+            .limit(5)
+        )
+        if request.action == "readiness":
+            query = query.where(Attempt.category_id == user.preferred_category_id)
+        rows = await db.execute(query)
+        progress = [dict(r) for r in rows.mappings()]
+    if request.action:
+        context["action"] = request.action
+        context["study_data"] = await study.snapshot(db, user, request)
+        if request.action == "readiness":
+            context["recent_mocks"] = progress
+        # Reuse the report and its follow-ups until the underlying page data changes.
+        version = [user.preferred_category_id, request.lesson_id, context]
+        digest = hashlib.sha256(json.dumps(version, sort_keys=True).encode()).hexdigest()
+        params["thread"] = "general:" + digest
     turns = await history(db, params)
+    if request.action and request.message and not turns:
+        raise conflict("Your study data changed. Reopen the report to refresh it.")
     if not request.message:
         if request.mode == "question":
             explanation = await reserve_cache(db, params["thread"], params["lease"])
-        if explanation or request.mode == "general":
+        if explanation or (request.mode == "general" and (not request.action or turns)):
             if explanation:
                 await check_access(db, uid, request.mode)
             used = await db.scalar(
@@ -192,18 +222,6 @@ async def chat(db, user, request, *, emit=None):
     )
     if not used:
         raise AppError(429, "ai_limit", "Daily AI limit reached. Resets at midnight Pakistan time.")
-    progress = []
-    if request.mode == "general":
-        rows = await db.execute(
-            select(Result.score, Result.total_marks, Result.subject_breakdown)
-            .join(Attempt, Attempt.id == Result.attempt_id)
-            .where(
-                Attempt.user_id == uid, Attempt.status == "submitted", Attempt.mode == "full_mock"
-            )
-            .order_by(Attempt.submitted_at.desc())
-            .limit(5)
-        )
-        progress = [dict(r) for r in rows.mappings()]
     await db.commit()
     next_check = 0.0
 
@@ -237,21 +255,22 @@ async def chat(db, user, request, *, emit=None):
                 text("UPDATE hatroom_ai.usage SET used=used-1 WHERE student=:uid AND day=:day"),
                 params,
             )
-        if not request.message:
+        if not request.message and request.mode == "question":
             await db.execute(
                 text("DELETE FROM hatroom_ai.explanations WHERE hash=:thread AND lease=:lease"),
                 params,
             )
         await db.commit()
         raise
-    params.update(answer=answer, message=request.message)
-    if request.message:
+    message = request.message or study.LABELS.get(request.action)
+    params.update(answer=answer, message=message)
+    if message:
         await db.execute(
             text("""INSERT INTO hatroom_ai.turns(student,thread,message,answer)
             VALUES (:uid,:thread,:message,:answer)"""),
             params,
         )
-        turns.append(dict(message=request.message, answer=answer))
+        turns.append(dict(message=message, answer=answer))
     else:
         await db.execute(
             text("""UPDATE hatroom_ai.explanations SET answer=:answer

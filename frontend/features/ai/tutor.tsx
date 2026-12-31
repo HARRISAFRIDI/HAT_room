@@ -5,12 +5,26 @@ import Image from "next/image";
 import styles from "./tutor.module.css";
 import hatbot from "./hatbot.webp";
 import { usePathname } from "next/navigation";
-import { ArrowDown, ArrowUp, ArrowUpRight, CalendarDays, ChartNoAxesCombined, ListChecks, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, CalendarDays, ChartNoAxesCombined, ListChecks, Sparkles, X } from "lucide-react";
 import { streamChat, type Chat } from "./stream";
 import { api, ApiError, errorMessage } from "@/lib/api/client";
 
 type Question = { attempt_id: string; position: number } | { question_id: number };
-type Target = Question | "general";
+const labels = {
+  readiness: "Check my readiness",
+  mistakes: "Analyze my mistakes",
+  plan: "Optimize my plan",
+  lesson: "Simplify this lesson",
+};
+type Study = { action: "readiness" | "mistakes" | "plan" } | { action: "lesson"; lesson_id: number };
+type Target = Question | Study | "general";
+
+function chatBody(target: Target) {
+  if (target === "general") return { mode: "general" };
+  return { mode: "action" in target ? "general" : "question", ...target };
+}
+
+const OpenStudy = createContext<((target: Study) => void) | null>(null);
 type Status = { general: boolean; question: boolean };
 const OpenQuestion = createContext<((target: Target) => void) | null>(null);
 
@@ -59,12 +73,22 @@ const History = memo(function History({ chat }: { chat: Chat }) {
   );
 });
 
+export function StudyAI(props: Study) {
+  const open = useContext(OpenStudy);
+  return open && (
+    <button type="button" onClick={() => open(props)}
+      className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-bold text-violet-900 hover:bg-violet-100">
+      <Sparkles size={16} aria-hidden /> {labels[props.action]}
+    </button>
+  );
+}
+
 export function AskAI(props: Question) {
   const open = useContext(OpenQuestion);
   return open && (
     <button type="button" onClick={() => open(props)}
       className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-bold text-violet-900 hover:bg-violet-100">
-      <HatBotIcon size={18} /> Ask HatBot
+      <HatBotIcon size={18} /> Explain with HatBot
     </button>
   );
 }
@@ -79,7 +103,7 @@ export function Tutor({ children, practice = false }: { children: ReactNode; pra
       api<Status>("/ai/status", { cache: "no-store" }).then((next) => {
         if (!active) return;
         setStatus(next);
-        setTarget(old => old && next[old === "general" ? "general" : "question"] ? old : null);
+        setTarget(old => old && next[old === "general" || "action" in old ? "general" : "question"] ? old : null);
       }).catch(() => { if (active) setStatus(undefined); });
     }
     refresh();
@@ -89,7 +113,9 @@ export function Tutor({ children, practice = false }: { children: ReactNode; pra
 
   return (
     <OpenQuestion.Provider value={status?.question ? setTarget : null}>
-      {children}
+      <OpenStudy.Provider value={!practice && status?.general ? setTarget : null}>
+        {children}
+      </OpenStudy.Provider>
       {!practice && status?.general && (
         <button type="button" title="Open HatBot Assistant" aria-label="Open HatBot Assistant" onClick={() => setTarget("general")}
           className="fixed bottom-20 right-4 z-30 grid size-12 place-items-center rounded-full transition-transform motion-safe:hover:scale-105 sm:bottom-6 sm:right-6">
@@ -103,6 +129,7 @@ export function Tutor({ children, practice = false }: { children: ReactNode; pra
 
 function ChatPanel({ target, close }: { target: Target; close: () => void }) {
   const general = target === "general";
+  const study = !general && "action" in target ? target.action : null;
   const [chat, setChat] = useState<Chat>();
   const [input, setInput] = useState("");
   const [pending, setPending] = useState("");
@@ -126,7 +153,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
     modal.showModal();
     const request = new AbortController();
     controller.current = request;
-    const body = target === "general" ? { mode: "general" } : { mode: "question", ...target };
+    const body = chatBody(target);
     streamChat(body, request.signal, setDraft)
       .then(result => { if (!request.signal.aborted) setChat(result); })
       .catch(e => { if (!request.signal.aborted) setError(errorMessage(e)); })
@@ -169,7 +196,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
     setInput("");
     follow(true);
     setPending(message);
-    const body = general ? { mode: "general" } : { mode: "question", ...target };
+    const body = chatBody(target);
     try {
       setChat(await streamChat({ ...body, message }, request.signal, setDraft));
     } catch (e) {
@@ -187,6 +214,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
 
   const welcome = general && chat && !chat.turns.length && !pending;
   const suggestions = general ? actions.map(action => action.label)
+    : study ? ["Explain more simply", study === "lesson" ? "Quiz me on this lesson" : "What should I practise first?"]
     : ["Simplify this", "Explain my choice", "Show a similar example"];
   const disabled = busy || !chat?.remaining;
 
@@ -199,7 +227,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
           <HatBotIcon size={40} />
           <div className="flex-1">
             <h2 id="tutor-title" className="text-lg font-extrabold tracking-tight text-[#2e214a]!">HatBot Assistant</h2>
-            <p className="text-xs text-[#675982]">{general ? "Your HAT & USAT study partner" : "Step-by-step explanations"}</p>
+            <p className="text-xs text-[#675982]">{study ? labels[study] : general ? "Your HAT & USAT study partner" : "Step-by-step explanations"}</p>
           </div>
           <button type="button" onClick={close} aria-label="Close" className="grid size-11 place-items-center rounded-full text-[#594676] hover:bg-violet-100"><X size={20} /></button>
         </header>
@@ -235,7 +263,7 @@ function ChatPanel({ target, close }: { target: Target; close: () => void }) {
             {chat && <History chat={chat} />}
             {pending && <p className={promptStyle} dir="auto">{pending}</p>}
             {busy && <Reply>{draft ? <>{lessonText(draft)}<span aria-hidden className="ml-1 inline-block h-4 w-0.5 bg-violet-600 align-middle motion-safe:animate-pulse" /></>
-              : <span role="status" className="text-sm text-violet-800 motion-safe:animate-pulse">{pending ? "Thinking..." : "Opening HatBot..."}</span>}</Reply>}
+              : <span role="status" className="text-sm text-violet-800 motion-safe:animate-pulse">{pending ? "Thinking..." : study ? "Preparing your answer..." : "Opening HatBot..."}</span>}</Reply>}
             {!welcome && !disabled && <div className="flex flex-wrap gap-2">
               {suggestions.map(s => <button key={s} onClick={() => send(s)} className="min-h-11 rounded-full border border-violet-200 bg-white/80 px-3.5 text-xs font-semibold text-violet-800 hover:bg-violet-50">{s}</button>)}
             </div>}

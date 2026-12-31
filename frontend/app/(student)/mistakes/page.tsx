@@ -1,4 +1,4 @@
-import { AskAI } from "@/features/ai/tutor";
+import { AskAI, StudyAI } from "@/features/ai/tutor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CircleSlash, Flag, NotebookPen, RotateCcw, XCircle } from "lucide-react";
@@ -56,12 +56,15 @@ export default async function MistakesPage({
         description="Every question you got wrong, skipped or flagged is saved here. Answer it correctly in a later session and it leaves the notebook."
         action={
           data.counts.all > 0 ? (
-            <StartButton
-              endpoint="/practice"
-              body={{ category: me.preferred_category, mode: "mistakes", ref_id: subject ? Number(subject) : null, count: 20 }}
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden /> Practise these mistakes
-            </StartButton>
+            <div className="flex flex-wrap items-center gap-2">
+              {data.counts.wrong > 0 && <StudyAI action="mistakes" />}
+              <StartButton
+                endpoint="/practice"
+                body={{ category: me.preferred_category, mode: "mistakes", ref_id: subject ? Number(subject) : null, count: 20 }}
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden /> Practise these mistakes
+              </StartButton>
+            </div>
           ) : undefined
         }
       />

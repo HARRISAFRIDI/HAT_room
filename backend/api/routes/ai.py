@@ -25,6 +25,8 @@ router = APIRouter(tags=["ai"], dependencies=[Depends(private)])
 class Chat(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     mode: Literal["general", "question"]
+    action: Literal["readiness", "mistakes", "plan", "lesson"] | None = None
+    lesson_id: int | None = Field(None, ge=1, lt=2**31)
     attempt_id: UUID | None = None
     position: int | None = Field(None, ge=1, le=500)
     question_id: int | None = Field(None, ge=1, lt=2**63)
@@ -32,6 +34,10 @@ class Chat(BaseModel):
 
     @model_validator(mode="after")
     def validate_scope(self):
+        if self.action and self.mode != "general":
+            raise ValueError("Study actions require general mode")
+        if (self.action == "lesson") != (self.lesson_id is not None):
+            raise ValueError("Invalid lesson reference")
         if bool(self.attempt_id) != bool(self.position) or (
             int(bool(self.attempt_id)) + int(bool(self.question_id)) != int(self.mode == "question")
         ):
@@ -208,7 +214,7 @@ async def conversations(
             SELECT student, thread, max(id) AS latest, count(*) AS turns
             FROM hatroom_ai.turns GROUP BY student, thread
         )
-        SELECT u.full_name, u.email, t.id, t.thread='general' AS general,
+        SELECT u.full_name, u.email, t.id, t.thread LIKE 'general%' AS general,
                left(t.message, 140) AS preview, c.turns
         FROM threads c JOIN public.users u ON u.id=c.student
         JOIN hatroom_ai.turns t ON (t.student,t.thread,t.id)=(c.student,c.thread,c.latest)

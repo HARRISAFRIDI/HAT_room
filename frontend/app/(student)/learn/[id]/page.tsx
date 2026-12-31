@@ -1,3 +1,4 @@
+import { StudyAI } from "@/features/ai/tutor";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock3, Crown, ListChecks, Lock, Target } from "lucide-react";
 
@@ -37,6 +38,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
             </p>
             <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-forest-950 sm:text-[2.5rem]">{l.title}</h1>
             {l.summary && <p className="mt-3 max-w-2xl text-lg text-slate-600">{l.summary}</p>}
+            {!l.locked && <div className="mt-4"><StudyAI action="lesson" lesson_id={l.id} /></div>}
           </header>
 
           {l.locked && (

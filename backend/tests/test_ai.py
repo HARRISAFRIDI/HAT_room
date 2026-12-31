@@ -256,3 +256,55 @@ async def test_unreadable_key_and_stream_failover(monkeypatch):
     assert result == ("answer", 2)
     assert output == ["answer"]
     assert calls == [("primary", False), ("primary", True), ("backup", True)]
+
+
+async def test_study_reports(other_student, question_bank, fake):
+    c = other_student
+    await c.patch("/me", json={"preferred_category": "USAT-E"})
+    body = {"mode": "general", "action": "readiness"}
+    first = (await c.post("/ai/chat", json=body)).json()
+    assert first["turns"][0]["message"] == "Check my readiness"
+    assert fake[-1]["study_data"]["category"]["code"] == "USAT-E"
+    assert fake[-1]["recent_mocks"] == []
+    assert (await c.post("/ai/chat", json=body)).json() == first
+    assert len(fake) == 1
+    await c.post("/ai/chat", json={**body, "message": "What next?"})
+    assert fake[-1]["history"] == first["turns"]
+    assert (await c.post("/ai/chat", json={"mode": "general"})).json()["turns"] == []
+    body["action"] = "mistakes"
+    assert (await c.post("/ai/chat", json=body)).status_code == 400
+    plan = (await c.post("/study-plans", json={"kind": "14", "daily_minutes": 60})).json()
+    body["action"] = "plan"
+    assert (await c.post("/ai/chat", json=body)).status_code == 200
+    assert len(fake[-1]["study_data"]["schedule"]) == 7
+    assert (await c.get("/study-plans/current")).json() == plan
+
+    aid = (await c.post("/attempts", json={"category": "USAT-E"})).json()["id"]
+    assert (await c.post("/ai/chat", json=body)).status_code == 403
+    answers = [{"position": i, "selected": "A", "marked": False, "seq": i} for i in range(1, 26)]
+    await c.put(f"/attempts/{aid}/answers", json={"answers": answers})
+    await c.post(f"/attempts/{aid}/submit")
+    body["action"] = "mistakes"
+    assert (await c.post("/ai/chat", json=body)).status_code == 200
+    sample = fake[-1]["study_data"]["recent_wrong"]
+    assert 0 < len(sample) <= 15
+    assert all(row["chosen"].startswith("A") and row["chosen"] != row["correct"] for row in sample)
+    body["action"] = "readiness"
+    assert (await c.post("/ai/chat", json=body)).status_code == 200
+    assert len(fake[-1]["recent_mocks"]) == 1
+
+
+async def test_lesson_scope(free_student, fake, monkeypatch):
+    from services import lesson_service
+
+    async def lesson(db, user, lid):
+        return {"locked": lid == 2, "title": "Ratios", "body": [{"text": "Example"}]}
+
+    monkeypatch.setattr(lesson_service, "lesson", lesson)
+    body = {"mode": "general", "action": "lesson"}
+    c = free_student
+    assert (await c.post("/ai/chat", json=body)).status_code == 422
+    assert (await c.post("/ai/chat", json={**body, "lesson_id": 2})).status_code == 403
+    assert not fake
+    assert (await c.post("/ai/chat", json={**body, "lesson_id": 1})).status_code == 200
+    assert "Example" in fake[-1]["study_data"]["excerpt"]

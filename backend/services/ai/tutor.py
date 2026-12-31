@@ -9,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 
 from core.config import get_settings
 from core.errors import AppError
+from services.ai.study import INSTRUCTIONS
 
 REFUSAL = "Please ask a respectful question about this topic or your exam preparation."
 
@@ -179,7 +180,7 @@ async def run(
 
     async def teach(state: State):
         data = dict(state["context"])
-        if state["intent"] == "progress":
+        if state["intent"] == "progress" and not data.get("action"):
             data["last_five_submitted_mocks"] = progress or []
         instruction = rules + (
             " You are HatBot Assistant. Avoid Markdown and asterisks. Use concise, readable plain text in the student's language. "
@@ -189,6 +190,8 @@ async def run(
             "If the answer key seems flawed, flag the discrepancy. For follow-ups answer the latest message. "
             "Keep answers under 300 words. For forbidden requests output DENY only."
         )
+        if data.get("action") and not data.get("message"):
+            instruction += " " + INSTRUCTIONS[data["action"]]
         simple = state["intent"] == "simple"
         if simple:
             instruction += SIMPLE_LESSON

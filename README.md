@@ -156,6 +156,15 @@ and may make two provider calls for classification and generation. Rejected
 messages count toward the limit. Provider failures are refunded. Reading
 history and cached explanations is free.
 
+The general assistant also handles four page actions. Dashboard readiness uses
+subject progress and up to five submitted mocks for the current category.
+The Mistake Notebook sends up to 15 recent unresolved incorrect answers,
+including the chosen and correct option text. Study Plan suggests changes
+for up to seven days without editing saved tasks. Learn sends up to 12,000
+characters of the unlocked lesson body. Each new report costs one request.
+Reopening the same report with unchanged inputs loads its saved conversation
+for free. MCQ explanations remain under the separate question switch.
+
 The service authorizes each question through the signed-in student's checked
 practice answer or submitted attempt. Cache keys include the question content
 and `EXPLANATION_VERSION` in `backend/services/ai/service.py`. Bump that version

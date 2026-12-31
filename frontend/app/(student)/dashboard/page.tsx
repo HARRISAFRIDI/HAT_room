@@ -1,3 +1,4 @@
+import { StudyAI } from "@/features/ai/tutor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -95,6 +96,7 @@ export default async function DashboardPage() {
               {ov.streak.active_today ? "Great work today, keep going." : "Answer a few questions today to keep your streak."}
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
+              <StudyAI action="readiness" />
               <LinkButton href="/quizzes" variant="gold" size="sm">
                 <Zap className="h-4 w-4" aria-hidden /> Quick quiz
               </LinkButton>

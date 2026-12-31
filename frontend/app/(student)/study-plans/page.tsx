@@ -1,3 +1,4 @@
+import { StudyAI } from "@/features/ai/tutor";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AlertTriangle, CalendarCheck, CheckCircle2, ChevronDown, Clock3, Flag, Repeat } from "lucide-react";
@@ -60,7 +61,12 @@ export default async function StudyPlansPage() {
         eyebrow={`${plan.category_name ?? plan.category} · ${plan.kind === "custom" ? "Custom" : `${plan.kind}-day`} plan`}
         title="Study Plan"
         description={`${fmt(plan.start_date)} to ${fmt(plan.end_date)} · about ${plan.daily_minutes} minutes a day`}
-        action={<DeletePlanButton />}
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            {plan.matches_track && !plan.finished && <StudyAI action="plan" />}
+            <DeletePlanButton />
+          </div>
+        }
       />
 
       {!plan.matches_track && (
