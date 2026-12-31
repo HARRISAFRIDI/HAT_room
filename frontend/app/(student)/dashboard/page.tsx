@@ -228,47 +228,47 @@ export default async function DashboardPage() {
 
       {/* KPI row */}
       <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <Kpi hue={HUES.blue} label="Overall progress" sub={`${ov.progress.seen} of ${ov.progress.bank.toLocaleString("en-US")} questions practised`}>
-          <Ring value={ov.progress.percent} size={56} stroke={7} className="max-sm:hidden">
-            <Target className="h-5 w-5 text-blue-600" aria-hidden />
+        <Kpi kind="progress" label="Overall progress" sub={`${ov.progress.seen} of ${ov.progress.bank.toLocaleString("en-US")} questions practised`}>
+          <Ring value={ov.progress.percent} size={56} stroke={6} className="max-sm:hidden" trackClass="stroke-white/25" barClass="stroke-white">
+            <Target className="h-5 w-5" aria-hidden />
           </Ring>
-          <p className="tabular text-3xl font-extrabold text-forest-950">{ov.progress.percent > 0 && ov.progress.percent < 1 ? "<1" : Math.round(ov.progress.percent)}%</p>
+          <p className="tabular text-3xl font-extrabold tracking-tight">{ov.progress.percent > 0 && ov.progress.percent < 1 ? "<1" : Math.round(ov.progress.percent)}%</p>
         </Kpi>
-        <Kpi hue={HUES.orange} label="Study streak" sub={`Best: ${ov.streak.best} day${ov.streak.best === 1 ? "" : "s"}`}>
-          <span className={cn("hidden h-14 w-14 shrink-0 place-items-center rounded-2xl sm:grid", ov.streak.current ? HUES.orange.tile : "bg-sage-100 text-sage-500")}>
-            <Flame className="h-7 w-7" aria-hidden />
+        <Kpi kind="streak" label="Study streak" sub={`Best: ${ov.streak.best} day${ov.streak.best === 1 ? "" : "s"}`}>
+          <span className="hidden size-14 shrink-0 place-items-center rounded-2xl border border-white/30 bg-white/15 sm:grid">
+            <Flame className="size-7 fill-amber-300/60" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="tabular text-3xl font-extrabold text-forest-950">
+            <p className="tabular text-3xl font-extrabold tracking-tight">
               {ov.streak.current}
-              <span className="ml-1 text-base font-semibold text-muted">day{ov.streak.current === 1 ? "" : "s"}</span>
+              <span className="ml-1 text-base font-semibold text-white/90">day{ov.streak.current === 1 ? "" : "s"}</span>
             </p>
             <div className="mt-1 flex max-w-full gap-0.5" role="img" aria-label="Activity in the last 14 days">
               {ov.streak.last14.map((d) => (
                 <span
                   key={d.date}
                   title={`${d.date}: ${d.count} questions`}
-                  className={cn("h-2.5 w-2 rounded-sm", !d.active ? "bg-sage-200" : d.count >= daily.target ? "bg-amber-500" : "bg-amber-300")}
+                  className={cn("h-2.5 w-2 rounded-sm", !d.active ? "bg-white/25" : d.count >= daily.target ? "bg-white" : "bg-amber-300")}
                 />
               ))}
             </div>
           </div>
         </Kpi>
-        <Kpi hue={HUES.emerald} label="Accuracy" sub={`${ov.progress.answered} answers · ${ov.completed.attempts} sessions done`}>
-          <Ring value={ov.progress.accuracy} size={56} stroke={7} className="max-sm:hidden" barClass="stroke-emerald-500">
-            <CheckCircle2 className="h-5 w-5 text-emerald-600" aria-hidden />
+        <Kpi kind="accuracy" label="Accuracy" sub={`${ov.progress.answered} answers · ${ov.completed.attempts} sessions done`}>
+          <Ring value={ov.progress.accuracy} size={56} stroke={6} className="max-sm:hidden" trackClass="stroke-white/25" barClass="stroke-white">
+            <CheckCircle2 className="h-5 w-5" aria-hidden />
           </Ring>
-          <p className="tabular text-3xl font-extrabold text-forest-950">{Math.round(ov.progress.accuracy)}%</p>
+          <p className="tabular text-3xl font-extrabold tracking-tight">{Math.round(ov.progress.accuracy)}%</p>
         </Kpi>
         <Kpi
-          hue={HUES.violet}
+          kind="score"
           label="Average score"
           sub={ov.scores.best !== null ? `Best: ${ov.scores.best}% · last ${ov.scores.recent.length} sessions` : "Finish a session to see scores"}
         >
-          <p className="tabular text-3xl font-extrabold text-forest-950">{ov.scores.average !== null ? `${ov.scores.average}%` : "-"}</p>
-          <div className="ml-auto hidden h-12 items-end gap-1 sm:flex" aria-hidden>
+          <p className="tabular text-3xl font-extrabold tracking-tight">{ov.scores.average !== null ? `${ov.scores.average}%` : "-"}</p>
+          <div className={styles.scoreChart} aria-hidden>
             {ov.scores.recent.map((s) => (
-              <span key={s.id} className={cn("w-2 rounded-t-sm", scoreTone(s.percent).bar)} style={{ height: `${Math.max(8, s.percent)}%` }} />
+              <span key={s.id} className="w-2 rounded-full bg-white" style={{ height: `${Math.max(5, s.percent)}%` }} />
             ))}
           </div>
         </Kpi>
@@ -321,20 +321,20 @@ export default async function DashboardPage() {
             )}
           </section>
 
-          <section className={styles.panel}>
+          <section className={cn(styles.panel, styles.performance)}>
             <div className="flex flex-wrap items-center justify-between gap-x-2">
               <h2>Subject performance</h2>
               <Link href="/practice" className={actionLink}>Practise <ArrowRight size={16} aria-hidden /></Link>
             </div>
             <p className="text-sm text-muted">Accuracy and question bank coverage</p>
-            <ul className="mt-2 divide-y divide-line">
+            <ul className={styles.subjects}>
               {ov.subjects.map((s) => {
                 const weak = ov.weak_subjects.some((w) => w.id === s.id);
                 const tone = s.answered ? scoreTone(s.accuracy) : null;
                 const Icon = subjectIcon(s.name);
                 return (
-                  <li key={s.id} className="flex items-center gap-4 py-5 last:pb-1">
-                    <span className="hidden size-12 shrink-0 place-items-center rounded-2xl bg-forest-50 text-forest-800 sm:grid">
+                  <li key={s.id} className="flex items-center gap-4">
+                    <span className={styles.subjectIcon}>
                       <Icon size={23} aria-hidden />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -358,7 +358,7 @@ export default async function DashboardPage() {
             </ul>
           </section>
 
-          <section className={styles.panel}>
+          <section className={cn(styles.panel, styles.history)}>
             <div className="flex flex-wrap items-center justify-between gap-x-2">
               <h2>Recent activity</h2>
               {history.total > 0 && <Link href="/history" className={actionLink}>View all <ArrowRight size={16} aria-hidden /></Link>}
@@ -376,8 +376,8 @@ export default async function DashboardPage() {
                   return (
                     <li key={h.id}>
                       <Link href={active ? resumeHref(h) : `/results/${h.id}`}
-                        className="group relative flex items-center gap-3 rounded-xl py-3.5 hover:bg-slate-50 sm:gap-4">
-                        <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl outline-4 outline-white", hue.tile)}>
+                        data-active={active} className="group relative flex items-center gap-3 rounded-xl sm:gap-4">
+                        <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", hue.tile)}>
                           <Icon size={20} aria-hidden />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -459,22 +459,22 @@ export default async function DashboardPage() {
             <Link href="/account#preferences" className={cn(actionLink, "mt-4 -mb-2")}>Change daily goal <ArrowRight size={15} aria-hidden /></Link>
           </section>
 
-          <section className={styles.panel}>
+          <section className={cn(styles.panel, styles.quick)}>
             <h3>Quick actions</h3>
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               {[
-                { href: "/practice", label: "Practice", icon: Target, hue: HUES.emerald },
-                { href: "/quizzes", label: "Quizzes", icon: Zap, hue: HUES.sky },
-                { href: "/mocks", label: "Mock tests", icon: Timer, hue: HUES.violet },
-                { href: "/mistakes", label: "Mistakes", count: ov.mistakes.total, icon: NotebookPen, hue: HUES.rose },
-                { href: "/memorize", label: "Flashcards", count: ov.memorize.due, icon: Brain, hue: HUES.violet },
-                { href: "/study-plans", label: "Study plan", icon: CalendarCheck, hue: HUES.blue },
+                { href: "/practice", label: "Practice", icon: Target },
+                { href: "/quizzes", label: "Quizzes", icon: Zap },
+                { href: "/mocks", label: "Mock tests", icon: Timer },
+                { href: "/mistakes", label: "Mistakes", count: ov.mistakes.total, icon: NotebookPen },
+                { href: "/memorize", label: "Flashcards", count: ov.memorize.due, icon: Brain },
+                { href: "/study-plans", label: "Study plan", icon: CalendarCheck },
               ].map((a) => (
-                <Link key={a.href} href={a.href} className="group flex min-w-0 flex-col gap-2 rounded-2xl border border-line px-3 py-3 transition-colors hover:border-blue-300 hover:bg-forest-50">
+                <Link key={a.href} href={a.href} className={styles.shortcut}>
                   <span className="flex items-center justify-between gap-1">
-                    <a.icon size={21} className={a.hue.text} aria-hidden />
-                    {a.count ? <span className="text-xs font-bold text-muted">{a.count}{a.href === "/memorize" && " due"}</span>
-                      : <ArrowUpRight size={15} className="text-sage-500 group-hover:text-forest-700" aria-hidden />}
+                    <a.icon size={21} className={styles.shortcutIcon} aria-hidden />
+                    {a.count ? <span className="text-xs font-bold">{a.count}{a.href === "/memorize" && " due"}</span>
+                      : <ArrowUpRight size={15} className="opacity-70" aria-hidden />}
                   </span>
                   <span className="text-sm font-bold [overflow-wrap:anywhere]">{a.label}</span>
                 </Link>
@@ -482,7 +482,7 @@ export default async function DashboardPage() {
             </div>
           </section>
 
-          <section className={styles.panel}>
+          <section className={cn(styles.panel, styles.awards)}>
             <div className="mb-4 flex flex-wrap items-center justify-between">
               <h3>Achievements</h3>
               <Link href="/account#achievements" className={actionLink}>
@@ -523,12 +523,17 @@ export default async function DashboardPage() {
   );
 }
 
-function Kpi({ hue, label, sub, children }: { hue: Hue; label: string; sub: string; children: React.ReactNode }) {
+function Kpi({ kind, label, sub, children }: {
+  kind: "progress" | "streak" | "accuracy" | "score";
+  label: string;
+  sub: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="relative min-w-0 overflow-hidden rounded-2xl border border-line bg-white p-3 shadow-card sm:p-5">
-      <p className={cn("text-xs font-bold uppercase tracking-wide", hue.text)}>{label}</p>
-      <div className="mt-2 flex min-h-12 items-center gap-2 sm:min-h-14 sm:gap-3">{children}</div>
-      <p className="mt-2 text-xs text-muted">{sub}</p>
+    <div className={styles.metric} data-kind={kind}>
+      <p className="text-xs font-extrabold tracking-wide uppercase">{label}</p>
+      <div className="my-3 flex min-h-10 items-center gap-2 sm:min-h-14 sm:gap-3">{children}</div>
+      <p className="text-xs leading-relaxed font-medium">{sub}</p>
     </div>
   );
 }
