@@ -50,8 +50,8 @@
   margin-top:20px;
 }
 .suggestion {
-  --ink:#215ac1;
-  --tint:#e5efff;
+  --ink:#174ba9;
+  --tint:#c8deff;
   position:relative;
   overflow:clip;
   isolation:isolate;
@@ -60,12 +60,12 @@
   flex-direction:column;
   padding:19px;
   border-radius:17px;
-  background:linear-gradient(125deg,color-mix(in srgb,var(--tint),white 50%),var(--tint));
-  border:1px solid color-mix(in srgb,var(--ink) 13%,white);
+  background:linear-gradient(125deg,color-mix(in srgb,var(--tint),white 38%),var(--tint));
+  border:1px solid color-mix(in srgb,var(--ink) 14%,var(--tint));
 }
-.suggestion[data-kind=weak]:nth-child(even),.suggestion[data-kind=new] {--ink:#087366;--tint:#d8f5ee}
-.suggestion[data-kind=weak]:nth-child(odd),.suggestion[data-kind=memorize] {--ink:#6243b2;--tint:#ece7ff}
-.suggestion[data-kind=mistakes],.suggestion[data-kind=past_paper] {--ink:#a84e11;--tint:#ffebd1}
+.suggestion[data-kind=weak]:nth-child(even),.suggestion[data-kind=new] {--ink:#06634c;--tint:#b7ebd4}
+.suggestion[data-kind=weak]:nth-child(odd),.suggestion[data-kind=memorize] {--ink:#5533a3;--tint:#dcd0ff}
+.suggestion[data-kind=mistakes],.suggestion[data-kind=past_paper] {--ink:#884709;--tint:#ffe28a}
 .suggestion :is(button,a) {
   min-height:44px;
   justify-content:flex-start;
