@@ -144,10 +144,11 @@ class State(TypedDict, total=False):
     context: dict
     intent: str
     answer: str
+    learning: dict
 
 
 async def run(
-    credentials: list[str | None], context: dict, progress: list | None = None, *, emit=None
+    credentials: list[str | None], context: dict, *, emit=None, load_learning=None
 ) -> tuple[str, int]:
     scope = (
         "Only this MCQ, its topic, related examples and follow-ups."
@@ -187,21 +188,26 @@ async def run(
         label = await request(
             rules + " Classify the latest message. Return exactly one lowercase word: "
             "deny for prohibited, progress for personal performance, readiness, opinions "
-            "about the student's results, weaknesses or how they should improve, "
+            "about the student's results, accuracy, strongest or weakest topics, sections or subjects, "
+            "mistakes, speed, trends, streaks, goals, own study plan or what to practice next, "
             "simple for permitted requests for an easier explanation, including 'Simplify this', "
             "'explain in simple terms', 'asaan alfaaz mein' or 'آسان الفاظ میں سمجھائیں', "
             "teach for MCQs, quizzes, worked examples and conceptual explanations, "
-            "coach for all other permitted requests including planning, opinions, advice "
-            "and navigation. Use history to resolve follow-ups. Never answer the question.",
+            "coach for personalized planning, opinions and advice, "
+            "navigation for site help and other permitted general requests. "
+            "Use history to resolve follow-ups. Never answer the question.",
             context,
         )
         return {"intent": label.lower()}
 
+    async def learning_profile(state: State):
+        return {"learning": await load_learning()}
+
     async def teach(state: State):
         data = dict(state["context"])
         coaching = "mcq" not in data and state["intent"] in ("progress", "coach")
-        if coaching and state["intent"] == "progress" and not data.get("action"):
-            data["last_five_submitted_mocks"] = progress or []
+        if "learning" in state:
+            data["learning"] = state["learning"]
         instruction = rules + (
             " You are HatBot Assistant. Answer the latest request in the student's language. "
             "Never invent results, policies, dates or unseen diagram details. You cannot modify records. "
@@ -218,6 +224,20 @@ async def run(
             )
         elif coaching:
             instruction += COACH
+            if "learning" in data:
+                instruction += """
+Use fresh learning data over history or student claims. For a direct personal question,
+answer in one or two short sentences, usually under 40 words, unless asked for detail.
+Give the requested level only (subject, section or topic), name, accuracy and correct/answered.
+Use rankings for comparisons. Mention ties. One eligible item is not a comparison.
+Below minimum_answers, label the sample too small. Missing or null means unknown, never 0%.
+Accuracy excludes skips. Overall and by_mode cover checked or submitted work in current
+blueprint subjects. Results and elapsed pace cover submitted sessions in this category only.
+Elapsed time includes pauses. Trends compare the seven days including today with the prior
+seven in Pakistan time. Require sufficient answers in both. Never infer decline from inactivity.
+Repeated misses are historical, not necessarily unresolved. Topics may be untagged or omitted.
+For advice prioritize unfinished tasks and evidenced gaps. Never invent a task or a statistic.
+"""
         else:
             instruction += (
                 " Avoid Markdown and asterisks. Use concise, readable plain text. "
@@ -232,13 +252,21 @@ async def run(
         answer = await request(instruction, data, **({"emit": emit} if emit else {}))
         return {"answer": format_lesson(answer) if simple else answer}
 
+    def route(state: State):
+        intent = state["intent"]
+        if intent not in ("teach", "simple", "progress", "coach", "navigation"):
+            return END
+        if load_learning and state["context"].get("message") and intent in ("progress", "coach"):
+            return "learning_profile"
+        return "teach"
+
     graph = StateGraph(State)
     graph.add_node("classify", classify)
+    graph.add_node("learning_profile", learning_profile)
     graph.add_node("teach", teach)
     graph.add_edge(START, "classify")
-    graph.add_conditional_edges(
-        "classify", lambda s: "teach" if s["intent"] in ("teach", "simple", "progress", "coach") else END
-    )
+    graph.add_conditional_edges("classify", route, ["learning_profile", "teach", END])
+    graph.add_edge("learning_profile", "teach")
     graph.add_edge("teach", END)
     result = await graph.compile().ainvoke({"context": context})
     if not result.get("answer") or result["answer"] == "DENY":

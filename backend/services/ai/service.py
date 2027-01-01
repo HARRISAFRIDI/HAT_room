@@ -9,7 +9,7 @@ from sqlalchemy import and_, or_, select, text
 from core.config import get_settings
 from core.errors import AppError, bad_request, conflict, forbidden, not_found
 from models import Attempt, AttemptQuestion, Question, Result, Subject, Topic
-from services.ai import admin, keys, study, tutor
+from services.ai import admin, analytics, keys, study, tutor
 from services.premium_service import is_premium
 
 EXPLANATION_VERSION = 1
@@ -169,9 +169,7 @@ async def chat(db, user, request, *, emit=None):
     progress = []
     if staff and request.message:
         context["admin"] = await admin.snapshot(db, request.message)
-    elif request.mode == "general" and (
-        request.action == "readiness" or (not request.action and request.message)
-    ):
+    elif request.action == "readiness":
         query = (
             select(Result.score, Result.total_marks, Result.subject_breakdown)
             .join(Attempt, Attempt.id == Result.attempt_id)
@@ -183,8 +181,7 @@ async def chat(db, user, request, *, emit=None):
             .order_by(Attempt.submitted_at.desc())
             .limit(5)
         )
-        if request.action == "readiness":
-            query = query.where(Attempt.category_id == user.preferred_category_id)
+        query = query.where(Attempt.category_id == user.preferred_category_id)
         rows = await db.execute(query)
         progress = [dict(r) for r in rows.mappings()]
     if request.action:
@@ -239,9 +236,19 @@ async def chat(db, user, request, *, emit=None):
             next_check = now + 3
         await emit(delta)
 
+    async def load_learning():
+        evidence = await analytics.snapshot(db, user, request.message)
+        await db.commit()  # Release the connection before model generation.
+        return evidence
+
     try:
         answer, skipped = await tutor.run(
-            credentials, context, progress, emit=publish if emit else None
+            credentials,
+            context,
+            emit=publish if emit else None,
+            load_learning=load_learning
+            if request.mode == "general" and not staff and request.message
+            else None,
         )
         if skipped:
             # Never overwrite a concurrent key edit or another worker's promotion.

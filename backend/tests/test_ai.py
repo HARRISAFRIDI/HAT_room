@@ -19,6 +19,7 @@ original_generate = tutor.generate
     [
         ({"message": "How am I doing?"}, "progress", True),
         ({"message": "Plan my revision"}, "coach", True),
+        ({"message": "Where is the notebook?"}, "navigation", False),
         ({"message": "Explain ratios"}, "teach", False),
         ({"message": "Any tips?", "mcq": {}}, "coach", False),
         ({"action": "readiness"}, None, True),
@@ -30,7 +31,8 @@ original_generate = tutor.generate
     ],
 )
 async def test_response_style(monkeypatch, context, label, coach):
-    mocks = [{"score": 72, "total_marks": 100}]
+    async def load_learning():
+        return {"accuracy": 72}
 
     async def generate(key, instruction, data):
         if "Classify" in instruction:
@@ -38,11 +40,13 @@ async def test_response_style(monkeypatch, context, label, coach):
             return label
         assert (tutor.COACH in instruction) == coach
         assert ("Avoid Markdown" in instruction) != coach
-        assert data.get("last_five_submitted_mocks") == (mocks if label == "progress" else None)
+        assert ("learning" in data) == (coach and bool(context.get("message")))
         return "Answer"
 
     monkeypatch.setattr(tutor, "generate", generate)
-    assert await tutor.run(["dummy"], context, mocks) == ("Answer", 0)
+    assert await tutor.run(
+        ["dummy"], context, load_learning=load_learning if "mcq" not in context else None
+    ) == ("Answer", 0)
 
 
 @pytest.mark.parametrize("question", [False, True])
@@ -352,3 +356,77 @@ async def test_lesson_scope(free_student, fake, monkeypatch):
     assert not fake
     assert (await c.post("/ai/chat", json={**body, "lesson_id": 1})).status_code == 200
     assert "Example" in fake[-1]["study_data"]["excerpt"]
+
+
+def test_learning_rankings():
+    from services.ai.analytics import extremes, stats
+
+    levels = [
+        dict(name=name, **stats(n, correct))
+        for name, n, correct in [("A", 5, 3), ("B", 10, 6), ("C", 5, 5), ("D", 1, 0)]
+    ]
+    assert extremes(levels) == dict(lowest=["A", "B"], highest=["C"], eligible=3)
+    assert extremes(levels[-1:]) == {}
+
+
+async def test_personal_learning(other_student, free_student, question_bank, fake, monkeypatch):
+    profiles = []
+
+    async def generate(key, instruction, data):
+        if "Classify" in instruction:
+            assert "learning" not in data
+            return "progress"
+        profiles.append(data["learning"])
+        json.dumps(data)
+        return "Personal feedback"
+
+    monkeypatch.setattr(tutor, "generate", generate)
+
+    async def ask(c):
+        res = await c.post("/ai/chat", json={"mode": "general", "message": "My weakest topic?"})
+        assert res.status_code == 200, res.text
+        return profiles[-1]
+
+    c = other_student
+    for client in (c, free_student):
+        await client.patch("/me", json={"preferred_category": "HAT-I"})
+    assert (await ask(c))["overall"]["accuracy"] is None
+    plan = await c.post("/study-plans", json={"kind": "14", "daily_minutes": 60})
+    assert plan.status_code == 201
+    ov = (await c.get("/categories/HAT-I/overview")).json()
+    subject = next(s for s in ov["sections"] if s["code"] == "quantitative")["subjects"][0]
+    practice = await c.post(
+        "/practice",
+        json={"category": "HAT-I", "mode": "subject", "ref_id": subject["id"], "count": 6},
+    )
+    aid = practice.json()["id"]
+    async with get_sessionmaker()() as db:
+        keys = (
+            await db.execute(
+                text("""
+            SELECT aq.position, q.correct_option FROM attempt_questions aq
+            JOIN questions q ON q.id=aq.question_id WHERE aq.attempt_id=:aid ORDER BY aq.position
+        """),
+                {"aid": aid},
+            )
+        ).all()
+    for pos, correct in keys[:5]:
+        choice = correct if pos <= 3 else ("B" if correct == "A" else "A")
+        result = await c.post(f"/attempts/{aid}/check/{pos}", json={"selected": choice, "seq": pos})
+        assert result.status_code == 200
+    profile = await ask(c)
+    assert profile["active_plan"]["daily_minutes"] == 60
+    assert profile["active_plan"]["today"]
+    assert profile["overall"]["accuracy"] == 60
+    assert profile["overall"]["skipped"] == 0
+    assert profile["rankings"]["subjects"]["lowest"] == [subject["name"]]
+    assert profile["rankings"]["sections"]["eligible"] == 1
+    assert profile["topics"][0]["accuracy"] == 60
+    assert profile["topics"][0]["name"].endswith(" / Algebra")
+    assert profile["trend"]["last_7_days"]["answered"] == 5
+    assert profile["by_mode"]["subject"]["wrong"] == 2
+    assert (await c.post(f"/attempts/{aid}/submit")).status_code == 200
+    profile = await ask(c)
+    assert profile["overall"]["skipped"] == 1
+    assert profile["current_category_results"]["subject"]["sessions"] == 1
+    assert (await ask(free_student))["overall"]["answered"] == 0
