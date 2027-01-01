@@ -1,6 +1,7 @@
 """Premium: the student's plan and payment request, and the super-admin review."""
 
 import uuid
+from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter, File, Form, Query, Response, UploadFile
@@ -43,6 +44,18 @@ async def submit_payment(
 
 
 # ------------------------------------------------------------------ admin
+
+
+@admin.get("/finance")
+async def finance(_: AdminUser, db: DB, response: Response) -> dict:
+    response.headers["Cache-Control"] = NO_STORE
+    return await premium_service.finance_summary(db)
+
+
+@admin.get("/finance/approvals")
+async def approvals(day: date, _: AdminUser, db: DB, response: Response) -> list[dict]:
+    response.headers["Cache-Control"] = NO_STORE
+    return await premium_service.approvals_on(db, day)
 
 
 @admin.get("/payments")

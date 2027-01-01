@@ -1,6 +1,7 @@
 """Premium: the free plan's limits, the payment request, and super-admin approval."""
 
 import uuid
+from datetime import datetime, timedelta
 
 from sqlalchemy import text
 
@@ -156,6 +157,15 @@ async def test_payment_request_and_super_admin_approval(admin, free_student, mon
     assert me["is_premium"] is True and me["premium_until"]
     status = (await free_student.get("/premium")).json()
     assert status["is_premium"] and status["request"]["status"] == "approved"
+    reviewed = datetime.fromisoformat(status["request"]["reviewed_at"])
+    day = (reviewed + timedelta(hours=5)).date()
+    path = f"/admin/finance/approvals?day={day}"
+    assert (await free_student.get(path)).status_code == 403
+    log = await admin.get(path)
+    assert "no-store" in log.headers["cache-control"]
+    entry = next(row for row in log.json() if row["id"] == rid)
+    assert entry["amount"] == 200
+    assert datetime.fromisoformat(entry["approved_at"]) == reviewed
 
     # Ending premium locks things again.
     r = await admin.post(f"/admin/students/{me['id']}/premium", json={"days": None})

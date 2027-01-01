@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
   Bell,
+  ChartNoAxesCombined,
   BookOpen,
   Brain,
   CalendarCheck,
@@ -101,6 +102,7 @@ const ADMIN: Group[] = [
       { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
       { href: "/admin/ai", label: "AI settings", icon: Sparkles },
       { href: "/admin/payments", label: "Payments", icon: Wallet },
+      { href: "/admin/finance", label: "Finance", icon: ChartNoAxesCombined },
       { href: "/admin/forum", label: "Forum", icon: MessagesSquare },
     ],
   },

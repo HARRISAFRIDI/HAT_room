@@ -15,7 +15,7 @@ function Tooltip({ x, y, children }: { x: number; y: number; children: ReactNode
     <div
       role="presentation"
       className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs shadow-card"
-      style={{ left: `${x}%`, top: `${y}%`, marginTop: -8 }}
+      style={{ left: `clamp(3rem, ${x}%, 100% - 3rem)`, top: `${y}%`, marginTop: -8 }}
     >
       {children}
     </div>
@@ -240,7 +240,7 @@ export function Columns({
       <div className="relative ml-7 mt-1.5 h-4 text-[10px] text-muted">
         {data.map((d, i) =>
           (data.length - 1 - i) % tickEvery === 0 ? (
-            <span key={d.key} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${(i + 0.5) * W}%` }}>
+            <span key={d.key} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `clamp(1.25rem, ${(i + 0.5) * W}%, 100% - 1.25rem)` }}>
               {d.label}
             </span>
           ) : null,

@@ -15,7 +15,7 @@ their premium_until untouched, so their days are still there when it is switched
 
 import time
 import uuid
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import func, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -432,6 +432,52 @@ async def admin_list(db: AsyncSession, status_filter: str | None) -> dict:
         "items": items,
         "counts": {k: counts.get(k, 0) for k in ("pending", "approved", "rejected")},
         "premium_users": [dict(a) for a in active],
+    }
+
+
+async def approvals_on(db: AsyncSession, day: date) -> list[dict]:
+    rows = await db.execute(
+        text("""
+            SELECT id, amount, reviewed_at AS approved_at
+            FROM payment_requests
+            WHERE status = 'approved'
+              AND (reviewed_at AT TIME ZONE 'Asia/Karachi')::date = :day
+            ORDER BY reviewed_at DESC, id DESC
+        """),
+        {"day": day},
+    )
+    return [dict(row) for row in rows.mappings()]
+
+
+async def finance_summary(db: AsyncSession) -> dict:
+    """Report recorded approvals in Pakistan time, without loading individual receipts."""
+    today = (utcnow() + timedelta(hours=5)).date()
+    start = today - timedelta(days=89)
+    rows = await db.execute(
+        text("""
+            SELECT status,
+                   CASE WHEN status = 'approved'
+                        AND (reviewed_at AT TIME ZONE 'Asia/Karachi')::date >= :start
+                        THEN (reviewed_at AT TIME ZONE 'Asia/Karachi')::date END AS day,
+                   count(*) AS payments, sum(amount) AS amount
+            FROM payment_requests
+            WHERE status IN ('approved', 'pending')
+            GROUP BY 1, 2
+        """),
+        {"start": start},
+    )
+    totals = {status: {"payments": 0, "amount": 0} for status in ("approved", "pending")}
+    daily = {
+        start + timedelta(days=i): {"payments": 0, "amount": 0} for i in range(90)
+    }
+    for status, day, payments, amount in rows:
+        totals[status]["payments"] += payments
+        totals[status]["amount"] += amount
+        if day in daily:
+            daily[day] = {"payments": payments, "amount": amount}
+    return {
+        **totals,
+        "daily": [{"day": day.isoformat(), **values} for day, values in daily.items()],
     }
 
 
