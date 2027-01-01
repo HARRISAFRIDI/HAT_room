@@ -6,6 +6,7 @@ import { guidesFor } from "@/lib/category-guides";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
 import { categoryPath, examPath } from "./category-links";
+import { ContactLinks } from "./contact-links";
 import { FEATURES } from "./feature-parts";
 import { MobileMenu } from "./mobile-menu";
 
@@ -93,7 +94,7 @@ function MobileLinks() {
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="group/public flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0b1a3a]/95 text-white backdrop-blur-md supports-[backdrop-filter]:bg-[#0b1a3a]/90">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Logo inverted />
@@ -159,6 +160,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
                 {SUPPORT_EMAIL}
               </a>
             </p>
+            <ContactLinks className="mt-5 hidden group-has-[[data-landing-hero]]/public:flex" />
           </div>
           {FOOTER_LINKS.map((col) => (
             <div key={col.title}>
