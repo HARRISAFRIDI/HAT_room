@@ -90,14 +90,14 @@ export function foldSlices<T extends { label: string; value: number; color: stri
   return [...sorted.slice(0, keep), { label: "Other", value: rest, color: OTHER }];
 }
 
-export function timeAgo(iso: string | null | undefined): string {
+export function timeAgo(iso: string | null | undefined, { relativeOnly = false } = {}): string {
   if (!iso) return "never";
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
   if (s < 60) return "just now";
   if (s < 3600) return `${Math.floor(s / 60)} min ago`;
   if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  if (s < 86400 * 30) return `${Math.floor(s / 86400)} d ago`;
-  return new Date(iso).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" });
+  if (relativeOnly || s < 86400 * 30) return `${Math.floor(s / 86400)} d ago`;
+  return new Date(iso).toLocaleDateString("en-PK", { timeZone: "Asia/Karachi", day: "numeric", month: "short", year: "numeric" });
 }
 
 /** "2026-12-10" -> "10 Dec" */

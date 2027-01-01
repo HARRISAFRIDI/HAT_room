@@ -22,6 +22,8 @@ export function humanMinutes(totalSec: number): string {
 }
 
 const dateFmt = new Intl.DateTimeFormat("en-PK", {
+  timeZone: "Asia/Karachi",
+  hour12: true,
   day: "numeric",
   month: "short",
   year: "numeric",

@@ -169,7 +169,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
                       </Link>
                       <span className="block text-xs text-ink-soft">{st.email}</span>
                       <span className="block text-xs text-muted">
-                        {[st.phone, st.city, `joined ${formatDate(st.created_at)}`].filter(Boolean).join(" · ")}
+                        {[st.phone, st.city, `joined ${formatDate(st.created_at)} PKT`].filter(Boolean).join(" · ")}
                       </span>
                       {st.is_super_admin ? (
                         <Badge tone="success" className="mt-1">super admin</Badge>
@@ -220,7 +220,14 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
                     <td className={cn("tabular px-4 py-3 text-right font-bold", st.avg_accuracy !== null ? scoreTone(st.avg_accuracy) : "text-muted")}>
                       {st.avg_accuracy !== null ? `${Math.round(st.avg_accuracy)}%` : "-"}
                     </td>
-                    <td className="px-4 py-3 text-xs text-ink-soft">{timeAgo(st.last_active_at)}</td>
+                    <td className="px-4 py-3 text-xs text-ink-soft">
+                      {st.last_active_at ? (
+                        <time dateTime={st.last_active_at}>
+                          {timeAgo(st.last_active_at, { relativeOnly: true })}
+                          <span className="mt-1 block text-muted">{formatDate(st.last_active_at)} PKT</span>
+                        </time>
+                      ) : "Never"}
+                    </td>
                     <td className="px-4 py-3">
                       {st.id === me?.id ? (
                         <span className="text-xs text-muted">You</span>

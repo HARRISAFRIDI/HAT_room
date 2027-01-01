@@ -107,8 +107,13 @@ export default async function StudentDetailPage({ params }: { params: Promise<{ 
                 <li className="flex items-center gap-1.5"><Mail className="h-3.5 w-3.5" aria-hidden />{st.email}</li>
                 {st.phone && <li className="flex items-center gap-1.5"><Phone className="h-3.5 w-3.5" aria-hidden />{st.phone}</li>}
                 {st.city && <li className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" aria-hidden />{st.city}</li>}
-                <li className="flex items-center gap-1.5"><CalendarCheck className="h-3.5 w-3.5" aria-hidden />Joined {formatDate(st.created_at)}</li>
-                <li className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" aria-hidden />Active {timeAgo(st.last_active_at)}</li>
+                <li className="flex items-center gap-1.5"><CalendarCheck className="h-3.5 w-3.5" aria-hidden />Joined {formatDate(st.created_at)} PKT</li>
+                <li className="flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  {st.last_active_at ? (
+                    <time dateTime={st.last_active_at}>Last active {timeAgo(st.last_active_at, { relativeOnly: true })} · {formatDate(st.last_active_at)} PKT</time>
+                  ) : "No activity yet"}
+                </li>
               </ul>
             </div>
           </div>
