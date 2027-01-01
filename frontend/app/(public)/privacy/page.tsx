@@ -51,7 +51,8 @@ export default function PrivacyPage() {
       </p>
       <h2 id="analytics">Optional analytics</h2>
       <p>
-        If you allow Google Analytics, Google uses cookies to distinguish visits and processes page views,
+        Analytics is on by default for visitors and students. We exclude signed-in admin accounts.
+        Google Analytics uses cookies to distinguish visits and processes page views,
         referring sites, device information and approximate location. This helps us understand which pages
         students use. We exclude admin and account pages, search parameters, student identifiers, answers
         and chat text from our page views. Advertising features are disabled.

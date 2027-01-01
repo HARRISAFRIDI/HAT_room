@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { SITE_URL } from "@/lib/site";
 
@@ -20,9 +20,9 @@ function subscribe(update: () => void) {
 
 function readChoice() {
   try {
-    return temporaryChoice ?? localStorage.getItem(key);
+    return temporaryChoice ?? localStorage.getItem(key) ?? "allow";
   } catch {
-    return temporaryChoice ?? null;
+    return temporaryChoice ?? "decline";
   }
 }
 
@@ -52,7 +52,7 @@ export function AnalyticsChoices() {
       {(["decline", "allow"] as const).map(value => (
         <button key={value} type="button" aria-pressed={choice === value} onClick={() => choose(value)}
           className="min-h-11 rounded-lg border border-blue-200 bg-white px-3 text-sm font-bold text-blue-900 hover:bg-blue-50 aria-pressed:bg-blue-900 aria-pressed:text-white">
-          {value === "allow" ? "Allow analytics" : "Decline analytics"}
+          {value === "allow" ? "Analytics on" : "Analytics off"}
         </button>
       ))}
     </div>
@@ -97,20 +97,43 @@ function PageViews({ path, page }: { path: string; page: string }) {
     ref={frame} onLoad={track} />;
 }
 
+function AccountAnalytics({ path, page }: { path: string; page: string }) {
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    let request: AbortController | undefined;
+    async function checkAccount() {
+      request?.abort();
+      const controller = new AbortController();
+      request = controller;
+      try {
+        const response = await fetch("/analytics-status", {
+          cache: "no-store", signal: controller.signal, priority: "low",
+        });
+        const status = response.ok ? await response.json() : null;
+        if (!controller.signal.aborted) setEnabled(status?.enabled === true);
+      } catch {
+        if (!controller.signal.aborted) setEnabled(false);
+      }
+    }
+    function refresh() {
+      if (document.visibilityState === "visible") void checkAccount();
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      request?.abort();
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+
+  return enabled ? <PageViews path={path} page={page} /> : null;
+}
+
 export function Analytics() {
   const path = usePathname();
   const page = pageFor(path);
   const choice = useSyncExternalStore(subscribe, readChoice, () => undefined);
-  if (!page || choice === undefined || !["hatrooom.com", "www.hatrooom.com"].includes(location.hostname)) return null;
-  if (choice === "allow") return <PageViews path={path} page={page} />;
-  if (choice === "decline" || path === "/privacy") return null;
-  return (
-    <aside aria-label="Analytics preferences" className="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-white p-4 text-sm text-slate-800 shadow-xl">
-      <p className="min-w-52 flex-1">
-        May we use Google Analytics cookies to learn which pages people visit?{" "}
-        <a href="/privacy#analytics" className="font-semibold text-blue-800 underline">Privacy settings</a>
-      </p>
-      <AnalyticsChoices />
-    </aside>
-  );
+  if (!page || choice !== "allow" || !["hatrooom.com", "www.hatrooom.com"].includes(location.hostname)) return null;
+  return <AccountAnalytics path={path} page={page} />;
 }
