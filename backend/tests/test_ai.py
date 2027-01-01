@@ -2,6 +2,7 @@ import asyncio
 import base64
 import json
 import os
+from uuid import uuid4
 
 import pytest
 from sqlalchemy import text
@@ -110,7 +111,8 @@ async def test_access_cache_and_exam_lock(other_student, free_student, question_
     assert (await free_student.post("/ai/chat", json=ref)).status_code == 404
     follow = await c.post("/ai/chat", json={**ref, "message": "Why?"})
     assert follow.json()["remaining"] == 98
-    assert (await c.post("/ai/chat", json=ref)).json()["turns"][0]["message"] == "Why?"
+    assert follow.json()["turns"][0]["message"] == "Why?"
+    assert (await c.post("/ai/chat", json=ref)).json()["turns"] == []
     mock = (await c.post("/attempts", json={"category": "USAT-E"})).json()["id"]
     for body in (ref, {"mode": "general", "message": "help"}):
         assert (await c.post("/ai/chat", json=body)).status_code == 403
@@ -221,7 +223,7 @@ async def test_streaming_tutor(free_student, monkeypatch):
     assert len(blocked) == 1 and blocked[0]["error"]["code"] == "ai_scope"
     assert (await ask("interrupted"))[-1]["error"]["status"] == 503
     chat = (await free_student.post("/ai/chat", json={"mode": "general"})).json()
-    assert chat["remaining"] == 3 and len(chat["turns"]) == 1
+    assert chat["remaining"] == 3 and chat["turns"] == []
 
 
 async def test_pool_and_messages(admin, free_student, monkeypatch):
@@ -270,7 +272,7 @@ async def test_pool_and_messages(admin, free_student, monkeypatch):
             monkeypatch.setattr(tutor, "generate", exhausted)
             assert (await free_student.post("/ai/chat", json=body)).status_code == 503
             history = (await free_student.post("/ai/chat", json={"mode": "general"})).json()
-            assert history["remaining"] == 4 and len(history["turns"]) == 1
+            assert history["remaining"] == 4 and history["turns"] == []
             assert (await admin.delete(path + "/" + first["id"])).status_code == 200
             assert (await admin.delete(path + "/" + second["id"])).status_code == 409
         finally:
@@ -318,6 +320,7 @@ async def test_study_reports(other_student, question_bank, fake):
     assert len(fake) == 1
     await c.post("/ai/chat", json={**body, "message": "What next?"})
     assert fake[-1]["history"] == first["turns"]
+    assert (await c.post("/ai/chat", json=body)).json()["turns"] == first["turns"]
     assert (await c.post("/ai/chat", json={"mode": "general"})).json()["turns"] == []
     body["action"] = "mistakes"
     assert (await c.post("/ai/chat", json=body)).status_code == 400
@@ -430,3 +433,26 @@ async def test_personal_learning(other_student, free_student, question_bank, fak
     assert profile["overall"]["skipped"] == 1
     assert profile["current_category_results"]["subject"]["sessions"] == 1
     assert (await ask(free_student))["overall"]["answered"] == 0
+
+
+async def test_fresh_sessions_and_private_history(other_student, free_student, fake, question_bank):
+    c = other_student
+    first = {"mode": "general", "session_id": str(uuid4())}
+    new = {"mode": "general", "session_id": str(uuid4())}
+    for msg in ("Explain ratios", "Give an example"):
+        response = await c.post("/ai/chat", json={**first, "message": msg})
+        assert response.status_code == 200
+    assert fake[-1]["history"][0]["message"] == "Explain ratios"
+    assert (await c.post("/ai/chat", json=new)).json()["turns"] == []
+    assert (await c.post("/ai/chat", json=first)).json()["turns"] == response.json()["turns"]
+    response = await c.post("/ai/chat", json={**new, "message": "Algebra"})
+    assert fake[-1]["history"] == []
+    path = "/ai/history?session_id=" + new["session_id"]
+    history = await c.get(path)
+    assert "no-store" in history.headers["cache-control"]
+    assert [t["message"] for t in history.json()["items"]] == ["Give an example", "Explain ratios"]
+    assert (await free_student.get(path)).json()["items"] == []
+    assert (await free_student.post("/ai/chat", json=first)).json()["turns"] == []
+    assert (await c.post("/ai/chat", json=new)).json() == response.json()
+    assert (await c.post("/attempts", json={"category": "USAT-E"})).is_success
+    assert (await c.get(path)).status_code == 403

@@ -1,7 +1,7 @@
 import asyncio
 import json
 from typing import Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from anyio import CancelScope
 from fastapi import APIRouter, Depends, Query, Request, Response
@@ -24,6 +24,7 @@ router = APIRouter(tags=["ai"], dependencies=[Depends(private)])
 
 class Chat(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    session_id: UUID = Field(default_factory=uuid4)
     mode: Literal["general", "question"]
     action: Literal["readiness", "mistakes", "plan", "lesson"] | None = None
     lesson_id: int | None = Field(None, ge=1, lt=2**31)
@@ -60,6 +61,37 @@ async def status(user: CurrentUser, db: DB):
         config["ciphertext"] and get_settings().ai_master_key
     ) and not await service.locked(db, user.id)
     return {mode: available and config[mode] for mode in ("general", "question")}
+
+
+@router.get("/ai/history")
+async def previous_chats(
+    user: CurrentUser,
+    db: DB,
+    session_id: UUID,
+    before: int = Query(2**63 - 1, ge=1, lt=2**63),
+):
+    await service.check_access(db, user.id, "general")
+    rows = (
+        (
+            await db.execute(
+                text("""
+        SELECT id, message, answer FROM hatroom_ai.turns
+        WHERE student=:uid AND id < :before AND thread NOT LIKE :current
+          AND (thread LIKE 'admin:%') = :staff
+        ORDER BY id DESC LIMIT 11
+    """),
+                dict(
+                    uid=user.id,
+                    before=before,
+                    current=f"%:{session_id}",
+                    staff=user.role == "admin",
+                ),
+            )
+        )
+        .mappings()
+        .all()
+    )
+    return {"items": [dict(r) for r in rows[:10]], "more": len(rows) > 10}
 
 
 @router.post("/ai/chat")
@@ -212,7 +244,7 @@ async def conversations(
                 text("""
         WITH threads AS (
             SELECT student, thread, max(id) AS latest, count(*) AS turns
-            FROM hatroom_ai.turns WHERE thread != 'admin' GROUP BY student, thread
+            FROM hatroom_ai.turns WHERE split_part(thread, ':', 1) != 'admin' GROUP BY student, thread
         )
         SELECT u.full_name, u.email, t.id, t.thread LIKE 'general%' AS general,
                left(t.message, 140) AS preview, c.turns
@@ -242,7 +274,8 @@ async def conversation(
                 text("""
         SELECT u.full_name, u.email, t.student, t.thread, e.answer AS explanation
         FROM hatroom_ai.turns t JOIN public.users u ON u.id=t.student
-        LEFT JOIN hatroom_ai.explanations e ON e.hash=t.thread WHERE t.id=:id AND t.thread != 'admin'
+        LEFT JOIN hatroom_ai.explanations e ON e.hash=split_part(t.thread, ':', 1)
+        WHERE t.id=:id AND split_part(t.thread, ':', 1) != 'admin'
     """),
                 {"id": turn_id},
             )

@@ -189,18 +189,23 @@ async def chat(db, user, request, *, emit=None):
         context["study_data"] = await study.snapshot(db, user, request)
         if request.action == "readiness":
             context["recent_mocks"] = progress
-        # Reuse the report and its follow-ups until the underlying page data changes.
+        # Reuse only the initial report, never another session's follow-ups.
         version = [user.preferred_category_id, request.lesson_id, context]
         if request.action in study.COACH_ACTIONS:
             version.append("coach-v1")
         digest = hashlib.sha256(json.dumps(version, sort_keys=True).encode()).hexdigest()
         params["thread"] = "general:" + digest
-    turns = await history(db, params)
-    if request.action and request.message and not turns:
-        raise conflict("Your study data changed. Reopen the report to refresh it.")
+    report = []
+    if request.action and request.message:
+        report = await history(db, params)
+        if not report:
+            raise conflict("Your study data changed. Reopen the report to refresh it.")
+    if not request.action or request.message:
+        params["thread"] += f":{request.session_id}"
+    turns = report[:1] + await history(db, params)
     if not request.message:
         if request.mode == "question":
-            explanation = await reserve_cache(db, params["thread"], params["lease"])
+            explanation = await reserve_cache(db, digest, params["lease"])
         if explanation or (request.mode == "general" and (not request.action or turns)):
             if explanation:
                 await check_access(db, uid, request.mode)
@@ -269,8 +274,8 @@ async def chat(db, user, request, *, emit=None):
             )
         if not request.message and request.mode == "question":
             await db.execute(
-                text("DELETE FROM hatroom_ai.explanations WHERE hash=:thread AND lease=:lease"),
-                params,
+                text("DELETE FROM hatroom_ai.explanations WHERE hash=:digest AND lease=:lease"),
+                dict(digest=digest, lease=params["lease"]),
             )
         await db.commit()
         raise
@@ -286,8 +291,8 @@ async def chat(db, user, request, *, emit=None):
     else:
         await db.execute(
             text("""UPDATE hatroom_ai.explanations SET answer=:answer
-            WHERE hash=:thread AND lease=:lease"""),
-            params,
+            WHERE hash=:digest AND lease=:lease"""),
+            {**params, "digest": digest},
         )
         explanation = answer
     await db.commit()

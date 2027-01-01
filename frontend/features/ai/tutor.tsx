@@ -137,7 +137,52 @@ export function Tutor({ children, practice = false, admin = false }: { children:
   );
 }
 
+type SavedTurn = Chat["turns"][number] & { id: number };
+
+function PreviousChats({ session }: { session: string }) {
+  const [items, setItems] = useState<SavedTurn[]>([]);
+  const [cursor, setCursor] = useState<number>();
+  const [more, setMore] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const request = new AbortController();
+    const before = cursor ? `&before=${cursor}` : "";
+    api<{ items: SavedTurn[]; more: boolean }>(`/ai/history?session_id=${session}${before}`, {
+      signal: request.signal, cache: "no-store",
+    }).then(page => {
+      if (request.signal.aborted) return;
+      setItems(prev => [...prev, ...page.items]);
+      setMore(page.more);
+    }).catch(e => {
+      if (!request.signal.aborted) setError(errorMessage(e));
+    }).finally(() => {
+      if (!request.signal.aborted) setLoading(false);
+    });
+    return () => request.abort();
+  }, [session, cursor]);
+  return (
+    <section aria-label="Previous chats" className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 text-sm [overflow-wrap:anywhere]">
+      <p className="text-xs text-violet-900">Previous chats · Newest first · Read only</p>
+      {items.map(item => (
+        <details key={item.id} className="rounded-xl bg-white/80 p-4">
+          <summary dir="auto" className="cursor-pointer font-semibold">{item.message}</summary>
+          <div className="mt-3"><Reply>{item.answer}</Reply></div>
+        </details>
+      ))}
+      {loading ? <p role="status">Loading history…</p> : error ? <p role="alert">{error}</p>
+        : !items.length ? <p>No previous chats yet.</p>
+        : more && <button className="min-h-11 font-bold text-violet-800" onClick={() => {
+          setLoading(true);
+          setCursor(items[items.length - 1].id);
+        }}>Show older messages</button>}
+    </section>
+  );
+}
+
 function ChatPanel({ target, close, admin }: { target: Target; close: () => void; admin: boolean }) {
+  const [session] = useState(() => crypto.randomUUID());
+  const [showHistory, setShowHistory] = useState(false);
   const actions = admin ? adminActions : studentActions;
   const general = target === "general";
   const study = !general && "action" in target ? target.action : null;
@@ -165,7 +210,7 @@ function ChatPanel({ target, close, admin }: { target: Target; close: () => void
     const request = new AbortController();
     controller.current = request;
     const body = chatBody(target);
-    streamChat(body, request.signal, setDraft)
+    streamChat({ ...body, session_id: session }, request.signal, setDraft)
       .then(result => { if (!request.signal.aborted) setChat(result); })
       .catch(e => { if (!request.signal.aborted) setError(errorMessage(e)); })
       .finally(() => {
@@ -178,7 +223,7 @@ function ChatPanel({ target, close, admin }: { target: Target; close: () => void
       controller.current?.abort();
       modal.close();
     };
-  }, [target]);
+  }, [target, session]);
 
   // Ease toward the bottom even when several chunks arrive in the same frame.
   useEffect(() => {
@@ -199,7 +244,13 @@ function ChatPanel({ target, close, admin }: { target: Target; close: () => void
 
   async function send(text: string) {
     const message = text.trim();
-    if (!message || busy || !chat?.remaining) return;
+    if (!message || busy) return;
+    if (general && /^(?:can you |could you )?(?:please )?(?:(?:show|give|open|display|view)(?: me)? )?(?:my |the )?(?:(?:previous |past |old |last )?(?:chat )?history|(?:previous|past|old|last) (?:chats?|conversations?|messages?))(?: please)?[?.!]*$/i.test(message)) {
+      setInput("");
+      setShowHistory(true);
+      return;
+    }
+    if (!chat?.remaining) return;
     const request = new AbortController();
     controller.current = request;
     setBusy(true);
@@ -209,7 +260,7 @@ function ChatPanel({ target, close, admin }: { target: Target; close: () => void
     setPending(message);
     const body = chatBody(target);
     try {
-      setChat(await streamChat({ ...body, message }, request.signal, setDraft));
+      setChat(await streamChat({ ...body, session_id: session, message }, request.signal, setDraft));
     } catch (e) {
       if (request.signal.aborted) return;
       if (e instanceof ApiError && e.code === "ai_limit") setChat({ ...chat, remaining: 0 });
@@ -240,9 +291,15 @@ function ChatPanel({ target, close, admin }: { target: Target; close: () => void
             <h2 id="tutor-title" className="text-lg font-extrabold tracking-tight text-[#2e214a]!">HatBot Assistant</h2>
             <p className="text-xs text-[#675982]">{admin ? "Admin assistant · Read only" : study ? labels[study] : general ? "Your HAT & USAT study partner" : "Step-by-step explanations"}</p>
           </div>
+          {general && <button type="button" disabled={busy} aria-pressed={showHistory}
+            onClick={() => setShowHistory(value => !value)}
+            className="min-h-11 rounded-full px-2 text-xs font-bold text-violet-800 hover:bg-violet-100 disabled:opacity-50">
+            {showHistory ? "Back to chat" : "History"}
+          </button>}
           <button type="button" onClick={close} aria-label="Close" className="grid size-11 place-items-center rounded-full text-[#594676] hover:bg-violet-100"><X size={20} /></button>
         </header>
-        <div className="relative min-h-0 flex-1">
+        {showHistory && <PreviousChats session={session} />}
+        <div hidden={showHistory} className="relative min-h-0 flex-1">
           <div ref={messages} tabIndex={0} aria-label="Conversation"
             onScroll={e => {
               const box = e.currentTarget;
@@ -281,7 +338,7 @@ function ChatPanel({ target, close, admin }: { target: Target; close: () => void
           </div>
           {paused && <button onClick={() => follow(true)} className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-violet-900 px-4 py-2 text-xs font-semibold text-white shadow-lg"><ArrowDown size={14} />Latest</button>}
         </div>
-        <footer className="shrink-0 px-3 pb-3 pt-2 sm:px-5 sm:pb-4">
+        <footer hidden={showHistory} className="shrink-0 px-3 pb-3 pt-2 sm:px-5 sm:pb-4">
           {error && <p role="alert" className="mb-2 text-sm text-danger">{error}</p>}
           <div className="mb-2 flex items-center justify-between gap-2 px-1 text-xs text-[#675982]" role="status">
             <span>{busy ? draft ? "Writing answer..." : "Connecting..." : chat ? chat.remaining + " left today" : "HatBot unavailable"}</span>
