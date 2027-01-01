@@ -434,23 +434,6 @@ export interface LearnHome {
   next: LessonCard | null;
   premium?: boolean;
   free_lessons_per_subject?: number;
-  /** Study books for the student's test (the Dogar guide for USAT). */
-  books?: StudyBook[];
-}
-
-export interface StudyBook {
-  slug: string;
-  title: string;
-  publisher: string;
-  pages: number;
-  order_url: string;
-}
-
-/** A book opened for reading: `url` is a private link that expires after a few hours. */
-export interface StudyBookOpen extends StudyBook {
-  url: string;
-  /** File size in bytes, so the reader can fetch only the pages it shows. */
-  size: number;
 }
 
 export interface LessonDetail {

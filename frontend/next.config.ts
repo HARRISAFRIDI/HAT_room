@@ -21,8 +21,7 @@ const csp = [
   "font-src 'self' data:",
   `connect-src 'self' ${supabase}${isDev ? " ws:" : ""}`,
   "media-src 'self'",
-  // The Dogar USAT book is read in a frame from private Supabase storage.
-  `frame-src 'self' ${supabase}`,
+  "frame-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
