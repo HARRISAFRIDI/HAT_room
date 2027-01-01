@@ -7,6 +7,13 @@
     const id = "G-NCHRX3GK52";
     window.dataLayer = [];
     function gtag() { dataLayer.push(arguments); }
+    function loadTag() {
+      const script = document.createElement("script");
+      script.async = true;
+      script.fetchPriority = "low";
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+      document.head.appendChild(script);
+    }
     let started = false;
     window.recordPage = function (page, referrer) {
       const fields = { page_location: page, page_referrer: referrer, page_title: "HATroom " + new URL(page).pathname };
@@ -20,10 +27,19 @@
         gtag("config", id, {
           ...fields, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false
         });
-        const script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-        document.head.appendChild(script);
+        // Queue consented views immediately, but keep tag evaluation off the
+        // initial interaction path. Removing the frame cancels pending work.
+        function scheduleTag() {
+          if (window.requestIdleCallback) {
+            window.requestIdleCallback(loadTag, { timeout: 2000 });
+          } else {
+            loadTag();
+          }
+        }
+        setTimeout(() => {
+          if (parent.document.readyState === "complete") scheduleTag();
+          else parent.addEventListener("load", scheduleTag, { once: true });
+        }, Math.max(0, 2500 - parent.performance.now()));
       }
       gtag("set", fields);
       gtag("event", "page_view", fields);

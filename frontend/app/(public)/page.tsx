@@ -28,6 +28,9 @@ import { PrepareSection, type TopScorer } from "./prepare-section";
 // Static page, rebuilt in the background every 15 minutes for the top scorers.
 export const revalidate = 900;
 
+// Reuse the poster download for the blurred backdrop at every breakpoint.
+const posterSizes = "(max-width: 415px) calc(100vw - 32px), (max-width: 767px) 384px, (max-width: 1199px) 40vw, 480px";
+
 /** Who we are and what the site is, for Google's knowledge panel and sitelinks. */
 const JSON_LD = [
   {
@@ -70,9 +73,9 @@ export default async function LandingPage() {
           alt=""
           aria-hidden
           fill
-          priority
+          preload
           placeholder="blur"
-          sizes="100vw"
+          sizes={posterSizes}
           className="-z-20 scale-105 object-cover object-[70%_center] opacity-90 blur-[3px]"
         />
         {/* Shade: dark on the left for the text, open on the right to show the Parliament */}
@@ -128,7 +131,7 @@ export default async function LandingPage() {
               src={heroImage}
               alt="Hungary and Pakistan scholarships: pass HAT and USAT. Prepare with HATroom."
               placeholder="blur"
-              sizes="(max-width: 768px) 90vw, 420px"
+              sizes={posterSizes}
               className="w-full rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/20"
             />
           </div>
