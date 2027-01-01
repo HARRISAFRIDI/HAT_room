@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AnalyticsChoices } from "@/components/analytics";
 
 import { LegalPage, contactLine } from "../legal";
 
@@ -7,7 +8,7 @@ export const dynamic = "force-static";
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="25 December 2026">
+    <LegalPage title="Privacy policy" updated="2 January 2027">
       <p>
         HATroom is a free preparation platform for the HAT and USAT tests in Pakistan. This page explains what
         information we keep about you, why, and what you can ask us to do with it.
@@ -45,9 +46,18 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        We use one essential cookie to keep you signed in, and a short-lived cookie while you sign in with Google. We do
-        not use advertising or tracking cookies.
+        We use essential cookies to keep you signed in and complete Google sign-in. We remember your analytics
+        choice in this browser. You can use HATroom with analytics turned off.
       </p>
+      <h2 id="analytics">Optional analytics</h2>
+      <p>
+        If you allow Google Analytics, Google uses cookies to distinguish visits and processes page views,
+        referring sites, device information and approximate location. This helps us understand which pages
+        students use. We exclude admin and account pages, search parameters, student identifiers, answers
+        and chat text from our page views. Advertising features are disabled.
+      </p>
+      <p>Change your choice here at any time. Turning analytics off stops future collection in this browser.</p>
+      <AnalyticsChoices />
 
       <h2>Where it is stored</h2>
       <p>

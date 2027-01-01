@@ -8,10 +8,7 @@ const API_TARGET = (process.env.API_PROXY_TARGET ?? "http://127.0.0.1:8000").rep
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_HOST?.trim() || undefined;
 const isDev = process.env.NODE_ENV !== "production";
 
-// Content-Security-Policy. Next.js needs inline scripts for hydration ('unsafe-inline'),
-// but everything is limited to our own origin: no third-party scripts, no plugins, no
-// framing, forms only post here. Supabase is allowed for question images and the
-// browser's direct, signed uploads.
+// Google scripts are allowed only inside the dedicated analytics document.
 const supabase = supabaseHost ? `https://${supabaseHost}` : "https://*.supabase.co";
 const csp = [
   "default-src 'self'",
@@ -58,13 +55,31 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
+        source: "/((?!analytics\\.html$).*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Content-Security-Policy", value: csp },
+        ],
+      },
+      {
+        source: "/analytics.html",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Content-Security-Policy", value: [
+            "default-src 'none'",
+            "script-src 'unsafe-inline' https://www.googletagmanager.com",
+            "connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+            "img-src https://*.google-analytics.com https://*.googletagmanager.com",
+            "frame-ancestors 'self'",
+            "base-uri 'none'",
+            "form-action 'none'",
+          ].join("; ") },
         ],
       },
     ];

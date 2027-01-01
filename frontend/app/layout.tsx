@@ -4,6 +4,7 @@ import { Noto_Nastaliq_Urdu, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { Analytics } from "@/components/analytics";
 
 // One variable font file covers every weight we use (400-800).
 const jakarta = Plus_Jakarta_Sans({
@@ -75,7 +76,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${nastaliq.variable}`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
