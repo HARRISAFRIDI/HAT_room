@@ -1,10 +1,38 @@
 """Onboarding track, quizzes, difficulty filter, Mistake Notebook and dashboard overview."""
 
+import asyncio
+
 
 async def _subject(client, category: str, code: str) -> dict:
     ov = (await client.get(f"/categories/{category}/overview")).json()
     sec = next(s for s in ov["sections"] if s["code"] == code)
     return sec["subjects"][0]
+
+
+async def test_student_track_is_permanent(free_student, other_student):
+    for client in (free_student, other_student):
+        track = {"preferred_category": "HAT-I"}
+        assert (await client.patch("/me", json=track)).status_code == 200
+        assert (await client.patch("/me", json={**track, "daily_goal": 30})).status_code == 200
+        for code in ("HAT-II", "USAT-E"):
+            result = await client.patch("/me", json={"preferred_category": code, "daily_goal": 40})
+            assert result.status_code == 409 and result.json()["error"]["code"] == "track_locked"
+        me = (await client.get("/me")).json()
+        assert me["preferred_category"] == "HAT-I" and me["daily_goal"] == 30
+        for path, extra in (("/practice", {"mode": "quiz"}), ("/attempts", {}), ("/essay-practice", {})):
+            result = await client.post(path, json={"category": "USAT-E", **extra})
+            assert result.status_code == 409 and result.json()["error"]["code"] == "track_locked"
+
+
+async def test_only_one_initial_choice_wins(free_student):
+    results = await asyncio.gather(
+        free_student.patch("/me", json={"preferred_category": "HAT-I"}),
+        free_student.patch("/me", json={"preferred_category": "USAT-E"}),
+    )
+    saved, rejected = sorted(results, key=lambda response: response.status_code)
+    assert saved.status_code == 200 and rejected.status_code == 409
+    me = (await free_student.get("/me")).json()
+    assert me["preferred_category"] == saved.json()["preferred_category"]
 
 
 async def test_overview_needs_track(other_student):

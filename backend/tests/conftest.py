@@ -117,6 +117,23 @@ async def _fresh_student(app, premium: bool) -> httpx.AsyncClient:
 
 
 @pytest.fixture
+async def student_on_track(app):
+    """Use a separate account for each permanent track."""
+    clients = []
+
+    async def create(category, *, premium=True):
+        client = await _fresh_student(app, premium)
+        clients.append(client)
+        response = await client.patch("/me", json={"preferred_category": category})
+        assert response.status_code == 200, response.text
+        return client
+
+    yield create
+    for client in clients:
+        await client.aclose()
+
+
+@pytest.fixture
 async def other_student(app):
     c = await _fresh_student(app, premium=True)
     yield c

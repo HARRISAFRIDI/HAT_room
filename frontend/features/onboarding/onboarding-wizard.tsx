@@ -22,17 +22,15 @@ export function OnboardingWizard({
   firstName,
   exams,
   initialExam,
-  initialCategory,
 }: {
   firstName: string;
   exams: Exam[];
   initialExam: string | null;
-  initialCategory: string | null;
 }) {
   const router = useRouter();
   const [step, setStep] = useState(initialExam ? 1 : 0);
   const [examCode, setExamCode] = useState<string | null>(initialExam);
-  const [category, setCategory] = useState<string | null>(initialCategory);
+  const [category, setCategory] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -58,8 +56,7 @@ export function OnboardingWizard({
       <p className="text-sm font-semibold text-blue-700">Welcome, {firstName}</p>
       <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Let&apos;s set up your preparation</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        Everything on HATroom, from your dashboard to practice, quizzes and mocks, will follow the test you choose. You
-        can switch any time from My Account.
+        Choose carefully. Once you confirm your test and category, you cannot change them on this account.
       </p>
 
       {/* Stepper */}
@@ -173,6 +170,12 @@ export function OnboardingWizard({
           </>
         )}
 
+        {step === 1 && categoryOk && (
+          <p className="mt-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-950">
+            <strong>{exam?.categories.find(c => c.code === category)?.name}</strong> will be your permanent track.
+            Check your selection before confirming.
+          </p>
+        )}
         {error && <Alert className="mt-5">{error}</Alert>}
 
         <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-5">
@@ -185,7 +188,7 @@ export function OnboardingWizard({
             </Button>
           ) : (
             <Button onClick={finish} loading={saving} disabled={!categoryOk}>
-              Start preparing <ArrowRight className="h-4 w-4" aria-hidden />
+              Confirm track <ArrowRight className="h-4 w-4" aria-hidden />
             </Button>
           )}
         </div>

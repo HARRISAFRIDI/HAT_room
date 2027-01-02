@@ -51,7 +51,7 @@ async def test_memorize_flow(other_student, admin):
     assert ov["memorize"]["reviewed_today"] == 2 and ov["plan_today"] is None
 
 
-async def test_usat_deck_relevance(other_student, admin):
+async def test_usat_deck_relevance(student_on_track, admin):
     common = {"Essential Vocabulary I", "Essential Vocabulary II", "Algebra & Arithmetic Formulas", "Geometry & Mensuration"}
     science = {"Physics Formulas", "Chemistry Essentials"}
     tracks = {
@@ -64,7 +64,7 @@ async def test_usat_deck_relevance(other_student, admin):
     await admin.patch(f"/admin/decks/{did}", json={"status": "published"})
     try:
         for code, extra in tracks.items():
-            assert (await other_student.patch("/me", json={"preferred_category": code})).status_code == 200
+            other_student = await student_on_track(code)
             decks = (await other_student.get("/memorize/decks")).json()["decks"]
             assert {d["title"] for d in decks} == common | extra
             assert all(code in d["relevance"] for d in decks)
@@ -77,7 +77,7 @@ async def test_usat_deck_relevance(other_student, admin):
         assert not (await other_student.get(f"/memorize/queue?deck_id={did}")).json()["cards"]
         cid = (await admin.get(f"/admin/decks/{did}")).json()["cards"][0]["id"]
         assert (await other_student.post(f"/memorize/cards/{cid}/review", json={"grade": "good"})).status_code == 404
-        await other_student.patch("/me", json={"preferred_category": "HAT-I"})
+        other_student = await student_on_track("HAT-I")
         assert (await other_student.get(f"/memorize/decks/{did}")).status_code == 200
     finally:
         await admin.delete(f"/admin/decks/{did}")

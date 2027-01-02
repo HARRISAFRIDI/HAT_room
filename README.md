@@ -1,6 +1,6 @@
 # HATroom
 
-HATroom is a free website where Pakistani students prepare for the **HAT** and **USAT** entry tests. When a student signs up, a short **onboarding** asks for their test (HAT or USAT), their category and a daily question goal. That choice is their **test track**: the dashboard, practice, quizzes and mocks then show only that test. They can switch track any time in **My Account**. The student:
+HATroom helps Pakistani students prepare for the **HAT** and **USAT** entry tests. During onboarding, students confirm a test and category. This **test track** is permanent for both free and Premium accounts. To choose another track, register with a different email or delete the existing profile and register again. Deletion permanently removes progress and Premium access. The student:
 
 - solves **past papers** (highlighted as *Must do* in the sidebar and on the dashboard): real papers for their own category only, timed like the test, with answers shown only after submitting. The page shows how many papers they have solved and their best score on each,
 - takes a **full mock test** with the real timer and the official number of questions from each subject,

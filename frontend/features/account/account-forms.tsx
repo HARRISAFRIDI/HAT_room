@@ -6,77 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/card";
 import { api, errorMessage } from "@/lib/api/client";
-import type { Exam } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
-
-/** Switch the test track (exam + category). The whole site follows it. */
-export function TrackSwitcher({ exams, current }: { exams: Exam[]; current: string | null }) {
-  const router = useRouter();
-  const currentExam = exams.find((e) => e.categories.some((c) => c.code === current))?.code ?? exams[0]?.code;
-  const [examCode, setExamCode] = useState(currentExam);
-  const [category, setCategory] = useState(current);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const exam = exams.find((e) => e.code === examCode);
-  const valid = exam?.categories.some((c) => c.code === category) ?? false;
-
-  async function save() {
-    setBusy(true);
-    setMsg(null);
-    try {
-      await api("/me", { method: "PATCH", body: { preferred_category: category } });
-      setMsg({ ok: true, text: `Your track is now ${category}. Dashboard, practice and mocks follow it.` });
-      router.refresh();
-    } catch (e) {
-      setMsg({ ok: false, text: errorMessage(e) });
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <div className="space-y-4">
-      {msg && <Alert tone={msg.ok ? "success" : "danger"}>{msg.text}</Alert>}
-      <div className="flex rounded-xl bg-sage-100 p-1" role="radiogroup" aria-label="Test">
-        {exams.map((e) => (
-          <button
-            key={e.id}
-            type="button"
-            role="radio"
-            aria-checked={examCode === e.code}
-            onClick={() => setExamCode(e.code)}
-            className={cn(
-              "h-10 flex-1 rounded-lg text-sm font-bold transition-colors",
-              examCode === e.code ? "bg-forest-900 text-white" : "text-ink-soft hover:bg-white",
-            )}
-          >
-            {e.code}
-          </button>
-        ))}
-      </div>
-      <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Category">
-        {exam?.categories.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            role="radio"
-            aria-checked={category === c.code}
-            onClick={() => setCategory(c.code)}
-            className={cn(
-              "rounded-xl border-2 px-3 py-2.5 text-left transition-colors",
-              category === c.code ? "border-blue-500 bg-blue-50" : "border-line hover:border-blue-200",
-            )}
-          >
-            <span className="block text-sm font-bold text-forest-950">{c.name}</span>
-          </button>
-        ))}
-      </div>
-      <Button onClick={save} loading={busy} disabled={!valid || category === current}>
-        Switch track
-      </Button>
-    </div>
-  );
-}
 
 const GOALS = [10, 20, 30, 40, 60, 100];
 

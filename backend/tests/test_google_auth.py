@@ -75,9 +75,9 @@ async def test_new_google_user_is_created_and_sent_to_onboarding(app, google):
         assert (await c.get("/me")).json()["has_password"] is True
 
 
-async def test_existing_email_is_linked_and_returns_to_next(app, google, student):
+async def test_existing_email_is_linked_and_returns_to_next(app, google, student_on_track):
+    student = await student_on_track("HAT-I")
     me = (await student.get("/me")).json()
-    await student.patch("/me", json={"preferred_category": "HAT-I"})
     sub = uuid.uuid4().hex
     async with _client(app) as c:
         r = await _sign_in(c, google, _claims(me["email"], sub=sub), next_path="/practice")

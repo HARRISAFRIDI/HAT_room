@@ -19,10 +19,10 @@ async def _sql(sql: str, **params):
     return rows
 
 
-async def test_delete_account(admin, student, free_student, question_bank):
+async def test_delete_account(admin, student_on_track, free_student, question_bank):
     c = free_student
     await c.patch("/me", json={"preferred_category": "USAT-E"})
-    await student.patch("/me", json={"preferred_category": "USAT-E"})
+    student = await student_on_track("USAT-E")
     me = (await c.get("/me")).json()
     uid, email = me["id"], me["email"]
 
@@ -73,6 +73,8 @@ async def test_delete_account(admin, student, free_student, question_bank):
     fresh = (await again.get("/me")).json()
     assert fresh["id"] != uid and fresh["preferred_category"] is None and fresh["daily_goal"] == 20
     assert (await again.get("/me/history")).json()["total"] == 0
+    chosen = await again.patch("/me", json={"preferred_category": "HAT-I"})
+    assert chosen.json()["preferred_category"] == "HAT-I"
     await again.aclose()
 
 

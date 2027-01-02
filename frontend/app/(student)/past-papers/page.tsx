@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Award, CalendarDays, CheckCircle2, Clock3, ListChecks, ScrollText, Snowflake, Star } from "lucide-react";
 
@@ -69,12 +68,6 @@ export default async function PastPapersPage() {
             <h2 className="text-2xl font-extrabold tracking-tight text-white">Papers for {data.category.name}</h2>
             <p className="mt-0.5 text-sm text-indigo-100/90">Only papers for your category are shown. Answers appear after you submit.</p>
           </div>
-          <Link
-            href="/account#track"
-            className="rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur-md hover:bg-white/20"
-          >
-            Change test
-          </Link>
         </div>
 
         {data.papers.length === 0 ? (

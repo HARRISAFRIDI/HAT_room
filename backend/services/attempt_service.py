@@ -89,9 +89,15 @@ async def _insert_questions(db: AsyncSession, attempt_id: uuid.UUID, rows: list[
     )
 
 
+def _check_track(user: User, category_id: int) -> None:
+    if user.role == "student" and user.preferred_category_id not in (None, category_id):
+        raise conflict("This test is outside your account's track.", "track_locked")
+
+
 async def create_practice(db: AsyncSession, user: User, data: PracticeIn) -> Attempt:
     t = await get_taxonomy(db)
     cat = t.category(data.category)
+    _check_track(user, cat["id"])
     bp = t.blueprint(cat["id"])
     allowed = {r["subject_id"] for r in bp}
 
@@ -182,6 +188,7 @@ async def create_practice(db: AsyncSession, user: User, data: PracticeIn) -> Att
 async def create_full_mock(db: AsyncSession, user: User, data: FullMockIn) -> tuple[Attempt, bool]:
     t = await get_taxonomy(db)
     cat = t.category(data.category)
+    _check_track(user, cat["id"])
 
     existing = (
         await db.execute(
@@ -398,6 +405,7 @@ async def past_papers(db: AsyncSession, user: User) -> dict:
 async def create_essay_practice(db: AsyncSession, user: User, category: str) -> Attempt:
     t = await get_taxonomy(db)
     cat = t.category(category)
+    _check_track(user, cat["id"])
     if not cat["essay_duration_min"]:
         raise bad_request("This category has no essay section.")
     options = await _pick_essay_options(db, cat["exam_id"])

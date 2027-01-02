@@ -259,7 +259,7 @@ async def test_price_steps_preserve_receipts_and_access(admin, free_student, mon
     assert (await admin.patch(path, json={**change, "expected_price": 100})).json()["price"] == 200
 
 
-async def test_free_paper_settings(admin, free_student, other_student, monkeypatch):
+async def test_free_paper_settings(admin, free_student, other_student, student_on_track, monkeypatch):
     path = "/admin/payments/past-papers"
     both = {"exam": "both", "limit": 0}
     assert (await admin.put(path, json=both)).status_code == 403
@@ -283,10 +283,9 @@ async def test_free_paper_settings(admin, free_student, other_student, monkeypat
         assert (await admin.get("/admin/payments")).json()["paper_limits"] == {"HAT": 2, "USAT": 0}
         assert (await free_student.post(start)).status_code == 201
         assert (await free_student.get("/past-papers")).json()["access"]["left"] == 1
-        await free_student.patch("/me", json={"preferred_category": "USAT-E"})
-        assert (await free_student.get("/past-papers")).json()["access"]["free"] == 0
+        usat = await student_on_track("USAT-E", premium=False)
+        assert (await usat.get("/past-papers")).json()["access"]["free"] == 0
         await admin.put(path, json=both)
-        await free_student.patch("/me", json={"preferred_category": "HAT-I"})
         assert (await free_student.post(start)).json()["resumed"]
     finally:
         await admin.put(path, json={**both, "limit": 1})

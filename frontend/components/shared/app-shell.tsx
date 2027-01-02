@@ -24,7 +24,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PenLine,
-  Repeat,
   ScrollText,
   Target,
   Timer,
@@ -204,9 +203,8 @@ export function AppShell({
         {/* Test track */}
         {!admin && me.preferred_category && (
           <div className={cn("relative px-3 pb-2 pt-4", collapsed && "md:hidden")}>
-            <Link
-              href="/account#track"
-              className="flex items-center gap-3 rounded-xl bg-white/[0.06] px-3 py-2.5 ring-1 ring-inset ring-white/10 transition-colors hover:bg-white/10"
+            <div
+              className="flex items-center gap-3 rounded-xl bg-white/[0.06] px-3 py-2.5 ring-1 ring-inset ring-white/10"
             >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-linear-to-br from-[#3a78e0] to-forest-900 text-[11px] font-extrabold text-white shadow-[0_4px_12px_-4px_rgb(30_95_214/0.8)]">
                 {me.target_exam}
@@ -215,8 +213,7 @@ export function AppShell({
                 <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-400">Your track</span>
                 <span className="block text-sm font-bold leading-snug text-white [overflow-wrap:anywhere]">{me.preferred_category_name ?? me.preferred_category}</span>
               </span>
-              <Repeat className="h-4 w-4 shrink-0 text-blue-300" aria-label="Switch test" />
-            </Link>
+            </div>
           </div>
         )}
         {admin && (

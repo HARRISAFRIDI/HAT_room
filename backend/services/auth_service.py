@@ -116,17 +116,25 @@ async def authenticate(db: AsyncSession, data: LoginIn) -> User:
 
 
 async def update_profile(db: AsyncSession, user: User, data: ProfileUpdateIn) -> User:
+    if data.preferred_category is not None:
+        t = await get_taxonomy(db)
+        cat = t.category(data.preferred_category)
+        if user.role == "student":
+            # Serialize first-time selections submitted from different tabs.
+            await db.refresh(user, ["preferred_category_id"], with_for_update=True)
+            if user.preferred_category_id not in (None, cat["id"]):
+                raise conflict(
+                    "Your test and category are fixed. Use another account for a different track.",
+                    "track_locked",
+                )
+        user.preferred_category_id = cat["id"]
+        user.target_exam_id = cat["exam_id"]
     if data.full_name is not None:
         user.full_name = " ".join(data.full_name.split())
     if data.phone is not None:
         user.phone = data.phone.strip() or None
     if data.city is not None:
         user.city = data.city.strip() or None
-    if data.preferred_category is not None:
-        t = await get_taxonomy(db)
-        cat = t.category(data.preferred_category)
-        user.preferred_category_id = cat["id"]
-        user.target_exam_id = cat["exam_id"]
     if data.daily_goal is not None:
         user.daily_goal = data.daily_goal
     await db.commit()

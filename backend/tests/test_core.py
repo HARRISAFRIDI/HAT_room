@@ -322,8 +322,9 @@ async def test_admin_delete_question(admin):
     assert (await admin.get(f"/admin/questions/{qid}")).status_code == 404
 
 
-async def test_deleted_question_leaves_a_note_and_keeps_scores(admin, student):
+async def test_deleted_question_leaves_a_note_and_keeps_scores(admin, student_on_track):
     """Deleting a practised question: the result stays the same and a note replaces the question."""
+    student = await student_on_track("USAT-E")
     note = "This MCQ was deleted by the admin due to some problem."
     sql = "SELECT question_id FROM attempt_questions WHERE attempt_id = :a AND position = 1"
 

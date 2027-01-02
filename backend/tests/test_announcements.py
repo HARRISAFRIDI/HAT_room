@@ -9,8 +9,8 @@ def _post(**kw) -> dict:
     return {"kind": "news", "title": "New past papers added", **kw}
 
 
-async def test_students_see_posts_for_their_test(admin, other_student):
-    await other_student.patch("/me", json={"preferred_category": "USAT-E"})
+async def test_students_see_posts_for_their_test(admin, student_on_track):
+    usat = await student_on_track("USAT-E")
     soon, later = _today() + timedelta(days=5), _today() + timedelta(days=40)
     ids = {}
     for key, body in {
@@ -29,7 +29,7 @@ async def test_students_see_posts_for_their_test(admin, other_student):
         assert r.status_code == 201, r.text
         ids[key] = r.json()["id"]
 
-    data = (await other_student.get("/me/announcements")).json()
+    data = (await usat.get("/me/announcements")).json()
     dates = [d["id"] for d in data["test_dates"]]
     news = [n["id"] for n in data["news"]]
     assert dates == [ids["soon"], ids["later"]]
@@ -39,15 +39,14 @@ async def test_students_see_posts_for_their_test(admin, other_student):
     assert ids["all"] in news and ids["past"] in news
     assert ids["hat"] not in news and ids["hidden"] not in news
 
-    # Switching test switches the announcements.
-    await other_student.patch("/me", json={"preferred_category": "HAT-I"})
-    data = (await other_student.get("/me/announcements")).json()
+    hat = await student_on_track("HAT-I")
+    data = (await hat.get("/me/announcements")).json()
     assert data["test_dates"] == [] and ids["hat"] in [n["id"] for n in data["news"]]
 
     # Publishing a hidden post shows it; deleting removes it.
     r = await admin.put(f"/admin/announcements/{ids['hidden']}", json=_post(title="Ready now"))
     assert r.status_code == 200 and r.json()["published_at"]
-    data = (await other_student.get("/me/announcements")).json()
+    data = (await hat.get("/me/announcements")).json()
     assert "Ready now" in [n["title"] for n in data["news"]]
     for i in ids.values():
         assert (await admin.delete(f"/admin/announcements/{i}")).status_code == 204

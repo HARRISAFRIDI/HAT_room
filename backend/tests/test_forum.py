@@ -10,8 +10,8 @@ async def _thread(client, title="How do I solve ratio questions fast?") -> int:
     return r.json()["id"]
 
 
-async def test_students_post_and_reply(student, other_student):
-    await student.patch("/me", json={"preferred_category": "HAT-I"})
+async def test_students_post_and_reply(student_on_track, other_student):
+    student = await student_on_track("HAT-I")
     await other_student.patch("/me", json={"preferred_category": "HAT-I"})
     tid = await _thread(student)
 
@@ -39,8 +39,8 @@ async def test_students_post_and_reply(student, other_student):
     assert r.status_code == 400
 
 
-async def test_admin_moderation(admin, student, other_student):
-    await student.patch("/me", json={"preferred_category": "HAT-I"})
+async def test_admin_moderation(admin, student_on_track, other_student):
+    student = await student_on_track("HAT-I")
     tid = await _thread(student, "Is the HAT syllabus changing this year?")
     pid = (await other_student.post(f"/forum/threads/{tid}/posts", json={"body": "Spam spam spam"})).json()["id"]
 

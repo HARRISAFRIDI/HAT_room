@@ -80,7 +80,7 @@ def test_lesson_parser_urdu_line_joins_the_callout_above():
     assert body[1]["ur"] == "پہلے وقت بتانے والا لفظ تلاش کریں۔" and "ur" not in body[2]
 
 
-async def test_import_without_subject_and_past_paper(admin, other_student):
+async def test_import_without_subject_and_past_paper(admin, student_on_track):
     files = {"file": ("paper.txt", PAPER.encode(), "text/plain")}
     # Category picked, no subject: headings + keywords decide.
     r = await admin.post(
@@ -135,7 +135,7 @@ async def test_import_without_subject_and_past_paper(admin, other_student):
     assert edit.status_code == 400
 
     # Students of the category see it only once published; others never.
-    await other_student.patch("/me", json={"preferred_category": "HAT-I"})
+    other_student = await student_on_track("HAT-I")
     before = (await other_student.get("/past-papers")).json()["papers"]
     assert all(p["id"] != pid for p in before)
     await admin.patch(f"/admin/mock-tests/{pid}", json={"status": "published"})
@@ -160,12 +160,12 @@ async def test_import_without_subject_and_past_paper(admin, other_student):
     assert pp["totals"]["solved"] == 1
 
     # Not visible to another category; mocks list unaffected.
-    await other_student.patch("/me", json={"preferred_category": "HAT-II"})
+    other_student = await student_on_track("HAT-II")
     assert (await other_student.get("/past-papers")).json()["papers"] == []
     assert (await other_student.post(f"/past-papers/{pid}/start")).status_code == 404
 
 
-async def test_lessons_import_and_learn(admin, other_student):
+async def test_lessons_import_and_learn(admin, student_on_track):
     files = {"file": ("percent.txt", LESSON.encode(), "text/plain")}
     r = await admin.post("/admin/lessons/import", files=files, data={"exam": "HAT", "dry_run": "true"})
     assert r.status_code == 200, r.text
@@ -178,7 +178,7 @@ async def test_lessons_import_and_learn(admin, other_student):
     ids = r.json()["created"]
     assert len(ids) == 2
 
-    await other_student.patch("/me", json={"preferred_category": "HAT-I"})
+    other_student = await student_on_track("HAT-I")
     assert (await other_student.get("/learn")).json()["totals"]["lessons"] == 0  # drafts hidden
     assert (await admin.post("/admin/lessons/publish", json={"ids": ids})).json()["updated"] == 2
 
@@ -195,7 +195,7 @@ async def test_lessons_import_and_learn(admin, other_student):
     assert home["totals"]["done"] == 1 and home["next"]["id"] == ids[1]
 
     # USAT students don't see HAT lessons.
-    await other_student.patch("/me", json={"preferred_category": "USAT-E"})
+    other_student = await student_on_track("USAT-E")
     assert (await other_student.get(f"/learn/lessons/{ids[0]}")).status_code == 404
 
     await admin.patch(f"/admin/lessons/{ids[1]}", json={"title": "Ratios", "exam": None})
@@ -314,7 +314,7 @@ async def test_publish_drafts_all_random_and_percent(admin):
     assert res.json()["matched"] == 0
 
 
-async def test_lessons_stay_in_their_category(admin, other_student):
+async def test_lessons_stay_in_their_category(admin, student_on_track):
     """A lesson uploaded for USAT-COM is only shown to USAT-COM, never to USAT-M."""
     body = b"Lesson: Double entry basics\nEvery debit has a credit.\n\nLesson: Exam day plan\nSleep well."
     r = await admin.post(
@@ -329,10 +329,10 @@ async def test_lessons_stay_in_their_category(admin, other_student):
     def titles(home):
         return {les["title"] for sub in home["subjects"] for les in sub["lessons"]}
 
-    await other_student.patch("/me", json={"preferred_category": "USAT-COM"})
+    other_student = await student_on_track("USAT-COM")
     assert {"Double entry basics", "Exam day plan"} <= titles((await other_student.get("/learn")).json())
 
-    await other_student.patch("/me", json={"preferred_category": "USAT-M"})
+    other_student = await student_on_track("USAT-M")
     assert not {"Double entry basics", "Exam day plan"} & titles((await other_student.get("/learn")).json())
     assert (await other_student.get(f"/learn/lessons/{ids[0]}")).status_code == 404
 
@@ -356,7 +356,7 @@ def _check_learning_path(lessons):
         assert any(b.get("ur") for b in les["body"]), les["title"]
 
 
-async def test_built_in_lessons_stay_in_their_exam(other_student):
+async def test_built_in_lessons_stay_in_their_exam(student_on_track):
     """The built-in USAT and HAT lessons: every topic follows the learning path, each exam's
     categories see only their own exam's lessons and subjects, and publishing twice updates
     instead of copying."""
@@ -390,7 +390,7 @@ async def test_built_in_lessons_stay_in_their_exam(other_student):
         return {les["title"]: les for sub in home["subjects"] for les in sub["lessons"]}
 
     try:
-        await other_student.patch("/me", json={"preferred_category": "USAT-M"})
+        other_student = await student_on_track("USAT-M")
         home = by_title((await other_student.get("/learn")).json())
         assert "Cells, enzymes and energy" in home  # biology
         assert "Synonyms and antonyms" in home  # shared English
@@ -401,13 +401,13 @@ async def test_built_in_lessons_stay_in_their_exam(other_student):
         detail = (await other_student.get(f"/learn/lessons/{lid}")).json()
         assert any(b.get("ur") for b in detail["body"])
 
-        await other_student.patch("/me", json={"preferred_category": "USAT-COM"})
+        other_student = await student_on_track("USAT-COM")
         home = by_title((await other_student.get("/learn")).json())
         assert "Accounting equation and double entry" in home
         assert "Cells, enzymes and energy" not in home
 
         for cat in ("HAT-I", "HAT-IV"):
-            await other_student.patch("/me", json={"preferred_category": cat})
+            other_student = await student_on_track(cat)
             home = by_title((await other_student.get("/learn")).json())
             assert not set(home) & usat_titles
             assert hat_titles <= set(home), cat

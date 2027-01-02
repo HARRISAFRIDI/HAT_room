@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Award, Check, Crown, KeyRound, Lock, LogOut, Repeat, Settings2, UserRound } from "lucide-react";
+import { Award, Check, Crown, KeyRound, Lock, LogOut, Settings2, UserRound } from "lucide-react";
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card } from "@/components/ui/card";
-import { GoalForm, TrackSwitcher } from "@/features/account/account-forms";
+import { GoalForm } from "@/features/account/account-forms";
 import { LeaveAccount } from "@/features/account/delete-account";
 import { PasswordForm, ProfileForm } from "@/features/auth/profile-forms";
-import { pageApi, requireUser, serverApi } from "@/lib/api/server";
-import type { Exam, Overview } from "@/lib/api/types";
+import { pageApi, requireUser } from "@/lib/api/server";
+import type { Overview } from "@/lib/api/types";
 import { HUES, type Hue } from "@/lib/palette";
 import { cn, formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "My Account" };
 
 export default async function AccountPage() {
-  const [me, exams, ov] = await Promise.all([
+  const [me, ov] = await Promise.all([
     requireUser("/account"),
-    serverApi<Exam[]>("/exams", { revalidate: 60, tags: ["catalog"] }),
     pageApi<Overview>("/me/overview"),
   ]);
   const earned = ov.achievements.filter((a) => a.earned).length;
@@ -26,8 +25,14 @@ export default async function AccountPage() {
       <PageHeader eyebrow="My Account" title={me.full_name} description={`${me.email} · member since ${formatDate(me.created_at)}`} />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section id="track" icon={<Repeat className="h-5 w-5" aria-hidden />} hue={HUES.blue} title="Test track" sub={`Currently ${me.preferred_category_name ?? me.preferred_category}`}>
-          <TrackSwitcher exams={exams} current={me.preferred_category} />
+        <Section id="track" icon={<Lock className="h-5 w-5" aria-hidden />} hue={HUES.blue} title="Test track" sub={`Currently ${me.preferred_category_name ?? me.preferred_category}`}>
+          <p className="text-sm leading-relaxed text-ink-soft">
+            Your test and category are fixed for this account. To choose a different track, sign up with another
+            email address, such as a different Gmail account. To reuse this email, delete your profile and sign up again.
+          </p>
+          <p className="mt-2 text-sm font-semibold text-danger">
+            Deleting your profile permanently removes your progress, payment records and Premium access.
+          </p>
         </Section>
 
         <Section id="plan" icon={<Crown className="h-5 w-5" aria-hidden />} hue={HUES.orange} title="Plan" sub="Your subscription">

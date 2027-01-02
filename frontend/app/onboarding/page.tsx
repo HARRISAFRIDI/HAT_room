@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { redirect } from "next/navigation";
+
 import { Logo } from "@/components/shared/logo";
 import { OnboardingWizard } from "@/features/onboarding/onboarding-wizard";
 import { requireUser, serverApi } from "@/lib/api/server";
@@ -13,6 +15,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
     serverApi<Exam[]>("/exams", { revalidate: 60, tags: ["catalog"] }),
     searchParams,
   ]);
+  if (me.preferred_category) redirect("/dashboard");
   const initialExam = (sp.exam ?? me.target_exam ?? "").toUpperCase();
   return (
     <div className="min-h-dvh bg-paper">
@@ -22,7 +25,6 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           firstName={me.full_name.split(" ")[0]}
           exams={exams}
           initialExam={exams.some((e) => e.code === initialExam) ? initialExam : null}
-          initialCategory={me.preferred_category}
         />
       </div>
     </div>
