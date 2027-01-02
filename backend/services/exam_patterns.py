@@ -3,25 +3,25 @@
 HAT_CATEGORIES = [
     (
         "HAT-I",
-        "HAT-ENGINEERING (MS)",
+        "HAT-ENGINEERING (MS, MPhil, PhD)",
         ["Engineering and Technology", "Computer Science", "Mathematics", "Statistics", "Physics"],
         (30, 30, 40),
     ),
     (
         "HAT-II",
-        "HAT-MANAGEMENT SCIENCES (MS)",
+        "HAT-MANAGEMENT SCIENCES (MS, MPhil, PhD)",
         ["Management Sciences", "Business Education"],
         (30, 40, 30),
     ),
     (
         "HAT-III",
-        "HAT-ARTS AND HUMANITIES (MS)",
+        "HAT-ARTS AND HUMANITIES (MS, MPhil, PhD)",
         ["Arts and Humanities", "Social Sciences", "Psychology (Clinical and Applied)", "Law"],
         (40, 35, 25),
     ),
     (
         "HAT-IV",
-        "HAT-MEDICAL (MS)",
+        "HAT-MEDICAL (MS, MPhil, PhD)",
         [
             "Agriculture and Veterinary Sciences",
             "Biological and Medical Sciences",
@@ -31,7 +31,7 @@ HAT_CATEGORIES = [
         ],
         (40, 30, 30),
     ),
-    ("HAT-GENERAL", "HAT-GENERAL (MS)", ["Religious Studies (Madrassa graduates)"], (40, 30, 30)),
+    ("HAT-GENERAL", "HAT-GENERAL (MS, MPhil, PhD)", ["Religious Studies (Madrassa graduates)"], (40, 30, 30)),
 ]
 
 USAT_CATEGORIES = [

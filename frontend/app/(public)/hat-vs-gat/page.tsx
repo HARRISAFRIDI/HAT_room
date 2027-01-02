@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 const TITLE = "HAT vs GAT: Which Test Do You Need for MS, MPhil and PhD?";
 const DESCRIPTION =
-  "The difference between the HEC HAT and the NTS GAT General test: who runs them, the paper pattern, validity, and which one universities accept as HEC moves MS and PhD admissions to HAT.";
+  "The difference between the HEC HAT and the NTS GAT General test: who runs them, the paper pattern, validity, and which one universities accept as HEC moves MS, MPhil and PhD admissions to HAT.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | HATroom` },

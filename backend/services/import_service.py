@@ -312,7 +312,7 @@ async def run_import(
         if cat is None:
             raise bad_request("Choose the category this past paper belongs to.")
         if not (paper_title or "").strip():
-            raise bad_request("Give the past paper a title, for example 'HAT-ENGINEERING (MS) Past Paper 2024'.")
+            raise bad_request("Give the past paper a title, for example 'HAT-ENGINEERING (MS, MPhil, PhD) Past Paper 2024'.")
         past_paper_rules.check(paper_title, paper_year, paper_date)
     exam_for_scope = t.exam_by_code.get((default_exam or "").upper())
     allowed = _allowed_subjects(t, exam_for_scope["id"] if exam_for_scope else None, cat)

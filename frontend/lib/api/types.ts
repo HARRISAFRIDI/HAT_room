@@ -11,7 +11,7 @@ export interface Me {
   city: string | null;
   role: "student" | "admin";
   preferred_category: string | null;
-  /** Display name of the track, e.g. HAT-ENGINEERING (MS). */
+  /** Display name of the track, e.g. HAT-ENGINEERING (MS, MPhil, PhD). */
   preferred_category_name?: string | null;
   /** False for accounts created with Google that have not set a password. */
   has_password?: boolean;

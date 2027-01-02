@@ -415,7 +415,7 @@ export function ImportForm({ taxonomy, initialPurpose = "bank" }: { taxonomy: Ta
           {purpose === "past_paper" && (
             <div className="space-y-3 rounded-xl bg-amber-50/60 p-4 ring-1 ring-amber-200">
               <Field label="Paper title" htmlFor="ptitle">
-                <Input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={`e.g. ${cat?.name ?? "HAT-ENGINEERING (MS)"} Past Paper 2024`} maxLength={160} />
+                <Input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={`e.g. ${cat?.name ?? "HAT-ENGINEERING (MS, MPhil, PhD)"} Past Paper 2024`} maxLength={160} />
               </Field>
               <p className="text-xs font-semibold text-amber-900">Optional details students will see on the paper</p>
               <div className="grid gap-3 sm:grid-cols-4">
