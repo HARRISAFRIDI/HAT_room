@@ -64,7 +64,8 @@ async def status(user: CurrentUser, db: DB):
     return {
         "general": available and config["general"],
         "question": available and config["question"],
-        "theme": config["theme"],
+        # Keep the launcher available while the theme migration is pending.
+        "theme": config.get("theme", "lagoon"),
     }
 
 

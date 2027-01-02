@@ -10,7 +10,7 @@ from sqlalchemy import text
 from core.config import get_settings
 from core.errors import AppError
 from db.session import get_sessionmaker
-from services.ai import keys, tutor
+from services.ai import keys, service, tutor
 
 original_generate = tutor.generate
 
@@ -166,6 +166,19 @@ async def test_switches(admin, free_student):
             assert not status[mode] and status["general"] != status["question"]
     finally:
         await admin.put("/admin/ai", json=original)
+
+
+async def test_status_before_theme_migration(free_student, monkeypatch):
+    settings = service.settings
+
+    async def legacy_settings(db):
+        config = await settings(db)
+        config.pop("theme")
+        return config
+
+    monkeypatch.setattr(service, "settings", legacy_settings)
+    response = await free_student.get("/ai/status")
+    assert response.json() == {"general": True, "question": True, "theme": "lagoon"}
 
 
 async def test_hatbot_theme(admin, free_student):
