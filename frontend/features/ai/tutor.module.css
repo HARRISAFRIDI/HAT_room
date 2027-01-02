@@ -1,7 +1,7 @@
 .beacon {
   position: relative;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px white, 0 4px 14px #4c248b45;
+  box-shadow: 0 0 0 2px white, 0 4px 14px color-mix(in srgb, var(--bot-accent) 30%, transparent);
 }
 
 .beacon::before {
@@ -9,7 +9,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 0 0 5px #a78bfa40, 0 0 22px 5px #9461ef80;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--bot-accent) 25%, transparent), 0 0 22px 5px color-mix(in srgb, var(--bot-accent) 50%, transparent);
   opacity: 0;
 }
 
@@ -26,4 +26,47 @@
 @keyframes glow {
   0%, 46%, 100% { opacity: 0; }
   23% { opacity: 1; }
+}
+
+.reply, .prompt {
+  position: relative;
+  width: fit-content;
+  max-width: 88%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 2px #14223412;
+}
+
+.reply {
+  background: white;
+  color: #111827;
+  border-top-left-radius: 0;
+}
+
+.prompt {
+  margin-left: auto;
+  background: var(--bot-accent);
+  color: white;
+  border-top-right-radius: 0;
+  white-space: pre-wrap;
+}
+
+.reply::before, .prompt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 13px;
+  background: inherit;
+}
+
+.reply::before {
+  left: -8px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.prompt::before {
+  right: -8px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
 }

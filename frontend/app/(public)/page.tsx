@@ -23,6 +23,7 @@ import { serverApi } from "@/lib/api/server";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 import { ContactLinks } from "./contact-links";
+import { FeedbackSection } from "./feedback-section";
 import { PrepareSection, type TopScorer } from "./prepare-section";
 
 // Static page, rebuilt in the background every 15 minutes for the top scorers.
@@ -350,6 +351,7 @@ export default async function LandingPage() {
           </div>
         </div>
       </section>
+      <FeedbackSection />
     </>
   );
 }

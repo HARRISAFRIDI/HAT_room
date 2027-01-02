@@ -3,8 +3,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { api, errorMessage } from "@/lib/api/client";
+import { themes, themeChanged, type Theme } from "./themes";
+import styles from "./tutor.module.css";
 
 export type Config = {
+  theme: Theme;
   general: boolean;
   question: boolean;
   free_limit: number;
@@ -15,6 +18,7 @@ export type Config = {
 
 export function AISettings({ initial, superAdmin }: { initial: Config; superAdmin: boolean }) {
   const [config, setConfig] = useState(initial);
+  const [theme, setTheme] = useState<Theme>(initial.theme ?? "lagoon");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   async function changeKey(id?: string, key?: string) {
@@ -74,9 +78,11 @@ export function AISettings({ initial, superAdmin }: { initial: Config; superAdmi
         setNotice("");
         try {
           setConfig(await api<Config>("/admin/ai", { method: "PUT", body: {
+            theme,
             question: fields.has("question"), general: fields.has("general"),
             free_limit: Number(fields.get("free_limit")), premium_limit: Number(fields.get("premium_limit")),
           } }));
+          window.dispatchEvent(new Event(themeChanged));
           setNotice("Settings saved.");
         } catch (error) {
           setNotice(errorMessage(error));
@@ -101,6 +107,27 @@ export function AISettings({ initial, superAdmin }: { initial: Config; superAdmi
             ))}
           </div>
           <p className="text-sm text-muted">Both assistants share the daily limit. Cached explanations are free. Limits reset at midnight Pakistan time.</p>
+        </fieldset>
+        <fieldset disabled={busy} className="min-w-0 space-y-4">
+          <legend className="font-bold">HatBot chat theme</legend>
+          <p className="text-sm text-muted">Select a palette to preview it. Save settings to apply it for everyone.</p>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {(Object.keys(themes) as Theme[]).map(id => (
+              <label key={id} style={themes[id].style}
+                className="flex cursor-pointer items-center gap-2 rounded-xl border border-line p-2 text-sm font-semibold has-checked:border-(--bot-accent) has-checked:bg-(--bot-tint)">
+                <input type="radio" name="theme" value={id} checked={theme === id} onChange={() => { setTheme(id); setNotice(""); }}
+                  className="accent-(--bot-accent)" />
+                <span aria-hidden className="size-6 rounded-full [background:var(--bot-wallpaper)] ring-2 ring-(--bot-accent)" />
+                {themes[id].name}
+              </label>
+            ))}
+          </div>
+          <div style={themes[theme].style} aria-label="Chat preview" role="group"
+            className="space-y-3 rounded-2xl p-5 text-sm text-slate-900 [background:var(--bot-wallpaper)]">
+            <p className={styles.reply}>What shall we study today?</p>
+            <p className={styles.prompt}>Quiz me on ratios.</p>
+            <p className={styles.reply}>If 3 pens cost Rs 60, how much do 5 pens cost?</p>
+          </div>
         </fieldset>
         <Button type="submit" disabled={busy}>Save settings</Button>
       </form>

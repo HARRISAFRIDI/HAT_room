@@ -47,6 +47,7 @@ class Chat(BaseModel):
 
 
 class Settings(BaseModel):
+    theme: Literal["lagoon", "orchid", "sunset", "forest", "ocean", "rose"] | None = None
     question: bool
     general: bool
     free_limit: int = Field(ge=1, le=9999)
@@ -60,7 +61,11 @@ async def status(user: CurrentUser, db: DB):
     available = bool(
         config["ciphertext"] and get_settings().ai_master_key
     ) and not await service.locked(db, user.id)
-    return {mode: available and config[mode] for mode in ("general", "question")}
+    return {
+        "general": available and config["general"],
+        "question": available and config["question"],
+        "theme": config["theme"],
+    }
 
 
 @router.get("/ai/history")
@@ -224,6 +229,7 @@ async def update(data: Settings, admin: AdminUser, db: DB):
         values["ciphertext"] = ".".join([keys.encrypt(key), *backups])
     await db.execute(
         text("""UPDATE hatroom_ai.settings SET question=:question,general=:general,
+        theme=coalesce(:theme,theme),
         free_limit=:free_limit,premium_limit=:premium_limit,ciphertext=coalesce(:ciphertext,ciphertext)"""),
         values,
     )

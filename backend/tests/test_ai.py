@@ -163,7 +163,22 @@ async def test_switches(admin, free_student):
             result = await admin.put("/admin/ai", json={**original, mode: False})
             assert result.status_code == 200
             status = (await free_student.get("/ai/status")).json()
-            assert not status[mode] and sum(status.values()) == 1
+            assert not status[mode] and status["general"] != status["question"]
+    finally:
+        await admin.put("/admin/ai", json=original)
+
+
+async def test_hatbot_theme(admin, free_student):
+    original = (await admin.get("/admin/ai")).json()
+    assert original["theme"] == "lagoon"
+    payload = {**original, "theme": "orchid"}
+    assert (await free_student.put("/admin/ai", json=payload)).status_code == 403
+    assert (await admin.put("/admin/ai", json={**payload, "theme": "unknown"})).status_code == 422
+    try:
+        for theme in ("orchid", "sunset", "forest", "ocean", "rose", "lagoon"):
+            result = await admin.put("/admin/ai", json={**original, "theme": theme})
+            assert result.status_code == 200
+            assert (await free_student.get("/ai/status")).json()["theme"] == theme
     finally:
         await admin.put("/admin/ai", json=original)
 

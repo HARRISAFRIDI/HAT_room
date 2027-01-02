@@ -1,8 +1,10 @@
+import { LANDING_WHATSAPP_URL } from "@/lib/site";
+
 export function ContactLinks({ className }: { className: string }) {
   const button = "grid size-12 place-items-center rounded-full text-white shadow-lg ring-2 ring-white/90 transition-transform motion-safe:hover:scale-105 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-amber-400";
   return (
     <nav aria-label="Contact HATroom" className={`gap-3 ${className}`}>
-      <a href="https://wa.me/923315459913" target="_blank" rel="noopener noreferrer"
+      <a href={LANDING_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
         aria-label="Chat with HATroom on WhatsApp at 03315459913" title="WhatsApp · 03315459913"
         className={`${button} bg-[#128c50]`}>
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7" fill="currentColor">
